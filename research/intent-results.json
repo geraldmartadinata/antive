@@ -1,0 +1,196 @@
+{
+  "seed": 20261206,
+  "labels": [
+    "clarify",
+    "expense",
+    "purchase"
+  ],
+  "split_rows": {
+    "train": 500,
+    "validation": 100,
+    "test": 150
+  },
+  "origin": "Authored Indonesian patterns with fictional products and prices",
+  "threshold_selected_on_validation": 0.65,
+  "feature_count": 3172,
+  "validation": {
+    "macro_f1": 0.5262,
+    "coverage": 0.38,
+    "false_expense_routes": 9,
+    "per_class": {
+      "clarify": {
+        "precision": 0.4194,
+        "recall": 0.7647,
+        "rows": 34
+      },
+      "expense": {
+        "precision": 0.625,
+        "recall": 0.4545,
+        "rows": 33
+      },
+      "purchase": {
+        "precision": 0.8571,
+        "recall": 0.3636,
+        "rows": 33
+      }
+    },
+    "confusion_matrix": [
+      [
+        26,
+        6,
+        2
+      ],
+      [
+        18,
+        15,
+        0
+      ],
+      [
+        18,
+        3,
+        12
+      ]
+    ]
+  },
+  "held_out_rules": {
+    "macro_f1": 0.391,
+    "coverage": 0.96,
+    "false_expense_routes": 79,
+    "per_class": {
+      "clarify": {
+        "precision": 1.0,
+        "recall": 0.12,
+        "rows": 50
+      },
+      "expense": {
+        "precision": 0.3876,
+        "recall": 1.0,
+        "rows": 50
+      },
+      "purchase": {
+        "precision": 0.8667,
+        "recall": 0.26,
+        "rows": 50
+      }
+    },
+    "confusion_matrix": [
+      [
+        6,
+        42,
+        2
+      ],
+      [
+        0,
+        50,
+        0
+      ],
+      [
+        0,
+        37,
+        13
+      ]
+    ]
+  },
+  "held_out_model": {
+    "macro_f1": 0.696,
+    "coverage": 0.4867,
+    "false_expense_routes": 2,
+    "per_class": {
+      "clarify": {
+        "precision": 0.5195,
+        "recall": 0.8,
+        "rows": 50
+      },
+      "expense": {
+        "precision": 0.9394,
+        "recall": 0.62,
+        "rows": 50
+      },
+      "purchase": {
+        "precision": 0.8,
+        "recall": 0.64,
+        "rows": 50
+      }
+    },
+    "confusion_matrix": [
+      [
+        40,
+        2,
+        8
+      ],
+      [
+        19,
+        31,
+        0
+      ],
+      [
+        18,
+        0,
+        32
+      ]
+    ]
+  },
+  "passes_authored_holdout": true,
+  "held_out_misses": [
+    {
+      "text": "baju Rp130.000",
+      "expected": "clarify",
+      "predicted": "purchase"
+    },
+    {
+      "text": "baju di etalase Rp130.000",
+      "expected": "clarify",
+      "predicted": "purchase"
+    },
+    {
+      "text": "Rp130.000 per baju",
+      "expected": "clarify",
+      "predicted": "purchase"
+    },
+    {
+      "text": "baju Rp130.000, bisa bantu?",
+      "expected": "clarify",
+      "predicted": "purchase"
+    },
+    {
+      "text": "kalau baju Rp130.000, maksudnya gimana",
+      "expected": "clarify",
+      "predicted": "purchase"
+    },
+    {
+      "text": "kursus online 425rb, bisa bantu?",
+      "expected": "clarify",
+      "predicted": "purchase"
+    },
+    {
+      "text": "kalau kursus online 425rb, maksudnya gimana",
+      "expected": "clarify",
+      "predicted": "purchase"
+    },
+    {
+      "text": "harga yang terlihat untuk HP bekas yaitu 1,5jt",
+      "expected": "clarify",
+      "predicted": "expense"
+    },
+    {
+      "text": "HP bekas 1,5jt, bisa bantu?",
+      "expected": "clarify",
+      "predicted": "purchase"
+    },
+    {
+      "text": "ada yang posting harga HP bekas 1,5jt",
+      "expected": "clarify",
+      "predicted": "expense"
+    },
+    {
+      "text": "transaksi paket data senilai Rp52.000 berhasil",
+      "expected": "expense",
+      "predicted": "clarify"
+    },
+    {
+      "text": "nambah catatan belanja: Rp52.000 paket data",
+      "expected": "expense",
+      "predicted": "clarify"
+    }
+  ]
+}

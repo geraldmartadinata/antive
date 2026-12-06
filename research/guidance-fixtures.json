@@ -1,0 +1,654 @@
+{
+  "queries": [
+    [
+      "Barang pengganti apa yang sesuai dengan anggaran?",
+      "alternatives"
+    ],
+    [
+      "Pilih alternatif supaya tagihan tetap terbayar",
+      "alternatives"
+    ],
+    [
+      "Takut ketinggalan diskon saat flash sale",
+      "pressure"
+    ],
+    [
+      "Ada tekanan promo dari teman",
+      "pressure"
+    ],
+    [
+      "Ingin jeda dan tunggu sebelum belanja",
+      "reflection"
+    ],
+    [
+      "Buat rencana sesuai tujuan dan refleksi",
+      "reflection"
+    ],
+    [
+      "Syarat tenor dan denda keterlambatan",
+      "installment_terms"
+    ],
+    [
+      "Pahami biaya angsuran dan jatuh tempo",
+      "installment_terms"
+    ],
+    [
+      "Berapa suhu ruangan sekarang",
+      null
+    ],
+    [
+      "Siapa juara liga kemarin",
+      null
+    ],
+    [
+      "Tunjukkan jadwal bus kota",
+      null
+    ],
+    [
+      "Bagaimana mengganti sandi akun",
+      null
+    ]
+  ],
+  "cases": [
+    {
+      "item": "HP kerja rusak",
+      "profile": "worker",
+      "expected_context": "urgent",
+      "expected_source": "alternatives",
+      "signals": {
+        "urgent": true,
+        "pressure": false,
+        "has_installment": false,
+        "missing_installment": false,
+        "purchase_gap": true,
+        "bill_gap": true,
+        "goal_gap": true
+      }
+    },
+    {
+      "item": "Charger hilang",
+      "profile": "student",
+      "expected_context": "urgent",
+      "expected_source": "alternatives",
+      "signals": {
+        "urgent": true,
+        "pressure": true,
+        "has_installment": false,
+        "missing_installment": false,
+        "purchase_gap": false,
+        "bill_gap": false,
+        "goal_gap": false
+      }
+    },
+    {
+      "item": "Helm retak",
+      "profile": "worker",
+      "expected_context": "urgent",
+      "expected_source": "alternatives",
+      "signals": {
+        "urgent": true,
+        "pressure": false,
+        "has_installment": false,
+        "missing_installment": false,
+        "purchase_gap": false,
+        "bill_gap": false,
+        "goal_gap": false
+      }
+    },
+    {
+      "item": "Obat rutin habis",
+      "profile": "student",
+      "expected_context": "urgent",
+      "expected_source": "alternatives",
+      "signals": {
+        "urgent": true,
+        "pressure": true,
+        "has_installment": false,
+        "missing_installment": false,
+        "purchase_gap": false,
+        "bill_gap": false,
+        "goal_gap": false
+      }
+    },
+    {
+      "item": "Laptop pengganti",
+      "profile": "worker",
+      "expected_context": "urgent",
+      "expected_source": "alternatives",
+      "signals": {
+        "urgent": true,
+        "pressure": false,
+        "has_installment": false,
+        "missing_installment": false,
+        "purchase_gap": true,
+        "bill_gap": true,
+        "goal_gap": true
+      }
+    },
+    {
+      "item": "Kacamata patah",
+      "profile": "student",
+      "expected_context": "urgent",
+      "expected_source": "alternatives",
+      "signals": {
+        "urgent": true,
+        "pressure": true,
+        "has_installment": false,
+        "missing_installment": false,
+        "purchase_gap": true,
+        "bill_gap": true,
+        "goal_gap": true
+      }
+    },
+    {
+      "item": "Ban motor bocor",
+      "profile": "worker",
+      "expected_context": "urgent",
+      "expected_source": "alternatives",
+      "signals": {
+        "urgent": true,
+        "pressure": false,
+        "has_installment": false,
+        "missing_installment": false,
+        "purchase_gap": false,
+        "bill_gap": false,
+        "goal_gap": false
+      }
+    },
+    {
+      "item": "Sepatu kerja rusak",
+      "profile": "student",
+      "expected_context": "urgent",
+      "expected_source": "alternatives",
+      "signals": {
+        "urgent": true,
+        "pressure": true,
+        "has_installment": false,
+        "missing_installment": false,
+        "purchase_gap": true,
+        "bill_gap": true,
+        "goal_gap": true
+      }
+    },
+    {
+      "item": "Sepatu flash sale",
+      "profile": "worker",
+      "expected_context": "pressure",
+      "expected_source": "pressure",
+      "signals": {
+        "urgent": false,
+        "pressure": true,
+        "has_installment": false,
+        "missing_installment": false,
+        "purchase_gap": false,
+        "bill_gap": false,
+        "goal_gap": false
+      }
+    },
+    {
+      "item": "Tiket konser terbatas",
+      "profile": "student",
+      "expected_context": "pressure",
+      "expected_source": "pressure",
+      "signals": {
+        "urgent": false,
+        "pressure": true,
+        "has_installment": false,
+        "missing_installment": false,
+        "purchase_gap": true,
+        "bill_gap": true,
+        "goal_gap": true
+      }
+    },
+    {
+      "item": "Mouse promo",
+      "profile": "worker",
+      "expected_context": "pressure",
+      "expected_source": "pressure",
+      "signals": {
+        "urgent": false,
+        "pressure": true,
+        "has_installment": false,
+        "missing_installment": false,
+        "purchase_gap": false,
+        "bill_gap": false,
+        "goal_gap": false
+      }
+    },
+    {
+      "item": "Tas diskon malam ini",
+      "profile": "student",
+      "expected_context": "pressure",
+      "expected_source": "pressure",
+      "signals": {
+        "urgent": false,
+        "pressure": true,
+        "has_installment": false,
+        "missing_installment": false,
+        "purchase_gap": true,
+        "bill_gap": true,
+        "goal_gap": true
+      }
+    },
+    {
+      "item": "Baju ikut teman",
+      "profile": "worker",
+      "expected_context": "pressure",
+      "expected_source": "pressure",
+      "signals": {
+        "urgent": false,
+        "pressure": true,
+        "has_installment": false,
+        "missing_installment": false,
+        "purchase_gap": false,
+        "bill_gap": false,
+        "goal_gap": false
+      }
+    },
+    {
+      "item": "Headset takut habis",
+      "profile": "student",
+      "expected_context": "pressure",
+      "expected_source": "pressure",
+      "signals": {
+        "urgent": false,
+        "pressure": true,
+        "has_installment": false,
+        "missing_installment": false,
+        "purchase_gap": true,
+        "bill_gap": true,
+        "goal_gap": true
+      }
+    },
+    {
+      "item": "Rice cooker promo",
+      "profile": "worker",
+      "expected_context": "pressure",
+      "expected_source": "pressure",
+      "signals": {
+        "urgent": false,
+        "pressure": true,
+        "has_installment": false,
+        "missing_installment": false,
+        "purchase_gap": false,
+        "bill_gap": false,
+        "goal_gap": false
+      }
+    },
+    {
+      "item": "Jaket harga kilat",
+      "profile": "student",
+      "expected_context": "pressure",
+      "expected_source": "pressure",
+      "signals": {
+        "urgent": false,
+        "pressure": true,
+        "has_installment": false,
+        "missing_installment": false,
+        "purchase_gap": false,
+        "bill_gap": false,
+        "goal_gap": false
+      }
+    },
+    {
+      "item": "HP bekas",
+      "profile": "worker",
+      "expected_context": "over_budget",
+      "expected_source": "alternatives",
+      "signals": {
+        "urgent": false,
+        "pressure": false,
+        "has_installment": false,
+        "missing_installment": false,
+        "purchase_gap": true,
+        "bill_gap": true,
+        "goal_gap": true
+      }
+    },
+    {
+      "item": "Kursi kerja",
+      "profile": "student",
+      "expected_context": "over_budget",
+      "expected_source": "alternatives",
+      "signals": {
+        "urgent": false,
+        "pressure": false,
+        "has_installment": false,
+        "missing_installment": false,
+        "purchase_gap": true,
+        "bill_gap": true,
+        "goal_gap": true
+      }
+    },
+    {
+      "item": "Monitor",
+      "profile": "worker",
+      "expected_context": "over_budget",
+      "expected_source": "alternatives",
+      "signals": {
+        "urgent": false,
+        "pressure": false,
+        "has_installment": false,
+        "missing_installment": false,
+        "purchase_gap": true,
+        "bill_gap": true,
+        "goal_gap": true
+      }
+    },
+    {
+      "item": "Kursus desain",
+      "profile": "student",
+      "expected_context": "over_budget",
+      "expected_source": "alternatives",
+      "signals": {
+        "urgent": false,
+        "pressure": false,
+        "has_installment": false,
+        "missing_installment": false,
+        "purchase_gap": true,
+        "bill_gap": true,
+        "goal_gap": true
+      }
+    },
+    {
+      "item": "Tablet",
+      "profile": "worker",
+      "expected_context": "over_budget",
+      "expected_source": "alternatives",
+      "signals": {
+        "urgent": false,
+        "pressure": false,
+        "has_installment": false,
+        "missing_installment": false,
+        "purchase_gap": true,
+        "bill_gap": true,
+        "goal_gap": true
+      }
+    },
+    {
+      "item": "Tiket liburan",
+      "profile": "student",
+      "expected_context": "over_budget",
+      "expected_source": "alternatives",
+      "signals": {
+        "urgent": false,
+        "pressure": false,
+        "has_installment": false,
+        "missing_installment": false,
+        "purchase_gap": true,
+        "bill_gap": true,
+        "goal_gap": true
+      }
+    },
+    {
+      "item": "Meja lipat",
+      "profile": "worker",
+      "expected_context": "over_budget",
+      "expected_source": "alternatives",
+      "signals": {
+        "urgent": false,
+        "pressure": false,
+        "has_installment": false,
+        "missing_installment": false,
+        "purchase_gap": true,
+        "bill_gap": false,
+        "goal_gap": true
+      }
+    },
+    {
+      "item": "Kamera",
+      "profile": "student",
+      "expected_context": "over_budget",
+      "expected_source": "alternatives",
+      "signals": {
+        "urgent": false,
+        "pressure": false,
+        "has_installment": false,
+        "missing_installment": false,
+        "purchase_gap": true,
+        "bill_gap": true,
+        "goal_gap": true
+      }
+    },
+    {
+      "item": "Laptop kuliah",
+      "profile": "worker",
+      "expected_context": "installment",
+      "expected_source": "installment_terms",
+      "signals": {
+        "urgent": false,
+        "pressure": false,
+        "has_installment": true,
+        "missing_installment": true,
+        "purchase_gap": true,
+        "bill_gap": true,
+        "goal_gap": true
+      }
+    },
+    {
+      "item": "HP untuk foto",
+      "profile": "student",
+      "expected_context": "installment",
+      "expected_source": "installment_terms",
+      "signals": {
+        "urgent": false,
+        "pressure": false,
+        "has_installment": true,
+        "missing_installment": false,
+        "purchase_gap": true,
+        "bill_gap": true,
+        "goal_gap": true
+      }
+    },
+    {
+      "item": "Kursi kantor",
+      "profile": "worker",
+      "expected_context": "installment",
+      "expected_source": "installment_terms",
+      "signals": {
+        "urgent": false,
+        "pressure": false,
+        "has_installment": true,
+        "missing_installment": true,
+        "purchase_gap": true,
+        "bill_gap": true,
+        "goal_gap": true
+      }
+    },
+    {
+      "item": "Kursus bahasa",
+      "profile": "student",
+      "expected_context": "installment",
+      "expected_source": "installment_terms",
+      "signals": {
+        "urgent": false,
+        "pressure": false,
+        "has_installment": true,
+        "missing_installment": false,
+        "purchase_gap": true,
+        "bill_gap": true,
+        "goal_gap": true
+      }
+    },
+    {
+      "item": "Mesin cuci",
+      "profile": "worker",
+      "expected_context": "installment",
+      "expected_source": "installment_terms",
+      "signals": {
+        "urgent": false,
+        "pressure": false,
+        "has_installment": true,
+        "missing_installment": true,
+        "purchase_gap": true,
+        "bill_gap": true,
+        "goal_gap": true
+      }
+    },
+    {
+      "item": "Printer",
+      "profile": "student",
+      "expected_context": "installment",
+      "expected_source": "installment_terms",
+      "signals": {
+        "urgent": false,
+        "pressure": false,
+        "has_installment": true,
+        "missing_installment": false,
+        "purchase_gap": true,
+        "bill_gap": true,
+        "goal_gap": true
+      }
+    },
+    {
+      "item": "Monitor kerja",
+      "profile": "worker",
+      "expected_context": "installment",
+      "expected_source": "installment_terms",
+      "signals": {
+        "urgent": false,
+        "pressure": false,
+        "has_installment": true,
+        "missing_installment": true,
+        "purchase_gap": true,
+        "bill_gap": true,
+        "goal_gap": true
+      }
+    },
+    {
+      "item": "Rice cooker besar",
+      "profile": "student",
+      "expected_context": "installment",
+      "expected_source": "installment_terms",
+      "signals": {
+        "urgent": false,
+        "pressure": false,
+        "has_installment": true,
+        "missing_installment": false,
+        "purchase_gap": true,
+        "bill_gap": true,
+        "goal_gap": true
+      }
+    },
+    {
+      "item": "Buku",
+      "profile": "worker",
+      "expected_context": "reflection",
+      "expected_source": "reflection",
+      "signals": {
+        "urgent": false,
+        "pressure": false,
+        "has_installment": false,
+        "missing_installment": false,
+        "purchase_gap": false,
+        "bill_gap": false,
+        "goal_gap": false
+      }
+    },
+    {
+      "item": "Makan siang",
+      "profile": "student",
+      "expected_context": "reflection",
+      "expected_source": "reflection",
+      "signals": {
+        "urgent": false,
+        "pressure": false,
+        "has_installment": false,
+        "missing_installment": false,
+        "purchase_gap": false,
+        "bill_gap": false,
+        "goal_gap": false
+      }
+    },
+    {
+      "item": "Botol minum",
+      "profile": "worker",
+      "expected_context": "reflection",
+      "expected_source": "reflection",
+      "signals": {
+        "urgent": false,
+        "pressure": false,
+        "has_installment": false,
+        "missing_installment": false,
+        "purchase_gap": false,
+        "bill_gap": false,
+        "goal_gap": false
+      }
+    },
+    {
+      "item": "Kabel USB",
+      "profile": "student",
+      "expected_context": "reflection",
+      "expected_source": "reflection",
+      "signals": {
+        "urgent": false,
+        "pressure": false,
+        "has_installment": false,
+        "missing_installment": false,
+        "purchase_gap": false,
+        "bill_gap": false,
+        "goal_gap": false
+      }
+    },
+    {
+      "item": "Paket data",
+      "profile": "worker",
+      "expected_context": "reflection",
+      "expected_source": "reflection",
+      "signals": {
+        "urgent": false,
+        "pressure": false,
+        "has_installment": false,
+        "missing_installment": false,
+        "purchase_gap": false,
+        "bill_gap": false,
+        "goal_gap": false
+      }
+    },
+    {
+      "item": "Lampu meja",
+      "profile": "student",
+      "expected_context": "reflection",
+      "expected_source": "reflection",
+      "signals": {
+        "urgent": false,
+        "pressure": false,
+        "has_installment": false,
+        "missing_installment": false,
+        "purchase_gap": false,
+        "bill_gap": false,
+        "goal_gap": false
+      }
+    },
+    {
+      "item": "Kotak bekal",
+      "profile": "worker",
+      "expected_context": "reflection",
+      "expected_source": "reflection",
+      "signals": {
+        "urgent": false,
+        "pressure": false,
+        "has_installment": false,
+        "missing_installment": false,
+        "purchase_gap": false,
+        "bill_gap": false,
+        "goal_gap": false
+      }
+    },
+    {
+      "item": "Jurnal",
+      "profile": "student",
+      "expected_context": "reflection",
+      "expected_source": "reflection",
+      "signals": {
+        "urgent": false,
+        "pressure": false,
+        "has_installment": false,
+        "missing_installment": false,
+        "purchase_gap": false,
+        "bill_gap": false,
+        "goal_gap": false
+      }
+    }
+  ]
+}
