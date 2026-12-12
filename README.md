@@ -1,24 +1,44 @@
-# Antive
+# Antive ML and RAG
 
-Antive helps Indonesian students on allowances and young salaried workers decide whether a purchase fits their budget and whether it is worth making now. This repository contains the language and ML research for the project.
+This handoff gives the Antive team the Indonesian intent classifier, research benchmarks, and purchase guidance. The web app calls these Python functions from its own backend. The budget engine supplies amounts, dates, and signals about the confirmed purchase.
 
-| Path | What's there |
-| --- | --- |
-| `antive/parser.py` | Rules for extracting transaction details from Indonesian text, including amounts such as `25rb` and `1,5jt`. |
-| `antive/guidance.py` | Keyword retrieval over three research notes and Indonesian reflection prompts with citations. |
-| `design/think-twice/` | Think Twice screen mockups and visual design reference, organized separately from the Python prototype. |
-| `frontend/` | Planned home for the React and Tailwind application when frontend implementation begins. |
-| [`research/rag.md`](research/rag.md) | Local Qwen experiment, four fictional cases, recorded outputs, and reproduction steps. |
-| [`research/xgboost/`](research/xgboost/README.md) | Plan for an XGBoost experiment once independently labeled purchase examples are available. |
-| [`research/pilot.md`](research/pilot.md) | Proposed Antive and Gemini tasks for a student and young-worker pilot. |
-| [`docs/PRD.md`](docs/PRD.md) | Product scope, January demo, and research questions. |
-| [`AGENTS.md`](AGENTS.md) | Scope and checks for contributors. |
+See the [web screens and design reference](design/think-twice/README.md).
 
-The parser and cited templates run with the Python standard library. From the repository root, use Python 3.12 or newer:
+## Integrate with the backend
 
-~~~sh
-python -m unittest discover -s tests -v
-python -m research.evaluate_rag --help
+Use Python 3.12 or newer. The runtime modules use the standard library. Include the `antive` package directory in the backend's Python import path.
+
+~~~python
+from antive.guidance import PurchaseSignals
+from antive.intent import predict_intent
+from antive.rag import RagSettings, purchase_guidance
+
+intent = predict_intent("Mau beli sepatu flash sale 275rb")
+
+# Set these flags from the confirmed offer and your budget calculation.
+signals = PurchaseSignals(pressure=True)
+guide = purchase_guidance(signals, RagSettings.from_environment())
 ~~~
 
-The budget comparison supplies the affordability facts used by guidance. The RAG evaluation replays those inputs from the original fictional cases, so it can run independently with a local model.
+The intent is one of `purchase`, `expense`, or `clarify`. The user can confirm or correct the action in the app. The existing Indonesian parser is also available as a utility.
+
+Return the budget comparison first. Call purchase guidance separately to return the question or template, its mode, and the cited source ID, title, and URL. The model receives the relevant source and a few boolean flags. Configure `ANTIVE_RAG_ENDPOINT` with the base URL before `/v1`, `ANTIVE_RAG_MODEL` with the model name, and `ANTIVE_RAG_API_KEY` on the server if the provider requires one. The cited template covers unset configuration, provider errors, and responses that fail validation.
+
+## Train and evaluate
+
+~~~sh
+python -m pip install -r research/requirements-ml.txt
+python -m research.train_intent
+python -m unittest discover -s tests -v
+python -m research.evaluate_guidance --output research/guidance-rerun.json
+~~~
+
+Training creates the ignored `antive/intent-model.json` weights file. Supply it with the runtime when you deploy the classifier. The parser handles intent when the weights are unavailable. The [750 authored examples](research/intent-examples.csv) include 500 training, 100 validation, and 150 held-out cases. Macro F1 on the held-out cases was **0.696** for the classifier and **0.391** for the existing parser. These cases use fictional products, prices, and held-out wording patterns. [Intent scorecard](research/intent-results.json)
+
+To include model responses in the RAG evaluation, pass `--endpoint http://127.0.0.1:8092 --model antive-local` to the evaluator while a local model server is running. The recorded run retrieved the expected source in **40 of 40** purchase cases. Qwen2.5 0.5B generated 28 questions that passed automated checks, and the template handled the other 12 cases. The [recorded run](research/guidance-results.json) includes both responses for review. The [original comparison](research/rag.md) describes the earlier four cases.
+
+The [survey benchmark](research/xgboost/survey-results.json) uses 810 public Indonesian pay-later survey responses and predicts the mean of four self-reported impulse-buying items. On the held-out set, ridge scored 0.529 mean absolute error and XGBoost scored 0.545. Download the original version 4 CSV and run the survey benchmark. [Dataset and questionnaire](https://data.mendeley.com/datasets/wkjdmrmrg4/4)
+
+~~~sh
+python -m research.xgboost.train_survey --csv data/paylater-v4.csv
+~~~
