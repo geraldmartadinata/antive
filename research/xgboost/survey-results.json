@@ -1,0 +1,101 @@
+{
+  "dataset": "https://data.mendeley.com/datasets/wkjdmrmrg4/4",
+  "csv_sha256": "98998d0edad0db044626457e758605a8e54ced3cc425806bfe37d1e26e3eca2f",
+  "seed": 20261206,
+  "rows": 810,
+  "target": "mean(IBB1, IBB2, IBB3, IBB4)",
+  "features": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "SI1",
+    "SI2",
+    "SI3",
+    "SI4",
+    "SI5",
+    "SI6",
+    "H1",
+    "H2",
+    "H3",
+    "H4",
+    "SC1",
+    "SC2",
+    "SC3",
+    "SC4",
+    "SC5",
+    "NE1",
+    "NE2",
+    "NE3",
+    "NE4",
+    "NE5"
+  ],
+  "train_rows": 648,
+  "test_rows": 162,
+  "selected_by_validation_mae": "xgboost",
+  "models": {
+    "mean": {
+      "validation_mae": 0.7578,
+      "validation_fold_mae": [
+        0.7254,
+        0.7833,
+        0.6646,
+        0.8032,
+        0.8123
+      ],
+      "test_mae": 0.6654,
+      "test_cohorts": {
+        "1": {
+          "rows": 121,
+          "mae": 0.6591
+        },
+        "2": {
+          "rows": 41,
+          "mae": 0.6841
+        }
+      }
+    },
+    "ridge": {
+      "validation_mae": 0.5816,
+      "validation_fold_mae": [
+        0.5843,
+        0.5733,
+        0.4836,
+        0.6478,
+        0.6188
+      ],
+      "test_mae": 0.5285,
+      "test_cohorts": {
+        "1": {
+          "rows": 121,
+          "mae": 0.5444
+        },
+        "2": {
+          "rows": 41,
+          "mae": 0.4815
+        }
+      }
+    },
+    "xgboost": {
+      "validation_mae": 0.579,
+      "validation_fold_mae": [
+        0.5939,
+        0.5831,
+        0.4671,
+        0.6354,
+        0.6156
+      ],
+      "test_mae": 0.5452,
+      "test_cohorts": {
+        "1": {
+          "rows": 121,
+          "mae": 0.5623
+        },
+        "2": {
+          "rows": 41,
+          "mae": 0.4944
+        }
+      }
+    }
+  }
+}

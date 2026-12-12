@@ -1,0 +1,751 @@
+id,split,scenario,label,origin,text
+train-clarify-001,train,train-clarify-01,clarify,authored pattern with fictional item and price,baterai senilai 74rb
+train-clarify-002,train,train-clarify-02,clarify,authored pattern with fictional item and price,74rb baterai
+train-clarify-003,train,train-clarify-03,clarify,authored pattern with fictional item and price,baterai sekitar 74rb
+train-clarify-004,train,train-clarify-04,clarify,authored pattern with fictional item and price,berapa baterai 74rb?
+train-clarify-005,train,train-clarify-05,clarify,authored pattern with fictional item and price,harga baterai 74rb
+train-clarify-006,train,train-clarify-06,clarify,authored pattern with fictional item and price,"baterai, catatan harga 74rb"
+train-clarify-007,train,train-clarify-07,clarify,authored pattern with fictional item and price,baterai kira-kira 74rb sih
+train-clarify-008,train,train-clarify-08,clarify,authored pattern with fictional item and price,baterai / 74rb
+train-clarify-009,train,train-clarify-09,clarify,authored pattern with fictional item and price,beli baterai 74rb
+train-clarify-010,train,train-clarify-10,clarify,authored pattern with fictional item and price,"baterai 74rb, gimana?"
+train-clarify-011,train,train-clarify-11,clarify,authored pattern with fictional item and price,baterai 74rb dan sepatu 349k
+train-clarify-012,train,train-clarify-12,clarify,authored pattern with fictional item and price,tadi beli baterai 74rb tapi mau beli sepatu 349k
+train-clarify-013,train,train-clarify-13,clarify,authored pattern with fictional item and price,"mau cek baterai 74rb, kemarin beli sepatu 349k"
+train-clarify-014,train,train-clarify-14,clarify,authored pattern with fictional item and price,bantu aku soal baterai 74rb
+train-clarify-015,train,train-clarify-15,clarify,authored pattern with fictional item and price,ada baterai 74rb info aja
+train-clarify-016,train,train-clarify-16,clarify,authored pattern with fictional item and price,nulis baterai sama 74rb dulu
+train-clarify-017,train,train-clarify-17,clarify,authored pattern with fictional item and price,riwayat harga baterai 74rb
+train-clarify-018,train,train-clarify-18,clarify,authored pattern with fictional item and price,"baterai 74rb, ini masuk mana?"
+train-clarify-019,train,train-clarify-19,clarify,authored pattern with fictional item and price,rincian baterai seharga 74rb sama sepatu
+train-clarify-020,train,train-clarify-20,clarify,authored pattern with fictional item and price,udah atau mau beli baterai 74rb
+train-clarify-021,train,train-clarify-01,clarify,authored pattern with fictional item and price,vitamin senilai Rp57.000
+train-clarify-022,train,train-clarify-02,clarify,authored pattern with fictional item and price,Rp57.000 vitamin
+train-clarify-023,train,train-clarify-03,clarify,authored pattern with fictional item and price,vitamin sekitar Rp57.000
+train-clarify-024,train,train-clarify-04,clarify,authored pattern with fictional item and price,berapa vitamin Rp57.000?
+train-clarify-025,train,train-clarify-05,clarify,authored pattern with fictional item and price,harga vitamin Rp57.000
+train-clarify-026,train,train-clarify-06,clarify,authored pattern with fictional item and price,"vitamin, catatan harga Rp57.000"
+train-clarify-027,train,train-clarify-07,clarify,authored pattern with fictional item and price,vitamin kira-kira Rp57.000 sih
+train-clarify-028,train,train-clarify-08,clarify,authored pattern with fictional item and price,vitamin / Rp57.000
+train-clarify-029,train,train-clarify-09,clarify,authored pattern with fictional item and price,beli vitamin Rp57.000
+train-clarify-030,train,train-clarify-10,clarify,authored pattern with fictional item and price,"vitamin Rp57.000, gimana?"
+train-clarify-031,train,train-clarify-11,clarify,authored pattern with fictional item and price,vitamin Rp57.000 dan buku kuliah 96rb
+train-clarify-032,train,train-clarify-12,clarify,authored pattern with fictional item and price,tadi beli vitamin Rp57.000 tapi mau beli buku kuliah 96rb
+train-clarify-033,train,train-clarify-13,clarify,authored pattern with fictional item and price,"mau cek vitamin Rp57.000, kemarin beli buku kuliah 96rb"
+train-clarify-034,train,train-clarify-14,clarify,authored pattern with fictional item and price,bantu aku soal vitamin Rp57.000
+train-clarify-035,train,train-clarify-15,clarify,authored pattern with fictional item and price,ada vitamin Rp57.000 info aja
+train-clarify-036,train,train-clarify-16,clarify,authored pattern with fictional item and price,nulis vitamin sama Rp57.000 dulu
+train-clarify-037,train,train-clarify-17,clarify,authored pattern with fictional item and price,riwayat harga vitamin Rp57.000
+train-clarify-038,train,train-clarify-18,clarify,authored pattern with fictional item and price,"vitamin Rp57.000, ini masuk mana?"
+train-clarify-039,train,train-clarify-19,clarify,authored pattern with fictional item and price,rincian vitamin seharga Rp57.000 sama buku kuliah
+train-clarify-040,train,train-clarify-20,clarify,authored pattern with fictional item and price,udah atau mau beli vitamin Rp57.000
+train-clarify-041,train,train-clarify-01,clarify,authored pattern with fictional item and price,kacamata senilai 690 ribu
+train-clarify-042,train,train-clarify-02,clarify,authored pattern with fictional item and price,690 ribu kacamata
+train-clarify-043,train,train-clarify-03,clarify,authored pattern with fictional item and price,kacamata sekitar 690 ribu
+train-clarify-044,train,train-clarify-04,clarify,authored pattern with fictional item and price,berapa kacamata 690 ribu?
+train-clarify-045,train,train-clarify-05,clarify,authored pattern with fictional item and price,harga kacamata 690 ribu
+train-clarify-046,train,train-clarify-06,clarify,authored pattern with fictional item and price,"kacamata, catatan harga 690 ribu"
+train-clarify-047,train,train-clarify-07,clarify,authored pattern with fictional item and price,kacamata kira-kira 690 ribu sih
+train-clarify-048,train,train-clarify-08,clarify,authored pattern with fictional item and price,kacamata / 690 ribu
+train-clarify-049,train,train-clarify-09,clarify,authored pattern with fictional item and price,beli kacamata 690 ribu
+train-clarify-050,train,train-clarify-10,clarify,authored pattern with fictional item and price,"kacamata 690 ribu, gimana?"
+train-clarify-051,train,train-clarify-11,clarify,authored pattern with fictional item and price,kacamata 690 ribu dan kursus online 425rb
+train-clarify-052,train,train-clarify-12,clarify,authored pattern with fictional item and price,tadi beli kacamata 690 ribu tapi mau beli kursus online 425rb
+train-clarify-053,train,train-clarify-13,clarify,authored pattern with fictional item and price,"mau cek kacamata 690 ribu, kemarin beli kursus online 425rb"
+train-clarify-054,train,train-clarify-14,clarify,authored pattern with fictional item and price,bantu aku soal kacamata 690 ribu
+train-clarify-055,train,train-clarify-15,clarify,authored pattern with fictional item and price,ada kacamata 690 ribu info aja
+train-clarify-056,train,train-clarify-16,clarify,authored pattern with fictional item and price,nulis kacamata sama 690 ribu dulu
+train-clarify-057,train,train-clarify-17,clarify,authored pattern with fictional item and price,riwayat harga kacamata 690 ribu
+train-clarify-058,train,train-clarify-18,clarify,authored pattern with fictional item and price,"kacamata 690 ribu, ini masuk mana?"
+train-clarify-059,train,train-clarify-19,clarify,authored pattern with fictional item and price,rincian kacamata seharga 690 ribu sama kursus online
+train-clarify-060,train,train-clarify-20,clarify,authored pattern with fictional item and price,udah atau mau beli kacamata 690 ribu
+train-clarify-061,train,train-clarify-01,clarify,authored pattern with fictional item and price,kopi senilai Rp24.000
+train-clarify-062,train,train-clarify-02,clarify,authored pattern with fictional item and price,Rp24.000 kopi
+train-clarify-063,train,train-clarify-03,clarify,authored pattern with fictional item and price,kopi sekitar Rp24.000
+train-clarify-064,train,train-clarify-04,clarify,authored pattern with fictional item and price,berapa kopi Rp24.000?
+train-clarify-065,train,train-clarify-05,clarify,authored pattern with fictional item and price,harga kopi Rp24.000
+train-clarify-066,train,train-clarify-06,clarify,authored pattern with fictional item and price,"kopi, catatan harga Rp24.000"
+train-clarify-067,train,train-clarify-07,clarify,authored pattern with fictional item and price,kopi kira-kira Rp24.000 sih
+train-clarify-068,train,train-clarify-08,clarify,authored pattern with fictional item and price,kopi / Rp24.000
+train-clarify-069,train,train-clarify-09,clarify,authored pattern with fictional item and price,beli kopi Rp24.000
+train-clarify-070,train,train-clarify-10,clarify,authored pattern with fictional item and price,"kopi Rp24.000, gimana?"
+train-clarify-071,train,train-clarify-11,clarify,authored pattern with fictional item and price,kopi Rp24.000 dan meja lipat 275k
+train-clarify-072,train,train-clarify-12,clarify,authored pattern with fictional item and price,tadi beli kopi Rp24.000 tapi mau beli meja lipat 275k
+train-clarify-073,train,train-clarify-13,clarify,authored pattern with fictional item and price,"mau cek kopi Rp24.000, kemarin beli meja lipat 275k"
+train-clarify-074,train,train-clarify-14,clarify,authored pattern with fictional item and price,bantu aku soal kopi Rp24.000
+train-clarify-075,train,train-clarify-15,clarify,authored pattern with fictional item and price,ada kopi Rp24.000 info aja
+train-clarify-076,train,train-clarify-16,clarify,authored pattern with fictional item and price,nulis kopi sama Rp24.000 dulu
+train-clarify-077,train,train-clarify-17,clarify,authored pattern with fictional item and price,riwayat harga kopi Rp24.000
+train-clarify-078,train,train-clarify-18,clarify,authored pattern with fictional item and price,"kopi Rp24.000, ini masuk mana?"
+train-clarify-079,train,train-clarify-19,clarify,authored pattern with fictional item and price,rincian kopi seharga Rp24.000 sama meja lipat
+train-clarify-080,train,train-clarify-20,clarify,authored pattern with fictional item and price,udah atau mau beli kopi Rp24.000
+train-clarify-081,train,train-clarify-01,clarify,authored pattern with fictional item and price,botol minum senilai Rp79.000
+train-clarify-082,train,train-clarify-02,clarify,authored pattern with fictional item and price,Rp79.000 botol minum
+train-clarify-083,train,train-clarify-03,clarify,authored pattern with fictional item and price,botol minum sekitar Rp79.000
+train-clarify-084,train,train-clarify-04,clarify,authored pattern with fictional item and price,berapa botol minum Rp79.000?
+train-clarify-085,train,train-clarify-05,clarify,authored pattern with fictional item and price,harga botol minum Rp79.000
+train-clarify-086,train,train-clarify-06,clarify,authored pattern with fictional item and price,"botol minum, catatan harga Rp79.000"
+train-clarify-087,train,train-clarify-07,clarify,authored pattern with fictional item and price,botol minum kira-kira Rp79.000 sih
+train-clarify-088,train,train-clarify-08,clarify,authored pattern with fictional item and price,botol minum / Rp79.000
+train-clarify-089,train,train-clarify-09,clarify,authored pattern with fictional item and price,beli botol minum Rp79.000
+train-clarify-090,train,train-clarify-10,clarify,authored pattern with fictional item and price,"botol minum Rp79.000, gimana?"
+train-clarify-091,train,train-clarify-11,clarify,authored pattern with fictional item and price,botol minum Rp79.000 dan obat flu 38.000
+train-clarify-092,train,train-clarify-12,clarify,authored pattern with fictional item and price,tadi beli botol minum Rp79.000 tapi mau beli obat flu 38.000
+train-clarify-093,train,train-clarify-13,clarify,authored pattern with fictional item and price,"mau cek botol minum Rp79.000, kemarin beli obat flu 38.000"
+train-clarify-094,train,train-clarify-14,clarify,authored pattern with fictional item and price,bantu aku soal botol minum Rp79.000
+train-clarify-095,train,train-clarify-15,clarify,authored pattern with fictional item and price,ada botol minum Rp79.000 info aja
+train-clarify-096,train,train-clarify-16,clarify,authored pattern with fictional item and price,nulis botol minum sama Rp79.000 dulu
+train-clarify-097,train,train-clarify-17,clarify,authored pattern with fictional item and price,riwayat harga botol minum Rp79.000
+train-clarify-098,train,train-clarify-18,clarify,authored pattern with fictional item and price,"botol minum Rp79.000, ini masuk mana?"
+train-clarify-099,train,train-clarify-19,clarify,authored pattern with fictional item and price,rincian botol minum seharga Rp79.000 sama obat flu
+train-clarify-100,train,train-clarify-20,clarify,authored pattern with fictional item and price,udah atau mau beli botol minum Rp79.000
+train-clarify-101,train,train-clarify-01,clarify,authored pattern with fictional item and price,"monitor senilai 1,1 juta"
+train-clarify-102,train,train-clarify-02,clarify,authored pattern with fictional item and price,"1,1 juta monitor"
+train-clarify-103,train,train-clarify-03,clarify,authored pattern with fictional item and price,"monitor sekitar 1,1 juta"
+train-clarify-104,train,train-clarify-04,clarify,authored pattern with fictional item and price,"berapa monitor 1,1 juta?"
+train-clarify-105,train,train-clarify-05,clarify,authored pattern with fictional item and price,"harga monitor 1,1 juta"
+train-clarify-106,train,train-clarify-06,clarify,authored pattern with fictional item and price,"monitor, catatan harga 1,1 juta"
+train-clarify-107,train,train-clarify-07,clarify,authored pattern with fictional item and price,"monitor kira-kira 1,1 juta sih"
+train-clarify-108,train,train-clarify-08,clarify,authored pattern with fictional item and price,"monitor / 1,1 juta"
+train-clarify-109,train,train-clarify-09,clarify,authored pattern with fictional item and price,"beli monitor 1,1 juta"
+train-clarify-110,train,train-clarify-10,clarify,authored pattern with fictional item and price,"monitor 1,1 juta, gimana?"
+train-clarify-111,train,train-clarify-11,clarify,authored pattern with fictional item and price,"monitor 1,1 juta dan karcis parkir 5rb"
+train-clarify-112,train,train-clarify-12,clarify,authored pattern with fictional item and price,"tadi beli monitor 1,1 juta tapi mau beli karcis parkir 5rb"
+train-clarify-113,train,train-clarify-13,clarify,authored pattern with fictional item and price,"mau cek monitor 1,1 juta, kemarin beli karcis parkir 5rb"
+train-clarify-114,train,train-clarify-14,clarify,authored pattern with fictional item and price,"bantu aku soal monitor 1,1 juta"
+train-clarify-115,train,train-clarify-15,clarify,authored pattern with fictional item and price,"ada monitor 1,1 juta info aja"
+train-clarify-116,train,train-clarify-16,clarify,authored pattern with fictional item and price,"nulis monitor sama 1,1 juta dulu"
+train-clarify-117,train,train-clarify-17,clarify,authored pattern with fictional item and price,"riwayat harga monitor 1,1 juta"
+train-clarify-118,train,train-clarify-18,clarify,authored pattern with fictional item and price,"monitor 1,1 juta, ini masuk mana?"
+train-clarify-119,train,train-clarify-19,clarify,authored pattern with fictional item and price,"rincian monitor seharga 1,1 juta sama karcis parkir"
+train-clarify-120,train,train-clarify-20,clarify,authored pattern with fictional item and price,"udah atau mau beli monitor 1,1 juta"
+train-clarify-121,train,train-clarify-01,clarify,authored pattern with fictional item and price,helm senilai 185 ribu
+train-clarify-122,train,train-clarify-02,clarify,authored pattern with fictional item and price,185 ribu helm
+train-clarify-123,train,train-clarify-03,clarify,authored pattern with fictional item and price,helm sekitar 185 ribu
+train-clarify-124,train,train-clarify-04,clarify,authored pattern with fictional item and price,berapa helm 185 ribu?
+train-clarify-125,train,train-clarify-05,clarify,authored pattern with fictional item and price,harga helm 185 ribu
+train-clarify-126,train,train-clarify-06,clarify,authored pattern with fictional item and price,"helm, catatan harga 185 ribu"
+train-clarify-127,train,train-clarify-07,clarify,authored pattern with fictional item and price,helm kira-kira 185 ribu sih
+train-clarify-128,train,train-clarify-08,clarify,authored pattern with fictional item and price,helm / 185 ribu
+train-clarify-129,train,train-clarify-09,clarify,authored pattern with fictional item and price,beli helm 185 ribu
+train-clarify-130,train,train-clarify-10,clarify,authored pattern with fictional item and price,"helm 185 ribu, gimana?"
+train-clarify-131,train,train-clarify-11,clarify,authored pattern with fictional item and price,helm 185 ribu dan top up listrik 100.000
+train-clarify-132,train,train-clarify-12,clarify,authored pattern with fictional item and price,tadi beli helm 185 ribu tapi mau beli top up listrik 100.000
+train-clarify-133,train,train-clarify-13,clarify,authored pattern with fictional item and price,"mau cek helm 185 ribu, kemarin beli top up listrik 100.000"
+train-clarify-134,train,train-clarify-14,clarify,authored pattern with fictional item and price,bantu aku soal helm 185 ribu
+train-clarify-135,train,train-clarify-15,clarify,authored pattern with fictional item and price,ada helm 185 ribu info aja
+train-clarify-136,train,train-clarify-16,clarify,authored pattern with fictional item and price,nulis helm sama 185 ribu dulu
+train-clarify-137,train,train-clarify-17,clarify,authored pattern with fictional item and price,riwayat harga helm 185 ribu
+train-clarify-138,train,train-clarify-18,clarify,authored pattern with fictional item and price,"helm 185 ribu, ini masuk mana?"
+train-clarify-139,train,train-clarify-19,clarify,authored pattern with fictional item and price,rincian helm seharga 185 ribu sama top up listrik
+train-clarify-140,train,train-clarify-20,clarify,authored pattern with fictional item and price,udah atau mau beli helm 185 ribu
+train-clarify-141,train,train-clarify-01,clarify,authored pattern with fictional item and price,sepatu senilai 349k
+train-clarify-142,train,train-clarify-02,clarify,authored pattern with fictional item and price,349k sepatu
+train-clarify-143,train,train-clarify-03,clarify,authored pattern with fictional item and price,sepatu sekitar 349k
+train-clarify-144,train,train-clarify-04,clarify,authored pattern with fictional item and price,berapa sepatu 349k?
+train-clarify-145,train,train-clarify-05,clarify,authored pattern with fictional item and price,harga sepatu 349k
+train-clarify-146,train,train-clarify-06,clarify,authored pattern with fictional item and price,"sepatu, catatan harga 349k"
+train-clarify-147,train,train-clarify-07,clarify,authored pattern with fictional item and price,sepatu kira-kira 349k sih
+train-clarify-148,train,train-clarify-08,clarify,authored pattern with fictional item and price,sepatu / 349k
+train-clarify-149,train,train-clarify-09,clarify,authored pattern with fictional item and price,beli sepatu 349k
+train-clarify-150,train,train-clarify-10,clarify,authored pattern with fictional item and price,"sepatu 349k, gimana?"
+train-clarify-151,train,train-clarify-11,clarify,authored pattern with fictional item and price,sepatu 349k dan stiker Rp9.000
+train-clarify-152,train,train-clarify-12,clarify,authored pattern with fictional item and price,tadi beli sepatu 349k tapi mau beli stiker Rp9.000
+train-clarify-153,train,train-clarify-13,clarify,authored pattern with fictional item and price,"mau cek sepatu 349k, kemarin beli stiker Rp9.000"
+train-clarify-154,train,train-clarify-14,clarify,authored pattern with fictional item and price,bantu aku soal sepatu 349k
+train-clarify-155,train,train-clarify-15,clarify,authored pattern with fictional item and price,ada sepatu 349k info aja
+train-clarify-156,train,train-clarify-16,clarify,authored pattern with fictional item and price,nulis sepatu sama 349k dulu
+train-clarify-157,train,train-clarify-17,clarify,authored pattern with fictional item and price,riwayat harga sepatu 349k
+train-clarify-158,train,train-clarify-18,clarify,authored pattern with fictional item and price,"sepatu 349k, ini masuk mana?"
+train-clarify-159,train,train-clarify-19,clarify,authored pattern with fictional item and price,rincian sepatu seharga 349k sama stiker
+train-clarify-160,train,train-clarify-20,clarify,authored pattern with fictional item and price,udah atau mau beli sepatu 349k
+train-clarify-161,train,train-clarify-01,clarify,authored pattern with fictional item and price,buku kuliah senilai 96rb
+train-clarify-162,train,train-clarify-02,clarify,authored pattern with fictional item and price,96rb buku kuliah
+train-clarify-163,train,train-clarify-03,clarify,authored pattern with fictional item and price,buku kuliah sekitar 96rb
+train-clarify-164,train,train-clarify-04,clarify,authored pattern with fictional item and price,berapa buku kuliah 96rb?
+train-clarify-165,train,train-clarify-05,clarify,authored pattern with fictional item and price,harga buku kuliah 96rb
+train-clarify-166,train,train-clarify-06,clarify,authored pattern with fictional item and price,"buku kuliah, catatan harga 96rb"
+train-clarify-167,train,train-clarify-07,clarify,authored pattern with fictional item and price,buku kuliah kira-kira 96rb sih
+train-expense-001,train,train-expense-01,expense,authored pattern with fictional item and price,tadi beli tiket kereta 115k
+train-expense-002,train,train-expense-02,expense,authored pattern with fictional item and price,kemarin bayar tiket kereta 115k
+train-expense-003,train,train-expense-03,expense,authored pattern with fictional item and price,barusan keluar 115k buat tiket kereta
+train-expense-004,train,train-expense-04,expense,authored pattern with fictional item and price,sudah bayar tiket kereta 115k
+train-expense-005,train,train-expense-05,expense,authored pattern with fictional item and price,udah checkout tiket kereta 115k
+train-expense-006,train,train-expense-06,expense,authored pattern with fictional item and price,catat tiket kereta yang kubeli 115k
+train-expense-007,train,train-expense-07,expense,authored pattern with fictional item and price,tolong masukin pengeluaran tiket kereta 115k
+train-expense-008,train,train-expense-08,expense,authored pattern with fictional item and price,pengeluaran hari ini tiket kereta 115k
+train-expense-009,train,train-expense-09,expense,authored pattern with fictional item and price,"beli tiket kereta 115k, simpan ke riwayat"
+train-expense-010,train,train-expense-10,expense,authored pattern with fictional item and price,saldoku kepotong 115k untuk tiket kereta
+train-expense-011,train,train-expense-11,expense,authored pattern with fictional item and price,lunas tiket kereta 115k siang ini
+train-expense-012,train,train-expense-12,expense,authored pattern with fictional item and price,uang yang kepakai buat tiket kereta 115k
+train-expense-013,train,train-expense-13,expense,authored pattern with fictional item and price,keluar 115k buat tiket kereta pagi ini
+train-expense-014,train,train-expense-14,expense,authored pattern with fictional item and price,"ada transaksi tiket kereta 115k, sudah dibayar"
+train-expense-015,train,train-expense-15,expense,authored pattern with fictional item and price,"struk tiket kereta 115k, catetin ya"
+train-expense-016,train,train-expense-16,expense,authored pattern with fictional item and price,abis bayar tiket kereta 115k
+train-expense-017,train,train-expense-17,expense,authored pattern with fictional item and price,"tiket kereta 115k transaksinya sukses, tambahkan ke catatan"
+train-expense-018,train,train-expense-18,expense,authored pattern with fictional item and price,115k buat tiket kereta yang udah aku ambil
+train-expense-019,train,train-expense-19,expense,authored pattern with fictional item and price,simpan sebagai belanja hari ini tiket kereta 115k
+train-expense-020,train,train-expense-20,expense,authored pattern with fictional item and price,transfer untuk tiket kereta 115k sudah masuk
+train-expense-021,train,train-expense-01,expense,authored pattern with fictional item and price,tadi beli top up listrik 100.000
+train-expense-022,train,train-expense-02,expense,authored pattern with fictional item and price,kemarin bayar top up listrik 100.000
+train-expense-023,train,train-expense-03,expense,authored pattern with fictional item and price,barusan keluar 100.000 buat top up listrik
+train-expense-024,train,train-expense-04,expense,authored pattern with fictional item and price,sudah bayar top up listrik 100.000
+train-expense-025,train,train-expense-05,expense,authored pattern with fictional item and price,udah checkout top up listrik 100.000
+train-expense-026,train,train-expense-06,expense,authored pattern with fictional item and price,catat top up listrik yang kubeli 100.000
+train-expense-027,train,train-expense-07,expense,authored pattern with fictional item and price,tolong masukin pengeluaran top up listrik 100.000
+train-expense-028,train,train-expense-08,expense,authored pattern with fictional item and price,pengeluaran hari ini top up listrik 100.000
+train-expense-029,train,train-expense-09,expense,authored pattern with fictional item and price,"beli top up listrik 100.000, simpan ke riwayat"
+train-expense-030,train,train-expense-10,expense,authored pattern with fictional item and price,saldoku kepotong 100.000 untuk top up listrik
+train-expense-031,train,train-expense-11,expense,authored pattern with fictional item and price,lunas top up listrik 100.000 siang ini
+train-expense-032,train,train-expense-12,expense,authored pattern with fictional item and price,uang yang kepakai buat top up listrik 100.000
+train-expense-033,train,train-expense-13,expense,authored pattern with fictional item and price,keluar 100.000 buat top up listrik pagi ini
+train-expense-034,train,train-expense-14,expense,authored pattern with fictional item and price,"ada transaksi top up listrik 100.000, sudah dibayar"
+train-expense-035,train,train-expense-15,expense,authored pattern with fictional item and price,"struk top up listrik 100.000, catetin ya"
+train-expense-036,train,train-expense-16,expense,authored pattern with fictional item and price,abis bayar top up listrik 100.000
+train-expense-037,train,train-expense-17,expense,authored pattern with fictional item and price,"top up listrik 100.000 transaksinya sukses, tambahkan ke catatan"
+train-expense-038,train,train-expense-18,expense,authored pattern with fictional item and price,100.000 buat top up listrik yang udah aku ambil
+train-expense-039,train,train-expense-19,expense,authored pattern with fictional item and price,simpan sebagai belanja hari ini top up listrik 100.000
+train-expense-040,train,train-expense-20,expense,authored pattern with fictional item and price,transfer untuk top up listrik 100.000 sudah masuk
+train-expense-041,train,train-expense-01,expense,authored pattern with fictional item and price,"tadi beli HP bekas 1,5jt"
+train-expense-042,train,train-expense-02,expense,authored pattern with fictional item and price,"kemarin bayar HP bekas 1,5jt"
+train-expense-043,train,train-expense-03,expense,authored pattern with fictional item and price,"barusan keluar 1,5jt buat HP bekas"
+train-expense-044,train,train-expense-04,expense,authored pattern with fictional item and price,"sudah bayar HP bekas 1,5jt"
+train-expense-045,train,train-expense-05,expense,authored pattern with fictional item and price,"udah checkout HP bekas 1,5jt"
+train-expense-046,train,train-expense-06,expense,authored pattern with fictional item and price,"catat HP bekas yang kubeli 1,5jt"
+train-expense-047,train,train-expense-07,expense,authored pattern with fictional item and price,"tolong masukin pengeluaran HP bekas 1,5jt"
+train-expense-048,train,train-expense-08,expense,authored pattern with fictional item and price,"pengeluaran hari ini HP bekas 1,5jt"
+train-expense-049,train,train-expense-09,expense,authored pattern with fictional item and price,"beli HP bekas 1,5jt, simpan ke riwayat"
+train-expense-050,train,train-expense-10,expense,authored pattern with fictional item and price,"saldoku kepotong 1,5jt untuk HP bekas"
+train-expense-051,train,train-expense-11,expense,authored pattern with fictional item and price,"lunas HP bekas 1,5jt siang ini"
+train-expense-052,train,train-expense-12,expense,authored pattern with fictional item and price,"uang yang kepakai buat HP bekas 1,5jt"
+train-expense-053,train,train-expense-13,expense,authored pattern with fictional item and price,"keluar 1,5jt buat HP bekas pagi ini"
+train-expense-054,train,train-expense-14,expense,authored pattern with fictional item and price,"ada transaksi HP bekas 1,5jt, sudah dibayar"
+train-expense-055,train,train-expense-15,expense,authored pattern with fictional item and price,"struk HP bekas 1,5jt, catetin ya"
+train-expense-056,train,train-expense-16,expense,authored pattern with fictional item and price,"abis bayar HP bekas 1,5jt"
+train-expense-057,train,train-expense-17,expense,authored pattern with fictional item and price,"HP bekas 1,5jt transaksinya sukses, tambahkan ke catatan"
+train-expense-058,train,train-expense-18,expense,authored pattern with fictional item and price,"1,5jt buat HP bekas yang udah aku ambil"
+train-expense-059,train,train-expense-19,expense,authored pattern with fictional item and price,"simpan sebagai belanja hari ini HP bekas 1,5jt"
+train-expense-060,train,train-expense-20,expense,authored pattern with fictional item and price,"transfer untuk HP bekas 1,5jt sudah masuk"
+train-expense-061,train,train-expense-01,expense,authored pattern with fictional item and price,tadi beli kacamata 690 ribu
+train-expense-062,train,train-expense-02,expense,authored pattern with fictional item and price,kemarin bayar kacamata 690 ribu
+train-expense-063,train,train-expense-03,expense,authored pattern with fictional item and price,barusan keluar 690 ribu buat kacamata
+train-expense-064,train,train-expense-04,expense,authored pattern with fictional item and price,sudah bayar kacamata 690 ribu
+train-expense-065,train,train-expense-05,expense,authored pattern with fictional item and price,udah checkout kacamata 690 ribu
+train-expense-066,train,train-expense-06,expense,authored pattern with fictional item and price,catat kacamata yang kubeli 690 ribu
+train-expense-067,train,train-expense-07,expense,authored pattern with fictional item and price,tolong masukin pengeluaran kacamata 690 ribu
+train-expense-068,train,train-expense-08,expense,authored pattern with fictional item and price,pengeluaran hari ini kacamata 690 ribu
+train-expense-069,train,train-expense-09,expense,authored pattern with fictional item and price,"beli kacamata 690 ribu, simpan ke riwayat"
+train-expense-070,train,train-expense-10,expense,authored pattern with fictional item and price,saldoku kepotong 690 ribu untuk kacamata
+train-expense-071,train,train-expense-11,expense,authored pattern with fictional item and price,lunas kacamata 690 ribu siang ini
+train-expense-072,train,train-expense-12,expense,authored pattern with fictional item and price,uang yang kepakai buat kacamata 690 ribu
+train-expense-073,train,train-expense-13,expense,authored pattern with fictional item and price,keluar 690 ribu buat kacamata pagi ini
+train-expense-074,train,train-expense-14,expense,authored pattern with fictional item and price,"ada transaksi kacamata 690 ribu, sudah dibayar"
+train-expense-075,train,train-expense-15,expense,authored pattern with fictional item and price,"struk kacamata 690 ribu, catetin ya"
+train-expense-076,train,train-expense-16,expense,authored pattern with fictional item and price,abis bayar kacamata 690 ribu
+train-expense-077,train,train-expense-17,expense,authored pattern with fictional item and price,"kacamata 690 ribu transaksinya sukses, tambahkan ke catatan"
+train-expense-078,train,train-expense-18,expense,authored pattern with fictional item and price,690 ribu buat kacamata yang udah aku ambil
+train-expense-079,train,train-expense-19,expense,authored pattern with fictional item and price,simpan sebagai belanja hari ini kacamata 690 ribu
+train-expense-080,train,train-expense-20,expense,authored pattern with fictional item and price,transfer untuk kacamata 690 ribu sudah masuk
+train-expense-081,train,train-expense-01,expense,authored pattern with fictional item and price,tadi beli kursi 575k
+train-expense-082,train,train-expense-02,expense,authored pattern with fictional item and price,kemarin bayar kursi 575k
+train-expense-083,train,train-expense-03,expense,authored pattern with fictional item and price,barusan keluar 575k buat kursi
+train-expense-084,train,train-expense-04,expense,authored pattern with fictional item and price,sudah bayar kursi 575k
+train-expense-085,train,train-expense-05,expense,authored pattern with fictional item and price,udah checkout kursi 575k
+train-expense-086,train,train-expense-06,expense,authored pattern with fictional item and price,catat kursi yang kubeli 575k
+train-expense-087,train,train-expense-07,expense,authored pattern with fictional item and price,tolong masukin pengeluaran kursi 575k
+train-expense-088,train,train-expense-08,expense,authored pattern with fictional item and price,pengeluaran hari ini kursi 575k
+train-expense-089,train,train-expense-09,expense,authored pattern with fictional item and price,"beli kursi 575k, simpan ke riwayat"
+train-expense-090,train,train-expense-10,expense,authored pattern with fictional item and price,saldoku kepotong 575k untuk kursi
+train-expense-091,train,train-expense-11,expense,authored pattern with fictional item and price,lunas kursi 575k siang ini
+train-expense-092,train,train-expense-12,expense,authored pattern with fictional item and price,uang yang kepakai buat kursi 575k
+train-expense-093,train,train-expense-13,expense,authored pattern with fictional item and price,keluar 575k buat kursi pagi ini
+train-expense-094,train,train-expense-14,expense,authored pattern with fictional item and price,"ada transaksi kursi 575k, sudah dibayar"
+train-expense-095,train,train-expense-15,expense,authored pattern with fictional item and price,"struk kursi 575k, catetin ya"
+train-expense-096,train,train-expense-16,expense,authored pattern with fictional item and price,abis bayar kursi 575k
+train-expense-097,train,train-expense-17,expense,authored pattern with fictional item and price,"kursi 575k transaksinya sukses, tambahkan ke catatan"
+train-expense-098,train,train-expense-18,expense,authored pattern with fictional item and price,575k buat kursi yang udah aku ambil
+train-expense-099,train,train-expense-19,expense,authored pattern with fictional item and price,simpan sebagai belanja hari ini kursi 575k
+train-expense-100,train,train-expense-20,expense,authored pattern with fictional item and price,transfer untuk kursi 575k sudah masuk
+train-expense-101,train,train-expense-01,expense,authored pattern with fictional item and price,tadi beli kursus online 425rb
+train-expense-102,train,train-expense-02,expense,authored pattern with fictional item and price,kemarin bayar kursus online 425rb
+train-expense-103,train,train-expense-03,expense,authored pattern with fictional item and price,barusan keluar 425rb buat kursus online
+train-expense-104,train,train-expense-04,expense,authored pattern with fictional item and price,sudah bayar kursus online 425rb
+train-expense-105,train,train-expense-05,expense,authored pattern with fictional item and price,udah checkout kursus online 425rb
+train-expense-106,train,train-expense-06,expense,authored pattern with fictional item and price,catat kursus online yang kubeli 425rb
+train-expense-107,train,train-expense-07,expense,authored pattern with fictional item and price,tolong masukin pengeluaran kursus online 425rb
+train-expense-108,train,train-expense-08,expense,authored pattern with fictional item and price,pengeluaran hari ini kursus online 425rb
+train-expense-109,train,train-expense-09,expense,authored pattern with fictional item and price,"beli kursus online 425rb, simpan ke riwayat"
+train-expense-110,train,train-expense-10,expense,authored pattern with fictional item and price,saldoku kepotong 425rb untuk kursus online
+train-expense-111,train,train-expense-11,expense,authored pattern with fictional item and price,lunas kursus online 425rb siang ini
+train-expense-112,train,train-expense-12,expense,authored pattern with fictional item and price,uang yang kepakai buat kursus online 425rb
+train-expense-113,train,train-expense-13,expense,authored pattern with fictional item and price,keluar 425rb buat kursus online pagi ini
+train-expense-114,train,train-expense-14,expense,authored pattern with fictional item and price,"ada transaksi kursus online 425rb, sudah dibayar"
+train-expense-115,train,train-expense-15,expense,authored pattern with fictional item and price,"struk kursus online 425rb, catetin ya"
+train-expense-116,train,train-expense-16,expense,authored pattern with fictional item and price,abis bayar kursus online 425rb
+train-expense-117,train,train-expense-17,expense,authored pattern with fictional item and price,"kursus online 425rb transaksinya sukses, tambahkan ke catatan"
+train-expense-118,train,train-expense-18,expense,authored pattern with fictional item and price,425rb buat kursus online yang udah aku ambil
+train-expense-119,train,train-expense-19,expense,authored pattern with fictional item and price,simpan sebagai belanja hari ini kursus online 425rb
+train-expense-120,train,train-expense-20,expense,authored pattern with fictional item and price,transfer untuk kursus online 425rb sudah masuk
+train-expense-121,train,train-expense-01,expense,authored pattern with fictional item and price,tadi beli rice cooker 389k
+train-expense-122,train,train-expense-02,expense,authored pattern with fictional item and price,kemarin bayar rice cooker 389k
+train-expense-123,train,train-expense-03,expense,authored pattern with fictional item and price,barusan keluar 389k buat rice cooker
+train-expense-124,train,train-expense-04,expense,authored pattern with fictional item and price,sudah bayar rice cooker 389k
+train-expense-125,train,train-expense-05,expense,authored pattern with fictional item and price,udah checkout rice cooker 389k
+train-expense-126,train,train-expense-06,expense,authored pattern with fictional item and price,catat rice cooker yang kubeli 389k
+train-expense-127,train,train-expense-07,expense,authored pattern with fictional item and price,tolong masukin pengeluaran rice cooker 389k
+train-expense-128,train,train-expense-08,expense,authored pattern with fictional item and price,pengeluaran hari ini rice cooker 389k
+train-expense-129,train,train-expense-09,expense,authored pattern with fictional item and price,"beli rice cooker 389k, simpan ke riwayat"
+train-expense-130,train,train-expense-10,expense,authored pattern with fictional item and price,saldoku kepotong 389k untuk rice cooker
+train-expense-131,train,train-expense-11,expense,authored pattern with fictional item and price,lunas rice cooker 389k siang ini
+train-expense-132,train,train-expense-12,expense,authored pattern with fictional item and price,uang yang kepakai buat rice cooker 389k
+train-expense-133,train,train-expense-13,expense,authored pattern with fictional item and price,keluar 389k buat rice cooker pagi ini
+train-expense-134,train,train-expense-14,expense,authored pattern with fictional item and price,"ada transaksi rice cooker 389k, sudah dibayar"
+train-expense-135,train,train-expense-15,expense,authored pattern with fictional item and price,"struk rice cooker 389k, catetin ya"
+train-expense-136,train,train-expense-16,expense,authored pattern with fictional item and price,abis bayar rice cooker 389k
+train-expense-137,train,train-expense-17,expense,authored pattern with fictional item and price,"rice cooker 389k transaksinya sukses, tambahkan ke catatan"
+train-expense-138,train,train-expense-18,expense,authored pattern with fictional item and price,389k buat rice cooker yang udah aku ambil
+train-expense-139,train,train-expense-19,expense,authored pattern with fictional item and price,simpan sebagai belanja hari ini rice cooker 389k
+train-expense-140,train,train-expense-20,expense,authored pattern with fictional item and price,transfer untuk rice cooker 389k sudah masuk
+train-expense-141,train,train-expense-01,expense,authored pattern with fictional item and price,tadi beli helm 185 ribu
+train-expense-142,train,train-expense-02,expense,authored pattern with fictional item and price,kemarin bayar helm 185 ribu
+train-expense-143,train,train-expense-03,expense,authored pattern with fictional item and price,barusan keluar 185 ribu buat helm
+train-expense-144,train,train-expense-04,expense,authored pattern with fictional item and price,sudah bayar helm 185 ribu
+train-expense-145,train,train-expense-05,expense,authored pattern with fictional item and price,udah checkout helm 185 ribu
+train-expense-146,train,train-expense-06,expense,authored pattern with fictional item and price,catat helm yang kubeli 185 ribu
+train-expense-147,train,train-expense-07,expense,authored pattern with fictional item and price,tolong masukin pengeluaran helm 185 ribu
+train-expense-148,train,train-expense-08,expense,authored pattern with fictional item and price,pengeluaran hari ini helm 185 ribu
+train-expense-149,train,train-expense-09,expense,authored pattern with fictional item and price,"beli helm 185 ribu, simpan ke riwayat"
+train-expense-150,train,train-expense-10,expense,authored pattern with fictional item and price,saldoku kepotong 185 ribu untuk helm
+train-expense-151,train,train-expense-11,expense,authored pattern with fictional item and price,lunas helm 185 ribu siang ini
+train-expense-152,train,train-expense-12,expense,authored pattern with fictional item and price,uang yang kepakai buat helm 185 ribu
+train-expense-153,train,train-expense-13,expense,authored pattern with fictional item and price,keluar 185 ribu buat helm pagi ini
+train-expense-154,train,train-expense-14,expense,authored pattern with fictional item and price,"ada transaksi helm 185 ribu, sudah dibayar"
+train-expense-155,train,train-expense-15,expense,authored pattern with fictional item and price,"struk helm 185 ribu, catetin ya"
+train-expense-156,train,train-expense-16,expense,authored pattern with fictional item and price,abis bayar helm 185 ribu
+train-expense-157,train,train-expense-17,expense,authored pattern with fictional item and price,"helm 185 ribu transaksinya sukses, tambahkan ke catatan"
+train-expense-158,train,train-expense-18,expense,authored pattern with fictional item and price,185 ribu buat helm yang udah aku ambil
+train-expense-159,train,train-expense-19,expense,authored pattern with fictional item and price,simpan sebagai belanja hari ini helm 185 ribu
+train-expense-160,train,train-expense-20,expense,authored pattern with fictional item and price,transfer untuk helm 185 ribu sudah masuk
+train-expense-161,train,train-expense-01,expense,authored pattern with fictional item and price,tadi beli charger Rp149.000
+train-expense-162,train,train-expense-02,expense,authored pattern with fictional item and price,kemarin bayar charger Rp149.000
+train-expense-163,train,train-expense-03,expense,authored pattern with fictional item and price,barusan keluar Rp149.000 buat charger
+train-expense-164,train,train-expense-04,expense,authored pattern with fictional item and price,sudah bayar charger Rp149.000
+train-expense-165,train,train-expense-05,expense,authored pattern with fictional item and price,udah checkout charger Rp149.000
+train-expense-166,train,train-expense-06,expense,authored pattern with fictional item and price,catat charger yang kubeli Rp149.000
+train-expense-167,train,train-expense-07,expense,authored pattern with fictional item and price,tolong masukin pengeluaran charger Rp149.000
+train-purchase-001,train,train-purchase-01,purchase,authored pattern with fictional item and price,mau beli rice cooker 389k
+train-purchase-002,train,train-purchase-02,purchase,authored pattern with fictional item and price,pengen ambil rice cooker harga 389k
+train-purchase-003,train,train-purchase-03,purchase,authored pattern with fictional item and price,cek dulu kalau beli rice cooker 389k
+train-purchase-004,train,train-purchase-04,purchase,authored pattern with fictional item and price,aku lagi mikir beli rice cooker 389k
+train-purchase-005,train,train-purchase-05,purchase,authored pattern with fictional item and price,"rencana beli rice cooker besok, 389k"
+train-purchase-006,train,train-purchase-06,purchase,authored pattern with fictional item and price,boleh cek rice cooker 389k buat pas gajian?
+train-purchase-007,train,train-purchase-07,purchase,authored pattern with fictional item and price,bakal beli rice cooker 389k kalau cukup
+train-purchase-008,train,train-purchase-08,purchase,authored pattern with fictional item and price,kepikiran checkout rice cooker 389k
+train-purchase-009,train,train-purchase-09,purchase,authored pattern with fictional item and price,kalau ambil rice cooker 389k sekarang masih cukup nggak?
+train-purchase-010,train,train-purchase-10,purchase,authored pattern with fictional item and price,sanggup ga beli rice cooker 389k
+train-purchase-011,train,train-purchase-11,purchase,authored pattern with fictional item and price,gw mau masukin rice cooker 389k ke rencana
+train-purchase-012,train,train-purchase-12,purchase,authored pattern with fictional item and price,besok baru mau bayar rice cooker 389k
+train-purchase-013,train,train-purchase-13,purchase,authored pattern with fictional item and price,simulasikan pembelian rice cooker 389k
+train-purchase-014,train,train-purchase-14,purchase,authored pattern with fictional item and price,bisa bandingin bayar rice cooker 389k hari ini atau besok?
+train-purchase-015,train,train-purchase-15,purchase,authored pattern with fictional item and price,"rice cooker lagi promo 389k, mending tunggu sampai gajian?"
+train-purchase-016,train,train-purchase-16,purchase,authored pattern with fictional item and price,bikinin simulasi cicilan buat rice cooker 389k
+train-purchase-017,train,train-purchase-17,purchase,authored pattern with fictional item and price,"belum checkout nih, cek rice cooker 389k"
+train-purchase-018,train,train-purchase-18,purchase,authored pattern with fictional item and price,hitung kalau nanti jadi beli rice cooker 389k
+train-purchase-019,train,train-purchase-19,purchase,authored pattern with fictional item and price,"aku perlu ganti rice cooker seharga 389k, bisa dibeli sekarang?"
+train-purchase-020,train,train-purchase-20,purchase,authored pattern with fictional item and price,apa budget ku muat untuk rice cooker 389k?
+train-purchase-021,train,train-purchase-01,purchase,authored pattern with fictional item and price,"mau beli HP bekas 1,5jt"
+train-purchase-022,train,train-purchase-02,purchase,authored pattern with fictional item and price,"pengen ambil HP bekas harga 1,5jt"
+train-purchase-023,train,train-purchase-03,purchase,authored pattern with fictional item and price,"cek dulu kalau beli HP bekas 1,5jt"
+train-purchase-024,train,train-purchase-04,purchase,authored pattern with fictional item and price,"aku lagi mikir beli HP bekas 1,5jt"
+train-purchase-025,train,train-purchase-05,purchase,authored pattern with fictional item and price,"rencana beli HP bekas besok, 1,5jt"
+train-purchase-026,train,train-purchase-06,purchase,authored pattern with fictional item and price,"boleh cek HP bekas 1,5jt buat pas gajian?"
+train-purchase-027,train,train-purchase-07,purchase,authored pattern with fictional item and price,"bakal beli HP bekas 1,5jt kalau cukup"
+train-purchase-028,train,train-purchase-08,purchase,authored pattern with fictional item and price,"kepikiran checkout HP bekas 1,5jt"
+train-purchase-029,train,train-purchase-09,purchase,authored pattern with fictional item and price,"kalau ambil HP bekas 1,5jt sekarang masih cukup nggak?"
+train-purchase-030,train,train-purchase-10,purchase,authored pattern with fictional item and price,"sanggup ga beli HP bekas 1,5jt"
+train-purchase-031,train,train-purchase-11,purchase,authored pattern with fictional item and price,"gw mau masukin HP bekas 1,5jt ke rencana"
+train-purchase-032,train,train-purchase-12,purchase,authored pattern with fictional item and price,"besok baru mau bayar HP bekas 1,5jt"
+train-purchase-033,train,train-purchase-13,purchase,authored pattern with fictional item and price,"simulasikan pembelian HP bekas 1,5jt"
+train-purchase-034,train,train-purchase-14,purchase,authored pattern with fictional item and price,"bisa bandingin bayar HP bekas 1,5jt hari ini atau besok?"
+train-purchase-035,train,train-purchase-15,purchase,authored pattern with fictional item and price,"HP bekas lagi promo 1,5jt, mending tunggu sampai gajian?"
+train-purchase-036,train,train-purchase-16,purchase,authored pattern with fictional item and price,"bikinin simulasi cicilan buat HP bekas 1,5jt"
+train-purchase-037,train,train-purchase-17,purchase,authored pattern with fictional item and price,"belum checkout nih, cek HP bekas 1,5jt"
+train-purchase-038,train,train-purchase-18,purchase,authored pattern with fictional item and price,"hitung kalau nanti jadi beli HP bekas 1,5jt"
+train-purchase-039,train,train-purchase-19,purchase,authored pattern with fictional item and price,"aku perlu ganti HP bekas seharga 1,5jt, bisa dibeli sekarang?"
+train-purchase-040,train,train-purchase-20,purchase,authored pattern with fictional item and price,"apa budget ku muat untuk HP bekas 1,5jt?"
+train-purchase-041,train,train-purchase-01,purchase,authored pattern with fictional item and price,mau beli power bank 234k
+train-purchase-042,train,train-purchase-02,purchase,authored pattern with fictional item and price,pengen ambil power bank harga 234k
+train-purchase-043,train,train-purchase-03,purchase,authored pattern with fictional item and price,cek dulu kalau beli power bank 234k
+train-purchase-044,train,train-purchase-04,purchase,authored pattern with fictional item and price,aku lagi mikir beli power bank 234k
+train-purchase-045,train,train-purchase-05,purchase,authored pattern with fictional item and price,"rencana beli power bank besok, 234k"
+train-purchase-046,train,train-purchase-06,purchase,authored pattern with fictional item and price,boleh cek power bank 234k buat pas gajian?
+train-purchase-047,train,train-purchase-07,purchase,authored pattern with fictional item and price,bakal beli power bank 234k kalau cukup
+train-purchase-048,train,train-purchase-08,purchase,authored pattern with fictional item and price,kepikiran checkout power bank 234k
+train-purchase-049,train,train-purchase-09,purchase,authored pattern with fictional item and price,kalau ambil power bank 234k sekarang masih cukup nggak?
+train-purchase-050,train,train-purchase-10,purchase,authored pattern with fictional item and price,sanggup ga beli power bank 234k
+train-purchase-051,train,train-purchase-11,purchase,authored pattern with fictional item and price,gw mau masukin power bank 234k ke rencana
+train-purchase-052,train,train-purchase-12,purchase,authored pattern with fictional item and price,besok baru mau bayar power bank 234k
+train-purchase-053,train,train-purchase-13,purchase,authored pattern with fictional item and price,simulasikan pembelian power bank 234k
+train-purchase-054,train,train-purchase-14,purchase,authored pattern with fictional item and price,bisa bandingin bayar power bank 234k hari ini atau besok?
+train-purchase-055,train,train-purchase-15,purchase,authored pattern with fictional item and price,"power bank lagi promo 234k, mending tunggu sampai gajian?"
+train-purchase-056,train,train-purchase-16,purchase,authored pattern with fictional item and price,bikinin simulasi cicilan buat power bank 234k
+train-purchase-057,train,train-purchase-17,purchase,authored pattern with fictional item and price,"belum checkout nih, cek power bank 234k"
+train-purchase-058,train,train-purchase-18,purchase,authored pattern with fictional item and price,hitung kalau nanti jadi beli power bank 234k
+train-purchase-059,train,train-purchase-19,purchase,authored pattern with fictional item and price,"aku perlu ganti power bank seharga 234k, bisa dibeli sekarang?"
+train-purchase-060,train,train-purchase-20,purchase,authored pattern with fictional item and price,apa budget ku muat untuk power bank 234k?
+train-purchase-061,train,train-purchase-01,purchase,authored pattern with fictional item and price,mau beli buku kuliah 96rb
+train-purchase-062,train,train-purchase-02,purchase,authored pattern with fictional item and price,pengen ambil buku kuliah harga 96rb
+train-purchase-063,train,train-purchase-03,purchase,authored pattern with fictional item and price,cek dulu kalau beli buku kuliah 96rb
+train-purchase-064,train,train-purchase-04,purchase,authored pattern with fictional item and price,aku lagi mikir beli buku kuliah 96rb
+train-purchase-065,train,train-purchase-05,purchase,authored pattern with fictional item and price,"rencana beli buku kuliah besok, 96rb"
+train-purchase-066,train,train-purchase-06,purchase,authored pattern with fictional item and price,boleh cek buku kuliah 96rb buat pas gajian?
+train-purchase-067,train,train-purchase-07,purchase,authored pattern with fictional item and price,bakal beli buku kuliah 96rb kalau cukup
+train-purchase-068,train,train-purchase-08,purchase,authored pattern with fictional item and price,kepikiran checkout buku kuliah 96rb
+train-purchase-069,train,train-purchase-09,purchase,authored pattern with fictional item and price,kalau ambil buku kuliah 96rb sekarang masih cukup nggak?
+train-purchase-070,train,train-purchase-10,purchase,authored pattern with fictional item and price,sanggup ga beli buku kuliah 96rb
+train-purchase-071,train,train-purchase-11,purchase,authored pattern with fictional item and price,gw mau masukin buku kuliah 96rb ke rencana
+train-purchase-072,train,train-purchase-12,purchase,authored pattern with fictional item and price,besok baru mau bayar buku kuliah 96rb
+train-purchase-073,train,train-purchase-13,purchase,authored pattern with fictional item and price,simulasikan pembelian buku kuliah 96rb
+train-purchase-074,train,train-purchase-14,purchase,authored pattern with fictional item and price,bisa bandingin bayar buku kuliah 96rb hari ini atau besok?
+train-purchase-075,train,train-purchase-15,purchase,authored pattern with fictional item and price,"buku kuliah lagi promo 96rb, mending tunggu sampai gajian?"
+train-purchase-076,train,train-purchase-16,purchase,authored pattern with fictional item and price,bikinin simulasi cicilan buat buku kuliah 96rb
+train-purchase-077,train,train-purchase-17,purchase,authored pattern with fictional item and price,"belum checkout nih, cek buku kuliah 96rb"
+train-purchase-078,train,train-purchase-18,purchase,authored pattern with fictional item and price,hitung kalau nanti jadi beli buku kuliah 96rb
+train-purchase-079,train,train-purchase-19,purchase,authored pattern with fictional item and price,"aku perlu ganti buku kuliah seharga 96rb, bisa dibeli sekarang?"
+train-purchase-080,train,train-purchase-20,purchase,authored pattern with fictional item and price,apa budget ku muat untuk buku kuliah 96rb?
+train-purchase-081,train,train-purchase-01,purchase,authored pattern with fictional item and price,mau beli headset 198rb
+train-purchase-082,train,train-purchase-02,purchase,authored pattern with fictional item and price,pengen ambil headset harga 198rb
+train-purchase-083,train,train-purchase-03,purchase,authored pattern with fictional item and price,cek dulu kalau beli headset 198rb
+train-purchase-084,train,train-purchase-04,purchase,authored pattern with fictional item and price,aku lagi mikir beli headset 198rb
+train-purchase-085,train,train-purchase-05,purchase,authored pattern with fictional item and price,"rencana beli headset besok, 198rb"
+train-purchase-086,train,train-purchase-06,purchase,authored pattern with fictional item and price,boleh cek headset 198rb buat pas gajian?
+train-purchase-087,train,train-purchase-07,purchase,authored pattern with fictional item and price,bakal beli headset 198rb kalau cukup
+train-purchase-088,train,train-purchase-08,purchase,authored pattern with fictional item and price,kepikiran checkout headset 198rb
+train-purchase-089,train,train-purchase-09,purchase,authored pattern with fictional item and price,kalau ambil headset 198rb sekarang masih cukup nggak?
+train-purchase-090,train,train-purchase-10,purchase,authored pattern with fictional item and price,sanggup ga beli headset 198rb
+train-purchase-091,train,train-purchase-11,purchase,authored pattern with fictional item and price,gw mau masukin headset 198rb ke rencana
+train-purchase-092,train,train-purchase-12,purchase,authored pattern with fictional item and price,besok baru mau bayar headset 198rb
+train-purchase-093,train,train-purchase-13,purchase,authored pattern with fictional item and price,simulasikan pembelian headset 198rb
+train-purchase-094,train,train-purchase-14,purchase,authored pattern with fictional item and price,bisa bandingin bayar headset 198rb hari ini atau besok?
+train-purchase-095,train,train-purchase-15,purchase,authored pattern with fictional item and price,"headset lagi promo 198rb, mending tunggu sampai gajian?"
+train-purchase-096,train,train-purchase-16,purchase,authored pattern with fictional item and price,bikinin simulasi cicilan buat headset 198rb
+train-purchase-097,train,train-purchase-17,purchase,authored pattern with fictional item and price,"belum checkout nih, cek headset 198rb"
+train-purchase-098,train,train-purchase-18,purchase,authored pattern with fictional item and price,hitung kalau nanti jadi beli headset 198rb
+train-purchase-099,train,train-purchase-19,purchase,authored pattern with fictional item and price,"aku perlu ganti headset seharga 198rb, bisa dibeli sekarang?"
+train-purchase-100,train,train-purchase-20,purchase,authored pattern with fictional item and price,apa budget ku muat untuk headset 198rb?
+train-purchase-101,train,train-purchase-01,purchase,authored pattern with fictional item and price,mau beli baju Rp130.000
+train-purchase-102,train,train-purchase-02,purchase,authored pattern with fictional item and price,pengen ambil baju harga Rp130.000
+train-purchase-103,train,train-purchase-03,purchase,authored pattern with fictional item and price,cek dulu kalau beli baju Rp130.000
+train-purchase-104,train,train-purchase-04,purchase,authored pattern with fictional item and price,aku lagi mikir beli baju Rp130.000
+train-purchase-105,train,train-purchase-05,purchase,authored pattern with fictional item and price,"rencana beli baju besok, Rp130.000"
+train-purchase-106,train,train-purchase-06,purchase,authored pattern with fictional item and price,boleh cek baju Rp130.000 buat pas gajian?
+train-purchase-107,train,train-purchase-07,purchase,authored pattern with fictional item and price,bakal beli baju Rp130.000 kalau cukup
+train-purchase-108,train,train-purchase-08,purchase,authored pattern with fictional item and price,kepikiran checkout baju Rp130.000
+train-purchase-109,train,train-purchase-09,purchase,authored pattern with fictional item and price,kalau ambil baju Rp130.000 sekarang masih cukup nggak?
+train-purchase-110,train,train-purchase-10,purchase,authored pattern with fictional item and price,sanggup ga beli baju Rp130.000
+train-purchase-111,train,train-purchase-11,purchase,authored pattern with fictional item and price,gw mau masukin baju Rp130.000 ke rencana
+train-purchase-112,train,train-purchase-12,purchase,authored pattern with fictional item and price,besok baru mau bayar baju Rp130.000
+train-purchase-113,train,train-purchase-13,purchase,authored pattern with fictional item and price,simulasikan pembelian baju Rp130.000
+train-purchase-114,train,train-purchase-14,purchase,authored pattern with fictional item and price,bisa bandingin bayar baju Rp130.000 hari ini atau besok?
+train-purchase-115,train,train-purchase-15,purchase,authored pattern with fictional item and price,"baju lagi promo Rp130.000, mending tunggu sampai gajian?"
+train-purchase-116,train,train-purchase-16,purchase,authored pattern with fictional item and price,bikinin simulasi cicilan buat baju Rp130.000
+train-purchase-117,train,train-purchase-17,purchase,authored pattern with fictional item and price,"belum checkout nih, cek baju Rp130.000"
+train-purchase-118,train,train-purchase-18,purchase,authored pattern with fictional item and price,hitung kalau nanti jadi beli baju Rp130.000
+train-purchase-119,train,train-purchase-19,purchase,authored pattern with fictional item and price,"aku perlu ganti baju seharga Rp130.000, bisa dibeli sekarang?"
+train-purchase-120,train,train-purchase-20,purchase,authored pattern with fictional item and price,apa budget ku muat untuk baju Rp130.000?
+train-purchase-121,train,train-purchase-01,purchase,authored pattern with fictional item and price,mau beli rak buku 152 ribu
+train-purchase-122,train,train-purchase-02,purchase,authored pattern with fictional item and price,pengen ambil rak buku harga 152 ribu
+train-purchase-123,train,train-purchase-03,purchase,authored pattern with fictional item and price,cek dulu kalau beli rak buku 152 ribu
+train-purchase-124,train,train-purchase-04,purchase,authored pattern with fictional item and price,aku lagi mikir beli rak buku 152 ribu
+train-purchase-125,train,train-purchase-05,purchase,authored pattern with fictional item and price,"rencana beli rak buku besok, 152 ribu"
+train-purchase-126,train,train-purchase-06,purchase,authored pattern with fictional item and price,boleh cek rak buku 152 ribu buat pas gajian?
+train-purchase-127,train,train-purchase-07,purchase,authored pattern with fictional item and price,bakal beli rak buku 152 ribu kalau cukup
+train-purchase-128,train,train-purchase-08,purchase,authored pattern with fictional item and price,kepikiran checkout rak buku 152 ribu
+train-purchase-129,train,train-purchase-09,purchase,authored pattern with fictional item and price,kalau ambil rak buku 152 ribu sekarang masih cukup nggak?
+train-purchase-130,train,train-purchase-10,purchase,authored pattern with fictional item and price,sanggup ga beli rak buku 152 ribu
+train-purchase-131,train,train-purchase-11,purchase,authored pattern with fictional item and price,gw mau masukin rak buku 152 ribu ke rencana
+train-purchase-132,train,train-purchase-12,purchase,authored pattern with fictional item and price,besok baru mau bayar rak buku 152 ribu
+train-purchase-133,train,train-purchase-13,purchase,authored pattern with fictional item and price,simulasikan pembelian rak buku 152 ribu
+train-purchase-134,train,train-purchase-14,purchase,authored pattern with fictional item and price,bisa bandingin bayar rak buku 152 ribu hari ini atau besok?
+train-purchase-135,train,train-purchase-15,purchase,authored pattern with fictional item and price,"rak buku lagi promo 152 ribu, mending tunggu sampai gajian?"
+train-purchase-136,train,train-purchase-16,purchase,authored pattern with fictional item and price,bikinin simulasi cicilan buat rak buku 152 ribu
+train-purchase-137,train,train-purchase-17,purchase,authored pattern with fictional item and price,"belum checkout nih, cek rak buku 152 ribu"
+train-purchase-138,train,train-purchase-18,purchase,authored pattern with fictional item and price,hitung kalau nanti jadi beli rak buku 152 ribu
+train-purchase-139,train,train-purchase-19,purchase,authored pattern with fictional item and price,"aku perlu ganti rak buku seharga 152 ribu, bisa dibeli sekarang?"
+train-purchase-140,train,train-purchase-20,purchase,authored pattern with fictional item and price,apa budget ku muat untuk rak buku 152 ribu?
+train-purchase-141,train,train-purchase-01,purchase,authored pattern with fictional item and price,mau beli kursus online 425rb
+train-purchase-142,train,train-purchase-02,purchase,authored pattern with fictional item and price,pengen ambil kursus online harga 425rb
+train-purchase-143,train,train-purchase-03,purchase,authored pattern with fictional item and price,cek dulu kalau beli kursus online 425rb
+train-purchase-144,train,train-purchase-04,purchase,authored pattern with fictional item and price,aku lagi mikir beli kursus online 425rb
+train-purchase-145,train,train-purchase-05,purchase,authored pattern with fictional item and price,"rencana beli kursus online besok, 425rb"
+train-purchase-146,train,train-purchase-06,purchase,authored pattern with fictional item and price,boleh cek kursus online 425rb buat pas gajian?
+train-purchase-147,train,train-purchase-07,purchase,authored pattern with fictional item and price,bakal beli kursus online 425rb kalau cukup
+train-purchase-148,train,train-purchase-08,purchase,authored pattern with fictional item and price,kepikiran checkout kursus online 425rb
+train-purchase-149,train,train-purchase-09,purchase,authored pattern with fictional item and price,kalau ambil kursus online 425rb sekarang masih cukup nggak?
+train-purchase-150,train,train-purchase-10,purchase,authored pattern with fictional item and price,sanggup ga beli kursus online 425rb
+train-purchase-151,train,train-purchase-11,purchase,authored pattern with fictional item and price,gw mau masukin kursus online 425rb ke rencana
+train-purchase-152,train,train-purchase-12,purchase,authored pattern with fictional item and price,besok baru mau bayar kursus online 425rb
+train-purchase-153,train,train-purchase-13,purchase,authored pattern with fictional item and price,simulasikan pembelian kursus online 425rb
+train-purchase-154,train,train-purchase-14,purchase,authored pattern with fictional item and price,bisa bandingin bayar kursus online 425rb hari ini atau besok?
+train-purchase-155,train,train-purchase-15,purchase,authored pattern with fictional item and price,"kursus online lagi promo 425rb, mending tunggu sampai gajian?"
+train-purchase-156,train,train-purchase-16,purchase,authored pattern with fictional item and price,bikinin simulasi cicilan buat kursus online 425rb
+train-purchase-157,train,train-purchase-17,purchase,authored pattern with fictional item and price,"belum checkout nih, cek kursus online 425rb"
+train-purchase-158,train,train-purchase-18,purchase,authored pattern with fictional item and price,hitung kalau nanti jadi beli kursus online 425rb
+train-purchase-159,train,train-purchase-19,purchase,authored pattern with fictional item and price,"aku perlu ganti kursus online seharga 425rb, bisa dibeli sekarang?"
+train-purchase-160,train,train-purchase-20,purchase,authored pattern with fictional item and price,apa budget ku muat untuk kursus online 425rb?
+train-purchase-161,train,train-purchase-01,purchase,authored pattern with fictional item and price,mau beli mouse Rp89.000
+train-purchase-162,train,train-purchase-02,purchase,authored pattern with fictional item and price,pengen ambil mouse harga Rp89.000
+train-purchase-163,train,train-purchase-03,purchase,authored pattern with fictional item and price,cek dulu kalau beli mouse Rp89.000
+train-purchase-164,train,train-purchase-04,purchase,authored pattern with fictional item and price,aku lagi mikir beli mouse Rp89.000
+train-purchase-165,train,train-purchase-05,purchase,authored pattern with fictional item and price,"rencana beli mouse besok, Rp89.000"
+train-purchase-166,train,train-purchase-06,purchase,authored pattern with fictional item and price,boleh cek mouse Rp89.000 buat pas gajian?
+validation-clarify-001,validation,validation-clarify-01,clarify,authored pattern with fictional item and price,gambar charger dan harga Rp149.000
+validation-clarify-002,validation,validation-clarify-02,clarify,authored pattern with fictional item and price,"charger di toko dekat kos, Rp149.000"
+validation-clarify-003,validation,validation-clarify-03,clarify,authored pattern with fictional item and price,info charger (Rp149.000)
+validation-clarify-004,validation,validation-clarify-04,clarify,authored pattern with fictional item and price,Rp149.000 atau 425rb untuk charger?
+validation-clarify-005,validation,validation-clarify-05,clarify,authored pattern with fictional item and price,"apakah charger ini bagus, Rp149.000?"
+validation-clarify-006,validation,validation-clarify-06,clarify,authored pattern with fictional item and price,cari tahu charger Rp149.000 sama kursus online 425rb
+validation-clarify-007,validation,validation-clarify-07,clarify,authored pattern with fictional item and price,harga pasar charger: Rp149.000
+validation-clarify-008,validation,validation-clarify-08,clarify,authored pattern with fictional item and price,sudah punya charger tapi pengin beli kursus online 425rb
+validation-clarify-009,validation,validation-clarify-09,clarify,authored pattern with fictional item and price,kalau ini saja charger Rp149.000
+validation-clarify-010,validation,validation-clarify-10,clarify,authored pattern with fictional item and price,"foto nota charger yang harganya Rp149.000, mau cek kursus online"
+validation-clarify-011,validation,validation-clarify-11,clarify,authored pattern with fictional item and price,list charger Rp149.000 kursus online 425rb
+validation-clarify-012,validation,validation-clarify-12,clarify,authored pattern with fictional item and price,"charger nominal Rp149.000, belum pilih mau diapain"
+validation-clarify-013,validation,validation-clarify-01,clarify,authored pattern with fictional item and price,"gambar HP bekas dan harga 1,5jt"
+validation-clarify-014,validation,validation-clarify-02,clarify,authored pattern with fictional item and price,"HP bekas di toko dekat kos, 1,5jt"
+validation-clarify-015,validation,validation-clarify-03,clarify,authored pattern with fictional item and price,"info HP bekas (1,5jt)"
+validation-clarify-016,validation,validation-clarify-04,clarify,authored pattern with fictional item and price,"1,5jt atau 690 ribu untuk HP bekas?"
+validation-clarify-017,validation,validation-clarify-05,clarify,authored pattern with fictional item and price,"apakah HP bekas ini bagus, 1,5jt?"
+validation-clarify-018,validation,validation-clarify-06,clarify,authored pattern with fictional item and price,"cari tahu HP bekas 1,5jt sama kacamata 690 ribu"
+validation-clarify-019,validation,validation-clarify-07,clarify,authored pattern with fictional item and price,"harga pasar HP bekas: 1,5jt"
+validation-clarify-020,validation,validation-clarify-08,clarify,authored pattern with fictional item and price,sudah punya HP bekas tapi pengin beli kacamata 690 ribu
+validation-clarify-021,validation,validation-clarify-09,clarify,authored pattern with fictional item and price,"kalau ini saja HP bekas 1,5jt"
+validation-clarify-022,validation,validation-clarify-10,clarify,authored pattern with fictional item and price,"foto nota HP bekas yang harganya 1,5jt, mau cek kacamata"
+validation-clarify-023,validation,validation-clarify-11,clarify,authored pattern with fictional item and price,"list HP bekas 1,5jt kacamata 690 ribu"
+validation-clarify-024,validation,validation-clarify-12,clarify,authored pattern with fictional item and price,"HP bekas nominal 1,5jt, belum pilih mau diapain"
+validation-clarify-025,validation,validation-clarify-01,clarify,authored pattern with fictional item and price,gambar tiket kereta dan harga 115k
+validation-clarify-026,validation,validation-clarify-02,clarify,authored pattern with fictional item and price,"tiket kereta di toko dekat kos, 115k"
+validation-clarify-027,validation,validation-clarify-03,clarify,authored pattern with fictional item and price,info tiket kereta (115k)
+validation-clarify-028,validation,validation-clarify-04,clarify,authored pattern with fictional item and price,115k atau Rp9.000 untuk tiket kereta?
+validation-clarify-029,validation,validation-clarify-05,clarify,authored pattern with fictional item and price,"apakah tiket kereta ini bagus, 115k?"
+validation-clarify-030,validation,validation-clarify-06,clarify,authored pattern with fictional item and price,cari tahu tiket kereta 115k sama stiker Rp9.000
+validation-clarify-031,validation,validation-clarify-07,clarify,authored pattern with fictional item and price,harga pasar tiket kereta: 115k
+validation-clarify-032,validation,validation-clarify-08,clarify,authored pattern with fictional item and price,sudah punya tiket kereta tapi pengin beli stiker Rp9.000
+validation-clarify-033,validation,validation-clarify-09,clarify,authored pattern with fictional item and price,kalau ini saja tiket kereta 115k
+validation-clarify-034,validation,validation-clarify-10,clarify,authored pattern with fictional item and price,"foto nota tiket kereta yang harganya 115k, mau cek stiker"
+validation-expense-001,validation,validation-expense-01,expense,authored pattern with fictional item and price,"habis checkout kabel USB, total tagihan 45rb"
+validation-expense-002,validation,validation-expense-02,expense,authored pattern with fictional item and price,"kabel USB dibayar lewat QR, 45rb"
+validation-expense-003,validation,validation-expense-03,expense,authored pattern with fictional item and price,uang tunai kepake 45rb buat kabel USB
+validation-expense-004,validation,validation-expense-04,expense,authored pattern with fictional item and price,masukkin kabel USB 45rb ke log belanja
+validation-expense-005,validation,validation-expense-05,expense,authored pattern with fictional item and price,tolong rekam dana keluar 45rb untuk kabel USB
+validation-expense-006,validation,validation-expense-06,expense,authored pattern with fictional item and price,"kabel USB 45rb, sudah diambil pulang"
+validation-expense-007,validation,validation-expense-07,expense,authored pattern with fictional item and price,gue ngeluarin 45rb buat kabel USB semalem
+validation-expense-008,validation,validation-expense-08,expense,authored pattern with fictional item and price,pas sarapan aku bayar 45rb untuk kabel USB
+validation-expense-009,validation,validation-expense-09,expense,authored pattern with fictional item and price,"bukti pembayaran kabel USB: 45rb, udh beres"
+validation-expense-010,validation,validation-expense-10,expense,authored pattern with fictional item and price,sekadar catat: tadi ada kabel USB 45rb
+validation-expense-011,validation,validation-expense-11,expense,authored pattern with fictional item and price,setoran ke toko buat kabel USB 45rb berhasil
+validation-expense-012,validation,validation-expense-12,expense,authored pattern with fictional item and price,nota kabel USB 45rb buat dicatat
+validation-expense-013,validation,validation-expense-01,expense,authored pattern with fictional item and price,"habis checkout botol minum, total tagihan Rp79.000"
+validation-expense-014,validation,validation-expense-02,expense,authored pattern with fictional item and price,"botol minum dibayar lewat QR, Rp79.000"
+validation-expense-015,validation,validation-expense-03,expense,authored pattern with fictional item and price,uang tunai kepake Rp79.000 buat botol minum
+validation-expense-016,validation,validation-expense-04,expense,authored pattern with fictional item and price,masukkin botol minum Rp79.000 ke log belanja
+validation-expense-017,validation,validation-expense-05,expense,authored pattern with fictional item and price,tolong rekam dana keluar Rp79.000 untuk botol minum
+validation-expense-018,validation,validation-expense-06,expense,authored pattern with fictional item and price,"botol minum Rp79.000, sudah diambil pulang"
+validation-expense-019,validation,validation-expense-07,expense,authored pattern with fictional item and price,gue ngeluarin Rp79.000 buat botol minum semalem
+validation-expense-020,validation,validation-expense-08,expense,authored pattern with fictional item and price,pas sarapan aku bayar Rp79.000 untuk botol minum
+validation-expense-021,validation,validation-expense-09,expense,authored pattern with fictional item and price,"bukti pembayaran botol minum: Rp79.000, udh beres"
+validation-expense-022,validation,validation-expense-10,expense,authored pattern with fictional item and price,sekadar catat: tadi ada botol minum Rp79.000
+validation-expense-023,validation,validation-expense-11,expense,authored pattern with fictional item and price,setoran ke toko buat botol minum Rp79.000 berhasil
+validation-expense-024,validation,validation-expense-12,expense,authored pattern with fictional item and price,nota botol minum Rp79.000 buat dicatat
+validation-expense-025,validation,validation-expense-01,expense,authored pattern with fictional item and price,"habis checkout stiker, total tagihan Rp9.000"
+validation-expense-026,validation,validation-expense-02,expense,authored pattern with fictional item and price,"stiker dibayar lewat QR, Rp9.000"
+validation-expense-027,validation,validation-expense-03,expense,authored pattern with fictional item and price,uang tunai kepake Rp9.000 buat stiker
+validation-expense-028,validation,validation-expense-04,expense,authored pattern with fictional item and price,masukkin stiker Rp9.000 ke log belanja
+validation-expense-029,validation,validation-expense-05,expense,authored pattern with fictional item and price,tolong rekam dana keluar Rp9.000 untuk stiker
+validation-expense-030,validation,validation-expense-06,expense,authored pattern with fictional item and price,"stiker Rp9.000, sudah diambil pulang"
+validation-expense-031,validation,validation-expense-07,expense,authored pattern with fictional item and price,gue ngeluarin Rp9.000 buat stiker semalem
+validation-expense-032,validation,validation-expense-08,expense,authored pattern with fictional item and price,pas sarapan aku bayar Rp9.000 untuk stiker
+validation-expense-033,validation,validation-expense-09,expense,authored pattern with fictional item and price,"bukti pembayaran stiker: Rp9.000, udh beres"
+validation-purchase-001,validation,validation-purchase-01,purchase,authored pattern with fictional item and price,"kalau gue jadi pesan jaket hari ini, 210 ribu masih aman?"
+validation-purchase-002,validation,validation-purchase-02,purchase,authored pattern with fictional item and price,bantu bandingin jaket 210 ribu sebelum kupesan
+validation-purchase-003,validation,validation-purchase-03,purchase,authored pattern with fictional item and price,"usul belanja berikutnya jaket 210 ribu, cek ruangnya dong"
+validation-purchase-004,validation,validation-purchase-04,purchase,authored pattern with fictional item and price,besok kepingin checkout jaket 210 ribu
+validation-purchase-005,validation,validation-purchase-05,purchase,authored pattern with fictional item and price,lagi mempertimbangkan jaket 210 ribu buat bulan depan
+validation-purchase-006,validation,validation-purchase-06,purchase,authored pattern with fictional item and price,sebelum bayar jaket 210 ribu aku cek dulu
+validation-purchase-007,validation,validation-purchase-07,purchase,authored pattern with fictional item and price,budget masih cukup buat ngambil jaket 210 ribu?
+validation-purchase-008,validation,validation-purchase-08,purchase,authored pattern with fictional item and price,masukin rencana pengeluaran mendatang jaket 210 ribu
+validation-purchase-009,validation,validation-purchase-09,purchase,authored pattern with fictional item and price,"belum transfer yang jaket 210 ribu, tolong cek muat ga"
+validation-purchase-010,validation,validation-purchase-10,purchase,authored pattern with fictional item and price,klo smpe gajian beli jaket 210 ribu gmn
+validation-purchase-011,validation,validation-purchase-11,purchase,authored pattern with fictional item and price,"rencana pesan jaket 210 ribu, cocokkan dengan saldo"
+validation-purchase-012,validation,validation-purchase-12,purchase,authored pattern with fictional item and price,"mikirin jaket 210 ribu, nanti belinya kalau cukup"
+validation-purchase-013,validation,validation-purchase-01,purchase,authored pattern with fictional item and price,"kalau gue jadi pesan meja lipat hari ini, 275k masih aman?"
+validation-purchase-014,validation,validation-purchase-02,purchase,authored pattern with fictional item and price,bantu bandingin meja lipat 275k sebelum kupesan
+validation-purchase-015,validation,validation-purchase-03,purchase,authored pattern with fictional item and price,"usul belanja berikutnya meja lipat 275k, cek ruangnya dong"
+validation-purchase-016,validation,validation-purchase-04,purchase,authored pattern with fictional item and price,besok kepingin checkout meja lipat 275k
+validation-purchase-017,validation,validation-purchase-05,purchase,authored pattern with fictional item and price,lagi mempertimbangkan meja lipat 275k buat bulan depan
+validation-purchase-018,validation,validation-purchase-06,purchase,authored pattern with fictional item and price,sebelum bayar meja lipat 275k aku cek dulu
+validation-purchase-019,validation,validation-purchase-07,purchase,authored pattern with fictional item and price,budget masih cukup buat ngambil meja lipat 275k?
+validation-purchase-020,validation,validation-purchase-08,purchase,authored pattern with fictional item and price,masukin rencana pengeluaran mendatang meja lipat 275k
+validation-purchase-021,validation,validation-purchase-09,purchase,authored pattern with fictional item and price,"belum transfer yang meja lipat 275k, tolong cek muat ga"
+validation-purchase-022,validation,validation-purchase-10,purchase,authored pattern with fictional item and price,klo smpe gajian beli meja lipat 275k gmn
+validation-purchase-023,validation,validation-purchase-11,purchase,authored pattern with fictional item and price,"rencana pesan meja lipat 275k, cocokkan dengan saldo"
+validation-purchase-024,validation,validation-purchase-12,purchase,authored pattern with fictional item and price,"mikirin meja lipat 275k, nanti belinya kalau cukup"
+validation-purchase-025,validation,validation-purchase-01,purchase,authored pattern with fictional item and price,"kalau gue jadi pesan paket data hari ini, Rp52.000 masih aman?"
+validation-purchase-026,validation,validation-purchase-02,purchase,authored pattern with fictional item and price,bantu bandingin paket data Rp52.000 sebelum kupesan
+validation-purchase-027,validation,validation-purchase-03,purchase,authored pattern with fictional item and price,"usul belanja berikutnya paket data Rp52.000, cek ruangnya dong"
+validation-purchase-028,validation,validation-purchase-04,purchase,authored pattern with fictional item and price,besok kepingin checkout paket data Rp52.000
+validation-purchase-029,validation,validation-purchase-05,purchase,authored pattern with fictional item and price,lagi mempertimbangkan paket data Rp52.000 buat bulan depan
+validation-purchase-030,validation,validation-purchase-06,purchase,authored pattern with fictional item and price,sebelum bayar paket data Rp52.000 aku cek dulu
+validation-purchase-031,validation,validation-purchase-07,purchase,authored pattern with fictional item and price,budget masih cukup buat ngambil paket data Rp52.000?
+validation-purchase-032,validation,validation-purchase-08,purchase,authored pattern with fictional item and price,masukin rencana pengeluaran mendatang paket data Rp52.000
+validation-purchase-033,validation,validation-purchase-09,purchase,authored pattern with fictional item and price,"belum transfer yang paket data Rp52.000, tolong cek muat ga"
+test-clarify-001,test,test-clarify-01,clarify,authored pattern with fictional item and price,baju Rp130.000
+test-clarify-002,test,test-clarify-02,clarify,authored pattern with fictional item and price,"baju : Rp130.000, kopi : Rp24.000"
+test-clarify-003,test,test-clarify-03,clarify,authored pattern with fictional item and price,nilai baju kurang lebih Rp130.000
+test-clarify-004,test,test-clarify-04,clarify,authored pattern with fictional item and price,harga yang terlihat untuk baju yaitu Rp130.000
+test-clarify-005,test,test-clarify-05,clarify,authored pattern with fictional item and price,baju di etalase Rp130.000
+test-clarify-006,test,test-clarify-06,clarify,authored pattern with fictional item and price,Rp130.000 per baju
+test-clarify-007,test,test-clarify-07,clarify,authored pattern with fictional item and price,"judul: baju, nominal: Rp130.000"
+test-clarify-008,test,test-clarify-08,clarify,authored pattern with fictional item and price,apa perbedaan baju Rp130.000 dan kopi Rp24.000?
+test-clarify-009,test,test-clarify-09,clarify,authored pattern with fictional item and price,mau cek baju Rp130.000 tapi barusan bayar kopi Rp24.000
+test-clarify-010,test,test-clarify-10,clarify,authored pattern with fictional item and price,sudah kubayar baju Rp130.000; aku juga rencana pesan kopi Rp24.000
+test-clarify-011,test,test-clarify-11,clarify,authored pattern with fictional item and price,"baju Rp130.000, bisa bantu?"
+test-clarify-012,test,test-clarify-12,clarify,authored pattern with fictional item and price,ada yang posting harga baju Rp130.000
+test-clarify-013,test,test-clarify-13,clarify,authored pattern with fictional item and price,caption baju harga Rp130.000
+test-clarify-014,test,test-clarify-14,clarify,authored pattern with fictional item and price,baju Rp130.000 itu harga sebelumnya
+test-clarify-015,test,test-clarify-15,clarify,authored pattern with fictional item and price,"baju antara Rp130.000 dan Rp24.000, info dari teman"
+test-clarify-016,test,test-clarify-16,clarify,authored pattern with fictional item and price,"kalau baju Rp130.000, maksudnya gimana"
+test-clarify-017,test,test-clarify-17,clarify,authored pattern with fictional item and price,cek daftar ini baju Rp130.000 kopi Rp24.000
+test-clarify-018,test,test-clarify-18,clarify,authored pattern with fictional item and price,"tentang baju Rp130.000, belum ada tindakan"
+test-clarify-019,test,test-clarify-01,clarify,authored pattern with fictional item and price,kursus online 425rb
+test-clarify-020,test,test-clarify-02,clarify,authored pattern with fictional item and price,"kursus online : 425rb, vitamin : Rp57.000"
+test-clarify-021,test,test-clarify-03,clarify,authored pattern with fictional item and price,nilai kursus online kurang lebih 425rb
+test-clarify-022,test,test-clarify-04,clarify,authored pattern with fictional item and price,harga yang terlihat untuk kursus online yaitu 425rb
+test-clarify-023,test,test-clarify-05,clarify,authored pattern with fictional item and price,kursus online di etalase 425rb
+test-clarify-024,test,test-clarify-06,clarify,authored pattern with fictional item and price,425rb per kursus online
+test-clarify-025,test,test-clarify-07,clarify,authored pattern with fictional item and price,"judul: kursus online, nominal: 425rb"
+test-clarify-026,test,test-clarify-08,clarify,authored pattern with fictional item and price,apa perbedaan kursus online 425rb dan vitamin Rp57.000?
+test-clarify-027,test,test-clarify-09,clarify,authored pattern with fictional item and price,mau cek kursus online 425rb tapi barusan bayar vitamin Rp57.000
+test-clarify-028,test,test-clarify-10,clarify,authored pattern with fictional item and price,sudah kubayar kursus online 425rb; aku juga rencana pesan vitamin Rp57.000
+test-clarify-029,test,test-clarify-11,clarify,authored pattern with fictional item and price,"kursus online 425rb, bisa bantu?"
+test-clarify-030,test,test-clarify-12,clarify,authored pattern with fictional item and price,ada yang posting harga kursus online 425rb
+test-clarify-031,test,test-clarify-13,clarify,authored pattern with fictional item and price,caption kursus online harga 425rb
+test-clarify-032,test,test-clarify-14,clarify,authored pattern with fictional item and price,kursus online 425rb itu harga sebelumnya
+test-clarify-033,test,test-clarify-15,clarify,authored pattern with fictional item and price,"kursus online antara 425rb dan Rp57.000, info dari teman"
+test-clarify-034,test,test-clarify-16,clarify,authored pattern with fictional item and price,"kalau kursus online 425rb, maksudnya gimana"
+test-clarify-035,test,test-clarify-17,clarify,authored pattern with fictional item and price,cek daftar ini kursus online 425rb vitamin Rp57.000
+test-clarify-036,test,test-clarify-18,clarify,authored pattern with fictional item and price,"tentang kursus online 425rb, belum ada tindakan"
+test-clarify-037,test,test-clarify-01,clarify,authored pattern with fictional item and price,"HP bekas 1,5jt"
+test-clarify-038,test,test-clarify-02,clarify,authored pattern with fictional item and price,"HP bekas : 1,5jt, meja lipat : 275k"
+test-clarify-039,test,test-clarify-03,clarify,authored pattern with fictional item and price,"nilai HP bekas kurang lebih 1,5jt"
+test-clarify-040,test,test-clarify-04,clarify,authored pattern with fictional item and price,"harga yang terlihat untuk HP bekas yaitu 1,5jt"
+test-clarify-041,test,test-clarify-05,clarify,authored pattern with fictional item and price,"HP bekas di etalase 1,5jt"
+test-clarify-042,test,test-clarify-06,clarify,authored pattern with fictional item and price,"1,5jt per HP bekas"
+test-clarify-043,test,test-clarify-07,clarify,authored pattern with fictional item and price,"judul: HP bekas, nominal: 1,5jt"
+test-clarify-044,test,test-clarify-08,clarify,authored pattern with fictional item and price,"apa perbedaan HP bekas 1,5jt dan meja lipat 275k?"
+test-clarify-045,test,test-clarify-09,clarify,authored pattern with fictional item and price,"mau cek HP bekas 1,5jt tapi barusan bayar meja lipat 275k"
+test-clarify-046,test,test-clarify-10,clarify,authored pattern with fictional item and price,"sudah kubayar HP bekas 1,5jt; aku juga rencana pesan meja lipat 275k"
+test-clarify-047,test,test-clarify-11,clarify,authored pattern with fictional item and price,"HP bekas 1,5jt, bisa bantu?"
+test-clarify-048,test,test-clarify-12,clarify,authored pattern with fictional item and price,"ada yang posting harga HP bekas 1,5jt"
+test-clarify-049,test,test-clarify-13,clarify,authored pattern with fictional item and price,"caption HP bekas harga 1,5jt"
+test-clarify-050,test,test-clarify-14,clarify,authored pattern with fictional item and price,"HP bekas 1,5jt itu harga sebelumnya"
+test-expense-001,test,test-expense-01,expense,authored pattern with fictional item and price,hari ini habis Rp52.000 untuk paket data
+test-expense-002,test,test-expense-02,expense,authored pattern with fictional item and price,"buat riwayat ya, paket data Rp52.000 dibayar tunai"
+test-expense-003,test,test-expense-03,expense,authored pattern with fictional item and price,transaksi paket data senilai Rp52.000 berhasil
+test-expense-004,test,test-expense-04,expense,authored pattern with fictional item and price,saldo berkurang Rp52.000 buat bayar paket data
+test-expense-005,test,test-expense-05,expense,authored pattern with fictional item and price,lunasin paket data tadi Rp52.000
+test-expense-006,test,test-expense-06,expense,authored pattern with fictional item and price,"total bayar di kasir Rp52.000 untuk paket data, masukin log dong"
+test-expense-007,test,test-expense-07,expense,authored pattern with fictional item and price,yang paket data Rp52.000 itu udh kebayar
+test-expense-008,test,test-expense-08,expense,authored pattern with fictional item and price,gw semalam ngeluarin Rp52.000 buat paket data
+test-expense-009,test,test-expense-09,expense,authored pattern with fictional item and price,nambah catatan belanja: Rp52.000 paket data
+test-expense-010,test,test-expense-10,expense,authored pattern with fictional item and price,"paket data udah kebeli nih Rp52.000, simpen"
+test-expense-011,test,test-expense-11,expense,authored pattern with fictional item and price,berapa sisa uang setelah aku mengeluarkan Rp52.000 untuk paket data?
+test-expense-012,test,test-expense-12,expense,authored pattern with fictional item and price,terpotong Rp52.000 untuk paket data tadi sore
+test-expense-013,test,test-expense-13,expense,authored pattern with fictional item and price,"rekam pembayaran paket data, kemaren habis Rp52.000"
+test-expense-014,test,test-expense-14,expense,authored pattern with fictional item and price,paket data lunas lewat transfer sebesar Rp52.000
+test-expense-015,test,test-expense-15,expense,authored pattern with fictional item and price,catetin duit keluar Rp52.000 buat paket data
+test-expense-016,test,test-expense-16,expense,authored pattern with fictional item and price,baru aja tap QR buat paket data Rp52.000
+test-expense-017,test,test-expense-17,expense,authored pattern with fictional item and price,catatan pengeluaran aktual paket data Rp52.000
+test-expense-018,test,test-expense-18,expense,authored pattern with fictional item and price,"barangnya paket data, nota lunas Rp52.000"
+test-expense-019,test,test-expense-01,expense,authored pattern with fictional item and price,hari ini habis 185 ribu untuk helm
+test-expense-020,test,test-expense-02,expense,authored pattern with fictional item and price,"buat riwayat ya, helm 185 ribu dibayar tunai"
+test-expense-021,test,test-expense-03,expense,authored pattern with fictional item and price,transaksi helm senilai 185 ribu berhasil
+test-expense-022,test,test-expense-04,expense,authored pattern with fictional item and price,saldo berkurang 185 ribu buat bayar helm
+test-expense-023,test,test-expense-05,expense,authored pattern with fictional item and price,lunasin helm tadi 185 ribu
+test-expense-024,test,test-expense-06,expense,authored pattern with fictional item and price,"total bayar di kasir 185 ribu untuk helm, masukin log dong"
+test-expense-025,test,test-expense-07,expense,authored pattern with fictional item and price,yang helm 185 ribu itu udh kebayar
+test-expense-026,test,test-expense-08,expense,authored pattern with fictional item and price,gw semalam ngeluarin 185 ribu buat helm
+test-expense-027,test,test-expense-09,expense,authored pattern with fictional item and price,nambah catatan belanja: 185 ribu helm
+test-expense-028,test,test-expense-10,expense,authored pattern with fictional item and price,"helm udah kebeli nih 185 ribu, simpen"
+test-expense-029,test,test-expense-11,expense,authored pattern with fictional item and price,berapa sisa uang setelah aku mengeluarkan 185 ribu untuk helm?
+test-expense-030,test,test-expense-12,expense,authored pattern with fictional item and price,terpotong 185 ribu untuk helm tadi sore
+test-expense-031,test,test-expense-13,expense,authored pattern with fictional item and price,"rekam pembayaran helm, kemaren habis 185 ribu"
+test-expense-032,test,test-expense-14,expense,authored pattern with fictional item and price,helm lunas lewat transfer sebesar 185 ribu
+test-expense-033,test,test-expense-15,expense,authored pattern with fictional item and price,catetin duit keluar 185 ribu buat helm
+test-expense-034,test,test-expense-16,expense,authored pattern with fictional item and price,baru aja tap QR buat helm 185 ribu
+test-expense-035,test,test-expense-17,expense,authored pattern with fictional item and price,catatan pengeluaran aktual helm 185 ribu
+test-expense-036,test,test-expense-18,expense,authored pattern with fictional item and price,"barangnya helm, nota lunas 185 ribu"
+test-expense-037,test,test-expense-01,expense,authored pattern with fictional item and price,hari ini habis Rp79.000 untuk botol minum
+test-expense-038,test,test-expense-02,expense,authored pattern with fictional item and price,"buat riwayat ya, botol minum Rp79.000 dibayar tunai"
+test-expense-039,test,test-expense-03,expense,authored pattern with fictional item and price,transaksi botol minum senilai Rp79.000 berhasil
+test-expense-040,test,test-expense-04,expense,authored pattern with fictional item and price,saldo berkurang Rp79.000 buat bayar botol minum
+test-expense-041,test,test-expense-05,expense,authored pattern with fictional item and price,lunasin botol minum tadi Rp79.000
+test-expense-042,test,test-expense-06,expense,authored pattern with fictional item and price,"total bayar di kasir Rp79.000 untuk botol minum, masukin log dong"
+test-expense-043,test,test-expense-07,expense,authored pattern with fictional item and price,yang botol minum Rp79.000 itu udh kebayar
+test-expense-044,test,test-expense-08,expense,authored pattern with fictional item and price,gw semalam ngeluarin Rp79.000 buat botol minum
+test-expense-045,test,test-expense-09,expense,authored pattern with fictional item and price,nambah catatan belanja: Rp79.000 botol minum
+test-expense-046,test,test-expense-10,expense,authored pattern with fictional item and price,"botol minum udah kebeli nih Rp79.000, simpen"
+test-expense-047,test,test-expense-11,expense,authored pattern with fictional item and price,berapa sisa uang setelah aku mengeluarkan Rp79.000 untuk botol minum?
+test-expense-048,test,test-expense-12,expense,authored pattern with fictional item and price,terpotong Rp79.000 untuk botol minum tadi sore
+test-expense-049,test,test-expense-13,expense,authored pattern with fictional item and price,"rekam pembayaran botol minum, kemaren habis Rp79.000"
+test-expense-050,test,test-expense-14,expense,authored pattern with fictional item and price,botol minum lunas lewat transfer sebesar Rp79.000
+test-purchase-001,test,test-purchase-01,purchase,authored pattern with fictional item and price,lagi mikir ambil baterai 74rb
+test-purchase-002,test,test-purchase-02,purchase,authored pattern with fictional item and price,"baterai 74rb masuk daftar beli minggu depan, hitung dong"
+test-purchase-003,test,test-purchase-03,purchase,authored pattern with fictional item and price,tolong lihat aku mampu ambil baterai 74rb sebelum tanggal gajian
+test-purchase-004,test,test-purchase-04,purchase,authored pattern with fictional item and price,jadi kalau pesan baterai 74rb gimana budgetnya?
+test-purchase-005,test,test-purchase-05,purchase,authored pattern with fictional item and price,"cek buat besok ya baterai 74rb, aku belum bayar"
+test-purchase-006,test,test-purchase-06,purchase,authored pattern with fictional item and price,coba hitung opsi tunggu untuk baterai 74rb
+test-purchase-007,test,test-purchase-07,purchase,authored pattern with fictional item and price,ngincer baterai 74rb; ada uangnya nggak kalau jadi?
+test-purchase-008,test,test-purchase-08,purchase,authored pattern with fictional item and price,aku kepikiran order baterai 74rb pas terima uang saku
+test-purchase-009,test,test-purchase-09,purchase,authored pattern with fictional item and price,anggap aku bakal keluar 74rb buat beli baterai pekan depan
+test-purchase-010,test,test-purchase-10,purchase,authored pattern with fictional item and price,"plannya baterai 74rb, aman buat pos fleksibel?"
+test-purchase-011,test,test-purchase-11,purchase,authored pattern with fictional item and price,gw lg nyusun rencana bt baterai 74rb
+test-purchase-012,test,test-purchase-12,purchase,authored pattern with fictional item and price,simulasi dulu buat baterai 74rb sebelum checkout
+test-purchase-013,test,test-purchase-13,purchase,authored pattern with fictional item and price,boleh gak besok checkout baterai 74rb?
+test-purchase-014,test,test-purchase-14,purchase,authored pattern with fictional item and price,"belum jadi ambil baterai 74rb, dana belanjaku cukup?"
+test-purchase-015,test,test-purchase-15,purchase,authored pattern with fictional item and price,"baterai harga 74rb, sebaiknya bayar sekarang atau tunggu pemasukan?"
+test-purchase-016,test,test-purchase-16,purchase,authored pattern with fictional item and price,"aku butuh segera beli baterai 74rb, cek budget"
+test-purchase-017,test,test-purchase-17,purchase,authored pattern with fictional item and price,"berminat ganti baterai 74rb, coba periksa anggaranku"
+test-purchase-018,test,test-purchase-18,purchase,authored pattern with fictional item and price,"mungkin minggu ini ambil baterai 74rb, cek dampak ke tabungan"
+test-purchase-019,test,test-purchase-01,purchase,authored pattern with fictional item and price,lagi mikir ambil kabel USB 45rb
+test-purchase-020,test,test-purchase-02,purchase,authored pattern with fictional item and price,"kabel USB 45rb masuk daftar beli minggu depan, hitung dong"
+test-purchase-021,test,test-purchase-03,purchase,authored pattern with fictional item and price,tolong lihat aku mampu ambil kabel USB 45rb sebelum tanggal gajian
+test-purchase-022,test,test-purchase-04,purchase,authored pattern with fictional item and price,jadi kalau pesan kabel USB 45rb gimana budgetnya?
+test-purchase-023,test,test-purchase-05,purchase,authored pattern with fictional item and price,"cek buat besok ya kabel USB 45rb, aku belum bayar"
+test-purchase-024,test,test-purchase-06,purchase,authored pattern with fictional item and price,coba hitung opsi tunggu untuk kabel USB 45rb
+test-purchase-025,test,test-purchase-07,purchase,authored pattern with fictional item and price,ngincer kabel USB 45rb; ada uangnya nggak kalau jadi?
+test-purchase-026,test,test-purchase-08,purchase,authored pattern with fictional item and price,aku kepikiran order kabel USB 45rb pas terima uang saku
+test-purchase-027,test,test-purchase-09,purchase,authored pattern with fictional item and price,anggap aku bakal keluar 45rb buat beli kabel USB pekan depan
+test-purchase-028,test,test-purchase-10,purchase,authored pattern with fictional item and price,"plannya kabel USB 45rb, aman buat pos fleksibel?"
+test-purchase-029,test,test-purchase-11,purchase,authored pattern with fictional item and price,gw lg nyusun rencana bt kabel USB 45rb
+test-purchase-030,test,test-purchase-12,purchase,authored pattern with fictional item and price,simulasi dulu buat kabel USB 45rb sebelum checkout
+test-purchase-031,test,test-purchase-13,purchase,authored pattern with fictional item and price,boleh gak besok checkout kabel USB 45rb?
+test-purchase-032,test,test-purchase-14,purchase,authored pattern with fictional item and price,"belum jadi ambil kabel USB 45rb, dana belanjaku cukup?"
+test-purchase-033,test,test-purchase-15,purchase,authored pattern with fictional item and price,"kabel USB harga 45rb, sebaiknya bayar sekarang atau tunggu pemasukan?"
+test-purchase-034,test,test-purchase-16,purchase,authored pattern with fictional item and price,"aku butuh segera beli kabel USB 45rb, cek budget"
+test-purchase-035,test,test-purchase-17,purchase,authored pattern with fictional item and price,"berminat ganti kabel USB 45rb, coba periksa anggaranku"
+test-purchase-036,test,test-purchase-18,purchase,authored pattern with fictional item and price,"mungkin minggu ini ambil kabel USB 45rb, cek dampak ke tabungan"
+test-purchase-037,test,test-purchase-01,purchase,authored pattern with fictional item and price,lagi mikir ambil mouse Rp89.000
+test-purchase-038,test,test-purchase-02,purchase,authored pattern with fictional item and price,"mouse Rp89.000 masuk daftar beli minggu depan, hitung dong"
+test-purchase-039,test,test-purchase-03,purchase,authored pattern with fictional item and price,tolong lihat aku mampu ambil mouse Rp89.000 sebelum tanggal gajian
+test-purchase-040,test,test-purchase-04,purchase,authored pattern with fictional item and price,jadi kalau pesan mouse Rp89.000 gimana budgetnya?
+test-purchase-041,test,test-purchase-05,purchase,authored pattern with fictional item and price,"cek buat besok ya mouse Rp89.000, aku belum bayar"
+test-purchase-042,test,test-purchase-06,purchase,authored pattern with fictional item and price,coba hitung opsi tunggu untuk mouse Rp89.000
+test-purchase-043,test,test-purchase-07,purchase,authored pattern with fictional item and price,ngincer mouse Rp89.000; ada uangnya nggak kalau jadi?
+test-purchase-044,test,test-purchase-08,purchase,authored pattern with fictional item and price,aku kepikiran order mouse Rp89.000 pas terima uang saku
+test-purchase-045,test,test-purchase-09,purchase,authored pattern with fictional item and price,anggap aku bakal keluar Rp89.000 buat beli mouse pekan depan
+test-purchase-046,test,test-purchase-10,purchase,authored pattern with fictional item and price,"plannya mouse Rp89.000, aman buat pos fleksibel?"
+test-purchase-047,test,test-purchase-11,purchase,authored pattern with fictional item and price,gw lg nyusun rencana bt mouse Rp89.000
+test-purchase-048,test,test-purchase-12,purchase,authored pattern with fictional item and price,simulasi dulu buat mouse Rp89.000 sebelum checkout
+test-purchase-049,test,test-purchase-13,purchase,authored pattern with fictional item and price,boleh gak besok checkout mouse Rp89.000?
+test-purchase-050,test,test-purchase-14,purchase,authored pattern with fictional item and price,"belum jadi ambil mouse Rp89.000, dana belanjaku cukup?"

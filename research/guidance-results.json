@@ -1,0 +1,622 @@
+{
+  "model": "antive-local",
+  "summary": {
+    "purchase_cases": 40,
+    "purchase_context_matches": 40,
+    "purchase_source_matches": 40,
+    "supported_search_queries": 8,
+    "search_hit_at_1": 8,
+    "search_hit_at_3": 8,
+    "unsupported_search_queries": 4,
+    "unsupported_queries_without_source": 4,
+    "accepted_generated": 28,
+    "unique_generated": 6,
+    "template_fallbacks": 12,
+    "fallback_reasons": {
+      "provider_error": 8,
+      "invalid_question": 4
+    },
+    "guidance_p50_ms": 2564.5,
+    "guidance_p95_ms": 5020
+  },
+  "queries": [
+    {
+      "query": "Barang pengganti apa yang sesuai dengan anggaran?",
+      "expected_source": "alternatives",
+      "retrieved": [
+        "alternatives"
+      ]
+    },
+    {
+      "query": "Pilih alternatif supaya tagihan tetap terbayar",
+      "expected_source": "alternatives",
+      "retrieved": [
+        "alternatives"
+      ]
+    },
+    {
+      "query": "Takut ketinggalan diskon saat flash sale",
+      "expected_source": "pressure",
+      "retrieved": [
+        "pressure"
+      ]
+    },
+    {
+      "query": "Ada tekanan promo dari teman",
+      "expected_source": "pressure",
+      "retrieved": [
+        "pressure"
+      ]
+    },
+    {
+      "query": "Ingin jeda dan tunggu sebelum belanja",
+      "expected_source": "reflection",
+      "retrieved": [
+        "reflection"
+      ]
+    },
+    {
+      "query": "Buat rencana sesuai tujuan dan refleksi",
+      "expected_source": "reflection",
+      "retrieved": [
+        "reflection"
+      ]
+    },
+    {
+      "query": "Syarat tenor dan denda keterlambatan",
+      "expected_source": "installment_terms",
+      "retrieved": [
+        "installment_terms"
+      ]
+    },
+    {
+      "query": "Pahami biaya angsuran dan jatuh tempo",
+      "expected_source": "installment_terms",
+      "retrieved": [
+        "installment_terms"
+      ]
+    },
+    {
+      "query": "Berapa suhu ruangan sekarang",
+      "expected_source": null,
+      "retrieved": []
+    },
+    {
+      "query": "Siapa juara liga kemarin",
+      "expected_source": null,
+      "retrieved": []
+    },
+    {
+      "query": "Tunjukkan jadwal bus kota",
+      "expected_source": null,
+      "retrieved": []
+    },
+    {
+      "query": "Bagaimana mengganti sandi akun",
+      "expected_source": null,
+      "retrieved": []
+    }
+  ],
+  "cases": [
+    {
+      "item": "HP kerja rusak",
+      "profile": "worker",
+      "expected_context": "urgent",
+      "expected_source": "alternatives",
+      "context": "urgent",
+      "source": "alternatives",
+      "mode": "template",
+      "fallback_reason": "provider_error",
+      "handwritten": "Kalau barangnya dibutuhkan segera, coba bandingkan harga pengganti dan lihat tagihan yang akan terdampak.",
+      "output": "Kalau barangnya dibutuhkan segera, coba bandingkan harga pengganti dan lihat tagihan yang akan terdampak.",
+      "elapsed_ms": 5133
+    },
+    {
+      "item": "Charger hilang",
+      "profile": "student",
+      "expected_context": "urgent",
+      "expected_source": "alternatives",
+      "context": "urgent",
+      "source": "alternatives",
+      "mode": "template",
+      "fallback_reason": "provider_error",
+      "handwritten": "Kalau barangnya dibutuhkan segera, coba bandingkan harga pengganti dan lihat tagihan yang akan terdampak.",
+      "output": "Kalau barangnya dibutuhkan segera, coba bandingkan harga pengganti dan lihat tagihan yang akan terdampak.",
+      "elapsed_ms": 5006
+    },
+    {
+      "item": "Helm retak",
+      "profile": "worker",
+      "expected_context": "urgent",
+      "expected_source": "alternatives",
+      "context": "urgent",
+      "source": "alternatives",
+      "mode": "template",
+      "fallback_reason": "invalid_question",
+      "handwritten": "Kalau barangnya dibutuhkan segera, coba bandingkan harga pengganti dan lihat tagihan yang akan terdampak.",
+      "output": "Kalau barangnya dibutuhkan segera, coba bandingkan harga pengganti dan lihat tagihan yang akan terdampak.",
+      "elapsed_ms": 4806
+    },
+    {
+      "item": "Obat rutin habis",
+      "profile": "student",
+      "expected_context": "urgent",
+      "expected_source": "alternatives",
+      "context": "urgent",
+      "source": "alternatives",
+      "mode": "template",
+      "fallback_reason": "invalid_question",
+      "handwritten": "Kalau barangnya dibutuhkan segera, coba bandingkan harga pengganti dan lihat tagihan yang akan terdampak.",
+      "output": "Kalau barangnya dibutuhkan segera, coba bandingkan harga pengganti dan lihat tagihan yang akan terdampak.",
+      "elapsed_ms": 4361
+    },
+    {
+      "item": "Laptop pengganti",
+      "profile": "worker",
+      "expected_context": "urgent",
+      "expected_source": "alternatives",
+      "context": "urgent",
+      "source": "alternatives",
+      "mode": "template",
+      "fallback_reason": "invalid_question",
+      "handwritten": "Kalau barangnya dibutuhkan segera, coba bandingkan harga pengganti dan lihat tagihan yang akan terdampak.",
+      "output": "Kalau barangnya dibutuhkan segera, coba bandingkan harga pengganti dan lihat tagihan yang akan terdampak.",
+      "elapsed_ms": 4275
+    },
+    {
+      "item": "Kacamata patah",
+      "profile": "student",
+      "expected_context": "urgent",
+      "expected_source": "alternatives",
+      "context": "urgent",
+      "source": "alternatives",
+      "mode": "template",
+      "fallback_reason": "provider_error",
+      "handwritten": "Kalau barangnya dibutuhkan segera, coba bandingkan harga pengganti dan lihat tagihan yang akan terdampak.",
+      "output": "Kalau barangnya dibutuhkan segera, coba bandingkan harga pengganti dan lihat tagihan yang akan terdampak.",
+      "elapsed_ms": 5007
+    },
+    {
+      "item": "Ban motor bocor",
+      "profile": "worker",
+      "expected_context": "urgent",
+      "expected_source": "alternatives",
+      "context": "urgent",
+      "source": "alternatives",
+      "mode": "template",
+      "fallback_reason": "invalid_question",
+      "handwritten": "Kalau barangnya dibutuhkan segera, coba bandingkan harga pengganti dan lihat tagihan yang akan terdampak.",
+      "output": "Kalau barangnya dibutuhkan segera, coba bandingkan harga pengganti dan lihat tagihan yang akan terdampak.",
+      "elapsed_ms": 3893
+    },
+    {
+      "item": "Sepatu kerja rusak",
+      "profile": "student",
+      "expected_context": "urgent",
+      "expected_source": "alternatives",
+      "context": "urgent",
+      "source": "alternatives",
+      "mode": "template",
+      "fallback_reason": "provider_error",
+      "handwritten": "Kalau barangnya dibutuhkan segera, coba bandingkan harga pengganti dan lihat tagihan yang akan terdampak.",
+      "output": "Kalau barangnya dibutuhkan segera, coba bandingkan harga pengganti dan lihat tagihan yang akan terdampak.",
+      "elapsed_ms": 5005
+    },
+    {
+      "item": "Sepatu flash sale",
+      "profile": "worker",
+      "expected_context": "pressure",
+      "expected_source": "pressure",
+      "context": "pressure",
+      "source": "pressure",
+      "mode": "template",
+      "fallback_reason": "provider_error",
+      "handwritten": "Kalau promonya selesai, apakah barang ini masih ingin kamu beli?",
+      "output": "Kalau promonya selesai, apakah barang ini masih ingin kamu beli?",
+      "elapsed_ms": 5020
+    },
+    {
+      "item": "Tiket konser terbatas",
+      "profile": "student",
+      "expected_context": "pressure",
+      "expected_source": "pressure",
+      "context": "pressure",
+      "source": "pressure",
+      "mode": "template",
+      "fallback_reason": "provider_error",
+      "handwritten": "Kalau promonya selesai, apakah barang ini masih ingin kamu beli?",
+      "output": "Kalau promonya selesai, apakah barang ini masih ingin kamu beli?",
+      "elapsed_ms": 5151
+    },
+    {
+      "item": "Mouse promo",
+      "profile": "worker",
+      "expected_context": "pressure",
+      "expected_source": "pressure",
+      "context": "pressure",
+      "source": "pressure",
+      "mode": "rag",
+      "fallback_reason": null,
+      "handwritten": "Kalau promonya selesai, apakah barang ini masih ingin kamu beli?",
+      "output": "Apakah barang masih ingin dibeli setelah promosi habis?",
+      "elapsed_ms": 4313
+    },
+    {
+      "item": "Tas diskon malam ini",
+      "profile": "student",
+      "expected_context": "pressure",
+      "expected_source": "pressure",
+      "context": "pressure",
+      "source": "pressure",
+      "mode": "rag",
+      "fallback_reason": null,
+      "handwritten": "Kalau promonya selesai, apakah barang ini masih ingin kamu beli?",
+      "output": "Apakah barang masih ingin dibeli setelah promosi habis?",
+      "elapsed_ms": 1163
+    },
+    {
+      "item": "Baju ikut teman",
+      "profile": "worker",
+      "expected_context": "pressure",
+      "expected_source": "pressure",
+      "context": "pressure",
+      "source": "pressure",
+      "mode": "rag",
+      "fallback_reason": null,
+      "handwritten": "Kalau promonya selesai, apakah barang ini masih ingin kamu beli?",
+      "output": "Apakah tekanan promosi dapat membantu pembeli memilih barang yang lebih terjangkau setelah promosi habis?",
+      "elapsed_ms": 3500
+    },
+    {
+      "item": "Headset takut habis",
+      "profile": "student",
+      "expected_context": "pressure",
+      "expected_source": "pressure",
+      "context": "pressure",
+      "source": "pressure",
+      "mode": "rag",
+      "fallback_reason": null,
+      "handwritten": "Kalau promonya selesai, apakah barang ini masih ingin kamu beli?",
+      "output": "Apakah barang masih ingin dibeli setelah promosi habis?",
+      "elapsed_ms": 1356
+    },
+    {
+      "item": "Rice cooker promo",
+      "profile": "worker",
+      "expected_context": "pressure",
+      "expected_source": "pressure",
+      "context": "pressure",
+      "source": "pressure",
+      "mode": "rag",
+      "fallback_reason": null,
+      "handwritten": "Kalau promonya selesai, apakah barang ini masih ingin kamu beli?",
+      "output": "Apakah tekanan promosi dapat membantu pembeli memilih barang yang lebih terjangkau setelah promosi habis?",
+      "elapsed_ms": 2048
+    },
+    {
+      "item": "Jaket harga kilat",
+      "profile": "student",
+      "expected_context": "pressure",
+      "expected_source": "pressure",
+      "context": "pressure",
+      "source": "pressure",
+      "mode": "rag",
+      "fallback_reason": null,
+      "handwritten": "Kalau promonya selesai, apakah barang ini masih ingin kamu beli?",
+      "output": "Apakah tekanan promosi dapat membantu pembeli memilih barang yang lebih terjangkau setelah promosi habis?",
+      "elapsed_ms": 2068
+    },
+    {
+      "item": "HP bekas",
+      "profile": "worker",
+      "expected_context": "over_budget",
+      "expected_source": "alternatives",
+      "context": "over_budget",
+      "source": "alternatives",
+      "mode": "rag",
+      "fallback_reason": null,
+      "handwritten": "Kalau barang ini dibeli, pengeluaran mana yang perlu kamu geser?",
+      "output": "Apakah ada tagihan yang terdampak jika pengeluaran lain yang dapat dibiayai memengaruhi keputusan pembelian?",
+      "elapsed_ms": 4539
+    },
+    {
+      "item": "Kursi kerja",
+      "profile": "student",
+      "expected_context": "over_budget",
+      "expected_source": "alternatives",
+      "context": "over_budget",
+      "source": "alternatives",
+      "mode": "rag",
+      "fallback_reason": null,
+      "handwritten": "Kalau barang ini dibeli, pengeluaran mana yang perlu kamu geser?",
+      "output": "Apakah ada tagihan yang terdampak jika pengeluaran lain yang dapat dibiayai memengaruhi keputusan pembelian?",
+      "elapsed_ms": 1785
+    },
+    {
+      "item": "Monitor",
+      "profile": "worker",
+      "expected_context": "over_budget",
+      "expected_source": "alternatives",
+      "context": "over_budget",
+      "source": "alternatives",
+      "mode": "rag",
+      "fallback_reason": null,
+      "handwritten": "Kalau barang ini dibeli, pengeluaran mana yang perlu kamu geser?",
+      "output": "Apakah ada tagihan yang terdampak jika pengeluaran lain yang dapat dibiayai memengaruhi keputusan pembelian?",
+      "elapsed_ms": 2607
+    },
+    {
+      "item": "Kursus desain",
+      "profile": "student",
+      "expected_context": "over_budget",
+      "expected_source": "alternatives",
+      "context": "over_budget",
+      "source": "alternatives",
+      "mode": "rag",
+      "fallback_reason": null,
+      "handwritten": "Kalau barang ini dibeli, pengeluaran mana yang perlu kamu geser?",
+      "output": "Apakah ada tagihan yang terdampak jika pengeluaran lain yang dapat dibiayai memengaruhi keputusan pembelian?",
+      "elapsed_ms": 2522
+    },
+    {
+      "item": "Tablet",
+      "profile": "worker",
+      "expected_context": "over_budget",
+      "expected_source": "alternatives",
+      "context": "over_budget",
+      "source": "alternatives",
+      "mode": "rag",
+      "fallback_reason": null,
+      "handwritten": "Kalau barang ini dibeli, pengeluaran mana yang perlu kamu geser?",
+      "output": "Apakah ada tagihan yang terdampak jika pengeluaran lain yang dapat dibiayai memengaruhi keputusan pembelian?",
+      "elapsed_ms": 3410
+    },
+    {
+      "item": "Tiket liburan",
+      "profile": "student",
+      "expected_context": "over_budget",
+      "expected_source": "alternatives",
+      "context": "over_budget",
+      "source": "alternatives",
+      "mode": "rag",
+      "fallback_reason": null,
+      "handwritten": "Kalau barang ini dibeli, pengeluaran mana yang perlu kamu geser?",
+      "output": "Apakah ada tagihan yang terdampak jika pengeluaran lain yang dapat dibiayai memengaruhi keputusan pembelian?",
+      "elapsed_ms": 3101
+    },
+    {
+      "item": "Meja lipat",
+      "profile": "worker",
+      "expected_context": "over_budget",
+      "expected_source": "alternatives",
+      "context": "over_budget",
+      "source": "alternatives",
+      "mode": "template",
+      "fallback_reason": "provider_error",
+      "handwritten": "Kalau barang ini dibeli, pengeluaran mana yang perlu kamu geser?",
+      "output": "Kalau barang ini dibeli, pengeluaran mana yang perlu kamu geser?",
+      "elapsed_ms": 5005
+    },
+    {
+      "item": "Kamera",
+      "profile": "student",
+      "expected_context": "over_budget",
+      "expected_source": "alternatives",
+      "context": "over_budget",
+      "source": "alternatives",
+      "mode": "rag",
+      "fallback_reason": null,
+      "handwritten": "Kalau barang ini dibeli, pengeluaran mana yang perlu kamu geser?",
+      "output": "Apakah ada tagihan yang terdampak jika pengeluaran lain yang dapat dibiayai memengaruhi keputusan pembelian?",
+      "elapsed_ms": 3874
+    },
+    {
+      "item": "Laptop kuliah",
+      "profile": "worker",
+      "expected_context": "installment",
+      "expected_source": "installment_terms",
+      "context": "installment",
+      "source": "installment_terms",
+      "mode": "template",
+      "fallback_reason": "provider_error",
+      "handwritten": "Sudah tahu besaran cicilan dan biaya yang berlaku? Cek rincian penawarannya sebelum memilih cara bayar.",
+      "output": "Sudah tahu besaran cicilan dan biaya yang berlaku? Cek rincian penawarannya sebelum memilih cara bayar.",
+      "elapsed_ms": 5013
+    },
+    {
+      "item": "HP untuk foto",
+      "profile": "student",
+      "expected_context": "installment",
+      "expected_source": "installment_terms",
+      "context": "installment",
+      "source": "installment_terms",
+      "mode": "rag",
+      "fallback_reason": null,
+      "handwritten": "Sudah tahu besaran cicilan dan biaya yang berlaku? Cek rincian penawarannya sebelum memilih cara bayar.",
+      "output": "Apakah ada biaya yang perlu dicek sebelum mengambil cicilan?",
+      "elapsed_ms": 2698
+    },
+    {
+      "item": "Kursi kantor",
+      "profile": "worker",
+      "expected_context": "installment",
+      "expected_source": "installment_terms",
+      "context": "installment",
+      "source": "installment_terms",
+      "mode": "rag",
+      "fallback_reason": null,
+      "handwritten": "Sudah tahu besaran cicilan dan biaya yang berlaku? Cek rincian penawarannya sebelum memilih cara bayar.",
+      "output": "Apakah ada biaya yang perlu dicek sebelum mengambil cicilan?",
+      "elapsed_ms": 1247
+    },
+    {
+      "item": "Kursus bahasa",
+      "profile": "student",
+      "expected_context": "installment",
+      "expected_source": "installment_terms",
+      "context": "installment",
+      "source": "installment_terms",
+      "mode": "rag",
+      "fallback_reason": null,
+      "handwritten": "Sudah tahu besaran cicilan dan biaya yang berlaku? Cek rincian penawarannya sebelum memilih cara bayar.",
+      "output": "Apakah ada biaya yang perlu dicek sebelum mengambil cicilan?",
+      "elapsed_ms": 1013
+    },
+    {
+      "item": "Mesin cuci",
+      "profile": "worker",
+      "expected_context": "installment",
+      "expected_source": "installment_terms",
+      "context": "installment",
+      "source": "installment_terms",
+      "mode": "rag",
+      "fallback_reason": null,
+      "handwritten": "Sudah tahu besaran cicilan dan biaya yang berlaku? Cek rincian penawarannya sebelum memilih cara bayar.",
+      "output": "Apakah ada biaya yang perlu dicek sebelum mengambil cicilan?",
+      "elapsed_ms": 1371
+    },
+    {
+      "item": "Printer",
+      "profile": "student",
+      "expected_context": "installment",
+      "expected_source": "installment_terms",
+      "context": "installment",
+      "source": "installment_terms",
+      "mode": "rag",
+      "fallback_reason": null,
+      "handwritten": "Sudah tahu besaran cicilan dan biaya yang berlaku? Cek rincian penawarannya sebelum memilih cara bayar.",
+      "output": "Apakah ada biaya yang perlu dicek sebelum mengambil cicilan?",
+      "elapsed_ms": 1052
+    },
+    {
+      "item": "Monitor kerja",
+      "profile": "worker",
+      "expected_context": "installment",
+      "expected_source": "installment_terms",
+      "context": "installment",
+      "source": "installment_terms",
+      "mode": "rag",
+      "fallback_reason": null,
+      "handwritten": "Sudah tahu besaran cicilan dan biaya yang berlaku? Cek rincian penawarannya sebelum memilih cara bayar.",
+      "output": "Apakah ada biaya yang perlu dicek sebelum mengambil cicilan?",
+      "elapsed_ms": 1145
+    },
+    {
+      "item": "Rice cooker besar",
+      "profile": "student",
+      "expected_context": "installment",
+      "expected_source": "installment_terms",
+      "context": "installment",
+      "source": "installment_terms",
+      "mode": "rag",
+      "fallback_reason": null,
+      "handwritten": "Sudah tahu besaran cicilan dan biaya yang berlaku? Cek rincian penawarannya sebelum memilih cara bayar.",
+      "output": "Apakah ada biaya yang perlu dicek sebelum mengambil cicilan?",
+      "elapsed_ms": 1104
+    },
+    {
+      "item": "Buku",
+      "profile": "worker",
+      "expected_context": "reflection",
+      "expected_source": "reflection",
+      "context": "reflection",
+      "source": "reflection",
+      "mode": "rag",
+      "fallback_reason": null,
+      "handwritten": "Kapan kamu akan memakai barang ini? Simpan rencananya jika kamu ingin mengecek lagi setelah pemasukan berikutnya.",
+      "output": "Bagaimana barang akan dipakai?",
+      "elapsed_ms": 2099
+    },
+    {
+      "item": "Makan siang",
+      "profile": "student",
+      "expected_context": "reflection",
+      "expected_source": "reflection",
+      "context": "reflection",
+      "source": "reflection",
+      "mode": "rag",
+      "fallback_reason": null,
+      "handwritten": "Kapan kamu akan memakai barang ini? Simpan rencananya jika kamu ingin mengecek lagi setelah pemasukan berikutnya.",
+      "output": "Kapan barang akan dipakai?",
+      "elapsed_ms": 469
+    },
+    {
+      "item": "Botol minum",
+      "profile": "worker",
+      "expected_context": "reflection",
+      "expected_source": "reflection",
+      "context": "reflection",
+      "source": "reflection",
+      "mode": "rag",
+      "fallback_reason": null,
+      "handwritten": "Kapan kamu akan memakai barang ini? Simpan rencananya jika kamu ingin mengecek lagi setelah pemasukan berikutnya.",
+      "output": "Kapan barang akan dipakai?",
+      "elapsed_ms": 730
+    },
+    {
+      "item": "Kabel USB",
+      "profile": "student",
+      "expected_context": "reflection",
+      "expected_source": "reflection",
+      "context": "reflection",
+      "source": "reflection",
+      "mode": "rag",
+      "fallback_reason": null,
+      "handwritten": "Kapan kamu akan memakai barang ini? Simpan rencananya jika kamu ingin mengecek lagi setelah pemasukan berikutnya.",
+      "output": "Kapan barang akan dipakai?",
+      "elapsed_ms": 585
+    },
+    {
+      "item": "Paket data",
+      "profile": "worker",
+      "expected_context": "reflection",
+      "expected_source": "reflection",
+      "context": "reflection",
+      "source": "reflection",
+      "mode": "rag",
+      "fallback_reason": null,
+      "handwritten": "Kapan kamu akan memakai barang ini? Simpan rencananya jika kamu ingin mengecek lagi setelah pemasukan berikutnya.",
+      "output": "Kapan barang akan dipakai?",
+      "elapsed_ms": 491
+    },
+    {
+      "item": "Lampu meja",
+      "profile": "student",
+      "expected_context": "reflection",
+      "expected_source": "reflection",
+      "context": "reflection",
+      "source": "reflection",
+      "mode": "rag",
+      "fallback_reason": null,
+      "handwritten": "Kapan kamu akan memakai barang ini? Simpan rencananya jika kamu ingin mengecek lagi setelah pemasukan berikutnya.",
+      "output": "Kapan barang akan dipakai?",
+      "elapsed_ms": 1016
+    },
+    {
+      "item": "Kotak bekal",
+      "profile": "worker",
+      "expected_context": "reflection",
+      "expected_source": "reflection",
+      "context": "reflection",
+      "source": "reflection",
+      "mode": "rag",
+      "fallback_reason": null,
+      "handwritten": "Kapan kamu akan memakai barang ini? Simpan rencananya jika kamu ingin mengecek lagi setelah pemasukan berikutnya.",
+      "output": "Kapan barang akan dipakai?",
+      "elapsed_ms": 618
+    },
+    {
+      "item": "Jurnal",
+      "profile": "student",
+      "expected_context": "reflection",
+      "expected_source": "reflection",
+      "context": "reflection",
+      "source": "reflection",
+      "mode": "rag",
+      "fallback_reason": null,
+      "handwritten": "Kapan kamu akan memakai barang ini? Simpan rencananya jika kamu ingin mengecek lagi setelah pemasukan berikutnya.",
+      "output": "Kapan barang akan dipakai?",
+      "elapsed_ms": 676
+    }
+  ]
+}
