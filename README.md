@@ -2,6 +2,8 @@
 
 This handoff gives the Antive team the Indonesian intent classifier, research benchmarks, and purchase guidance. The web app calls these Python functions from its own backend. The budget engine supplies amounts, dates, and signals about the confirmed purchase.
 
+See the [web screens and design reference](design/think-twice/README.md).
+
 ## Integrate with the backend
 
 Use Python 3.12 or newer. The runtime modules use the standard library. Include the `antive` package directory in the backend's Python import path.
