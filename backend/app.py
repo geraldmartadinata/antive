@@ -1,0 +1,411 @@
+"""Antive HTTP API.
+
+Run from the repository root:
+
+    uvicorn backend.main:app --reload
+
+Budget numbers come from antive.budget (deterministic). The intent classifier and
+parser draft the purchase from Indonesian text, and the user confirms it. Guidance
+comes from antive.rag, which falls back to the cited template.
+"""
+
+from __future__ import annotations
+
+from datetime import date, timedelta
+import os
+import re
+from typing import Literal
+
+from fastapi import FastAPI, HTTPException
+from fastapi.concurrency import run_in_threadpool
+from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel, Field, model_validator
+
+from antive.budget import Expense, Goal, Income, Installment, Obligation, add_months, advance, compare, spending_room
+from antive.guidance import PurchaseSignals
+from antive.intent import predict_intent
+from antive.parser import preview
+from antive.profiles import TEMPLATES
+from antive.rag import RagSettings, purchase_guidance
+
+from .store import Store, budget_from_dict, budget_to_dict, new_id
+
+MAX_HORIZON_DAYS = 366
+
+
+# ---------- request bodies ----------
+
+class TextIn(BaseModel):
+    text: str = Field(min_length=1, max_length=500)
+
+
+class InstallmentIn(BaseModel):
+    payment: int | None = Field(default=None, ge=1, le=10**12)
+    months: int | None = Field(default=None, ge=1, le=60)
+    first_due: date | None = None
+    upfront: int | None = Field(default=None, ge=0, le=10**12)
+
+
+class PurchaseIn(BaseModel):
+    item: str = Field(min_length=1, max_length=100)
+    price: int | None = Field(default=None, ge=0, le=10**12)
+    bucket: Literal["flexible", "essential"] = "flexible"
+    urgent: bool = False
+    pressure: bool = False
+    installment: InstallmentIn | None = None
+    text: str | None = Field(default=None, max_length=500)
+
+
+class DecisionIn(BaseModel):
+    action: Literal["buy_cash", "buy_installment", "wait", "skip"]
+    days: int = Field(default=1, ge=1, le=30, description="Cooling-off length for 'wait'")
+
+
+class ExpenseIn(BaseModel):
+    item: str = Field(min_length=1, max_length=100)
+    amount: int = Field(ge=1, le=10**12)
+    bucket: Literal["flexible", "essential"] = "flexible"
+    on: date | None = None
+
+
+class IncomeIn(BaseModel):
+    name: str = Field(min_length=1, max_length=60)
+    amount: int = Field(ge=0, le=10**12)
+    next_on: date
+    every: Literal["monthly", "weekly"]
+
+
+class ObligationIn(BaseModel):
+    id: str | None = Field(default=None, max_length=40)
+    name: str = Field(min_length=1, max_length=60)
+    amount: int = Field(ge=1, le=10**12)
+    due: date
+    every: Literal["monthly", "weekly", "once"] = "once"
+    kind: Literal["bill", "saving"] = "bill"
+
+
+class GoalIn(BaseModel):
+    name: str = Field(min_length=1, max_length=60)
+    saved: int = Field(ge=0, le=10**12)
+    target: int = Field(ge=1, le=10**12)
+
+
+class SettingsIn(BaseModel):
+    name: str | None = Field(default=None, min_length=1, max_length=60)
+    balance: int | None = Field(default=None, ge=-10**12, le=10**12)
+    flex_limit: int | None = Field(default=None, ge=0, le=10**12)
+    income: IncomeIn | None = None
+    obligations: list[ObligationIn] | None = Field(default=None, max_length=50)
+    goal: GoalIn | None = None
+
+
+class NewProfileIn(BaseModel):
+    template: Literal["pekerja", "mahasiswa"]
+    name: str | None = Field(default=None, min_length=1, max_length=60)
+    id: str | None = Field(default=None, pattern=r"^[a-z0-9-]{1,40}$")
+
+
+class AdvanceIn(BaseModel):
+    to: date
+
+
+class SignalsIn(BaseModel):
+    urgent: bool = False
+    pressure: bool = False
+    has_installment: bool = False
+    missing_installment: bool = False
+    purchase_gap: bool = False
+    bill_gap: bool = False
+    goal_gap: bool = False
+
+    @model_validator(mode="after")
+    def consistent(self):
+        if self.missing_installment and not self.has_installment:
+            raise ValueError("missing_installment needs has_installment")
+        return self
+
+
+# ---------- helpers ----------
+
+def to_installment(data: dict | None) -> Installment | None:
+    if data is None:
+        return None
+    due = data.get("first_due")
+    return Installment(
+        payment=data.get("payment"), months=data.get("months"),
+        first_due=date.fromisoformat(due) if isinstance(due, str) else due,
+        upfront=data.get("upfront"),
+    )
+
+
+def evaluate(budget, purchase: dict) -> dict:
+    return compare(budget, purchase.get("price"), to_installment(purchase.get("installment")))
+
+
+def signals_for(purchase: dict, comparison: dict) -> PurchaseSignals:
+    options = {option["kind"]: option for option in comparison["options"]}
+    cash = options["cash_now"]
+    plan = options.get("installment")
+    return PurchaseSignals(
+        urgent=bool(purchase.get("urgent")),
+        pressure=bool(purchase.get("pressure")),
+        has_installment=plan is not None,
+        missing_installment=plan is not None and plan["status"] == "incomplete",
+        purchase_gap=bool(cash.get("purchase_gap")),
+        bill_gap=bool(cash.get("bill_gap")),
+        goal_gap=bool(cash.get("goal_gap")),
+    )
+
+
+def check_view(budget, check: dict) -> dict:
+    comparison = evaluate(budget, check)
+    return {**check, "comparison": comparison, "signals": signals_for(check, comparison).__dict__}
+
+
+def profile_view(profile: dict) -> dict:
+    budget = budget_from_dict(profile["budget"])
+    return {
+        "id": profile["id"], "name": profile["name"], "template": profile["template"],
+        "settings": profile["budget"], "budget": spending_room(budget),
+    }
+
+
+def summary(profile: dict) -> dict:
+    checks = profile["checks"]
+    decided = [check for check in checks if check.get("decision")]
+    skipped = [check for check in decided if check["decision"]["action"] == "skip"]
+    return {
+        "checks": len(checks),
+        "open": len(checks) - len(decided) + sum(1 for check in decided if check["decision"]["action"] == "wait"),
+        "skipped": len(skipped),
+        "bought": sum(1 for check in decided if check["decision"]["action"].startswith("buy")),
+        "money_kept": sum(check.get("price") or 0 for check in skipped),
+    }
+
+
+def find_check(profile: dict, check_id: str) -> dict:
+    for check in profile["checks"]:
+        if check["id"] == check_id:
+            return check
+    raise HTTPException(404, "Check not found")
+
+
+# ---------- application ----------
+
+def create_app(db_path: str | None = None, rag_settings: RagSettings | None | Literal["env"] = "env") -> FastAPI:
+    store = Store(db_path or os.getenv("ANTIVE_DB", "data/antive.sqlite3"))
+    settings = RagSettings.from_environment() if rag_settings == "env" else rag_settings
+
+    app = FastAPI(title="Antive API", version="1.0.0",
+                  description="Pre-purchase budget checks with cited reflection prompts.")
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=[origin.strip() for origin in os.getenv(
+            "ANTIVE_CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(",") if origin.strip()],
+        allow_methods=["*"], allow_headers=["*"],
+    )
+    app.state.store = store
+
+    def load(profile_id: str) -> dict:
+        profile = store.get(profile_id)
+        if profile is None:
+            raise HTTPException(404, "Profile not found")
+        return profile
+
+    def editing(profile_id: str):
+        load(profile_id)
+        return store.editing(profile_id)
+
+    @app.get("/health")
+    def health():
+        return {"ok": True, "generation": "configured" if settings else "template_only"}
+
+    # Profiles
+    @app.get("/profiles")
+    def list_profiles():
+        return [profile_view(profile) for profile in store.all()]
+
+    @app.post("/profiles", status_code=201)
+    def create_profile(body: NewProfileIn):
+        profile_id = body.id or f"{body.template}-{len(store.all()) + 1}"
+        if store.get(profile_id):
+            raise HTTPException(409, "Profile already exists")
+        return profile_view(store.reset(profile_id, body.template, body.name))
+
+    @app.get("/profiles/{profile_id}")
+    def get_profile(profile_id: str):
+        profile = load(profile_id)
+        return {**profile_view(profile), "summary": summary(profile)}
+
+    @app.delete("/profiles/{profile_id}", status_code=204)
+    def delete_profile(profile_id: str):
+        load(profile_id)
+        store.delete(profile_id)
+
+    @app.post("/profiles/{profile_id}/reset")
+    def reset_profile(profile_id: str):
+        profile = load(profile_id)
+        return profile_view(store.reset(profile_id, profile["template"], profile["name"]))
+
+    @app.patch("/profiles/{profile_id}")
+    def update_settings(profile_id: str, body: SettingsIn):
+        with editing(profile_id) as profile:
+            budget = budget_from_dict(profile["budget"])
+            if body.name is not None:
+                profile["name"] = body.name
+            if body.balance is not None:
+                budget.balance = body.balance
+            if body.flex_limit is not None:
+                budget.flex_limit = body.flex_limit
+            if body.income is not None:
+                if body.income.next_on <= budget.today:
+                    raise HTTPException(422, "The next income date must be after today")
+                budget.income = Income(body.income.name, body.income.amount, body.income.next_on, body.income.every)
+            if body.obligations is not None:
+                if any(row.due <= budget.today for row in body.obligations):
+                    raise HTTPException(422, "Bills and deposits must be due after today")
+                ids = [row.id or re.sub(r"[^a-z0-9]+", "-", row.name.casefold()).strip("-") or "tagihan"
+                       for row in body.obligations]
+                ids = [f"{value}-{index}" if ids.count(value) > 1 else value for index, value in enumerate(ids)]
+                budget.obligations = [
+                    Obligation(ids[index], row.name, row.amount, row.due, row.every, row.kind)
+                    for index, row in enumerate(body.obligations)
+                ]
+            if body.goal is not None:
+                budget.goal = Goal(body.goal.name, body.goal.saved, body.goal.target)
+            profile["budget"] = budget_to_dict(budget)
+        return profile_view(store.get(profile_id))
+
+    @app.get("/profiles/{profile_id}/budget")
+    def get_budget(profile_id: str):
+        return spending_room(budget_from_dict(load(profile_id)["budget"]))
+
+    @app.post("/profiles/{profile_id}/advance")
+    def advance_date(profile_id: str, body: AdvanceIn):
+        with editing(profile_id) as profile:
+            budget = budget_from_dict(profile["budget"])
+            if body.to < budget.today:
+                raise HTTPException(422, "The date can only move forward")
+            if (body.to - budget.today).days > MAX_HORIZON_DAYS:
+                raise HTTPException(422, "Move at most one year at a time")
+            budget, log = advance(budget, body.to)
+            profile["budget"] = budget_to_dict(budget)
+        return {"events": log, "budget": spending_room(budget)}
+
+    # Text to draft
+    @app.post("/profiles/{profile_id}/parse")
+    def parse(profile_id: str, body: TextIn):
+        today = budget_from_dict(load(profile_id)["budget"]).today
+        draft = preview(body.text, today)
+        intent = predict_intent(body.text)
+        confirm = [name for name in ("item", "price") if not draft[name]]
+        if draft["installment"]:
+            confirm += [f"installment.{name}" for name, value in draft["installment"].items() if value is None]
+        return {"intent": intent, "draft": draft, "needs_confirmation": confirm}
+
+    # Purchase checks
+    @app.post("/profiles/{profile_id}/checks/evaluate")
+    def evaluate_purchase(profile_id: str, body: PurchaseIn):
+        budget = budget_from_dict(load(profile_id)["budget"])
+        return check_view(budget, body.model_dump(mode="json"))
+
+    @app.post("/profiles/{profile_id}/checks", status_code=201)
+    def save_check(profile_id: str, body: PurchaseIn):
+        with editing(profile_id) as profile:
+            budget = budget_from_dict(profile["budget"])
+            check = {"id": new_id(profile, "c"), "created_on": budget.today.isoformat(),
+                     **body.model_dump(mode="json"), "decision": None}
+            profile["checks"].append(check)
+        return check_view(budget, check)
+
+    @app.get("/profiles/{profile_id}/checks")
+    def list_checks(profile_id: str):
+        profile = load(profile_id)
+        return list(reversed(profile["checks"]))
+
+    @app.get("/profiles/{profile_id}/checks/{check_id}")
+    def reopen_check(profile_id: str, check_id: str):
+        profile = load(profile_id)
+        return check_view(budget_from_dict(profile["budget"]), find_check(profile, check_id))
+
+    @app.delete("/profiles/{profile_id}/checks/{check_id}", status_code=204)
+    def delete_check(profile_id: str, check_id: str):
+        with editing(profile_id) as profile:
+            check = find_check(profile, check_id)
+            profile["checks"].remove(check)
+
+    @app.get("/profiles/{profile_id}/checks/{check_id}/guidance")
+    async def check_guidance(profile_id: str, check_id: str):
+        profile = load(profile_id)
+        check = find_check(profile, check_id)
+        signals = signals_for(check, evaluate(budget_from_dict(profile["budget"]), check))
+        return await run_in_threadpool(purchase_guidance, signals, settings)
+
+    @app.post("/profiles/{profile_id}/checks/{check_id}/decision")
+    def decide(profile_id: str, check_id: str, body: DecisionIn):
+        with editing(profile_id) as profile:
+            budget = budget_from_dict(profile["budget"])
+            check = find_check(profile, check_id)
+            previous = check.get("decision")
+            if previous and previous["action"] != "wait":
+                raise HTTPException(409, "This check already has a final decision")
+            decision = {"action": body.action, "on": budget.today.isoformat()}
+
+            if body.action == "buy_cash":
+                if check.get("price") is None:
+                    raise HTTPException(422, "Confirm the price first")
+                budget.balance -= check["price"]
+                budget.expenses.append(Expense(new_id(profile, "e"), budget.today, check["item"],
+                                               check["price"], check["bucket"], check["id"]))
+            elif body.action == "buy_installment":
+                plan = to_installment(check.get("installment"))
+                if plan is None or plan.missing() or plan.first_due <= budget.today:
+                    raise HTTPException(422, "Confirm the payment, months, first due date and upfront cost first")
+                if plan.upfront:
+                    budget.balance -= plan.upfront
+                    budget.expenses.append(Expense(new_id(profile, "e"), budget.today, f"DP {check['item']}",
+                                                   plan.upfront, check["bucket"], check["id"]))
+                for month in range(plan.months):
+                    budget.obligations.append(Obligation(
+                        f"{check['id']}-{month + 1}", f"Cicilan {check['item']} {month + 1}/{plan.months}",
+                        plan.payment, add_months(plan.first_due, month), "once", "bill"))
+            elif body.action == "wait":
+                decision["until"] = (budget.today + timedelta(days=body.days)).isoformat()
+
+            check["decision"] = decision
+            profile["budget"] = budget_to_dict(budget)
+        return {"check": check, "budget": spending_room(budget), "summary": summary(store.get(profile_id))}
+
+    # Expenses
+    @app.get("/profiles/{profile_id}/expenses")
+    def list_expenses(profile_id: str):
+        return list(reversed(load(profile_id)["budget"]["expenses"]))
+
+    @app.post("/profiles/{profile_id}/expenses", status_code=201)
+    def log_expense(profile_id: str, body: ExpenseIn):
+        with editing(profile_id) as profile:
+            budget = budget_from_dict(profile["budget"])
+            on = body.on or budget.today
+            if on > budget.today:
+                raise HTTPException(422, "Log expenses on or before today")
+            expense = Expense(new_id(profile, "e"), on, body.item, body.amount, body.bucket)
+            budget.expenses.append(expense)
+            budget.balance -= body.amount
+            profile["budget"] = budget_to_dict(budget)
+        return {"expense": budget_to_dict(budget)["expenses"][-1], "budget": spending_room(budget)}
+
+    @app.get("/profiles/{profile_id}/summary")
+    def get_summary(profile_id: str):
+        return summary(load(profile_id))
+
+    # Guidance from confirmed signals (for callers that hold their own comparison)
+    @app.post("/guidance")
+    async def guidance(body: SignalsIn):
+        return await run_in_threadpool(purchase_guidance, PurchaseSignals(**body.model_dump()), settings)
+
+    @app.get("/templates")
+    def templates():
+        return [{"id": key, "name": label} for key, (label, _) in TEMPLATES.items()]
+
+    return app
+
