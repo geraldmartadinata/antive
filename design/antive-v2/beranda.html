@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#faf9f5">
+<title>Beranda · Antive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" rel="stylesheet">
+<link rel="stylesheet" href="antive.css">
+<style>
+  details.why summary { list-style: none; cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; gap: .25rem; font-size: 13px; font-weight: 600; color: var(--primary); }
+  details.why summary::-webkit-details-marker { display: none; }
+  details.why[open] summary .icon { transform: rotate(180deg); }
+  .why-grid { display: grid; grid-template-columns: 1fr auto; gap: .5rem 1rem; font-size: 14px; }
+  .why-grid .pick { font-weight: 700; }
+</style>
+</head>
+<body data-tab="beranda">
+<div class="app">
+<main class="page" id="page"></main>
+</div>
+<script src="shell.js"></script>
+<script>
+  const { profile, rupiah, escape, icon, state } = Antive;
+  const p = profile();
+  const usedFlex = Math.min(100, Math.round(p.flexSpent / p.flexLimit * 100));
+  const goalPct = Math.round(p.goal.saved / p.goal.target * 100);
+  const ready = state.paused.filter((item) => item.ready);
+  const kept = state.history.filter((row) => row.action === "skip").reduce((sum, row) => sum + row.price, 0);
+
+  document.getElementById("page").innerHTML = `
+    <section>
+      <p class="eyebrow">Senin, 11 Januari 2027</p>
+      <h2 class="h-section" style="font-size:22px;line-height:30px;margin-top:.25rem">Halo, ${escape(p.name.split(" ")[0])}</h2>
+    </section>
+
+    <section class="card hero" aria-labelledby="room-label">
+      <p class="eyebrow" id="room-label">Aman dibelanjakan</p>
+      <p class="h-display" style="margin-top:.375rem">${rupiah(p.room)}</p>
+      <p class="muted" style="margin:.25rem 0 1rem">sampai ${p.income.name.toLowerCase()} masuk <b style="color:var(--text)">${p.income.on}</b> · 4 hari lagi</p>
+      <div class="between small muted" style="margin-bottom:.375rem"><span>Batas belanja terpakai</span><span class="mono" style="white-space:nowrap">${rupiah(p.flexSpent)} / ${rupiah(p.flexLimit)}</span></div>
+      <div class="meter" role="img" aria-label="${usedFlex}% batas belanja terpakai"><span style="width:${usedFlex}%"></span></div>
+      <details class="why" style="margin-top:.5rem">
+        <summary>Kenapa segini? ${icon("expand_more")}</summary>
+        <div class="well" style="margin-top:.25rem">
+          <div class="why-grid">
+            <span>Sisa batas belanja</span><span class="amount ${p.limitedBy === "flexible_limit" ? "pick" : ""}">${rupiah(p.flexLeft)}</span>
+            <span>Saldo setelah tagihan dan setoran</span><span class="amount ${p.limitedBy === "balance" ? "pick" : ""}">${rupiah(p.balance - p.reserved)}</span>
+          </div>
+          <p class="small muted" style="margin:.75rem 0 0">Antive memakai angka yang lebih kecil, supaya tagihan dan setoran sebelum ${p.income.name.toLowerCase()} tetap terbayar.</p>
+        </div>
+      </details>
+    </section>
+
+    <a class="btn primary block" href="cek.html" style="min-height:56px;font-size:16px">${icon("add_circle")} Cek sebelum beli</a>
+
+    ${ready.length ? `
+    <a class="card hstack" href="ditunda.html" style="gap:.875rem;border-color:#f3d9a8;background:#fffcf3">
+      <span class="leading" style="background:var(--amber-wash);color:var(--amber)">${icon("notifications_active")}</span>
+      <span style="flex:1;min-width:0">
+        <span style="display:block;font-weight:600">${ready.length} rencana siap diputuskan</span>
+        <span class="small muted">${escape(ready[0].item)} · ${rupiah(ready[0].price)}</span>
+      </span>
+      ${icon("chevron_right", "muted")}
+    </a>` : ""}
+
+    <section aria-labelledby="due-title">
+      <div class="section-head"><h2 class="h-section" id="due-title">Sebelum ${p.income.name.toLowerCase()} masuk</h2><a href="pengaturan.html#tagihan">Atur</a></div>
+      <ul class="list card flush">
+        ${p.due.map((row) => `
+          <li class="row">
+            <span class="leading">${icon(row.kind === "saving" ? "savings" : "receipt_long")}</span>
+            <span class="grow"><span class="title" style="display:block">${escape(row.name)}</span><span class="sub">${row.on} · ${row.kind === "saving" ? "Setoran" : "Tagihan"}</span></span>
+            <span class="amount">${rupiah(row.amount)}</span>
+          </li>`).join("")}
+        <li class="row" style="background:var(--well)">
+          <span class="grow sub" style="font-weight:600;color:var(--text)">Disisihkan dari saldo ${rupiah(p.balance)}</span>
+          <span class="amount">${rupiah(p.reserved)}</span>
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="goal-title">
+      <div class="section-head"><h2 class="h-section" id="goal-title">Tujuan tabungan</h2><a href="pengaturan.html#tujuan">Ubah</a></div>
+      <div class="card">
+        <div class="between"><span style="font-weight:600">${escape(p.goal.name)}</span><span class="badge">${goalPct}%</span></div>
+        <div class="meter ochre" style="margin:.75rem 0 .5rem" role="img" aria-label="${goalPct}% tercapai"><span style="width:${goalPct}%"></span></div>
+        <div class="between small muted"><span>${rupiah(p.goal.saved)} terkumpul</span><span>Target ${rupiah(p.goal.target)}</span></div>
+      </div>
+    </section>
+
+    <a class="card hstack" href="riwayat.html" style="gap:.875rem">
+      <span class="leading" style="background:var(--sage-wash);color:var(--sage)">${icon("shield")}</span>
+      <span style="flex:1"><span style="display:block;font-weight:600">${rupiah(kept)} tidak jadi dibelanjakan</span><span class="small muted">Dari rencana yang kamu batalkan bulan ini</span></span>
+      ${icon("chevron_right", "muted")}
+    </a>
+  `;
+</script>
+</body>
+</html>

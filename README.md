@@ -4,6 +4,15 @@ This handoff gives the Antive team the Indonesian intent classifier, research be
 
 See the [web screens and design reference](design/think-twice/README.md).
 
+## Run the backend
+
+The FastAPI service in [`backend/`](backend/README.md) wires the budget engine, parser, intent classifier and guidance into HTTP endpoints for the frontend.
+
+~~~sh
+python -m pip install -r backend/requirements.txt
+uvicorn backend.main:app --reload
+~~~
+
 ## Integrate with the backend
 
 Use Python 3.12 or newer. The runtime modules use the standard library. Include the `antive` package directory in the backend's Python import path.
