@@ -15,6 +15,7 @@ from datetime import date, timedelta
 import os
 import re
 from typing import Literal
+from uuid import UUID
 
 from fastapi import FastAPI, HTTPException
 from fastapi.concurrency import run_in_threadpool
@@ -22,11 +23,9 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field, model_validator
 
 from antive.budget import Expense, Goal, Income, Installment, Obligation, add_months, advance, compare, spending_room
-from antive.guidance import PurchaseSignals
-from antive.intent import predict_intent
-from antive.parser import preview
+from antive.ai.web import PurchaseSignals, analyze as preview, predict_intent, purchase_guidance
 from antive.profiles import TEMPLATES
-from antive.rag import RagSettings, purchase_guidance
+from antive.rag import RagSettings
 
 from .store import Store, budget_from_dict, budget_to_dict, new_id
 
@@ -56,6 +55,10 @@ class PurchaseIn(BaseModel):
     text: str | None = Field(default=None, max_length=500)
 
 
+class CheckIn(PurchaseIn):
+    request_id: UUID | None = None
+
+
 class DecisionIn(BaseModel):
     action: Literal["buy_cash", "buy_installment", "wait", "skip"]
     days: int = Field(default=1, ge=1, le=30, description="Cooling-off length for 'wait'")
@@ -66,6 +69,7 @@ class ExpenseIn(BaseModel):
     amount: int = Field(ge=1, le=10**12)
     bucket: Literal["flexible", "essential"] = "flexible"
     on: date | None = None
+    request_id: UUID | None = None
 
 
 class IncomeIn(BaseModel):
@@ -267,10 +271,13 @@ def create_app(db_path: str | None = None, rag_settings: RagSettings | None | Li
                 ids = [row.id or re.sub(r"[^a-z0-9]+", "-", row.name.casefold()).strip("-") or "tagihan"
                        for row in body.obligations]
                 ids = [f"{value}-{index}" if ids.count(value) > 1 else value for index, value in enumerate(ids)]
-                budget.obligations = [
-                    Obligation(ids[index], row.name, row.amount, row.due, row.every, row.kind)
-                    for index, row in enumerate(body.obligations)
-                ]
+                previous_obligations = {row.id: row for row in budget.obligations}
+                revised = []
+                for obligation_id, row in zip(ids, body.obligations):
+                    previous = previous_obligations.get(obligation_id)
+                    anchor = previous.anchor_day if previous and (previous.due, previous.every) == (row.due, row.every) else None
+                    revised.append(Obligation(obligation_id, row.name, row.amount, row.due, row.every, row.kind, anchor))
+                budget.obligations = revised
             if body.goal is not None:
                 budget.goal = Goal(body.goal.name, body.goal.saved, body.goal.target)
             profile["budget"] = budget_to_dict(budget)
@@ -310,11 +317,21 @@ def create_app(db_path: str | None = None, rag_settings: RagSettings | None | Li
         return check_view(budget, body.model_dump(mode="json"))
 
     @app.post("/profiles/{profile_id}/checks", status_code=201)
-    def save_check(profile_id: str, body: PurchaseIn):
+    def save_check(profile_id: str, body: CheckIn):
+        purchase = body.model_dump(mode="json", exclude={"request_id"})
         with editing(profile_id) as profile:
             budget = budget_from_dict(profile["budget"])
+            if body.request_id is not None:
+                request_id = str(body.request_id)
+                for existing in profile["checks"]:
+                    if existing.get("request_id") == request_id:
+                        if any(existing.get(key) != value for key, value in purchase.items()):
+                            raise HTTPException(409, "This request ID belongs to another purchase")
+                        return check_view(budget, existing)
             check = {"id": new_id(profile, "c"), "created_on": budget.today.isoformat(),
-                     **body.model_dump(mode="json"), "decision": None}
+                     **purchase, "decision": None}
+            if body.request_id is not None:
+                check["request_id"] = request_id
             profile["checks"].append(check)
         return check_view(budget, check)
 
@@ -385,11 +402,23 @@ def create_app(db_path: str | None = None, rag_settings: RagSettings | None | Li
     def log_expense(profile_id: str, body: ExpenseIn):
         with editing(profile_id) as profile:
             budget = budget_from_dict(profile["budget"])
+            requests = profile.setdefault("expense_requests", {})
+            request_id = str(body.request_id) if body.request_id is not None else None
+            existing_id = requests.get(request_id)
+            if existing_id is not None:
+                saved = next(row for row in budget_to_dict(budget)["expenses"] if row["id"] == existing_id)
+                if (saved["item"], saved["amount"], saved["bucket"]) != (body.item, body.amount, body.bucket) or (
+                    body.on is not None and saved["on"] != body.on.isoformat()
+                ):
+                    raise HTTPException(409, "This request ID belongs to another expense")
+                return {"expense": saved, "budget": spending_room(budget)}
             on = body.on or budget.today
             if on > budget.today:
                 raise HTTPException(422, "Log expenses on or before today")
             expense = Expense(new_id(profile, "e"), on, body.item, body.amount, body.bucket)
             budget.expenses.append(expense)
+            if request_id is not None:
+                requests[request_id] = expense.id
             budget.balance -= body.amount
             profile["budget"] = budget_to_dict(budget)
         return {"expense": budget_to_dict(budget)["expenses"][-1], "budget": spending_room(budget)}
