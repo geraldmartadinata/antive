@@ -24,13 +24,13 @@
   [hidden] { display: none !important; }
 </style>
 </head>
-<body>
+<body data-onboarding="true">
 <div class="app">
 
   <section class="intro" id="step-1" aria-labelledby="intro-title">
-    <div class="brand" style="display:flex;align-items:center;gap:.5rem;font-weight:700;font-size:20px"><span style="width:8px;height:8px;border-radius:50%;background:var(--ochre)"></span>Antive</div>
+    <div class="wordmark intro-wordmark"><img src="antive-wordmark.png" alt="Antive" width="176" height="176"></div>
     <div class="grow">
-      <h1 id="intro-title" class="h-display" style="font-size:34px;line-height:42px">Pikir dua kali<br>sebelum bayar.</h1>
+      <h1 id="intro-title" tabindex="-1" class="h-display" style="font-size:34px;line-height:42px">Pikir dua kali<br>sebelum bayar.</h1>
       <p class="muted" style="margin:0;font-size:16px;line-height:26px">Ceritakan barang yang ingin kamu beli. Antive menunjukkan dampaknya ke tagihan dan tabunganmu, sebelum uangnya keluar.</p>
       <div class="stack" style="gap:1.25rem;margin-top:.5rem">
         <div class="promise"><span class="leading"><span class="icon">edit_note</span></span><div><div style="font-weight:600">Tulis seperti chat biasa</div><div class="small muted">"Mau beli HP bekas 1,5jt, cicil 6 bulan"</div></div></div>
@@ -51,7 +51,7 @@
     </div>
     <div class="grow">
       <div class="stack" style="gap:.5rem">
-        <h1 id="pick-title" class="h-display" style="font-size:26px;line-height:34px">Mulai dari profil contoh</h1>
+        <h1 id="pick-title" tabindex="-1" class="h-display" style="font-size:26px;line-height:34px">Mulai dari profil contoh</h1>
         <p class="muted" style="margin:0">Pilih yang paling mirip denganmu. Semua angka bisa diubah kapan saja di <b>Profil</b>.</p>
       </div>
       <div class="pick" role="group" aria-label="Profil contoh">
@@ -76,28 +76,13 @@
     </div>
     <div class="stack">
       <div class="dots" aria-hidden="true"><span></span><span class="on"></span></div>
+      <p class="hint" id="onboarding-status" role="status"></p>
       <button class="btn primary block" id="finish">Masuk ke Beranda</button>
     </div>
   </section>
 
 </div>
-<script>
-  const KEY = "antive-v2";
-  let chosen = "pekerja";
-  const show = (id) => { document.getElementById("step-1").hidden = id !== 1; document.getElementById("step-2").hidden = id !== 2; window.scrollTo(0, 0); };
-  document.getElementById("to-step-2").onclick = () => show(2);
-  document.getElementById("to-step-1").onclick = () => show(1);
-  document.querySelectorAll("[data-profile]").forEach((button) => button.onclick = () => {
-    chosen = button.dataset.profile;
-    document.querySelectorAll("[data-profile]").forEach((other) => other.setAttribute("aria-pressed", String(other === button)));
-  });
-  document.getElementById("finish").onclick = () => {
-    let state = {};
-    try { state = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (error) {}
-    state.onboarded = true; state.profile = chosen;
-    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (error) {}
-    location.href = "beranda.html";
-  };
-</script>
+<script src="shell.js"></script>
+<script src="onboarding.js"></script>
 </body>
 </html>

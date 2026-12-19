@@ -13,95 +13,31 @@
 </head>
 <body data-tab="riwayat" data-title="Riwayat">
 <div class="app">
+<div class="page-tools"><button type="button" class="btn primary" data-sheet="expense-sheet" disabled>Catat pengeluaran</button></div>
 <main class="page" id="page"></main>
 </div>
 
 <div class="scrim"></div>
-<section class="sheet" id="expense-sheet" role="dialog" aria-modal="true" aria-labelledby="expense-title" aria-hidden="true">
-  <h2 class="h-section" id="expense-title" style="font-size:18px">Catat pengeluaran</h2>
+<section class="sheet" id="expense-sheet" role="dialog" aria-modal="true" tabindex="-1" aria-labelledby="expense-sheet-title" aria-hidden="true">
+  <h2 class="h-section" id="expense-sheet-title" style="font-size:18px">Catat pengeluaran</h2>
   <form id="expense-form" class="stack" style="gap:1rem">
     <div class="field"><label for="e-item">Untuk apa</label><input class="input" id="e-item" required maxlength="100" placeholder="Makan siang"></div>
     <div class="field"><label for="e-amount">Jumlah</label><div class="input-prefix"><span>Rp</span><input class="input" id="e-amount" required inputmode="numeric" placeholder="35.000"></div></div>
     <div class="field">
       <span class="label" id="e-kind">Jenis</span>
-      <div class="segmented" role="group" aria-labelledby="e-kind">
-        <button type="button" data-bucket="Fleksibel" aria-pressed="true">Keinginan</button>
-        <button type="button" data-bucket="Pokok" aria-pressed="false">Kebutuhan pokok</button>
+      <div class="form-pair" role="group" aria-labelledby="e-kind">
+        <label class="radio-choice"><input type="radio" name="bucket" value="flexible" checked> Keinginan</label>
+        <label class="radio-choice"><input type="radio" name="bucket" value="essential"> Kebutuhan pokok</label>
       </div>
       <p class="hint">Keinginan mengurangi batas belanja. Kebutuhan pokok hanya mengurangi saldo.</p>
     </div>
+    <p class="hint warn" id="expense-error" role="alert" hidden></p>
     <button class="btn primary block" type="submit">Simpan</button>
     <button class="btn ghost block" type="button" data-close-sheet>Batal</button>
   </form>
 </section>
 
 <script src="shell.js"></script>
-<script>
-  const { state, save, rupiah, escape, icon, toast } = Antive;
-  let view = "decisions", bucket = "Fleksibel";
-  const LABEL = { skip: ["Batal beli", "sage", "shield"], buy: ["Dibeli", "", "shopping_bag"], wait: ["Ditunda", "amber", "hourglass_top"] };
-
-  function render() {
-    const skipped = state.history.filter((row) => row.action === "skip");
-    const decided = state.history.filter((row) => row.action !== "wait");
-    const kept = skipped.reduce((sum, row) => sum + row.price, 0);
-    document.getElementById("page").innerHTML = `
-      <section class="card hero" style="background:var(--primary);border-color:var(--primary);color:#fff">
-        <p class="eyebrow" style="color:#cbd5e1">Tidak jadi dibelanjakan · Januari</p>
-        <p class="h-display" style="margin-top:.375rem">${rupiah(kept)}</p>
-        <p style="margin:.25rem 0 1rem;color:#cbd5e1">${skipped.length} dari ${decided.length} rencana kamu batalkan setelah dicek.</p>
-        <button class="btn" id="share" style="background:#fff;color:var(--primary);min-height:44px">${icon("ios_share")} Bagikan pencapaian</button>
-      </section>
-
-      <section class="card" aria-labelledby="pattern-title">
-        <p class="eyebrow" id="pattern-title">Pola kamu</p>
-        <ul class="list stack" style="margin-top:.75rem;gap:.625rem">
-          <li class="hstack" style="align-items:flex-start">${icon("local_offer", "amber")}<span>Rencana dengan <b>promo</b> paling sering kamu batalkan setelah ditunda.</span></li>
-          <li class="hstack" style="align-items:flex-start">${icon("event", "muted")}<span>Kebanyakan cek terjadi <b>3–5 hari sebelum gajian</b>, saat ruang belanja paling sempit.</span></li>
-        </ul>
-      </section>
-
-      <div class="segmented" role="group" aria-label="Tampilan riwayat">
-        <button type="button" data-view="decisions" aria-pressed="${view === "decisions"}">Keputusan</button>
-        <button type="button" data-view="expenses" aria-pressed="${view === "expenses"}">Pengeluaran</button>
-      </div>
-
-      <section ${view === "decisions" ? "" : "hidden"}>
-        ${state.history.length ? `<ul class="list card flush">${state.history.map((row) => {
-          const [label, tone, sym] = LABEL[row.action];
-          return `<li class="row"><span class="leading">${icon(sym)}</span>
-            <span class="grow"><span class="title" style="display:block">${escape(row.item)}</span><span class="sub">${escape(row.on)}</span></span>
-            <span style="text-align:right"><span class="amount" style="display:block">${rupiah(row.price)}</span><span class="badge ${tone}">${label}</span></span></li>`;
-        }).join("")}</ul>` : `<div class="empty">${icon("history")}<p>Belum ada keputusan.</p></div>`}
-      </section>
-
-      <section class="stack" ${view === "expenses" ? "" : "hidden"}>
-        <button class="btn secondary block" data-sheet="expense-sheet">${icon("add")} Catat pengeluaran</button>
-        <ul class="list card flush">${state.expenses.map((row) => `
-          <li class="row"><span class="leading">${icon("receipt")}</span>
-            <span class="grow"><span class="title" style="display:block">${escape(row.item)}</span><span class="sub">${escape(row.on)} · ${escape(row.bucket)}</span></span>
-            <span class="amount">${rupiah(row.amount)}</span></li>`).join("")}</ul>
-        <p class="hint" style="text-align:center">Pencatatan otomatis dari email bank akan hadir di Profil → Koneksi.</p>
-      </section>
-    `;
-  }
-
-  document.addEventListener("click", (event) => {
-    const tab = event.target.closest("[data-view]");
-    if (tab) { view = tab.dataset.view; render(); }
-    const kind = event.target.closest("[data-bucket]");
-    if (kind) { bucket = kind.dataset.bucket; document.querySelectorAll("[data-bucket]").forEach((b) => b.setAttribute("aria-pressed", String(b === kind))); }
-    if (event.target.closest("#share")) toast("Kartu pencapaian dibuat, siap dibagikan");
-  });
-  document.getElementById("e-amount").addEventListener("input", (event) => {
-    const n = event.target.value.replace(/\D/g, ""); event.target.value = n ? Number(n).toLocaleString("id-ID") : "";
-  });
-  document.getElementById("expense-form").onsubmit = (event) => {
-    event.preventDefault();
-    state.expenses.unshift({ item: document.getElementById("e-item").value.trim(), amount: Number(document.getElementById("e-amount").value.replace(/\D/g, "")), on: "11 Jan", bucket });
-    save(); event.target.reset(); Antive.closeSheets(); view = "expenses"; render(); toast("Pengeluaran dicatat");
-  };
-  render();
-</script>
+<script src="riwayat.js"></script>
 </body>
 </html>

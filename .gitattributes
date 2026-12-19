@@ -1,0 +1,4 @@
+# Model and SHAP checksums cover the original bytes, including line endings.
+antive/ai/** text eol=lf
+antive/ai/ml/antive_intent/signals.py whitespace=-blank-at-eof
+antive/ai/ml/antive_intent/v3/intent.py whitespace=-blank-at-eol

@@ -6,7 +6,10 @@
 <title>Antive</title>
 <script>
   let seen = false;
-  try { seen = JSON.parse(localStorage.getItem("antive-v2") || "{}").onboarded; } catch (error) {}
+  try {
+    const live = JSON.parse(localStorage.getItem("antive-v2-live") || "null");
+    seen = Boolean(live?.profile || JSON.parse(localStorage.getItem("antive-v2") || "{}").onboarded);
+  } catch {}
   location.replace(seen ? "beranda.html" : "onboarding.html");
 </script>
 </head>

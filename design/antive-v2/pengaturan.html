@@ -11,93 +11,16 @@
 <link rel="stylesheet" href="antive.css">
 <style>
   body main.page { padding-bottom: calc(var(--tabbar-h) + 7rem); }
-  .action-bar.above-tabs { bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px)); padding-bottom: .75rem; }
+  .action-bar.above-tabs { bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px)); }
   section[id] { scroll-margin-top: calc(var(--header-h) + 1rem); }
-  .two { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
-  .bill { display: grid; grid-template-columns: 1fr auto; gap: .25rem .75rem; align-items: center; padding: .875rem 1.25rem; border-top: 1px solid var(--hairline); }
-  .bill:first-child { border-top: 0; }
-  .flash { animation: flash 1.2s ease-out; }
-  @keyframes flash { from { box-shadow: 0 0 0 3px rgba(217, 119, 6, .35); } to { box-shadow: var(--shadow-1); } }
 </style>
 </head>
 <body data-title="Pengaturan keuangan" data-back="profil.html">
 <div class="app">
 <main class="page" id="page"></main>
-<div class="action-bar above-tabs"><button class="btn primary block" id="save">Simpan perubahan</button></div>
+<div class="action-bar above-tabs"><button class="btn primary block" id="save" type="submit" form="settings-form" disabled>Simpan perubahan</button></div>
 </div>
 <script src="shell.js"></script>
-<script>
-  const { profile, rupiah, escape, icon, toast } = Antive;
-  const p = profile();
-  const per = p.income.every === "Mingguan" ? "minggu" : "bulan";
-  const num = (value) => Number(value).toLocaleString("id-ID");
-  const money = (id, value) => `<div class="input-prefix"><span>Rp</span><input class="input" id="${id}" inputmode="numeric" value="${num(value)}"></div>`;
-
-  document.getElementById("page").innerHTML = `
-    <p class="muted" style="margin:0">Angka di sini menentukan ruang belanjamu. Ubah kapan saja; semua cek yang tersimpan ikut dihitung ulang.</p>
-
-    <section id="saldo" class="card stack" style="gap:.75rem">
-      <h2 class="h-section">Saldo</h2>
-      <div class="field"><label for="balance">Uang yang bisa dipakai sekarang</label>${money("balance", p.balance)}
-        <p class="hint">Gabungan rekening dan e-wallet yang kamu pakai sehari-hari.</p></div>
-    </section>
-
-    <section id="pemasukan" class="card stack" style="gap:.75rem">
-      <h2 class="h-section">Pemasukan</h2>
-      <div class="field"><label for="income-name">Nama</label><input class="input" id="income-name" value="${escape(p.income.name)}"></div>
-      <div class="field"><label for="income">Jumlah</label>${money("income", p.income.amount)}</div>
-      <div class="field"><label for="income-next">Masuk berikutnya</label><input class="input" id="income-next" type="date" value="2027-01-15"></div>
-      <div class="field"><span class="label" id="every">Setiap</span>
-        <div class="segmented" role="group" aria-labelledby="every">
-          <button type="button" aria-pressed="${p.income.every === "Mingguan"}">Minggu</button>
-          <button type="button" aria-pressed="${p.income.every === "Bulanan"}">Bulan</button>
-        </div></div>
-    </section>
-
-    <section id="tagihan" class="card flush">
-      <div style="padding:1.25rem 1.25rem .5rem"><h2 class="h-section">Tagihan dan setoran</h2>
-        <p class="hint" style="margin:.25rem 0 0">Disisihkan dulu dari saldo sebelum ruang belanja dihitung.</p></div>
-      <div id="bills">${p.due.map((row) => `
-        <div class="bill">
-          <span><span style="display:block;font-weight:600">${escape(row.name)}</span><span class="small muted">${row.on} · ${row.kind === "saving" ? "Setoran ke " + escape(p.goal.name.toLowerCase()) : "Tagihan"}</span></span>
-          <span class="hstack"><span class="amount">${rupiah(row.amount)}</span><button class="icon-btn" aria-label="Ubah ${escape(row.name)}">${icon("edit")}</button></span>
-        </div>`).join("")}</div>
-      <div style="padding:.5rem 1.25rem 1.25rem"><button class="btn secondary block">${icon("add")} Tambah tagihan atau setoran</button></div>
-    </section>
-
-    <section id="batas" class="card stack" style="gap:.75rem">
-      <h2 class="h-section">Batas belanja</h2>
-      <div class="field"><label for="limit">Untuk keinginan, per ${per}</label>${money("limit", p.flexLimit)}</div>
-      <div class="chips" role="group" aria-label="Saran batas">
-        ${[0.25, 0.35, 0.45].map((share) => { const v = Math.round(p.income.amount * share / 50000) * 50000;
-          return `<button class="chip" type="button" data-limit="${v}" aria-pressed="${v === p.flexLimit}">${Math.round(share * 100)}% · ${rupiah(v)}</button>`; }).join("")}
-      </div>
-      <p class="hint">Persentase dari ${p.income.name.toLowerCase()}. Kebutuhan pokok seperti kos dan transport tidak dihitung di sini.</p>
-    </section>
-
-    <section id="tujuan" class="card stack" style="gap:.75rem">
-      <h2 class="h-section">Tujuan tabungan</h2>
-      <div class="field"><label for="goal-name">Nama</label><input class="input" id="goal-name" value="${escape(p.goal.name)}"></div>
-      <div class="two">
-        <div class="field"><label for="goal-saved">Terkumpul</label>${money("goal-saved", p.goal.saved)}</div>
-        <div class="field"><label for="goal-target">Target</label>${money("goal-target", p.goal.target)}</div>
-      </div>
-    </section>
-  `;
-
-  document.querySelectorAll("input[inputmode=numeric]").forEach((input) => input.addEventListener("input", () => {
-    const n = input.value.replace(/\D/g, ""); input.value = n ? num(n) : "";
-  }));
-  document.querySelectorAll(".segmented button").forEach((button) => button.onclick = () =>
-    button.parentElement.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === button))));
-  document.querySelectorAll("[data-limit]").forEach((chip) => chip.onclick = () => {
-    document.getElementById("limit").value = num(chip.dataset.limit);
-    document.querySelectorAll("[data-limit]").forEach((c) => c.setAttribute("aria-pressed", String(c === chip)));
-  });
-  document.getElementById("save").onclick = () => toast("Tersimpan. Ruang belanja dihitung ulang.");
-
-  const target = location.hash && document.querySelector(location.hash);
-  if (target) { target.scrollIntoView(); target.classList.add("flash"); }
-</script>
+<script src="pengaturan.js"></script>
 </body>
 </html>

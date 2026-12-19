@@ -1,5 +1,6 @@
 import unittest
 from unittest.mock import patch
+from uuid import uuid4
 
 try:
     from fastapi.testclient import TestClient
@@ -15,6 +16,37 @@ PLAN = {"payment": 300_000, "months": 6, "first_due": "2027-01-25", "upfront": 0
 class ApiTests(unittest.TestCase):
     def setUp(self):
         self.client = TestClient(create_app(":memory:", rag_settings=None))
+        self.addCleanup(self.client.close)
+
+    def test_confirmed_draft_can_be_evaluated_and_saved_once(self):
+        path = "/profiles/pekerja/checks"
+        purchase = {"item": "Sepatu flash sale", "price": 275_000, "pressure": True}
+        preview = self.client.post(path + "/evaluate", json=purchase).json()
+        self.assertEqual((preview["item"], preview["comparison"]["price"]), ("Sepatu flash sale", 275_000))
+        self.assertTrue(preview["comparison"]["options"][0]["fits"])
+        self.assertEqual(self.client.get(path).json(), [])
+
+        body = {**purchase, "request_id": str(uuid4())}
+        first = self.client.post(path, json=body).json()
+        retried = self.client.post(path, json=body).json()
+        self.assertEqual(first["id"], retried["id"])
+        self.assertEqual(self.client.post(path, json={**body, "price": 250_000}).status_code, 409)
+        url = f"{path}/{first['id']}"
+        self.client.post(url + "/decision", json={"action": "wait", "days": 4})
+        self.assertEqual(self.client.get(url).json()["decision"]["until"], "2027-01-15")
+        self.client.post("/profiles/pekerja/advance", json={"to": "2027-01-15"})
+        reopened = self.client.get(url).json()
+        self.assertEqual((reopened["comparison"]["today"], reopened["price"]), ("2027-01-15", 275_000))
+        self.assertEqual(len(self.client.get(path).json()), 1)
+
+    def test_retrying_expense_leaves_balance_consistent(self):
+        base = "/profiles/pekerja"
+        body = {"item": "Buku", "amount": 25_000, "request_id": str(uuid4())}
+        first = self.client.post(base + "/expenses", json=body).json()
+        second = self.client.post(base + "/expenses", json=body).json()
+        self.assertEqual(first["expense"], second["expense"])
+        self.assertEqual(second["budget"]["balance"], 1_675_000)
+        self.assertEqual(self.client.post(base + "/expenses", json={**body, "amount": 50_000}).status_code, 409)
 
     def test_pilot_through_the_api(self):
         c = self.client
