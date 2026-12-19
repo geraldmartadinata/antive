@@ -266,7 +266,7 @@ def compare(budget: Budget, price: int | None, installment: Installment | None =
 
     if installment is not None:
         missing = installment.missing()
-        if not missing and installment.first_due < budget.today:
+        if not missing and installment.first_due <= budget.today:
             missing = ["first_due"]
         if missing:
             options.append({"kind": "installment", "status": "incomplete", "missing": missing})

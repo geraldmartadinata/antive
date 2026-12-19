@@ -1,0 +1,30 @@
+{
+  "alternatives": {
+    "keywords": "pengorbanan biaya peluang geser tergeser kegeser dilepas mengalah kehilangan alternatif lain daripada sewa pinjam bekas pilih dibanding mengganti pengganti dibandingkan murah tersisih jatah dikorbankan mengorbankan tertunda",
+    "concepts": {"tradeoff": 5, "substitute": 5, "money": 1, "purchase": 1}
+  },
+  "budgeting": {
+    "keywords": "kelola atur ngatur bagi menyisihkan menabung sisihkan anggaran budget bujet pengeluaran wajib rutin pokok kebutuhan keinginan makan ongkos harian bulanan pemasukan gaji upah nafkah kiriman uang penghasilan tabungan cadangan darurat prioritas membagi pisahkan",
+    "concepts": {"plan": 4, "reserve": 5, "money": 2, "income": 2}
+  },
+  "pressure": {
+    "keywords": "tren gengsi status pamer fomo keren ikut teman tekanan sosial kehabisan promo diskon hitung mundur langka flashsale stok tinggal takut tertinggal desakan",
+    "concepts": {"social": 5, "scarcity": 5, "purchase": 1}
+  },
+  "reflection": {
+    "keywords": "tunda jeda ditunda menunda pikir mikir pertanyaan ulang renungkan refleksi dipakai berguna perlu ragu galau keputusan impulsif tunggu spontan menyesal keranjang wishlist pemula",
+    "concepts": {"pause": 4, "utility": 4, "purchase": 2}
+  },
+  "installment_terms": {
+    "keywords": "cicilan angsuran nyicil kredit cicil dicicil kontrak tenor paylater bnpl denda bunga syarat jadwal total biaya perjanjian tunai cash uang muka tanggal bayar pembayaran jatuh tempo",
+    "concepts": {"credit": 5, "charge": 4, "repay": 1, "purchase": 1}
+  },
+  "loan_risk": {
+    "keywords": "pinjol pinjam pinjaman daring online aplikasi pindar pinjem minjem utang berutang kemampuan risiko membayar kembali mengembalikan pendapatan pasti kewajiban lunas melunasi",
+    "concepts": {"loan": 5, "repay": 4, "income": 1, "charge": 1}
+  },
+  "qris": {
+    "keywords": "qris qr pindai scan merchant kasir konfirmasi salah toko pedagang nama cek nominal layar notifikasi pembayaran transaksi bukti laporan komplain pengaduan penerima pembayaran kendala",
+    "concepts": {"qr": 5, "paycheck": 4}
+  }
+}

@@ -1,6 +1,10 @@
+node_modules/
+dist/
 .venv/
+.antive-cache/
+.vercel/
 __pycache__/
-*.py[cod]
+*.pyc
 .env
 .env.*
 /data/
@@ -9,3 +13,6 @@ __pycache__/
 /research/rag-rerun.json
 /research/guidance-rerun.json
 /antive/intent-model.json
+/antive/ai/ml/antive_intent/model_v4.json
+/antive/ai/explain/background.json
+/antive/ai/risk_assets/portable.json
