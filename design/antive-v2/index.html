@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antive</title>
+<script>
+  let seen = false;
+  try { seen = JSON.parse(localStorage.getItem("antive-v2") || "{}").onboarded; } catch (error) {}
+  location.replace(seen ? "beranda.html" : "onboarding.html");
+</script>
+</head>
+<body><a href="onboarding.html">Buka Antive</a></body>
+</html>

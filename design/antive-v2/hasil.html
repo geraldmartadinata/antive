@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#faf9f5">
+<title>Hasil cek · Antive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" rel="stylesheet">
+<link rel="stylesheet" href="antive.css">
+<style>
+  body.flow main.page { padding-bottom: calc(9.5rem + env(safe-area-inset-bottom, 0px)); }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+  .question { font-size: 17px; line-height: 26px; font-weight: 600; margin: .375rem 0 .75rem; }
+</style>
+</head>
+<body class="flow" data-tab="cek" data-title="Hasil cek" data-back="cek.html">
+<div class="app">
+<main class="page" id="page"></main>
+
+<div class="action-bar">
+  <div class="pair">
+    <button class="btn secondary" data-sheet="buy-sheet">Tetap beli</button>
+    <button class="btn primary" data-sheet="wait-sheet">Tunda dulu</button>
+  </div>
+  <button class="btn ghost block" id="skip">Nggak jadi beli</button>
+</div>
+</div>
+
+<div class="scrim"></div>
+<section class="sheet" id="wait-sheet" role="dialog" aria-modal="true" aria-labelledby="wait-title" aria-hidden="true">
+  <h2 class="h-section" id="wait-title" style="font-size:18px">Tunda berapa lama?</h2>
+  <p class="muted" style="margin:-.5rem 0 0">Antive mengingatkanmu saat waktunya habis, lalu menghitung ulang dengan saldo terbaru.</p>
+  <div class="stack" id="wait-options"></div>
+  <button class="btn ghost block" data-close-sheet>Batal</button>
+</section>
+<section class="sheet" id="notify-sheet" role="dialog" aria-modal="true" aria-labelledby="notify-title" aria-hidden="true">
+  <span class="leading" style="background:var(--amber-wash);color:var(--amber);align-self:flex-start"><span class="icon">notifications_active</span></span>
+  <h2 class="h-section" id="notify-title" style="font-size:18px">Mau diingatkan saat waktunya habis?</h2>
+  <p class="muted" style="margin:-.5rem 0 0">Antive mengirim satu notifikasi saat rencana ini siap diputuskan. Tanpa iklan, dan bisa dimatikan di Pengaturan aplikasi.</p>
+  <button class="btn primary block" id="notify-yes">Ya, ingatkan aku</button>
+  <button class="btn ghost block" id="notify-no">Nanti saja</button>
+</section>
+<section class="sheet" id="buy-sheet" role="dialog" aria-modal="true" aria-labelledby="buy-title" aria-hidden="true">
+  <h2 class="h-section" id="buy-title" style="font-size:18px">Bayar dengan cara apa?</h2>
+  <p class="muted" style="margin:-.5rem 0 0">Pilihanmu dicatat, dan saldo serta tagihan diperbarui.</p>
+  <div class="stack" id="buy-options"></div>
+  <button class="btn ghost block" data-close-sheet>Batal</button>
+</section>
+
+<script src="shell.js"></script>
+<script>
+  const { state, save, profile, rupiah, escape, icon, toast, decide, sheet } = Antive;
+  const p = profile();
+  const d = state.draft;
+  const sample = d.price === 1500000 && d.pay === "plan" && d.payment === 300000 && d.months === 6;
+  const options = p.result.options.filter((option) => option.id !== "plan" || d.pay === "plan");
+  const best = options.find((option) => option.fits);
+  const tone = { rose: "error", amber: "warning", sage: "check_circle" };
+
+  const guide = d.pay === "plan"
+    ? { q: "Sudah tahu besaran cicilan dan biaya yang berlaku? Cek rincian penawarannya sebelum memilih cara bayar.",
+        source: "Edukasi Konsumen OJK, Triwulan IV 2023", url: "https://www.ojk.go.id/id/Publikasi/E-Magazine/Documents/Majalah%20Edukasi%20Konsumen%20Triwulan%20IV%202023.pdf#page=17" }
+    : d.promo
+    ? { q: "Kalau promonya selesai, apakah barang ini masih ingin kamu beli?", source: "Sin dkk., Dark patterns in online shopping", url: "https://doi.org/10.1017/bpp.2022.11" }
+    : { q: "Kalau barang ini dibeli, pengeluaran mana yang perlu kamu geser?", source: "Frederick dkk., Opportunity Cost Neglect", url: "https://doi.org/10.1086/599764" };
+
+  document.getElementById("page").innerHTML = `
+    <div class="steps" aria-label="Langkah">
+      <span class="step done"><b>${icon("check")}</b>Tulis</span><span class="line"></span>
+      <span class="step done"><b>${icon("check")}</b>Pastikan</span><span class="line"></span>
+      <span class="step current"><b>3</b>Hasil</span>
+    </div>
+
+    ${sample ? "" : `<div class="well small hstack" style="align-items:flex-start">${icon("science")}<span>Prototipe: hasil di bawah memakai contoh HP bekas Rp1.500.000. Aplikasi asli menghitung dari data yang kamu isi.</span></div>`}
+
+    <section class="card hero col-7 stretch d-order-1">
+      <p class="eyebrow">Rencana beli</p>
+      <div class="between" style="margin-top:.375rem;align-items:flex-start">
+        <h2 class="h-section" style="font-size:20px;line-height:28px">${escape(sample ? d.item : "HP bekas")}</h2>
+        <span class="amount" style="font-size:20px;line-height:28px">${rupiah(1500000)}</span>
+      </div>
+      <div class="hstack" style="flex-wrap:wrap;margin-top:.75rem">
+        ${state.settings.showIncomeDays ? `<span class="badge">${icon("schedule", "")} Setara ${p.result.days} ${p.income.unit}</span>` : ""}
+        ${d.promo ? `<span class="badge amber">Ada promo</span>` : ""}
+        ${d.urgent ? `<span class="badge">Dibutuhkan segera</span>` : ""}
+      </div>
+      <div class="well between" style="margin-top:1rem">
+        <span class="small">Ruang belanjamu hari ini</span><span class="amount">${rupiah(p.room)}</span>
+      </div>
+    </section>
+
+    <section class="d-order-3" aria-labelledby="options-title">
+      <div class="section-head"><h2 class="h-section" id="options-title">Kalau dibeli, dampaknya</h2></div>
+      <div class="stack options-grid">
+        ${options.map((option) => `
+          <article class="option ${option === best ? "best" : ""}">
+            <div class="between" style="align-items:flex-start">
+              <div><h3 style="margin:0;font-size:16px;line-height:24px">${escape(option.title)}</h3><span class="small muted">${option.when}</span></div>
+              ${option === best ? `<span class="badge sage">Paling aman</span>` : option.fits ? `<span class="badge sage">Muat</span>` : `<span class="badge rose">Belum muat</span>`}
+            </div>
+            <ul>${option.points.map(([kind, text]) => `<li><span class="icon ${kind}">${tone[kind]}</span><span>${escape(text)}</span></li>`).join("")}</ul>
+          </article>`).join("")}
+      </div>
+      ${best ? "" : `<p class="hint" style="margin-top:.75rem">Belum ada cara bayar yang muat. Menunda atau mencari harga lain bisa membantu.</p>`}
+    </section>
+
+    ${state.settings.showQuestion ? "" : "<!--"}<section class="card col-5 stretch d-order-2" aria-labelledby="ask-title">
+      <p class="eyebrow" id="ask-title">Coba tanya dirimu</p>
+      <div id="question" aria-live="polite" aria-busy="true">
+        <p class="sr-only">Menyiapkan pertanyaan…</p>
+        <div class="skeleton" style="height:18px;margin:.75rem 0 .5rem"></div>
+        <div class="skeleton" style="height:18px;width:85%;margin-bottom:.5rem"></div>
+        <div class="skeleton" style="height:18px;width:60%;margin-bottom:1rem"></div>
+        <div class="skeleton" style="height:12px;width:55%"></div>
+      </div>
+    </section>${state.settings.showQuestion ? "" : "-->"}
+  `;
+
+  // The real app loads this separately (GET .../guidance can take a few seconds), so the budget shows first.
+  setTimeout(() => {
+    const box = document.getElementById("question"); if (!box) return;
+    box.setAttribute("aria-busy", "false");
+    box.innerHTML = `<p class="question">${escape(guide.q)}</p>
+      <p class="source">${icon("menu_book", "muted")}<span>Sumber: <a href="${guide.url}" target="_blank" rel="noopener">${escape(guide.source)}</a></span></p>`;
+  }, 1100);
+
+  const item = sample ? d.item : "HP bekas";
+  const until = [["1", "Besok", "1 hari", "Sel, 12 Jan"], ["3", "3 hari", "Cek lagi setelah iuran dan setoran terbayar", "Kam, 14 Jan"], ["payday", `Sampai ${p.income.name.toLowerCase()} masuk`, "Dihitung ulang dengan saldo baru", p.income.on]];
+  document.getElementById("wait-options").innerHTML = until.map(([key, label, sub, on]) => `
+    <button class="choice" data-until="${on}" ${key === state.settings.defaultWait ? 'style="border:1.5px solid var(--primary)"' : ""}><span class="leading">${icon("hourglass_top")}</span>
+      <span style="flex:1"><span style="display:block;font-weight:600">${label}</span><span class="small muted">${sub}</span></span><span class="small muted">${on}</span></button>`).join("");
+  document.getElementById("buy-options").innerHTML = options.map((option) => `
+    <button class="choice" data-buy="${option.id}"><span class="leading">${icon(option.id === "plan" ? "calendar_month" : option.id === "payday" ? "event" : "payments")}</span>
+      <span style="flex:1"><span style="display:block;font-weight:600">${escape(option.title)}</span><span class="small ${option.fits ? "sage" : "rose"}">${option.fits ? "Muat di anggaran" : escape(option.points[0][1])}</span></span></button>`).join("");
+
+  function finish(entry, message, next, extra) {
+    decide(message, () => {
+      state.history.unshift({ id: "h" + Date.now(), item, price: 1500000, on: "11 Jan", ...entry });
+      if (extra) extra();
+    }, next);
+  }
+  let waitUntil = null;
+  function finishWait() {
+    finish({ action: "wait" }, `Ditunda sampai ${waitUntil}`, "ditunda.html", () =>
+      state.paused.unshift({ id: "p" + Date.now(), item, price: 1500000, note: d.pay === "plan" ? "Ada opsi cicilan" : "Dari cek hari ini", until: waitUntil, ready: false }));
+  }
+  document.getElementById("wait-options").onclick = (event) => {
+    const choice = event.target.closest("[data-until]"); if (!choice) return;
+    waitUntil = choice.dataset.until;
+    // Ask for notification permission at the moment it is useful, once (permission priming).
+    if (!state.settings.notifyAsked) sheet("notify-sheet", true); else finishWait();
+  };
+  document.getElementById("notify-yes").onclick = () => {
+    Object.assign(state.settings, { notifyAsked: true, notifyPaused: true }); save(); finishWait();
+  };
+  document.getElementById("notify-no").onclick = () => {
+    Object.assign(state.settings, { notifyAsked: true, notifyPaused: false }); save(); finishWait();
+  };
+  document.getElementById("buy-options").onclick = (event) => {
+    const choice = event.target.closest("[data-buy]"); if (!choice) return;
+    finish({ action: "buy", how: choice.dataset.buy }, "Dicatat. Saldo dan tagihan diperbarui.", "beranda.html");
+  };
+  document.getElementById("skip").onclick = () => finish({ action: "skip" }, `${rupiah(1500000)} tidak jadi keluar`, "riwayat.html");
+</script>
+</body>
+</html>

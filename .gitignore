@@ -7,3 +7,5 @@ __pycache__/
 /artifacts/
 *.gguf
 /research/rag-rerun.json
+/research/guidance-rerun.json
+/antive/intent-model.json

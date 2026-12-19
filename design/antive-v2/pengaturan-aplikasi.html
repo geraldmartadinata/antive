@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#faf9f5">
+<title>Pengaturan aplikasi · Antive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" rel="stylesheet">
+<link rel="stylesheet" href="antive.css">
+<style>
+  .setting { display: flex; align-items: center; gap: .875rem; padding: .75rem 1.25rem; min-height: 64px; border-top: 1px solid var(--hairline); }
+  .setting:first-child { border-top: 0; }
+  .setting .grow { flex: 1; min-width: 0; }
+  .setting .title { display: block; font-weight: 600; font-size: 15px; line-height: 22px; }
+  .setting .sub { display: block; font-size: 13px; line-height: 18px; color: var(--text-muted); }
+  .setting.stacked { flex-wrap: wrap; }
+  .setting.stacked .segmented, .setting.stacked select { flex-basis: 100%; margin-left: calc(40px + .875rem); }
+  label.setting { cursor: pointer; }
+  button.setting, a.setting { width: 100%; background: none; border-left: 0; border-right: 0; border-bottom: 0; text-align: left; cursor: pointer; font: inherit; color: inherit; }
+  button.setting:first-child, a.setting:first-child { border-top: 0; }
+  a.setting:hover, button.setting:hover { background: #fcfbf8; }
+  select.input { appearance: none; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2364748b' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") no-repeat right 1rem center; padding-right: 2.5rem; }
+  .setting[aria-disabled="true"] .switch, .setting[aria-disabled="true"] select { opacity: .45; pointer-events: none; }
+  .danger .leading { background: var(--rose-wash); color: var(--rose); }
+  .danger .title { color: var(--rose); }
+</style>
+</head>
+<body data-title="Pengaturan aplikasi" data-back="profil.html">
+<div class="app">
+<main class="page" id="page"></main>
+</div>
+
+<div class="scrim"></div>
+<section class="sheet" id="delete-sheet" role="dialog" aria-modal="true" aria-labelledby="delete-title" aria-hidden="true">
+  <span class="leading" style="background:var(--rose-wash);color:var(--rose);align-self:flex-start"><span class="icon">delete_forever</span></span>
+  <h2 class="h-section" id="delete-title" style="font-size:18px">Hapus semua data?</h2>
+  <p class="muted" style="margin:-.5rem 0 0">Saldo, tagihan, cek belanja, rencana yang ditunda, dan riwayat akan dihapus permanen. Tindakan ini tidak bisa dibatalkan.</p>
+  <button class="btn block" id="confirm-delete" style="background:var(--rose);color:#fff">Ya, hapus semua data</button>
+  <button class="btn ghost block" data-close-sheet>Batal</button>
+</section>
+
+<script src="shell.js"></script>
+<script>
+  const { state, save, icon, toast, reset, applySettings, profile } = Antive;
+  const income = profile().income.name;
+  const s = state.settings;
+
+  const toggle = (key, sym, title, sub) => `
+    <label class="setting"><span class="leading">${icon(sym)}</span>
+      <span class="grow"><span class="title">${title}</span><span class="sub">${sub}</span></span>
+      <input type="checkbox" class="switch" data-key="${key}" ${s[key] ? "checked" : ""} aria-label="${title}"></label>`;
+  const segment = (key, sym, title, sub, choices) => `
+    <div class="setting stacked"><span class="leading">${icon(sym)}</span>
+      <span class="grow"><span class="title" id="l-${key}">${title}</span><span class="sub">${sub}</span></span>
+      <div class="segmented" role="group" aria-labelledby="l-${key}">
+        ${choices.map(([value, label]) => `<button type="button" data-seg="${key}" data-value="${value}" aria-pressed="${s[key] === value}">${label}</button>`).join("")}
+      </div></div>`;
+  const link = (sym, title, sub, trailing = icon("chevron_right", "muted"), attrs = 'href="#"') => `
+    <a class="setting" ${attrs}><span class="leading">${icon(sym)}</span>
+      <span class="grow"><span class="title">${title}</span>${sub ? `<span class="sub">${sub}</span>` : ""}</span>${trailing}</a>`;
+
+  document.getElementById("page").innerHTML = `
+    <section class="col-6" aria-labelledby="h-notif">
+      <div class="section-head"><h2 class="h-section" id="h-notif">Notifikasi</h2></div>
+      <div class="card flush">
+        ${toggle("notifyPaused", "hourglass_top", "Waktu tunda selesai", "Saat rencana beli siap diputuskan")}
+        ${toggle("notifyBills", "receipt_long", "Tagihan dan setoran", "Sehari sebelum jatuh tempo")}
+        ${toggle("notifyIncome", "payments", "Periode baru", "Saat gaji atau uang saku masuk dan ruang belanja direset")}
+        ${toggle("notifyWeekly", "insights", "Ringkasan mingguan", "Uang yang tertahan dan pola belanjamu")}
+        <div class="setting stacked" id="time-row"><span class="leading">${icon("schedule")}</span>
+          <span class="grow"><span class="title" id="l-time">Jam pengingat</span><span class="sub">Kecuali pengingat waktu tunda, yang datang tepat waktu</span></span>
+          <select class="input" id="reminderTime" aria-labelledby="l-time">
+            ${["07:00", "12:00", "19:00", "21:00"].map((t) => `<option ${s.reminderTime === t ? "selected" : ""}>${t}</option>`).join("")}
+          </select></div>
+      </div>
+    </section>
+
+    <section class="col-6" aria-labelledby="h-check">
+      <div class="section-head"><h2 class="h-section" id="h-check">Cek belanja</h2></div>
+      <div class="card flush">
+        ${segment("defaultWait", "timer", "Lama tunda bawaan", `Pilihan yang disorot saat kamu memilih Tunda dulu. "${income}" berarti sampai ${income.toLowerCase()} masuk`, [["1", "1 hari"], ["3", "3 hari"], ["payday", income]])}
+        ${toggle("showQuestion", "psychology_alt", "Pertanyaan refleksi", "Satu pertanyaan bersumber di halaman hasil")}
+        ${toggle("showIncomeDays", "calendar_today", "Harga dalam hari pemasukan", 'Contoh: "Setara 17 hari gaji"')}
+      </div>
+    </section>
+
+    <section class="col-6" aria-labelledby="h-view">
+      <div class="section-head"><h2 class="h-section" id="h-view">Tampilan</h2></div>
+      <div class="card flush">
+        ${segment("textSize", "format_size", "Ukuran teks", "Berlaku di semua halaman", [["normal", "Normal"], ["large", "Besar"]])}
+        ${toggle("hideAmounts", "visibility_off", "Sembunyikan nominal di Beranda", "Ketuk angkanya untuk melihat. Berguna di tempat umum")}
+        <div class="setting stacked"><span class="leading">${icon("translate")}</span>
+          <span class="grow"><span class="title" id="l-lang">Bahasa</span><span class="sub">Bahasa Inggris segera hadir</span></span>
+          <select class="input" id="language" aria-labelledby="l-lang"><option selected>Bahasa Indonesia</option><option disabled>English (segera)</option></select></div>
+      </div>
+    </section>
+
+    <section class="col-6" aria-labelledby="h-security">
+      <div class="section-head"><h2 class="h-section" id="h-security">Keamanan</h2></div>
+      <div class="card flush">
+        ${toggle("appLock", "lock", "Kunci aplikasi", "Minta PIN atau sidik jari setiap membuka Antive")}
+      </div>
+    </section>
+
+    <section class="col-6" aria-labelledby="h-data">
+      <div class="section-head"><h2 class="h-section" id="h-data">Data dan privasi</h2></div>
+      <div class="card flush">
+        ${link("shield_person", "Data yang disimpan Antive", "Apa saja yang disimpan, dan untuk apa")}
+        ${link("download", "Unduh data saya", "Semua cek, keputusan, dan pengeluaran (CSV)", icon("chevron_right", "muted"), 'href="#" id="export"')}
+        <button class="setting danger" data-sheet="delete-sheet"><span class="leading">${icon("delete_forever")}</span>
+          <span class="grow"><span class="title">Hapus semua data</span><span class="sub">Permanen, tidak bisa dibatalkan</span></span></button>
+      </div>
+    </section>
+
+    <section class="col-6" aria-labelledby="h-about">
+      <div class="section-head"><h2 class="h-section" id="h-about">Tentang</h2></div>
+      <div class="card flush">
+        ${link("help", "Bantuan dan FAQ", "Cara Antive menghitung ruang belanja")}
+        ${link("menu_book", "Sumber referensi", "OJK dan penelitian yang dipakai untuk pertanyaan refleksi")}
+        ${link("policy", "Kebijakan privasi", "")}
+        ${link("gavel", "Syarat penggunaan", "")}
+        <div class="setting"><span class="leading">${icon("info")}</span>
+          <span class="grow"><span class="title">Versi</span><span class="sub">Antive 1.0.0 · prototipe</span></span></div>
+      </div>
+      <p class="hint" style="text-align:center;margin-top:1rem">Antive membantu berpikir sebelum belanja, bukan nasihat keuangan.</p>
+    </section>
+  `;
+
+  const syncNotifications = () => {
+    const anyTimed = s.notifyBills || s.notifyIncome || s.notifyWeekly;
+    document.getElementById("time-row").setAttribute("aria-disabled", String(!anyTimed));
+  };
+
+  document.querySelectorAll("[data-key]").forEach((input) => input.addEventListener("change", () => {
+    s[input.dataset.key] = input.checked; save(); applySettings(); syncNotifications();
+    if (input.dataset.key === "appLock" && input.checked) toast("Di aplikasi asli, kamu akan diminta membuat PIN");
+  }));
+  document.querySelectorAll("[data-seg]").forEach((button) => button.addEventListener("click", () => {
+    s[button.dataset.seg] = button.dataset.value; save(); applySettings();
+    button.parentElement.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+  }));
+  document.getElementById("reminderTime").onchange = (event) => { s.reminderTime = event.target.value; save(); toast(`Pengingat jam ${s.reminderTime}`); };
+  document.getElementById("export").onclick = (event) => {
+    event.preventDefault();
+    const rows = [["tanggal", "barang", "jumlah", "keputusan"], ...state.history.map((r) => [r.on, r.item, r.price, r.action])];
+    const csv = rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+    const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(new Blob([csv], { type: "text/csv" })), download: "antive-data.csv" });
+    a.click(); toast("Data diunduh sebagai antive-data.csv");
+  };
+  document.getElementById("confirm-delete").onclick = reset;
+  syncNotifications();
+</script>
+</body>
+</html>
