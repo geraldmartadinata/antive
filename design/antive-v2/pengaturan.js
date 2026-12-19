@@ -57,11 +57,13 @@
           <div id="bill-rows" class="stack">${settings.obligations.map((bill) => row(bill, tomorrow)).join("")}</div>
           <button type="button" class="btn secondary" id="add-bill">Tambah tagihan atau setoran</button>
         </section>
-        <section class="card stack" id="batas"><h2 class="h-section">Batas belanja</h2>${numberField("limit", "Batas belanja fleksibel (Rp)", settings.flex_limit)}</section>
+        <section class="card stack" id="batas"><h2 class="h-section">Batas belanja</h2>${numberField("limit", "Batas belanja fleksibel (Rp)", settings.flex_limit)}
+          <p class="hint warn" id="limit-warn" hidden><span class="icon">warning</span><span>Batas ini lebih besar dari pemasukanmu, jadi ruang belanja akan dibatasi oleh saldo.</span></p></section>
         <section class="card stack" id="tujuan"><h2 class="h-section">Tujuan tabungan</h2>
           <label class="field"><span class="label">Nama tujuan</span><input class="input" name="goal-name" maxlength="60" value="${escape(baseGoal.name)}"></label>
           <div class="form-pair">${numberField("goal-saved", "Dana tercatat (Rp)", baseGoal.saved)}
             ${numberField("goal-target", "Target (Rp)", baseGoal.target)}</div>
+          <p class="hint warn" id="goal-warn" hidden><span class="icon">celebration</span><span>Dana tercatat sudah mencapai target. Mau naikkan targetnya?</span></p>
         </section>
         <p class="well" role="alert" id="settings-error" hidden></p>
       </form>
@@ -82,11 +84,21 @@
         formError.scrollIntoView({ block: "nearest" });
       };
       let dirty = false;
-      form.oninput = () => { dirty = true; };
+      let leaveAfterSave = false;
+      const value = (name) => Number(form.elements[name]?.value || 0);
+      // Save only after a change, and flag values that don't add up (error prevention).
+      const refresh = () => {
+        save.disabled = !dirty;
+        save.textContent = dirty ? "Simpan perubahan" : "Tidak ada perubahan";
+        document.getElementById("limit-warn").hidden = value("limit") <= value("income-amount");
+        document.getElementById("goal-warn").hidden = !(value("goal-target") > 0 && value("goal-saved") >= value("goal-target"));
+      };
+      form.oninput = () => { dirty = true; refresh(); };
       document.getElementById("add-bill").onclick = () => {
         bills.insertAdjacentHTML("beforeend", row({ id: "", name: "", amount: null, kind: "bill", due: tomorrow, every: "once" }, tomorrow));
         bills.lastElementChild.querySelector("input").focus();
         dirty = true;
+        refresh();
       };
       bills.onclick = (event) => {
         const remove = event.target.closest("[data-remove-bill]");
@@ -96,6 +108,7 @@
         fieldset.remove();
         (next?.querySelector("input") || document.getElementById("add-bill")).focus();
         dirty = true;
+        refresh();
       };
 
       form.onsubmit = async (event) => {
@@ -124,6 +137,8 @@
           JSON.stringify(value) !== JSON.stringify(baseline[key])));
         if (!Object.keys(changed).length) {
           dirty = false;
+          refresh();
+          if (leaveAfterSave) { location.href = "profil.html"; return; }
           toast("Angka sudah sesuai dengan yang tersimpan.");
           return;
         }
@@ -132,9 +147,11 @@
         advanceButton.disabled = true;
         try {
           await api.updateProfile(changed);
+          if (leaveAfterSave) { location.href = "profil.html"; return; }
           await render();
           toast("Pengaturan tersimpan.");
         } catch (error) {
+          leaveAfterSave = false;
           errorMessage(error.message);
           save.disabled = false;
           advanceButton.disabled = false;
@@ -161,7 +178,22 @@
         }
       };
 
-      save.disabled = false;
+      refresh();
+      // Leaving with unsaved changes asks first.
+      const back = document.querySelector(".topbar a[aria-label='Kembali']");
+      if (back && !back.dataset.guarded) {
+        back.dataset.guarded = "true";
+        back.addEventListener("click", (event) => {
+          if (!document.getElementById("settings-form")) return;
+          if (!save.disabled) { event.preventDefault(); Antive.sheet("leave-sheet"); }
+        });
+      }
+      document.getElementById("leave-save").onclick = () => {
+        Antive.closeSheet();
+        leaveAfterSave = true;
+        save.disabled = false;
+        form.requestSubmit();
+      };
       const anchor = document.getElementById(location.hash.slice(1));
       anchor?.scrollIntoView({ block: "start" });
     } catch (error) { showError(page, error, render); }

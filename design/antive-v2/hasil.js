@@ -1,5 +1,7 @@
 (() => {
-  const { api, state, draft, resultLink, rupiah, day, daysBetween, escape, icon, toast, loading, showError, closeSheet } = Antive;
+  const { api, state, draft, resultLink, rupiah, day, daysBetween, escape, icon, toast, loading, showError, sheet, closeSheet, settings, saveSettings } = Antive;
+  const UNDO_MS = 6000;
+  let pending = null;
   const page = document.getElementById("page");
   const actions = document.querySelector(".action-bar");
   const waitOptions = document.getElementById("wait-options");
@@ -77,6 +79,7 @@
         <p class="eyebrow">Rencana beli</p>
         <div class="between result-heading"><h2 class="h-section">${escape(item)}</h2>
           <span class="amount">${money(price)}</span></div>
+        ${settings.showIncomeDays && comparison.price_in_income_days ? `<div class="hstack"><span class="badge">${icon("schedule")} Setara ${comparison.price_in_income_days.toLocaleString("id-ID")} hari pemasukan</span></div>` : ""}
         <div class="well between"><span>Ruang belanja hari ini</span><span class="amount">${rupiah(comparison.room)}</span></div>
         ${decision ? `<p class="small" style="margin:0">${decisions[decision.action]} · ${day(decision.until || decision.on)}</p>` : ""}
         ${final ? '<a class="btn secondary" href="riwayat.html">Lihat riwayat</a>' : ""}
@@ -86,10 +89,12 @@
           <div class="section-head"><h2 id="options-title" class="h-section">Dampak ke anggaran</h2></div>
           <div class="stack">${comparison.options.map(optionCard).join("")}</div>
         </section>
-        <section class="card guidance-card" aria-labelledby="ask-title">
-          <h2 class="h-section" id="ask-title">Pertimbangkan dulu</h2>
-          <div id="guidance-text" aria-live="polite"><p>Memuat panduan…</p></div>
-        </section>
+        ${settings.showQuestion ? `<section class="card guidance-card" aria-labelledby="ask-title">
+          <p class="eyebrow" id="ask-title">Coba tanya dirimu</p>
+          <div id="guidance-text" aria-live="polite" aria-busy="true"><p class="sr-only">Memuat panduan…</p>
+            <div class="skeleton" style="height:18px;margin:.75rem 0 .5rem"></div><div class="skeleton" style="height:18px;width:85%;margin-bottom:.5rem"></div>
+            <div class="skeleton" style="height:18px;width:60%;margin-bottom:1rem"></div><div class="skeleton" style="height:12px;width:55%"></div></div>
+        </section>` : ""}
       </div>`}`;
     actions.hidden = Boolean(final);
     if (final) return;
@@ -103,8 +108,9 @@
       if (existing) existing[1] += " · saat pemasukan masuk";
       else waits.push([payDay, "Saat pemasukan masuk · " + day(income.pay_on)]);
     }
+    const preferred = settings.defaultWait === "payday" ? (payDay > 0 && payDay <= 30 ? payDay : 3) : Number(settings.defaultWait);
     waitOptions.innerHTML = waits.map(([days, label]) =>
-      `<button type="button" class="choice" data-days="${days}">${icon("hourglass_top")}${escape(label)}</button>`).join("");
+      `<button type="button" class="choice${days === preferred ? " preferred" : ""}" data-days="${days}">${icon("hourglass_top")}${escape(label)}</button>`).join("");
     buyOptions.innerHTML = comparison.options.filter((option) => option.kind !== "next_income" && !notReady(option))
       .map((option) => `
         <button type="button" class="choice" data-buy="${option.kind === "installment" ? "buy_installment" : "buy_cash"}">
@@ -112,20 +118,22 @@
           <span><strong>${labels[option.kind]}</strong><br><span class="small">${rupiah(option.total)} · ${option.fits ? "Muat di anggaran" : "Belum muat di anggaran"}</span></span>
         </button>`).join("");
     actions.querySelector('[data-sheet="buy-sheet"]').disabled = !canRecordPurchase();
-    drawGuidance(result.signals, ++revision);
+    if (settings.showQuestion) drawGuidance(result.signals, ++revision);
   }
 
   async function drawGuidance(signals, requestedRevision) {
     const node = document.getElementById("guidance-text");
+    if (!node) return;
     try {
       const guide = await api.guidance(signals);
       if (requestedRevision !== revision || !node.isConnected) return;
       const url = new URL(guide.source.url);
       if (url.protocol !== "https:") throw new Error("Sumber belum tersedia.");
-      node.innerHTML = `<p class="question">${escape(guide.text)}</p><p class="source">${icon("menu_book")}
-        <a href="${escape(url.href)}" target="_blank" rel="noopener">${escape(guide.source.title)}</a></p>`;
+      node.setAttribute("aria-busy", "false");
+      node.innerHTML = `<p class="question">${escape(guide.text)}</p><p class="source">${icon("menu_book", "muted")}
+        <span>Sumber: <a href="${escape(url.href)}" target="_blank" rel="noopener">${escape(guide.source.title)}</a></span></p>`;
     } catch {
-      if (node.isConnected) node.textContent = "Panduan belum tersedia. Perbandingan anggaran tetap bisa digunakan.";
+      if (node.isConnected) { node.setAttribute("aria-busy", "false"); node.textContent = "Panduan belum tersedia. Perbandingan anggaran tetap bisa digunakan."; }
     }
   }
 
@@ -153,6 +161,13 @@
     if (!value && result) actions.querySelector('[data-sheet="buy-sheet"]').disabled = !canRecordPurchase();
   }
 
+  function undoMessage(decision) {
+    if (decision.action === "wait") return `Ditunda ${decision.days} hari`;
+    if (decision.action === "skip") return `${money(result.price)} tidak jadi keluar`;
+    return "Dicatat sebagai dibeli";
+  }
+
+  /* Decisions are held for a few seconds so a mis-tap can be undone, then saved. */
   async function decide(decision, next) {
     if (saving || !result) return;
     closeSheet();
@@ -163,33 +178,76 @@
         checkId = saved.id;
         history.replaceState(null, "", resultLink(checkId));
       }
+    } catch (error) {
+      setSaving(false);
+      toast(error.message);
+      return;
+    }
+    const timer = setTimeout(() => commit(), UNDO_MS);
+    pending = { decision, next, timer };
+    toast(undoMessage(decision), { label: "Urungkan", duration: UNDO_MS, run: () => {
+      clearTimeout(timer);
+      pending = null;
+      setSaving(false);
+      toast("Keputusan dibatalkan.");
+    } });
+  }
+
+  async function commit() {
+    if (!pending) return;
+    const { decision, next } = pending;
+    pending = null;
+    document.querySelectorAll(".toast").forEach((node) => node.remove());
+    try {
       await api.decide(checkId, decision);
       location.href = next;
     } catch (error) {
-      if (checkId) {
-        try {
-          const saved = await api.check(checkId);
-          const recording = saved.decision;
-          const expectedUntil = decision.action === "wait"
-            ? new Date(Date.parse(result.comparison.today) + decision.days * 86400000).toISOString().slice(0, 10) : null;
-          if (recording?.action === decision.action && (!expectedUntil || recording.until === expectedUntil)) {
-            location.href = next;
-            return;
-          }
-          if (recording && recording.action !== "wait") {
-            result = saved;
-            draw();
-          }
-        } catch { /* The saved check ID stays in the URL for retry after reconnecting. */ }
-      }
+      try {
+        const saved = await api.check(checkId);
+        const recording = saved.decision;
+        const expectedUntil = decision.action === "wait"
+          ? new Date(Date.parse(result.comparison.today) + decision.days * 86400000).toISOString().slice(0, 10) : null;
+        if (recording?.action === decision.action && (!expectedUntil || recording.until === expectedUntil)) {
+          location.href = next;
+          return;
+        }
+        if (recording && recording.action !== "wait") {
+          result = saved;
+          draw();
+        }
+      } catch { /* The saved check ID stays in the URL for retry after reconnecting. */ }
       setSaving(false);
       toast(error.message);
     }
   }
 
+  // Leaving during the undo window still saves the decision.
+  window.addEventListener("pagehide", () => {
+    if (!pending || !checkId) return;
+    clearTimeout(pending.timer);
+    fetch("/profiles/" + encodeURIComponent(state.profile) + "/checks/" + encodeURIComponent(checkId) + "/decision", {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(pending.decision), keepalive: true,
+    });
+    pending = null;
+  });
+
+  // Ask about reminders once, right after the first "Tunda dulu" (permission priming).
+  let waitDays = null;
+  document.getElementById("notify-yes").onclick = () => {
+    Object.assign(settings, { notifyAsked: true, notifyPaused: true }); saveSettings();
+    decide({ action: "wait", days: waitDays }, "ditunda.html");
+  };
+  document.getElementById("notify-no").onclick = () => {
+    Object.assign(settings, { notifyAsked: true, notifyPaused: false }); saveSettings();
+    decide({ action: "wait", days: waitDays }, "ditunda.html");
+  };
+
   waitOptions.addEventListener("click", (event) => {
     const choice = event.target.closest("[data-days]");
-    if (choice) decide({ action: "wait", days: Number(choice.dataset.days) }, "ditunda.html");
+    if (!choice) return;
+    waitDays = Number(choice.dataset.days);
+    if (!settings.notifyAsked) sheet("notify-sheet");
+    else decide({ action: "wait", days: waitDays }, "ditunda.html");
   });
   buyOptions.addEventListener("click", (event) => {
     const choice = event.target.closest("[data-buy]");
