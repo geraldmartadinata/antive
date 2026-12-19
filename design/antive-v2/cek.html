@@ -28,11 +28,13 @@
   </div>
 
   <!-- Step 1: free text -->
+  <p class="well" id="parse-notice" role="status" hidden></p>
+  <div class="well stack" id="profile-error" hidden><span role="alert">Anggaran belum terhubung.</span><button class="btn secondary" type="button" id="retry-profile">Coba lagi</button></div>
   <section id="write" class="stack" style="gap:1.25rem">
     <div class="field">
       <label for="text" style="font:600 20px/28px var(--font);letter-spacing:-.01em;text-transform:none;color:var(--text)">Apa yang mau kamu beli?</label>
       <p class="hint" style="margin:0">Tulis seperti chat biasa. Sebutkan harga, dan cicilan kalau ada.</p>
-      <textarea class="input" id="text" rows="4" placeholder="Contoh: mau beli sepatu flash sale 275rb"></textarea>
+      <textarea class="input" id="text" rows="4" maxlength="500" placeholder="Contoh: mau beli sepatu flash sale 275rb"></textarea>
     </div>
     <div>
       <p class="eyebrow" style="margin-bottom:.5rem">Coba contoh</p>
@@ -42,6 +44,7 @@
         <button class="chip" type="button">Headphone 650rb</button>
       </div>
     </div>
+    <button type="button" class="btn ghost" id="manual">Isi manual</button>
   </section>
 
   <!-- Step 2: confirm what was read -->
@@ -75,7 +78,7 @@
         <div class="field"><label for="months">Berapa bulan</label><input class="input" id="months" inputmode="numeric" maxlength="2"></div>
       </div>
       <div class="two">
-        <div class="field"><label for="first">Bayar pertama</label><input class="input" id="first" type="date" min="2027-01-12"></div>
+        <div class="field"><label for="first">Bayar pertama</label><input class="input" id="first" type="date"></div>
         <div class="field"><label for="upfront">Biaya awal / DP</label><div class="input-prefix"><span>Rp</span><input class="input" id="upfront" inputmode="numeric"></div></div>
       </div>
       <p class="hint warn" id="plan-warn" hidden><span class="icon">error</span><span id="plan-warn-text"></span></p>
@@ -101,105 +104,6 @@
 </div>
 
 <script src="shell.js"></script>
-<script>
-  const { state, save } = Antive;
-  const $ = (id) => document.getElementById(id);
-  const MONTHS = { jan: 1, feb: 2, mar: 3, apr: 4, mei: 5, jun: 6, jul: 7, agu: 8, agt: 8, sep: 9, okt: 10, nov: 11, des: 12 };
-  const digits = (value) => String(value ?? "").replace(/\D/g, "");
-  const group = (value) => value === "" || value == null ? "" : Number(digits(value)).toLocaleString("id-ID");
-
-  /* A light copy of antive/parser.py, just enough for the prototype. The real app calls POST /parse. */
-  function amount(number, unit) {
-    let value = /^\d{1,3}(\.\d{3})+$/.test(number) ? Number(number.replace(/\./g, "")) : Number(number.replace(",", "."));
-    unit = (unit || "").toLowerCase();
-    if (["rb", "ribu", "k"].includes(unit)) value *= 1e3;
-    if (["jt", "juta"].includes(unit)) value *= 1e6;
-    return Math.round(value);
-  }
-  function read(text) {
-    const draft = { item: "", price: null, pay: "cash", payment: null, months: null, firstDue: "", upfront: null,
-                    promo: /flash sale|promo|diskon|fomo|ikut teman/i.test(text), urgent: /mendesak|butuh segera|harus hari ini|rusak/i.test(text) };
-    const plan = text.match(/(\d+(?:[.,]\d+)?)\s*(rb|ribu|k|jt|juta)?\s*[x×]\s*(\d{1,2})/i) || null;
-    const months = text.match(/(\d{1,2})\s*(bulan|bln)\b/i);
-    if (plan || /cicil|paylater|angsuran/i.test(text)) {
-      draft.pay = "plan";
-      if (plan) { draft.payment = amount(plan[1], plan[2]); draft.months = Number(plan[3]); }
-      else if (months) draft.months = Number(months[1]);
-      const start = text.match(/mulai\s+(\d{1,2})\s+([a-z]{3})/i);
-      if (start && MONTHS[start[2].toLowerCase()]) draft.firstDue = `2027-${String(MONTHS[start[2].toLowerCase()]).padStart(2, "0")}-${start[1].padStart(2, "0")}`;
-      const dp = text.match(/(?:dp|uang muka)\s*(\d+(?:[.,]\d+)?)\s*(rb|ribu|k|jt|juta)?/i);
-      draft.upfront = dp ? amount(dp[1], dp[2]) : /tanpa dp|dp 0/i.test(text) ? 0 : null;
-    }
-    const prices = [...text.matchAll(/(?:rp\.?\s*)?(\d{1,3}(?:\.\d{3})+|\d+(?:[.,]\d+)?)\s*(rb|ribu|k|jt|juta)?\b/gi)]
-      .filter((match) => !plan || match.index < plan.index || match.index > plan.index + plan[0].length)
-      .filter((match) => match[2] || /rp/i.test(match[0]) || Number(match[1].replace(/\D/g, "")) >= 1000)
-      .filter((match) => !/^\s*(bulan|bln)/i.test(text.slice(match.index + match[0].length)));
-    if (prices.length === 1) draft.price = amount(prices[0][1], prices[0][2]);
-    const firstNumber = text.search(/(?:rp\.?\s*)?\d/i);
-    draft.item = text.slice(0, firstNumber < 0 ? text.length : firstNumber)
-      .replace(/^((aku|saya|gue|mau|ingin|pengen|pengin|rencana|beli|cek)\s+)+/i, "")
-      .replace(/\b(seharga|harga|cicil\w*)\s*$/i, "").replace(/[\s,.:;-]+$/, "").trim();
-    draft.item = draft.item.charAt(0).toUpperCase() + draft.item.slice(1, 100);
-    return draft;
-  }
-
-  let step = 1, pay = "cash";
-  const fields = ["price", "payment", "upfront"];
-  fields.forEach((id) => $(id).addEventListener("input", (event) => { event.target.value = group(event.target.value); check(); }));
-  ["item", "months", "first"].forEach((id) => $(id).addEventListener("input", check));
-  $("text").addEventListener("input", check);
-  document.querySelectorAll("#examples .chip").forEach((chip) => chip.onclick = () => { $("text").value = "Mau beli " + chip.textContent; check(); $("text").focus(); });
-  document.querySelectorAll("[data-pay]").forEach((button) => button.onclick = () => setPay(button.dataset.pay));
-
-  function setPay(value) {
-    pay = value;
-    document.querySelectorAll("[data-pay]").forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.pay === value)));
-    $("plan").hidden = value !== "plan";
-    check();
-  }
-
-  function check() {
-    if (step === 1) { $("next").disabled = $("text").value.trim().length < 3; return; }
-    const names = { payment: "cicilan per bulan", months: "jumlah bulan", first: "tanggal bayar pertama", upfront: "biaya awal (isi 0 jika tidak ada)" };
-    const missing = pay === "plan" ? Object.keys(names).filter((id) => $(id).value === "") : [];
-    Object.keys(names).forEach((id) => $(id).classList.toggle("missing", missing.includes(id)));
-    $("price").classList.toggle("missing", !$("price").value);
-    const planDone = missing.length === 0;
-    $("price-warn").hidden = !!$("price").value;
-    $("plan-warn").hidden = planDone;
-    $("plan-warn-text").textContent = "Belum diisi: " + missing.map((id) => names[id]).join(", ") + ". Lihat di halaman penawaran atau aplikasi paylater-nya.";
-    $("next").disabled = !($("item").value.trim() && $("price").value && planDone);
-  }
-
-  function show(next) {
-    step = next;
-    $("write").hidden = step !== 1; $("confirm").hidden = step !== 2; $("back").hidden = step !== 2;
-    $("s1").className = "step " + (step === 1 ? "current" : "done"); $("s2").className = "step " + (step === 2 ? "current" : "");
-    $("next").textContent = step === 1 ? "Lanjut" : "Lihat dampaknya";
-    window.scrollTo(0, 0); check();
-  }
-
-  $("next").onclick = () => {
-    if (step === 1) {
-      const draft = read($("text").value);
-      $("item").value = draft.item; $("price").value = group(draft.price);
-      $("payment").value = group(draft.payment); $("months").value = draft.months ?? ""; $("first").value = draft.firstDue;
-      $("upfront").value = draft.upfront == null ? "" : group(draft.upfront);
-      $("promo").checked = draft.promo; $("urgent").checked = draft.urgent;
-      document.querySelector('[data-read="item"]').hidden = !draft.item;
-      document.querySelector('[data-read="price"]').hidden = draft.price == null;
-      setPay(draft.pay); show(2);
-      return;
-    }
-    state.draft = { text: $("text").value, item: $("item").value.trim(), price: Number(digits($("price").value)), pay,
-      payment: Number(digits($("payment").value)) || null, months: Number($("months").value) || null, firstDue: $("first").value,
-      upfront: Number(digits($("upfront").value)) || 0, promo: $("promo").checked, urgent: $("urgent").checked };
-    save(); location.href = "hasil.html";
-  };
-  $("back").onclick = () => show(1);
-
-  $("text").value = state.draft?.text || "";
-  check();
-</script>
+<script src="cek.js"></script>
 </body>
 </html>

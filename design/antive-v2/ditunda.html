@@ -15,74 +15,7 @@
 <main class="page" id="page"></main>
 </div>
 
-<div class="scrim"></div>
-<section class="sheet" id="decide-sheet" role="dialog" aria-modal="true" aria-labelledby="decide-title" aria-hidden="true">
-  <div>
-    <p class="eyebrow">Waktu tunda selesai</p>
-    <h2 class="h-section" id="decide-title" style="font-size:18px;margin-top:.25rem">Setelah menunggu, bagaimana?</h2>
-  </div>
-  <div class="stack" id="decide-options">
-    <button class="choice" data-do="skip"><span class="leading" style="background:var(--sage-wash);color:var(--sage)"><span class="icon">shield</span></span>
-      <span style="flex:1"><span style="display:block;font-weight:600">Ternyata nggak butuh</span><span class="small muted">Batal beli, uangnya tetap di saldo</span></span></button>
-    <button class="choice" data-do="wait"><span class="leading"><span class="icon">hourglass_top</span></span>
-      <span style="flex:1"><span style="display:block;font-weight:600">Masih ragu</span><span class="small muted">Tunda 3 hari lagi</span></span></button>
-    <button class="choice" data-do="recheck"><span class="leading"><span class="icon">refresh</span></span>
-      <span style="flex:1"><span style="display:block;font-weight:600">Masih ingin beli</span><span class="small muted">Cek ulang dengan saldo hari ini</span></span></button>
-  </div>
-  <button class="btn ghost block" data-close-sheet>Nanti saja</button>
-</section>
-
 <script src="shell.js"></script>
-<script>
-  const { state, save, rupiah, escape, icon, toast, sheet } = Antive;
-  let current = null;
-
-  function card(item) {
-    return `
-      <li class="card" style="padding:1rem 1.125rem;display:flex;flex-direction:column;gap:.75rem;${item.ready ? "border-color:#f3d9a8;background:#fffcf3" : ""}">
-        <div class="between" style="align-items:flex-start">
-          <div style="min-width:0"><div style="font-weight:600;font-size:16px">${escape(item.item)}</div><div class="small muted">${escape(item.note)}</div></div>
-          <span class="amount">${rupiah(item.price)}</span>
-        </div>
-        <div class="between">
-          ${item.ready ? `<span class="badge amber">${icon("notifications_active")} Waktunya memutuskan</span>`
-                       : `<span class="badge">${icon("hourglass_top")} Sampai ${escape(item.until)}</span>`}
-          ${item.ready ? `<button class="btn primary" style="min-height:40px" data-decide="${item.id}">Putuskan</button>`
-                       : `<button class="btn secondary" style="min-height:40px" data-decide="${item.id}">Putuskan</button>`}
-        </div>
-      </li>`;
-  }
-
-  function render() {
-    const ready = state.paused.filter((item) => item.ready);
-    const waiting = state.paused.filter((item) => !item.ready);
-    document.getElementById("page").innerHTML = `
-      <p class="muted" style="margin:0">Rencana beli yang sedang kamu beri jeda. Saat waktunya habis, Antive menghitung ulang dengan saldo terbaru.</p>
-      ${ready.length ? `<section><div class="section-head"><h2 class="h-section">Siap diputuskan</h2></div><ul class="list stack">${ready.map(card).join("")}</ul></section>` : ""}
-      ${waiting.length ? `<section><div class="section-head"><h2 class="h-section">Masih menunggu</h2></div><ul class="list stack">${waiting.map(card).join("")}</ul></section>` : ""}
-      ${state.paused.length ? "" : `<div class="empty">${icon("hourglass_empty")}<p style="font-weight:600;color:var(--text);margin:.5rem 0 .25rem">Belum ada yang ditunda</p><p style="margin:0 0 1rem">Saat cek belanja, pilih "Tunda dulu" untuk memberi jeda.</p><a class="btn secondary" href="cek.html">Cek sebelum beli</a></div>`}
-    `;
-  }
-
-  document.addEventListener("click", (event) => {
-    const button = event.target.closest("[data-decide]");
-    if (button) { current = state.paused.find((item) => item.id === button.dataset.decide); sheet("decide-sheet", true); return; }
-    const choice = event.target.closest("[data-do]");
-    if (!choice || !current) return;
-    if (choice.dataset.do === "skip") {
-      state.paused = state.paused.filter((item) => item !== current);
-      state.history.unshift({ id: "h" + Date.now(), item: current.item, price: current.price, action: "skip", on: "11 Jan" });
-      toast(`${rupiah(current.price)} tidak jadi keluar`);
-    } else if (choice.dataset.do === "wait") {
-      Object.assign(current, { ready: false, until: "Kam, 14 Jan" });
-      toast("Ditunda sampai Kam, 14 Jan");
-    } else {
-      state.draft = { ...state.draft, text: `Mau beli ${current.item.toLowerCase()} ${current.price / 1000}rb`, item: current.item, price: current.price, pay: "cash" };
-      save(); location.href = "cek.html"; return;
-    }
-    save(); Antive.closeSheets(); render();
-  });
-  render();
-</script>
+<script src="ditunda.js"></script>
 </body>
 </html>
