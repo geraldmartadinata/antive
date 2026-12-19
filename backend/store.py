@@ -59,12 +59,16 @@ class Store:
             if self.get(template) is None:
                 self.reset(template, template)
 
+    # One SQLite connection is shared by the request threads, so reads take the lock as writes do.
     def get(self, profile_id: str) -> dict | None:
-        row = self.db.execute("SELECT document FROM profiles WHERE id = ?", (profile_id,)).fetchone()
+        with self.lock:
+            row = self.db.execute("SELECT document FROM profiles WHERE id = ?", (profile_id,)).fetchone()
         return json.loads(row[0]) if row else None
 
     def all(self) -> list[dict]:
-        return [json.loads(row[0]) for row in self.db.execute("SELECT document FROM profiles ORDER BY id")]
+        with self.lock:
+            rows = self.db.execute("SELECT document FROM profiles ORDER BY id").fetchall()
+        return [json.loads(row[0]) for row in rows]
 
     def put(self, profile: dict) -> dict:
         text = json.dumps(profile, default=_encode)

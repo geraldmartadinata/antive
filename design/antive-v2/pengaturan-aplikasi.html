@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4ede4">
+<title>Pengaturan aplikasi · Antive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" rel="stylesheet">
+<link rel="stylesheet" href="antive.css">
+<style>
+  .setting { display: flex; align-items: center; gap: .875rem; padding: .75rem 1.25rem; min-height: 64px; border-top: 1px solid var(--hairline); }
+  .setting:first-child { border-top: 0; }
+  .setting .grow { flex: 1; min-width: 0; }
+  .setting .title { display: block; font-weight: 600; font-size: 15px; line-height: 22px; }
+  .setting .sub { display: block; font-size: 13px; line-height: 18px; color: var(--text-muted); }
+  .setting.stacked { flex-wrap: wrap; }
+  .setting.stacked .segmented, .setting.stacked select { flex-basis: 100%; margin-left: calc(40px + .875rem); }
+  label.setting { cursor: pointer; }
+  button.setting, a.setting { width: 100%; background: none; border-left: 0; border-right: 0; border-bottom: 0; text-align: left; cursor: pointer; font: inherit; color: inherit; }
+  button.setting:first-child, a.setting:first-child { border-top: 0; }
+  a.setting:hover, button.setting:hover { background: #fcfbf8; }
+  .setting[aria-disabled="true"] select { opacity: .45; pointer-events: none; }
+  .danger .leading { background: var(--rose-wash); color: var(--rose); }
+  .danger .title { color: var(--rose); }
+</style>
+</head>
+<body data-title="Pengaturan aplikasi" data-back="profil.html">
+<div class="app">
+<main class="page" id="page"></main>
+</div>
+
+<div class="scrim"></div>
+<section class="sheet" id="delete-sheet" role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="delete-title" aria-hidden="true">
+  <span class="leading" style="background:var(--rose-wash);color:var(--rose);align-self:flex-start"><span class="icon">delete_forever</span></span>
+  <h2 class="h-section" id="delete-title" style="font-size:18px">Hapus semua data profil ini?</h2>
+  <p class="muted" style="margin:-.5rem 0 0">Cek belanja, keputusan, pengeluaran, dan perubahan angka dihapus, lalu profil kembali ke angka contoh. Tindakan ini tidak bisa dibatalkan.</p>
+  <button class="btn block" type="button" id="confirm-delete" style="background:var(--rose);color:#fff">Ya, hapus semua data</button>
+  <button class="btn ghost block" type="button" data-close-sheet>Batal</button>
+</section>
+
+<script src="shell.js"></script>
+<script src="pengaturan-aplikasi.js"></script>
+</body>
+</html>

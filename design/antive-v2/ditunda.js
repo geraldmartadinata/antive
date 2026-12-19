@@ -1,5 +1,5 @@
 (() => {
-  const { api, state, day, rupiah, escape, resultLink, loading, showError } = Antive;
+  const { api, state, day, rupiah, escape, icon, resultLink, loading, showError } = Antive;
   const page = document.getElementById("page");
 
   async function render() {
@@ -9,17 +9,25 @@
       const [profile, checks] = await Promise.all([api.profile(), api.checks()]);
       const waiting = checks.filter((check) => check.decision?.action === "wait");
       page.removeAttribute("aria-busy");
-      page.innerHTML = waiting.length ? `<section class="stack" aria-label="Rencana yang ditunda">
-        ${waiting.map((check) => {
-          const ready = check.decision.until <= profile.budget.today;
-          return `<article class="card stack">
-            <div class="between"><h2 class="h-section">${escape(check.item)}</h2>
+      const ready = waiting.filter((check) => check.decision.until <= profile.budget.today);
+      const later = waiting.filter((check) => check.decision.until > profile.budget.today);
+      const card = (check, isReady) => `<li class="card stack ${isReady ? "ready-card" : ""}" style="padding:1rem 1.125rem;gap:.75rem">
+            <div class="between" style="align-items:flex-start"><h2 class="h-section" style="font-family:var(--font);font-weight:600;font-size:16px">${escape(check.item)}</h2>
               <span class="amount">${check.price === null ? "Harga belum diisi" : rupiah(check.price)}</span></div>
-            <p class="hint">${ready ? "Jeda selesai pada " : "Ditunda sampai "}${day(check.decision.until)}</p>
-            <a class="btn secondary" href="${escape(resultLink(check.id))}">Cek ulang dengan anggaran terbaru</a>
-          </article>`;
-        }).join("")}</section>`
-        : '<section class="card stack"><h2 class="h-section">Belum ada yang ditunda</h2><p class="hint">Pilih Tunda dulu setelah mengecek rencana belanja.</p><a class="btn secondary" href="cek.html">Cek belanja</a></section>';
+            <div class="between">
+              ${isReady ? `<span class="badge amber">${icon("notifications_active")} Waktunya memutuskan</span>`
+                        : `<span class="badge">${icon("hourglass_top")} Sampai ${day(check.decision.until)}</span>`}
+              <a class="btn ${isReady ? "primary" : "secondary"}" style="min-height:40px" href="${escape(resultLink(check.id))}">Cek ulang</a>
+            </div>
+          </li>`;
+      page.innerHTML = waiting.length ? `
+        <p class="muted" style="margin:0">Rencana beli yang sedang kamu beri jeda. Cek ulang menghitung dengan anggaran terbaru.</p>
+        ${ready.length ? `<section><div class="section-head"><h2 class="h-section">Siap diputuskan</h2></div>
+          <ul class="list stack cards-grid">${ready.map((check) => card(check, true)).join("")}</ul></section>` : ""}
+        ${later.length ? `<section><div class="section-head"><h2 class="h-section">Masih menunggu</h2></div>
+          <ul class="list stack cards-grid">${later.map((check) => card(check, false)).join("")}</ul></section>` : ""}`
+        : `<div class="empty">${icon("hourglass_empty")}<p style="font-weight:600;color:var(--text);margin:.5rem 0 .25rem">Belum ada yang ditunda</p>
+          <p style="margin:0 0 1rem">Saat cek belanja, pilih "Tunda dulu" untuk memberi jeda.</p><a class="btn secondary" href="cek.html">Cek sebelum beli</a></div>`;
     } catch (error) { showError(page, error, render); }
   }
 

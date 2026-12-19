@@ -34,6 +34,19 @@
     layout: modes.includes(saved?.layout) ? saved.layout : "auto",
   };
   const save = () => write("localStorage", storageKey, state);
+
+  /* App preferences (Pengaturan aplikasi). Kept in this browser; the backend stores money data only. */
+  const settingsKey = "antive-v2-settings";
+  const settingDefaults = {
+    notifyAsked: false, notifyPaused: false, notifyBills: true, notifyIncome: true, notifyWeekly: false, reminderTime: "19:00",
+    defaultWait: "3", showQuestion: true, showIncomeDays: true, textSize: "normal", hideAmounts: false, appLock: false,
+  };
+  const settings = { ...settingDefaults, ...(read("localStorage", settingsKey) || {}) };
+  const saveSettings = () => write("localStorage", settingsKey, settings);
+  function applySettings() {
+    document.documentElement.classList.toggle("text-large", settings.textSize === "large");
+    document.body.classList.toggle("hide-amounts", Boolean(settings.hideAmounts));
+  }
   const rupiah = (value) => "Rp" + Number(value).toLocaleString("id-ID");
   const numeric = (value) => Number(value).toLocaleString("id-ID");
   const escape = (value) => String(value ?? "").replace(/[&<>"']/g,
@@ -88,6 +101,7 @@
     guidance: (signals) => request("/guidance", "POST", signals),
     expenses: () => request(profilePath() + "/expenses"),
     logExpense: (expense) => request(profilePath() + "/expenses", "POST", expense),
+    reset: () => request(profilePath() + "/reset", "POST"),
   };
 
   async function selectProfile(template) {
@@ -168,13 +182,48 @@
     document.querySelector(".app").append(nav);
   }
 
-  function toast(message) {
+  /* Desktop sidebar: the same destinations as the tab bar, plus Profil. CSS shows it from 1024px. */
+  function rail() {
+    if (document.body.classList.contains("flow")) return;
+    const active = document.body.dataset.tab;
+    const onProfile = /profil|pengaturan/.test(location.pathname);
+    const aside = document.createElement("aside");
+    aside.className = "rail";
+    aside.innerHTML = `
+      <a class="rail-brand" href="beranda.html">${wordmark}</a>
+      <p class="eyebrow rail-label">Ruang utama</p>
+      <nav aria-label="Menu utama (desktop)">
+        ${tabs.map(([id, label, symbol], index) => `
+          <a class="rail-item" href="${id}.html" ${id === active ? 'aria-current="page"' : ""}>
+            ${icon(symbol, id === active ? "filled" : "")}<span>${label}</span><span class="rail-index">0${index + 1}</span></a>`).join("")}
+      </nav>
+      <a class="rail-profile" href="profil.html" ${onProfile ? 'aria-current="page"' : ""}>
+        <span class="avatar">${icon("person")}</span>
+        <span><span style="display:block;font-weight:600">Profil</span><span class="small muted">Keuangan dan pengaturan</span></span>
+      </a>`;
+    document.querySelector(".app").prepend(aside);
+    document.body.classList.add("has-rail");
+  }
+
+  /* A toast can carry one action, used for "Urungkan" (undo). */
+  function toast(message, action) {
+    document.querySelectorAll(".toast").forEach((node) => node.remove());
     const node = document.createElement("div");
     node.className = "toast";
     node.setAttribute("role", "status");
-    node.textContent = message;
+    const text = document.createElement("span");
+    text.textContent = message;
+    node.append(text);
+    if (action) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = action.label;
+      button.onclick = () => { node.remove(); action.run(); };
+      node.append(button);
+    }
     document.body.append(node);
-    setTimeout(() => node.remove(), 3800);
+    setTimeout(() => node.remove(), action?.duration ?? 3800);
+    return node;
   }
 
   function loading(page) {
@@ -241,13 +290,21 @@
 
   window.Antive = {
     api, state, templates, selectProfile, saveDraft, draft, resultLink, rupiah, numeric, escape, icon,
-    day, daysBetween, toast, loading, showError, sheet, closeSheet,
+    day, daysBetween, toast, loading, showError, sheet, closeSheet, settings, saveSettings, applySettings,
   };
 
   document.documentElement.dataset.layout = state.layout;
+  applySettings();
+  document.addEventListener("click", (event) => {
+    if (document.body.classList.contains("hide-amounts") && event.target.closest('[data-tab="beranda"] .amount, [data-tab="beranda"] .h-display')) {
+      event.preventDefault();
+      document.body.classList.remove("hide-amounts");
+    }
+  });
   if (document.body.dataset.onboarding !== "true") {
     if (!state.profile) location.replace("onboarding.html");
     header();
     tabbar();
+    rail();
   }
 })();
