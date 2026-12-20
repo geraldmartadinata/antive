@@ -23,15 +23,66 @@
   .home-room-tools { display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap: .375rem .75rem; }
   .home-room-tools .why { flex: 1 1 9rem; padding-top:.5rem; }
   .home-edit { flex-shrink:0; min-height:44px; padding:.35rem .6rem; white-space:nowrap; }
+  /* One short confirmation, fixed outside the Home content flow. */
+  .pause-confirmation {
+    position: fixed; z-index: 45;
+    inset-block-start: calc(var(--header-h) + env(safe-area-inset-top, 0px) + .75rem);
+    inset-inline: max(.875rem, env(safe-area-inset-left, 0px)) max(.875rem, env(safe-area-inset-right, 0px));
+    max-inline-size: 22rem; margin-inline-start: auto;
+    max-block-size: calc(100dvh - var(--header-h) - var(--tabbar-h) - 2.25rem - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+    overflow: auto; overscroll-behavior: contain;
+    display: grid; grid-template-columns: minmax(0, 1fr) 44px; align-items: start; gap: .375rem;
+    padding: .625rem .5rem .25rem .875rem;
+    border: 1px solid var(--hairline-strong); border-radius: var(--r-lg);
+    background: var(--card); color: var(--text); box-shadow: var(--shadow-2);
+    animation: pause-confirmation-in .20s ease-out both;
+  }
+  @supports ((backdrop-filter: blur(8px)) or (-webkit-backdrop-filter: blur(8px))) {
+    .pause-confirmation {
+      background: color-mix(in srgb, var(--card) 93%, transparent);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    }
+  }
+  .pause-confirmation-title { margin: .125rem 0 .25rem; font: 700 1rem/1.3 var(--font); }
+  .pause-confirmation-detail {
+    margin: 0; color: var(--text-muted); font-size: .875rem; line-height: 1.4;
+    display: grid; gap: .125rem; overflow-wrap: anywhere;
+  }
+  .pause-confirmation-detail strong {
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+    overflow: hidden; color: var(--text); font-weight: 650;
+  }
+  .pause-confirmation-detail time { white-space: nowrap; }
+  .pause-confirmation-link {
+    display: inline-flex; align-items: center; min-block-size: 44px;
+    color: var(--primary-deep); font-weight: 650; text-decoration: underline; text-underline-offset: .18em;
+  }
+  .pause-confirmation-close {
+    display: grid; place-items: center; inline-size: 44px; block-size: 44px;
+    border: 0; border-radius: 50%; background: transparent; color: var(--text-muted);
+    cursor: pointer; font: inherit; font-size: 1.375rem; line-height: 1;
+  }
+  .pause-confirmation-close:hover { background: var(--primary-soft); color: var(--text); }
+  .pause-confirmation :is(a, button):focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
+  .pause-confirmation.is-leaving { pointer-events: none; animation: pause-confirmation-out .16s ease-in both; }
+  @keyframes pause-confirmation-in { from { opacity: 0; transform: translateY(-.5rem); } to { opacity: 1; transform: none; } }
+  @keyframes pause-confirmation-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-.375rem); } }
+  @media (min-width: 1024px) {
+    .pause-confirmation { inset-block-start: calc(72px + 1rem); inset-inline-end: 1.5rem; max-block-size: calc(100dvh - 6.5rem); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pause-confirmation, .pause-confirmation.is-leaving { animation: none; }
+  }
 </style>
 </head>
 <body data-tab="beranda" data-title="Beranda">
 <div class="app">
-<main class="page" id="page"></main>
+<main class="page" id="page" tabindex="-1"></main>
+<div id="home-wait-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true" data-no-i18n></div>
 </div>
 <script src="local-budget.js?v=1"></script>
 <script src="shell.js?v=21"></script>
 <script src="inbox.js?v=15"></script>
-<script src="beranda.js?v=17"></script>
+<script src="beranda.js?v=18"></script>
 </body>
 </html>
