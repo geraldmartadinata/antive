@@ -1,6 +1,8 @@
 (() => {
   "use strict";
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  const desktop = matchMedia("(min-width: 900px) and (hover: hover) and (pointer: fine)");
+  const stagedEntry = () => desktop.matches && document.documentElement.dataset.layout !== "phone";
   const release = () => document.documentElement.classList.remove("entry-pending");
   const canReveal = typeof IntersectionObserver === "function" &&
     typeof MutationObserver === "function" && typeof Element.prototype.animate === "function";
@@ -13,7 +15,7 @@
     startExamples();
   };
   if (document.readyState === "loading") {
-    if (canReveal && !motion.matches) document.documentElement.classList.add("entry-pending");
+    if (canReveal && !motion.matches && stagedEntry()) document.documentElement.classList.add("entry-pending");
     document.addEventListener("DOMContentLoaded", start, {once:true});
   } else {
     start();
@@ -44,39 +46,59 @@
       ".intro > .stack"
     ].join(",");
     const skipped = '[role="alert"], [role="status"], [aria-live], .action-bar, .sheet';
-    const played = new WeakSet(), observed = new WeakSet(), active = new Map();
+    const played = new WeakSet(), observed = new WeakSet(), outside = new WeakSet(), active = new Map();
     const usable = target => target.isConnected && !played.has(target) &&
       !target.closest("[hidden], [inert]");
-    const play = (targets, stagger, lead) => {
+    const finishObservation = target => {
+      played.add(target);
+      io.unobserve(target);
+      observed.delete(target);
+      outside.delete(target);
+    };
+    const play = (targets, stagger, lead, compact = false) => {
       let order = 0;
       for (const target of targets) {
         if (!usable(target)) continue;
-        played.add(target);
-        io.unobserve(target);
-        observed.delete(target);
+        finishObservation(target);
         if (motion.matches || document.hidden || target.contains(document.activeElement)) continue;
-        const delay = lead + Math.min(order++, 4) * stagger;
-        const effect = target.animate(
-          [{opacity:0, translate:"0 24px"}, {opacity:1, translate:"0 0"}],
-          {duration:520, delay, fill:"backwards", easing:"cubic-bezier(.22,.66,.21,1)"}
-        );
+        const delay = compact ? 0 : lead + Math.min(order++, 4) * stagger;
+        const frames = compact ? [{translate:"0 6px"}, {translate:"0 0"}]
+          : [{opacity:0, translate:"0 24px"}, {opacity:1, translate:"0 0"}];
+        const effect = target.animate(frames, {duration:compact ? 160 : 520, delay,
+          fill:compact ? "none" : "backwards", easing:"cubic-bezier(.22,.66,.21,1)"});
         active.set(target, effect);
         effect.onfinish = effect.oncancel = () => active.delete(target);
       }
     };
     const io = new IntersectionObserver(entries => {
-      play(entries.filter(entry => entry.isIntersecting).map(entry => entry.target), 76, 12);
+      if (stagedEntry()) {
+        play(entries.filter(entry => entry.isIntersecting).map(entry => entry.target), 76, 12);
+        return;
+      }
+      for (const {target, isIntersecting} of entries) {
+        if (!usable(target)) continue;
+        if (!isIntersecting) {
+          outside.add(target);
+        } else if (outside.has(target)) {
+          // Mobile motion is a small lift only for a card genuinely entered
+          // from offscreen. It never delays or dims a first visible card.
+          play([target], 0, 0, true);
+        } else {
+          finishObservation(target);
+        }
+      }
     }, {threshold:0});
 
     const observe = target => {
       if (observed.has(target) || played.has(target) || target.closest(skipped) ||
-          target.parentElement?.closest(unit)) return;
+          target.parentElement?.closest(unit) || (!stagedEntry() && target.matches(".intro-wordmark"))) return;
       observed.add(target);
       io.observe(target);
     };
     const forget = target => {
       if (target.isConnected) return; // An in-place move is not a new reveal.
       if (observed.delete(target)) io.unobserve(target);
+      outside.delete(target);
       active.get(target)?.cancel();
     };
     const visit = (node, each) => {
@@ -89,6 +111,10 @@
     // only newly discovered groups before releasing the start mask (or before
     // the browser paints an asynchronously rendered group), not on scroll.
     const prepare = targets => {
+      if (!stagedEntry()) {
+        for (const target of targets) observe(target);
+        return;
+      }
       const viewport = document.documentElement;
       const visible = [];
       for (const target of targets) {
@@ -112,7 +138,9 @@
       }
       if (incoming.size) prepare(incoming);
     });
-    changes.observe(root, {childList:true, subtree:true, attributes:true, attributeFilter:["hidden"]});
+    changes.observe(root, stagedEntry()
+      ? {childList:true, subtree:true, attributes:true, attributeFilter:["hidden"]}
+      : {childList:true, subtree:true});
     prepare(root.querySelectorAll(unit));
 
     // Cancel before a focused control can become invisible. OS motion
@@ -122,9 +150,9 @@
     };
     root.addEventListener("focusin", revealForInteraction);
     root.addEventListener("pointerdown", revealForInteraction, {passive:true});
-    motion.addEventListener("change", () => {
-      if (motion.matches) for (const effect of active.values()) effect.cancel();
-    });
+    const cancelAnimations = () => { for (const effect of active.values()) effect.cancel(); };
+    motion.addEventListener("change", () => { if (motion.matches) cancelAnimations(); });
+    desktop.addEventListener("change", () => { if (!stagedEntry()) cancelAnimations(); });
   }
 
   function startExamples() {

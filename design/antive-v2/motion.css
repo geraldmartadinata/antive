@@ -33,19 +33,19 @@
   .motion-field[data-example] > textarea:placeholder-shown:not(:focus)::placeholder { color:var(--text-muted); }
 }
 
-/* Match the first visible frames to the JS reveal before either can paint fully.
-   The short CSS-only deadline guarantees readable content if a script fails. */
+/* Stage desktop content only. A narrow/touch view never masks its first paint,
+   including routes with an older inline entry-pending bootstrap. */
 @keyframes entry-paint-fallback {
   from { opacity:0; }
   to { opacity:1; }
 }
-@media (prefers-reduced-motion:no-preference) {
-  .entry-pending main.page,
-  .entry-pending [data-onboarding] .app {
+@media (min-width:900px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  :root.entry-pending:not([data-layout="phone"]) main.page,
+  :root.entry-pending:not([data-layout="phone"]) [data-onboarding] .app {
     animation:entry-paint-fallback 1ms steps(1,end) 720ms both;
   }
-  .entry-pending main.page:focus-within,
-  .entry-pending [data-onboarding] .app:focus-within {
+  :root.entry-pending:not([data-layout="phone"]) main.page:focus-within,
+  :root.entry-pending:not([data-layout="phone"]) [data-onboarding] .app:focus-within {
     animation:none;
   }
 }
