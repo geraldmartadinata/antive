@@ -610,6 +610,36 @@ main.page { padding-bottom: calc(var(--tabbar-h) + 3rem + env(safe-area-inset-bo
 .rail-profile { transition: background .2s; border-radius: var(--r-sm); }
 .rail-profile:hover { background: rgba(255, 255, 255, .45); }
 
+/* Desktop controls for the shared rail; mobile keeps its own tabbar. */
+@media (min-width: 1024px) {
+  :root:not([data-layout="phone"]) body.workspace-collapsed { --rail: 76px; }
+  :root:not([data-layout="phone"]) .workspace-rail {
+    min-height: 0; overflow-y: auto;
+  }
+  .workspace-rail .rail-brand { margin-bottom: 1.125rem; }
+  .workspace-rail .workspace-toggle {
+    appearance: none; display: flex; align-items: center; gap: .625rem; flex: none;
+    min-width: 44px; min-height: 44px; padding: .625rem .75rem;
+    border: 1px solid transparent; border-radius: var(--r-sm);
+    background: transparent; color: var(--text-muted); cursor: pointer;
+    font-size: .875rem; line-height: 1.25; font-weight: 650; text-align: start;
+  }
+  .workspace-rail .workspace-toggle:hover { background: var(--primary-soft); color: var(--primary-deep); }
+  .workspace-rail .workspace-toggle svg, .workspace-rail .rail-profile .avatar { flex: none; }
+  .workspace-rail nav { padding-block: .5rem; margin-bottom: .75rem; }
+  .workspace-rail .rail-profile { min-height: 56px; }
+  .workspace-rail .rail-profile > .rail-item-label {
+    display: grid; gap: .125rem; min-width: 0; overflow-wrap: anywhere;
+  }
+  .workspace-rail .rail-profile-label { font-weight: 650; }
+  .workspace-rail .rail-item:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
+  :root:not([data-layout="phone"]) .workspace-collapsed .workspace-rail { padding-inline: .75rem; }
+  .workspace-collapsed .workspace-rail :is(.workspace-toggle, .rail-item, .rail-profile) {
+    justify-content: center; padding-inline: 0;
+  }
+  .workspace-collapsed .workspace-rail :is(.rail-item-label, .workspace-toggle-label) { display: none; }
+}
+
 /* ---------- Lock screen ---------- */
 .lockscreen { position: fixed; inset: 0; z-index: 90; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem;
   padding: 2rem 1.5rem; background-color: var(--canvas); background-image: var(--grain); text-align: center; }
