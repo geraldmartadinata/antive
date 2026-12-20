@@ -1,11 +1,11 @@
 /* Antive service worker: caches the app shell only. Money data (API calls) always goes to the network. */
-const CACHE = "antive-shell-v3";
+const CACHE = "antive-shell-v19";
 const SHELL = [
   "./",
   "antive.css",
   "shell.js",
   "prefs.js",
-  "antive-wordmark.png",
+  "antive-wordmark.webp",
   "manifest.webmanifest",
   "icons/icon-192.png",
   "icons/icon-512.png",
@@ -41,7 +41,7 @@ self.addEventListener("install", (event) => {
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(caches.keys()
-    .then((keys) => Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key))))
+    .then((keys) => Promise.all(keys.filter((key) => key.startsWith("antive-shell-") && key !== CACHE).map((key) => caches.delete(key))))
     .then(() => self.clients.claim()));
 });
 

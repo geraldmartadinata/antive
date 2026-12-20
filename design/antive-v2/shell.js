@@ -11,7 +11,18 @@
     ["ditunda", "Ditunda", "hourglass_top"],
     ["riwayat", "Riwayat", "history"],
   ];
-  const wordmark = '<span class="wordmark"><img src="antive-wordmark.png" alt="Antive" width="176" height="176"></span>';
+  const wordmark = '<span class="wordmark"><img src="antive-wordmark.webp" alt="Antive" width="176" height="176" decoding="async" fetchpriority="high"></span>';
+
+  // Critical navigation stays legible before external fonts load.
+  const navigationPaths = {
+    beranda: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-4.5v-6h-7v6H4a1 1 0 0 1-1-1z"/>',
+    cek: '<circle cx="12" cy="12" r="8.75"/><path d="M12 8.5v7m-3.5-3.5h7"/>',
+    ditunda: '<path d="M6 3h12M6 21h12M7.5 3v4a3 3 0 0 0 1 2.2l3.5 2.8-3.5 2.8a3 3 0 0 0-1 2.2v4m9-18v4a3 3 0 0 1-1 2.2L12 12l3.5 2.8a3 3 0 0 1 1 2.2v4"/>',
+    riwayat: '<path d="M3 10.3a9 9 0 1 1 1.8 7.5M3 5.2v5.1h5.1M12 7.5V12l3.5 2"/>',
+    profil: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="9" r="2.5"/><path d="M6.5 18.8a5.5 5.5 0 0 1 11 0"/>',
+  };
+  const navigationIcon = (id, active = false) =>
+    `<svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${active ? 2 : 1.7}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${navigationPaths[id]}</svg>`;
 
   function read(storage, key) {
     try { return JSON.parse(window[storage].getItem(key) || "null"); }
@@ -304,12 +315,10 @@
     if (!data || typeof data !== "object" || !Object.keys(data).length || !Object.keys(data).every(k=>budgetFields.has(k))) throw new ApiError(422);
     return data;
   }
-  async function seedFor(id, fresh = false) {
+  async function seedFor(id) {
     if (!Object.hasOwn(templates, id)) throw new ApiError(422);
-    if (!fresh) {
-      const cached = seedCache.get(id) || read("sessionStorage", seedKey(id));
-      if (cached?.id === id && cached.settings && cached.budget) return cached;
-    }
+    const cached = seedCache.get(id) || read("sessionStorage", seedKey(id));
+    if (cached?.id === id && cached.settings && cached.budget) return cached;
     const seed = await request("/profiles/" + encodeURIComponent(id));
     if (seed?.id !== id || !seed.settings || !seed.budget) throw new ApiError(422);
     seedCache.set(id, seed);
@@ -349,11 +358,17 @@
   }
   async function readProfile() {
     const id = state.profile;
-    if (await profileMode() !== "browser_demo") return request("/profiles/" + encodeURIComponent(id));
-    const seed = await seedFor(id, true), updates = overridesFor(id);
+    if (!id) throw new ApiError(422);
+    // Both reads are required, but the profile GET does not depend on the mode.
+    // Do not persist or reuse writable profile results across requests.
+    const [mode, seed] = await Promise.all([profileMode(), request("/profiles/" + encodeURIComponent(id))]);
+    if (mode !== "browser_demo") return seed;
+    const updates = overridesFor(id);
+    if (seed?.id !== id || !seed.settings || !seed.budget) throw new ApiError(422);
+    seedCache.set(id, seed);
     if (updates) write("sessionStorage", seedKey(id), seed);
     const profile = withBudget(seed, updates), name = state.demoNames[id];
-    const rows = journal(), skipped = rows.filter(x => x.decision?.action === "skip");
+    const rows = journal(id), skipped = rows.filter(x => x.decision?.action === "skip");
     return {...profile, name:name || profile.name, summary:{
       ...profile.summary, checks:rows.length, skipped:skipped.length,
       money_kept:skipped.reduce((sum,r) => sum + (r.price || 0), 0),
@@ -374,9 +389,10 @@
   }
 
   // A decision journal, not a shared account or an amendment to the fixture balance.
-  const journalPrefix = () => "antive-journal-v1:" + state.profile + ":";
-  function journal() {
-    return Object.keys(localStorage).filter(k => k.startsWith(journalPrefix())).map(k => {
+  const journalPrefix = (id = state.profile) => "antive-journal-v1:" + id + ":";
+  function journal(id = state.profile) {
+    const prefix = journalPrefix(id);
+    return Object.keys(localStorage).filter(k => k.startsWith(prefix)).map(k => {
       const r = read("localStorage", k);
       if (!r || typeof r.id !== "string" || !r.comparison) throw new Error("Riwayat lokal tidak dapat dibaca.");
       return r;
@@ -578,7 +594,7 @@
       ${back ? `<a class="icon-btn" href="${escape(back)}" data-back-link aria-label="Kembali">${backArrow}</a>` : ""}
       ${title ? `<h1>${escape(title)}</h1>` : `<a class="brand" href="beranda.html">${wordmark}</a>`}
       ${flow ? workspace && !back ? `<a class="workspace-back" href="beranda.html" data-back-link data-close-flow aria-label="Kembali ke Beranda">${backArrow} <span>Kembali</span></a>` : workspace ? "" : `<a class="icon-btn" href="beranda.html" data-close-flow aria-label="Tutup dan kembali ke Beranda">${icon("close")}</a>`
-        : `<a class="icon-btn topbar-profile" href="profil.html" aria-label="Profil dan pengaturan">${icon("account_circle")}</a>`}`;
+        : `<a class="icon-btn topbar-profile" href="profil.html" aria-label="Profil dan pengaturan">${navigationIcon("profil")}</a>`}`;
     document.querySelector(".app").prepend(bar);
     window.addEventListener("scroll", () => bar.classList.toggle("scrolled", scrollY > 4), { passive: true });
   }
@@ -589,9 +605,9 @@
     const nav = document.createElement("nav");
     nav.className = "tabbar";
     nav.setAttribute("aria-label", "Menu utama");
-    nav.innerHTML = '<span class="lens" aria-hidden="true"></span>' + tabs.map(([id, label, symbol]) => `
+    nav.innerHTML = '<span class="lens" aria-hidden="true"></span>' + tabs.map(([id, label]) => `
       <a class="tab" href="${id}.html" ${id === active ? 'aria-current="page"' : ""}>
-        <span class="pill">${icon(symbol, id === active ? "filled" : "")}</span>${label}
+        <span class="pill">${navigationIcon(id, id === active)}</span>${label}
       </a>`).join("");
     document.querySelector(".app").append(nav);
     glassLens(nav, ".tab");
@@ -841,6 +857,6 @@
   }).catch(() => {});
   // Installable app shell (works on localhost and HTTPS).
   if ("serviceWorker" in navigator && window.isSecureContext) {
-    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js?v=5", { updateViaCache: "none" }).catch(() => {}));
+    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js?v=19", { updateViaCache: "none" }).catch(() => {}));
   }
 })();
