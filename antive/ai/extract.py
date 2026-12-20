@@ -28,7 +28,7 @@ ID_LABELS = dict(zip(FIELDS, (
 ), strict=True))
 _MAX_IDR = 999_999_999_999
 _CASH = r"(?:tunai|cash|kes|lunas kontan|kontan|sekali bayar|bayar penuh|bayar langsung|langsung lunas|noncicilan)"
-_INST = r"(?:angsuran|angsur|nyicil|nyicilan|dicicil|diangsur|dinyicil|cicil|cicilan|kredit|mencicil|tenor|angs[.]*|pay\s?later|bnpl|kpr|kreditin|cicilannya|angsurannya)"
+_INST = r"(?:angsuran|angsur|nyicil|nyicilan|dicicil|diangsur|dinyicil|cicil|cicilan|kredit|mencicil|tenor|angs[.]*|(?:shopee|s|go)?pay[\s-]?later|bnpl|kpr|kreditin|cicilannya|angsurannya)"
 _DP = r"(?:dp|d\.p\.?|uang muka|down payment|panjar|tanda jadi)"
 _FEE = r"(?:admin(?:istrasi)?|ongkir|ongkos kirim|biaya(?: tambahan| layanan| administrasi| awal| lain(?:nya)?| sekali(?: bayar)?| admin| transaksi| proses| aplikasi| platform| provisi| pasang| jasa| kirim| di muka| penanganan)?|provisi|asuransi(?: awal)?|fee|pajak|ongkos|biaya lain-lain)"
 _RECUR = r"(?:langganan|iuran (?:rutin|bulanan)|berlangganan|icloud\+?|icloud plus|subscription|biaya (?:rutin|berulang|per bulan|bulanan)|admin bulanan|asuransi bulanan|perawatan|paket data|kos bulanan|biaya langganan)"
@@ -204,18 +204,51 @@ def _rate(s,d):
 
 
 def context_label(pre):
+    if re.search(r"\b(?:total biaya awal|biaya awal total)\s*[:=]?\s*(?:(?:sekitar|kisaran|kira[- ]kira|antara|kurang lebih|maksimal)\s+)?$", pre):
+        return "skip"  # Combined upfront is not a fee or item price.
+
     # Nearest label directly adjacent to a sum, not a broad bag of words.
     for field, label in [
         ("recurring_idr",_RECUR), ("dp_idr",_DP), ("fees_oneoff_idr",_FEE),
         ("price_idr",r"(?:harga(?:nya)?(?: tunai| cash)?|seharga|senilai|total(?: harga| barang)?|nilai barang|harganya jadi|harga akhir|total belanja|harga barang|harga normal|harga produk)"),
         ("installment_idr",r"(?:cicilan|angsuran|diangsur|cicil|angsuran bulanan|cicilan bulanan|angsuran tetap|per bulan|per bln|sebulan|tagihan bulanan|nyicil|cicil per bulan|cicilan per bulan|angsuran per bulan|per cicilan|tiap bulan|bulanannya)"),
-        ("skip",r"(?:saldo|penghasilan|gaji|budget|tabungan|pendapatan|uang saku|uang(?:nya)? sisa|sisa|bujet|limit|pemasukan|kupon|diskon|voucher|cashback|pengeluaran|dana darurat|uang kos|kembalian|ongkos bulanan|gajian|angsuran lama|cicilan lama|cicilan lain|utang lama|total cicilan|total kredit|bunga)"),
+        ("skip",r"(?:saldo|penghasilan|gaji|budget|tabungan|pendapatan|uang saku|uang(?:nya)? sisa|uang (?:saya|aku|gue|gw)|sisa|bujet|limit|pemasukan|kupon|diskon|voucher|cashback|pengeluaran|dana darurat|uang kos|kembalian|ongkos bulanan|gajian|angsuran lama|cicilan lama|cicilan lain|utang lama|total cicilan|total kredit|bunga)"),
     ]:
         if re.search(rf"\b{label}(?:nya|ku)?\s*(?:saya|gue|aku|gw|awal|sebesar|sejumlah|aja|itu|total|tambahan|yang|sekitar|cuma|tetap)?\s*[:=]?\s*$",pre):
             return field
     return None
 
+_RANGE_GLUE = re.compile(r"\s*(?:[-–—]|hingga|sampai|s\s*/\s*d|atau|ato)\s*")
+_BETWEEN = re.compile(r"\bantara\s*$")
+
+
+def _ambiguous_money_ranges(s, d):
+    # A shared currency/unit can appear only on the right ("2,4 hingga 2,8 jt").
+    # Look for the relationship before ignoring a short/untagged left endpoint.
+    matches = list(_MONEY.finditer(s))
+    for left, right in zip(matches, matches[1:]):
+        pre = s[:left.start()]
+        bridge = s[left.end():right.start()]
+        between = _BETWEEN.search(pre)
+        if not (_RANGE_GLUE.fullmatch(bridge) or between and re.fullmatch(r"\s*dan\s*", bridge)):
+            continue
+        if any(a < right.end() and b > left.start() for a, b in d.spans):
+            continue  # Includes dates, rates, and recognized financing durations.
+        end = s[right.end():]
+        if re.match(r"\s*(?:%|persen|pcs|unit|gb|tb|buah|kali|hari|minggu|bulan|bln|thn|tahun)\b", end):
+            continue
+        if not (left["cur"] or left["unit"] or right["cur"] or right["unit"] or
+                all(len(m["num"]) >= 4 for m in (left, right))):
+            continue
+        label_prefix = pre[:between.start()] if between else pre
+        role = context_label(label_prefix[-65:]) or "price_idr"
+        if role != "skip":
+            d.block(role, "rentang_nominal")
+        d.spans.append((left.start(), right.end()))
+
+
 def _prices(s,d):
+    _ambiguous_money_ranges(s, d)
     candidates=[]
     for m in _MONEY.finditer(s):
         if any(a<m.end() and b>m.start() for a,b in d.spans):
@@ -303,10 +336,10 @@ def _prices(s,d):
 
 def _method(s,d):
     cash=re.sub(rf"\b(?:(?:tidak|bukan|ga|nggak|gak|bkn|harga|opsi|versi)\s+{_CASH})\b","",s)
-    no_credit=rf"\b(?:tanpa|tidak|gak|nggak|ga|bukan|bkn|tidak pakai|gak pakai|nggak pake)\s+{_INST}\b"
+    no_credit=rf"\b(?:tanpa|tidak|gak|nggak|ga|enggak|bukan|bkn)(?:\s+(?:pakai|pake|memakai|menggunakan))?\s+{_INST}\b"
     credit=re.sub(no_credit,"",s)
     credit=re.sub(r"\b(?:kartu kredit|cicilan (?:lama|lain|aktif|saat ini|sekarang))\b","",credit)
-    if re.search(rf"\b{_CASH}\b",cash) or re.search(no_credit,s):
+    if re.search(rf"\b{_CASH}\b",cash):
         d.add("method","cash")
     if re.search(rf"\b{_INST}\b",credit) or any(d.val(k) is not None for k in ("term_months","installment_idr","dp_idr","interest_pct")):
         d.add("method","installment")
@@ -394,7 +427,7 @@ def _route(raw,s,d):
 SENSITIVE_INPUT = re.compile(r"\b(?:otp|password|pin kartu|nomor rekening|no\.? rek|nomor kartu|kata sandi|cvv|cvc)\b", re.IGNORECASE)
 
 
-def parse(text: str) -> dict:
+def _draft_fields(text: str):
     """Read one offer. All returned numeric values are unconfirmed; never auto-book."""
     raw=unicodedata.normalize("NFKC",text).strip() if isinstance(text,str) and len(text)<=500 else ""
     raw=re.sub(r"\s+"," ", raw)
@@ -412,6 +445,17 @@ def parse(text: str) -> dict:
         _prices(s,d)
         _method(s,d)
         _item(raw,s,d)
+    return raw, s, d
+
+
+def fields_only(text: str) -> dict:
+    """Unconfirmed deterministic suggestions. Does not resolve intent or load weights."""
+    return _draft_fields(text)[2].export()
+
+
+def parse(text: str) -> dict:
+    """Read one offer. All returned numeric values are unconfirmed; never auto-book."""
+    raw,s,d=_draft_fields(text)
     intent,hold,reason=_route(raw,s,d)
     slots=d.export()
     get=d.val
