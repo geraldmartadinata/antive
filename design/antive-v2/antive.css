@@ -632,18 +632,37 @@ main.page { padding-bottom: calc(var(--tabbar-h) + 3rem + env(safe-area-inset-bo
     display: grid; gap: .125rem; min-width: 0; overflow-wrap: anywhere;
   }
   .workspace-rail .rail-profile-label { font-weight: 650; }
-  .workspace-rail .rail-item:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
+  .workspace-rail :is(.rail-item, .workspace-toggle):focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
   :root:not([data-layout="phone"]) .workspace-collapsed .workspace-rail { padding-inline: .75rem; }
   /* Keep the logo slot in layout, but keep its hidden link unfocusable. */
-  .workspace-rail .workspace-brand { flex-shrink: 0; }
+  .workspace-rail .workspace-brand { display: flow-root; flex-shrink: 0; overflow: hidden; }
   .workspace-collapsed .workspace-rail .workspace-brand[hidden] {
-    display: block !important;
-    visibility: hidden; pointer-events: none; overflow: hidden;
+    display: flow-root !important;
+    visibility: hidden; pointer-events: none;
   }
-  .workspace-collapsed .workspace-rail :is(.workspace-toggle, .rail-item, .rail-profile) {
-    justify-content: center; padding-inline: 0;
+  .workspace-rail :is(.workspace-toggle, .rail-item, .rail-profile) { min-inline-size: 0; }
+  .workspace-rail :is(.workspace-toggle-label, .rail-item-label) { min-inline-size: 0; overflow: hidden; white-space: nowrap; }
+  .workspace-rail .rail-item > .icon { flex: none; }
+  .workspace-collapsed .workspace-rail :is(.rail-item-label, .workspace-toggle-label) {
+    opacity: 0; pointer-events: none;
   }
-  .workspace-collapsed .workspace-rail :is(.rail-item-label, .workspace-toggle-label) { display: none; }
+  /* Desktop targets fill the nav; match the lens to their live width. */
+  .workspace-rail nav > .lens { width: 100% !important; }
+}
+
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  :root:not([data-layout="phone"]) body.has-rail.workspace-rail-moving .app {
+    transition: grid-template-columns 240ms cubic-bezier(.23, .72, .25, 1);
+  }
+  :root:not([data-layout="phone"]) .workspace-rail-moving .workspace-rail {
+    transition: padding-inline 240ms cubic-bezier(.23, .72, .25, 1);
+  }
+  :root:not([data-layout="phone"]) .workspace-rail-moving .workspace-rail :is(.workspace-toggle-label, .rail-item-label) {
+    transition: opacity 145ms ease 45ms;
+  }
+  :root:not([data-layout="phone"]) .workspace-rail-moving.workspace-collapsed .workspace-rail :is(.workspace-toggle-label, .rail-item-label) {
+    transition-delay: 0s;
+  }
 }
 
 /* ---------- Lock screen ---------- */

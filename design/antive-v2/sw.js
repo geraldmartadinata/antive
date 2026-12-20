@@ -1,5 +1,5 @@
 /* Antive service worker: caches the app shell only. Money data (API calls) always goes to the network. */
-const CACHE = "antive-shell-v21";
+const CACHE = "antive-shell-v22";
 const SHELL = [
   "./",
   "antive.css",
