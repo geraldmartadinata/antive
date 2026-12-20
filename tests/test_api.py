@@ -82,8 +82,14 @@ class ApiTests(unittest.TestCase):
         self.assertEqual((budget["balance"], budget["room"]), (570_000, 275_000))
 
     def test_parse_flags_fields_to_confirm(self):
-        with patch("backend.app.predict_intent", return_value="purchase"):
-            body = self.client.post("/profiles/pekerja/parse", json={"text": "Mau beli HP bekas, cicilan 600k x 12 bulan"}).json()
+        from antive.ai.extract import fields_only
+        text = "Mau beli HP bekas, cicilan 600k x 12 bulan"
+        # Exercise real draft assembly from one controlled model prediction.
+        prediction = {"intent": "purchase", "intent_reason": "ok", "slots": fields_only(text), "notes": []}
+        with patch("antive.ai.web._parse", return_value=prediction) as classifier, patch("antive.ai.web._explanation", return_value=None):
+            body = self.client.post("/profiles/pekerja/parse", json={"text": text}).json()
+        classifier.assert_called_once_with(text)
+        self.assertEqual(body["intent"], body["draft"]["intent"])
         self.assertEqual(body["intent"], "purchase")
         self.assertIn("price", body["needs_confirmation"])
         self.assertIn("installment.first_due", body["needs_confirmation"])

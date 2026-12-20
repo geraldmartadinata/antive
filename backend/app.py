@@ -23,7 +23,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field, model_validator
 
 from antive.budget import Expense, Goal, Income, Installment, Obligation, add_months, advance, compare, spending_room
-from antive.ai.web import PurchaseSignals, analyze as preview, predict_intent, purchase_guidance
+from antive.ai.web import PurchaseSignals, analyze as preview, purchase_guidance
 from antive.profiles import TEMPLATES
 from antive.rag import RagSettings
 
@@ -305,7 +305,7 @@ def create_app(db_path: str | None = None, rag_settings: RagSettings | None | Li
     def parse(profile_id: str, body: TextIn):
         today = budget_from_dict(load(profile_id)["budget"]).today
         draft = preview(body.text, today)
-        intent = predict_intent(body.text)
+        intent = draft["intent"]  # Intent and fields must describe one and the same draft.
         confirm = [name for name in ("item", "price") if not draft[name]]
         if draft["installment"]:
             confirm += [f"installment.{name}" for name, value in draft["installment"].items() if value is None]

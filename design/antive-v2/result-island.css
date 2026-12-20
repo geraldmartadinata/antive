@@ -1,0 +1,132 @@
+/* A single glass surface; the purchase flow has no competing bottom navigation. */
+:root body.ledger-result {
+  --result-island-inset: calc(.625rem + env(safe-area-inset-bottom, 0px));
+  --result-island-clearance: calc(5.625rem + env(safe-area-inset-bottom, 0px));
+  --result-island-rim: rgba(114, 93, 77, .25);
+  --result-island-tint: rgba(255, 250, 243, .38);
+  --result-island-shadow: rgba(58, 42, 28, .20);
+}
+
+:root[data-theme="dark"] body.ledger-result {
+  --result-island-rim: rgba(229, 220, 207, .24);
+  --result-island-tint: rgba(29, 36, 43, .50);
+  --result-island-shadow: rgba(0, 0, 0, .56);
+}
+
+:root body.ledger-result .action-bar.result-island {
+  position: sticky;
+  inset-block-end: var(--result-island-inset);
+  left: auto;
+  transform: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, auto));
+  align-items: stretch;
+  justify-content: center;
+  inline-size: max-content;
+  max-inline-size: calc(100% - 2 * max(.5rem, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)));
+  margin-inline: auto;
+  margin-block-end: var(--result-island-inset);
+  gap: .5rem;
+  padding: .375rem;
+  border: 1px solid var(--result-island-rim);
+  border-radius: 999px;
+  background: var(--ledger-paper);
+  box-shadow: 0 7px 22px -12px var(--result-island-shadow);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root body.ledger-result .action-bar.result-island {
+    background: var(--result-island-tint);
+    backdrop-filter: blur(16px) saturate(110%);
+    -webkit-backdrop-filter: blur(16px) saturate(110%);
+  }
+}
+
+.result-island > .btn {
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  padding: .375rem clamp(.5rem, 2vw, 1rem);
+  border-radius: 999px;
+  font-size: .875rem;
+  line-height: 1.15;
+  white-space: normal;
+  text-wrap: balance;
+  box-shadow: none;
+}
+.result-island > .btn:focus-visible { outline-offset: 1px; }
+.result-island > .btn.ghost { color: var(--text); }
+:root[data-theme="dark"] .result-island > .btn.primary { box-shadow: none; }
+
+/* The bottom of the result and its keyboard focus targets can scroll above the island. */
+:root body.ledger-result[data-workspace] main.page { padding-block-end: var(--result-island-clearance); }
+:root body.ledger-result[data-workspace] main.page:has(+ .result-island[hidden]) { padding-block-end: 2rem; }
+html:has(body.ledger-result .result-island:not([hidden])) {
+  scroll-padding-block-end: calc(5.75rem + env(safe-area-inset-bottom, 0px));
+}
+html.text-large body.ledger-result .result-island { zoom: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .result-island > .btn { transition: none; }
+}
+
+/* The result can wait on the local engine; center progress in the content area. */
+:root body.ledger-result[data-workspace] main.page:has(> .result-loading) {
+  --result-loading-header: max(64px, calc(var(--header-h) + env(safe-area-inset-top, 0px)));
+  min-block-size: calc(100vh - var(--result-loading-header));
+  min-block-size: calc(100dvh - var(--result-loading-header));
+  place-content: center;
+  padding-block: 1rem calc(1rem + env(safe-area-inset-bottom, 0px));
+}
+.ledger-result .result-loading {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .875rem;
+  margin: 0;
+  min-block-size: 7rem;
+  padding: 1rem;
+  color: var(--text);
+  font-weight: 650;
+}
+.ledger-result .result-loading-ledger {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: .4rem;
+  inline-size: 3.7rem;
+  block-size: 2.75rem;
+  flex: 0 0 auto;
+  border-inline-start: 1px solid var(--hairline-strong);
+  padding-inline-start: .5rem;
+}
+.result-loading-ledger > span {
+  --ink: var(--primary);
+  --delay: 0ms;
+  position: relative;
+  inline-size: 72%;
+  block-size: .1875rem;
+  border-radius: 999px;
+  background: var(--hairline-strong);
+}
+.result-loading-ledger > span:nth-child(2) { --delay: 125ms; --ink: var(--ledger-rule); inline-size: 96%; }
+.result-loading-ledger > span:nth-child(3) { --delay: 250ms; inline-size: 60%; }
+.result-loading-ledger > span::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--ink);
+  transform-origin: left center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .result-loading-ledger > span::after { animation: result-ledger-stroke 1.4s var(--delay) infinite backwards; }
+}
+@keyframes result-ledger-stroke {
+  0% { transform: scaleX(0); opacity: 1; }
+  26%, 48% { transform: scaleX(1); opacity: 1; }
+  72%, 100% { transform: scaleX(1); opacity: 0; }
+}

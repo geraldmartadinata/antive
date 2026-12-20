@@ -14,7 +14,9 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Antive">
-<link rel="stylesheet" href="antive.css">
+<link rel="stylesheet" href="antive.css?v=16">
+<link rel="stylesheet" href="motion.css?v=14">
+<script src="motion.js?v=14"></script>
 <style>
   .intro { min-height: 100dvh; display: flex; flex-direction: column; padding: calc(2.5rem + env(safe-area-inset-top, 0px)) var(--page-x) calc(1.5rem + env(safe-area-inset-bottom, 0px)); gap: 2rem; }
   .intro .grow { flex: 1; display: flex; flex-direction: column; gap: 1.5rem; }
@@ -24,7 +26,12 @@
   .promise { display: flex; gap: 0.875rem; align-items: flex-start; }
   .promise .leading { flex-shrink: 0; }
   .pick { display: flex; flex-direction: column; gap: 0.75rem; }
-  .pick .choice[aria-pressed="true"] { border: 1.5px solid var(--primary); background: #fbfcfd; }
+  .profile-radio { position:absolute; width:1px; height:1px; padding:0; margin:-1px; clip-path:inset(50%); overflow:hidden; }
+  .profile-radio:checked + .choice { border:1.5px solid var(--primary); background-color:#fbf7f1; }
+  :root[data-theme="dark"] .profile-radio:checked + .choice { background-color:#1f2a34; }
+  .profile-radio:focus-visible + .choice { outline:2px solid var(--primary); outline-offset:3px; }
+  .profile-radio:disabled + .choice { cursor:wait; }
+  .pick .choice { cursor:pointer; }
   .pick .choice > .grow { display: flex; flex-direction: column; gap: 2px; }
   .figures { display: grid; grid-template-columns: 1fr 1fr; gap: 0.25rem 1rem; margin-top: 0.5rem; font-size: 13px; }
   [hidden] { display: none !important; }
@@ -39,7 +46,6 @@
   .promises li { display: flex; gap: .875rem; align-items: baseline; font-size: 14px; line-height: 20px; color: var(--text-muted); }
   .promises b { font: 500 11px/1 var(--mono); color: var(--stamp); letter-spacing: .06em; }
   .promises strong { color: var(--text); font-weight: 600; margin-right: .25rem; }
-  .pick .choice[aria-pressed="true"] { background-color: #fbf7f1; }
   @media (min-width: 600px) { .app { max-width: none; } .intro { max-width: 520px; margin: 0 auto; } }
 </style>
 </head>
@@ -84,31 +90,34 @@
     <div class="grow">
       <div class="stack" style="gap:.5rem">
         <h1 id="pick-title" tabindex="-1" class="serif" style="font-size:30px;line-height:36px;margin:0">Mulai dari profil contoh</h1>
-        <p class="muted" id="profile-intro" style="margin:0">Pilih yang paling mirip denganmu. Semua angka bisa diubah kapan saja di <b>Profil</b>.</p>
+        <p class="muted" id="profile-intro" style="margin:0">Pilih satu anggaran contoh untuk mencoba cek belanja.</p>
       </div>
-      <div class="pick" role="group" aria-label="Profil contoh">
-        <button class="choice" data-profile="mahasiswa" aria-pressed="false">
-          <span class="leading"><span class="icon">school</span></span>
+      <div class="pick" role="radiogroup" aria-required="true" aria-label="Profil contoh" aria-describedby="pick-error">
+        <input class="profile-radio" type="radio" name="sample-budget" id="profile-mahasiswa" value="mahasiswa" data-profile="mahasiswa" autocomplete="off" required>
+        <label class="choice" for="profile-mahasiswa">
+          <span class="leading" aria-hidden="true"><span class="icon">school</span></span>
           <span class="grow" style="flex:1">
             <span style="font-weight:600;display:block">Mahasiswa</span>
             <span class="small muted">Uang saku mingguan</span>
             <span class="figures muted"><span>Uang saku</span><span class="amount" style="color:var(--text)">Rp350.000/minggu</span><span>Batas belanja</span><span class="amount" style="color:var(--text)">Rp300.000/minggu</span></span>
           </span>
-        </button>
-        <button class="choice" data-profile="pekerja" aria-pressed="true">
-          <span class="leading"><span class="icon">work</span></span>
+        </label>
+        <input class="profile-radio" type="radio" name="sample-budget" id="profile-pekerja" value="pekerja" data-profile="pekerja" autocomplete="off" required>
+        <label class="choice" for="profile-pekerja">
+          <span class="leading" aria-hidden="true"><span class="icon">work</span></span>
           <span class="grow" style="flex:1">
             <span style="font-weight:600;display:block">Pekerja muda</span>
             <span class="small muted">Gaji bulanan</span>
             <span class="figures muted"><span>Gaji</span><span class="amount" style="color:var(--text)">Rp2.700.000/bulan</span><span>Batas belanja</span><span class="amount" style="color:var(--text)">Rp950.000/bulan</span></span>
           </span>
-        </button>
+        </label>
       </div>
+      <p class="hint warn" id="pick-error" role="alert" hidden></p>
       <div class="field">
         <label for="nickname">Nama panggilan (opsional)</label>
         <input class="input" id="nickname" maxlength="30" autocomplete="given-name" placeholder="Nama panggilanmu">
       </div>
-      <div class="well small muted hstack" style="align-items:flex-start"><span class="icon" style="font-size:18px">lock</span><span>Angka contoh ini fiktif. Antive tidak meminta data bank atau kata sandi.</span></div>
+      <div class="well small muted hstack" style="align-items:flex-start"><span class="icon" style="font-size:18px">lock</span><span id="sample-data-warning">Angka contoh ini fiktif. Antive tidak meminta data bank atau kata sandi.</span></div>
     </div>
     <div class="stack">
       <div class="dots" aria-hidden="true"><span></span><span class="on"></span></div>
@@ -118,7 +127,8 @@
   </section>
 
 </div>
-<script src="shell.js"></script>
-<script src="onboarding.js"></script>
+<script src="local-budget.js?v=1"></script>
+<script src="shell.js?v=16"></script>
+<script src="onboarding.js?v=16"></script>
 </body>
 </html>

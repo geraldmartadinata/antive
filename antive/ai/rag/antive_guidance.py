@@ -257,10 +257,52 @@ def _rank(query):
     return ranked[0], None
 
 
+# Original Indonesian education paragraphs for the explicit guide, not the result card.
+GUIDE_COPY = {
+    "alternatives": "Biaya peluang adalah pilihan terbaik yang kamu lepas ketika memakai uang untuk sesuatu. Kalau sepatu baru mengambil Rp500.000 dari anggaran, pertanyaan berikutnya bukan hanya apakah saldomu cukup, tetapi apa yang jadi tertunda. Bandingkan dua opsi yang menyelesaikan kebutuhan yang sama, misalnya memperbaiki barang lama atau membeli yang lebih murah. Kalau memilih versi lebih mahal, tanyakan manfaat tambahan apa yang benar-benar sepadan dengan selisihnya.",
+    "pressure": "Kalau rasa ingin beli muncul karena orang lain ikut tren atau promo hampir habis, bedakan manfaat barangnya dari desakan untuk membeli sekarang. Simpan barangnya tanpa checkout, lalu cek kembali pada waktu yang kamu pilih. Tanyakan: kalau tidak ada promo dan tidak ada yang tahu aku membelinya, apakah barang ini masih berguna? Bandingkan juga dengan satu kebutuhan yang akan tertunda. Jeda adalah alat bantu, bukan aturan wajib.",
+    "loan_risk": "Sebelum memakai pinjaman online, lihat berapa uang yang benar-benar kamu terima, berapa total yang harus dikembalikan, dan kapan tiap pembayaran jatuh tempo. Cek apakah bunga dan biaya platform sudah masuk total agar tidak dihitung dua kali. Masukkan juga utang yang masih berjalan. Coba skenario tanpa bonus atau pemasukan tambahan: apakah kebutuhan pokok dan pembayaran yang sudah dijadwalkan masih dapat dipenuhi? Ketentuan pasti harus dicek ke penyedia.",
+    "reflection": "Mulai dari fungsi barangnya: kapan akan dipakai, masalah apa yang diselesaikan, dan apakah kamu sudah punya sesuatu yang bisa melakukan tugas itu. Kalau alasan membeli masih belum jelas, tulis satu manfaat yang bisa kamu cek dan kembali ke rencana itu nanti. Bandingkan dengan memperbaiki, menyewa, atau memakai barang yang ada. Pilih waktu tinjau ulang yang sesuai kebutuhan; barang pengganti yang mendesak tidak harus menunggu.",
+    "installment_terms": "Cicilan yang ringan per bulan belum tentu lebih murah secara keseluruhan. Bandingkan harga tunai dengan uang muka, jumlah seluruh angsuran, dan biaya wajib yang belum masuk angsuran. Cek jadwal, tenor, bunga, serta denda keterlambatan di penawaran tertulis. Bunga 0 persen belum memberi tahu apakah ada biaya tambahan. Kalau angsuran, biaya, atau jadwal belum jelas, jangan perlakukan nilainya sebagai nol atau menyimpulkan bahwa opsi cicilan lebih murah.",
+    "qris": "Sebelum menekan bayar, pastikan nama toko yang muncul setelah memindai kode dan nominal di aplikasi sudah benar, baik kamu mengetik angkanya sendiri maupun sudah terisi. Setelah pembayaran, cek notifikasi dan riwayat transaksi di aplikasi. Kalau status masih belum jelas atau ada selisih, jangan mengandalkan tangkapan layar saja. Tanyakan pada toko atau kanal resmi penyedia jasa pembayaran; Antive tidak bisa memeriksa status transaksi atau saldo rekeningmu.",
+    "budgeting": "Mulai dari uang yang sudah tersedia dan pemasukan yang pasti sebelum tanggal berikutnya. Kurangi tagihan serta kebutuhan sehari-hari menurut tanggal jatuh temponya, lalu sisihkan cadangan yang masuk akal untuk situasimu. Sisa itulah yang bisa dibandingkan dengan rencana belanja, bukan seluruh saldo. Jika uang tambahan belum pasti, coba hitung tanpa uang itu. Ini mengikuti ide batas anggaran: memilih satu pengeluaran berarti mengurangi ruang untuk pilihan lain."
+}
+GUIDE_CONTEXT_COPY = {
+    "vehicle": "Untuk menilai pembiayaan kendaraan, bandingkan harga tunai dengan uang muka, seluruh angsuran, dan biaya yang belum masuk angsuran. Lihat jadwal, tenor, bunga, dan denda pada ringkasan penawaran tertulis. Selain biaya membeli, perkirakan biaya pemakaian seperti bahan bakar, parkir, dan servis secara terpisah. Bandingkan dengan menyewa atau menggunakan pilihan yang sekarang kamu punya. Contoh pedoman OJK menjelaskan cara membaca penawaran, bukan menentukan tarif kontrakmu.",
+    "newbie": "Kalau baru mulai hobi atau aktivitas, tulis fungsi paling penting yang dibutuhkan sekarang. Bandingkan barang yang kamu punya, pilihan pinjam atau sewa, dan versi sederhana yang memenuhi fungsi yang sama. Untuk versi yang lebih mahal, tanyakan manfaat tambahan apa yang benar-benar akan kamu pakai. Dengan begitu kamu bisa menguji kebutuhan sebelum mengeluarkan uang lebih banyak, tanpa harus menyimpulkan bahwa membeli barang bagus selalu salah.",
+    "emergency": "Pisahkan dulu uang untuk kelangsungan kebutuhan sehari-hari, tagihan, dan cadangan mendadak dari dana yang bisa dipakai belanja. Jangan masukkan bonus yang belum pasti. Setelah itu, cek apa yang masih tersedia jika ada pengeluaran tak terduga sebelum pemasukan berikutnya. Besarnya cadangan tergantung kewajiban dan kestabilan pemasukan; satu angka yang sama tidak otomatis cocok untuk semua orang. Panduan ini tidak menentukan jumlah yang aman untuk profilmu.",
+    "need": "Uji kebutuhan dan keinginan dengan bertanya apa yang terjadi bila pembelian ditunda. Kalau menunda mengganggu kebutuhan sehari-hari atau pekerjaan, cari opsi yang tetap memenuhi fungsi itu. Kalau dampaknya hanya tidak ikut tren, sisakan ruang dulu untuk tagihan serta cadangan sebelum membandingkan pilihan. Barang yang sama bisa terasa penting bagi satu orang dan bisa ditunda bagi orang lain; konteks pemakaian lebih berguna daripada memberi label berdasarkan merek.",
+    "vehicle_alt": "Bandingkan beberapa cara melakukan perjalanan yang sama sebelum memilih kendaraan baru: pakai yang ada, sewa, atau beli. Untuk tiap opsi, periksa biaya awal dan biaya pemakaian, seperti parkir, servis, atau bahan bakar. Jika memilih membeli, tanyakan pos rumah tangga mana yang akan berkurang. Manfaat tambahan pilihan yang lebih mahal perlu dibandingkan dengan selisih biayanya, bukan hanya dengan seberapa kecil cicilan bulanannya."
+}
+
+_COST_INCLUSION = re.compile(
+    r"\b(?=.*\b(?:ongkir|ongkos kirim|admin|biaya (?:layanan|tambahan|awal|kiriman|rutin))\b)"
+    r"(?=.*\b(?:masuk hitungan|dihitung|termasuk|masuk ke total|masuk total|ikut dihitung|masuk kalkulasi)\b)"
+    r"(?=.*\b(?:antive|cicil\w*|angsuran|total|beli|pembelian|checkout)\b)"
+)
+_COST_COPY = (
+    "Antive tidak menambahkan ongkir, admin, bunga, atau biaya rutin yang belum kamu masukkan. "
+    "Untuk tunai, pakai total yang benar-benar akan dibayar. Untuk cicilan, cek uang muka, "
+    "jumlah angsuran, dan biaya wajib yang belum masuk angsuran. Jika ongkir atau admin dibayar di awal, "
+    "masukkan ke total biaya awal hanya sekali. Jangan isi nol untuk biaya yang belum diketahui."
+)
+_EN_EXAMPLES = {
+    "how do i avoid fomo during a flash sale": ("Gimana cara menahan FOMO karena promo flash sale?",
+        "Ask whether you would still want the item without the discount or the countdown. Compare it with one need that would have to wait. If the reason to buy is still unclear, save the item without checking out and revisit it when you choose."),
+    "how can i tell if a purchase fits my monthly budget": ("Cara tahu belanja masih muat di anggaran bulanan?",
+        "Start with the money you have and income you know will arrive. Set aside what is due for bills and essentials, plus a buffer for surprises. Compare the purchase with what remains, not with the full balance. Try the same calculation without any uncertain income."),
+    "how do i compare the total installment cost with the cash price": ("Cara menghitung total biaya cicilan dibandingkan harga tunai?",
+        "Add the down payment, every instalment, and mandatory fees not already included. Compare that total with what you would actually pay in cash, including shipping or other required charges. Don't count a fee twice or assume an unknown cost is zero."),
+    "how do i start setting aside an emergency fund": ("Gimana mulai menyisihkan dana darurat?",
+        "Separate day-to-day necessities, bills, and a buffer for unexpected expenses from money available for shopping. Check what would remain if an unexpected bill arrived before your next income. The right buffer depends on your commitments and income stability."),
+    "why wait before buying something i am unsure about": ("Apa manfaat menunda pembelian kalau masih ragu?",
+        "A pause lets you check what problem the item solves, how often you would use it, and whether you already have an alternative. Pick a review time that suits the need. Urgent replacements do not need to wait just to follow a rule."),
+}
 SUPPORT = {
-    "loan_risk": ("budgeting", "alternatives"),
+    "loan_risk": ("budgeting",),
     "installment_terms": ("budgeting",),
-    "pressure": ("alternatives", "reflection"),
+    "pressure": ("reflection",),
+    "budgeting": ("alternatives",),
 }
 
 
@@ -270,32 +312,25 @@ def _output(topic, reason=None, query=""):
                 "citations":[], "reason":reason, "mode":"abstain",
                 "version":VERSION}
     citations = [dict(id=t, **SOURCES[t]) for t in (topic, *SUPPORT.get(topic, ()))]
-    copy = GUIDANCE[topic]
-    if topic == "installment_terms":
-        citations.insert(1, dict(id="vehicle_financing", **SUPPLEMENT["vehicle_financing"]))
-        if _compile("mobil|motor|kendaraan").search(query):
-            copy = ("Bandingkan harga kendaraan bila dibayar tunai dengan uang muka, semua angsuran sampai akhir tenor dan biaya yang belum termasuk. "
-                    "Periksa jadwal, bunga, biaya administrasi dan denda pada penawaran tertulis. Jangan hitung biaya yang sama dua kali.")
-    if topic == "loan_risk" and _compile(r"utang|hutang|belum lunas|kewajiban|melunasi|pinjaman lama|pinjaman lain").search(query):
-        copy = ("Catat kewajiban lama dan kapan harus dibayar. Tambahkan total pengembalian pinjaman baru, termasuk bunga dan biaya yang belum terhitung. "
-                "Kalau penghasilan tambahan tidak masuk, apa kebutuhan pokok dan kedua pembayaran masih bisa dipenuhi? Bandingkan dengan menunda.")
+    copy = GUIDE_COPY[topic]
+    is_vehicle = bool(_compile(r"mobil|motor|kendaraan").search(query))
+    if topic == "installment_terms" and is_vehicle:
+        citations = [dict(id="vehicle_financing", **SUPPLEMENT["vehicle_financing"]), dict(id=topic, **SOURCES[topic])]
+        copy = GUIDE_CONTEXT_COPY["vehicle"]
     if topic == "reflection" and _compile(r"pemula|baru mulai|baru belajar|baru coba|baru nyoba").search(query):
-        copy = "Untuk tahapmu sekarang, fungsi apa yang benar-benar diperlukan? Bandingkan dengan yang sudah kamu punya atau pilihan lebih sederhana sebelum memutuskan."
+        copy = GUIDE_CONTEXT_COPY["newbie"]
         citations.append(dict(id="alternatives", **SOURCES["alternatives"]))
     if topic == "budgeting" and _compile(r"darurat|cadangan|mendadak|tak terduga").search(query):
-        copy = ("Pisahkan dulu kebutuhan rutin dan tagihan dari pemasukan yang sudah pasti. "
-                "Sisihkan cadangan untuk kejadian tak terduga sebelum membiayai keinginan. Apa yang masih tersedia jika muncul kebutuhan mendadak?")
-    if topic == "budgeting" and _compile("kebutuhan (?:dan|atau|dengan|vs|sama) keinginan|bedain|membedakan|bedakan|memisahkan kebutuhan").search(query):
-        copy = ("Tanyakan apa yang terganggu kalau pengeluaran itu ditunda. Dahulukan kewajiban dan kebutuhan sehari-hari. "
-                "Untuk keinginan yang masih bisa menunggu, periksa dana yang tersisa setelah kebutuhan dan cadangan.")
-    if topic == "alternatives" and _compile("mobil|kendaraan|motor").search(query):
-        copy = "Untuk perjalanan yang sama, apa bedanya membeli kendaraan, menyewa, atau memakai pilihan yang ada? Bandingkan pos kebutuhan keluarga yang akan tergeser, termasuk bila ada biaya pemakaian."
+        copy = GUIDE_CONTEXT_COPY["emergency"]
+    if topic == "budgeting" and _compile(r"kebutuhan (?:dan|atau|dengan|vs|sama) keinginan|bedain|membedakan|bedakan|memisahkan kebutuhan").search(query):
+        copy = GUIDE_CONTEXT_COPY["need"]
+    if topic == "alternatives" and is_vehicle:
+        copy = GUIDE_CONTEXT_COPY["vehicle_alt"]
         citations.append(dict(id="budgeting", **SOURCES["budgeting"]))
     return {"source_id":topic, "status":"answered", "answer":copy,
-            "scope":"Edukasi umum. Pertanyaan reflektif disusun Antive, bukan keputusan atau kutipan langsung dari sumber.",
-            "citations":citations, "reason":"matched_topic",
-            "mode":"retrieval_template", "version":VERSION}
-
+             "scope":"Panduan edukasi umum yang disusun Antive, bukan kutipan langsung atau keputusan belanja.",
+             "citations":citations, "reason":"matched_topic",
+             "mode":"retrieval_template", "version":VERSION, "content_revision":"guide-id-20261220-v5"}
 
 
 # Public topic cards use a positive scope: a topic named in passing is not an
@@ -863,6 +898,8 @@ def _choose(q, raw, method, control_query):
         return None, "unsupported_terms"
     if method != "focused":
         return _rank_control(control_query, method)
+    if _COST_INCLUSION.search(q):
+        return "installment_terms", None
     selected = _requested(q, raw, qr, loan, installment)
     if selected is not None:
         return selected
@@ -891,6 +928,12 @@ def _choose(q, raw, method, control_query):
             return None, "unsupported_terms"
     if FOCUS_PRESSURE.search(q) and _compile(r"nggak (?:fomo|karena promo)|bukan (?:fomo|karena promo)|bukan karena (?:gengsi|fomo)").search(q):
         q = re.sub(r"\b(?:bukan|nggak) (?:karena )?(?:promo|fomo|gengsi)\b", "", q)
+    # Treat self-regulation plus peer-driven buying as a general guidance question,
+    # not a statement about the person's motives or a product recommendation.
+    if (_compile(r"teman(?:ku|mu)?|temen(?:ku|mu)?|circle|orang lain").search(q)
+            and _compile(r"viral|tren|trend|lagi pada (?:beli|pakai)").search(q)
+            and _compile(r"(?:supaya|biar|agar) (?:aku |gue |saya )?(?:tidak|nggak|gak|ga) (?:ikut|terpengaruh|tergoda)|menahan (?:diri|fomo)|gimana (?:nahan|menghindari)").search(q)):
+        return "pressure", None
     # Don't turn a named sale, a seller's replenishment schedule, or the
     # existence of a promotion into an inferred intention.
     interest = PURCHASE_CONTEXT.search(q)
@@ -928,9 +971,21 @@ def _answer(text, method):
     raw = "".join(c for c in unicodedata.normalize("NFKC", text) if unicodedata.category(c) != "Cf")
     if len(raw) > 500:
         return _output(None, "invalid")
-    query = _normalize(raw)
+    en_key = re.sub(r"[^a-z0-9]+", " ", raw.lower()).strip().replace("instalment", "installment")
+    en_entry = _EN_EXAMPLES.get(en_key) if method == "focused" else None
+    query = _normalize(en_entry[0] if en_entry else raw)
     topic, reason = _route(query, raw, method)
     result = _output(topic, reason, query)
+    if en_entry and topic:
+        result.update(
+            answer=en_entry[1],
+            language="en",
+            scope="General education from Antive, not a direct quotation or a purchase decision.",
+        )
+    elif topic == "installment_terms" and method == "focused" and _COST_INCLUSION.search(query):
+        result.update(answer=_COST_COPY)
+    if topic:
+        result["content_revision"] = "guide-id-en-20261220-v8"
     if topic is None and reason not in ("sensitive", "invalid"):
         result["topic_options"] = topic_options()
     result["experimental"] = True

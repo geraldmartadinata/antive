@@ -1,0 +1,51 @@
+/* The animated example is visual only; the actual placeholder never changes. */
+.motion-field {
+  display:grid;
+  position:relative;
+  min-inline-size:0;
+}
+.motion-field > textarea { inline-size:100%; min-inline-size:0; }
+.motion-example {
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  padding:calc(.75rem + 1px) calc(.875rem + 1px);
+  color:var(--text-muted);
+  font:400 16px/24px var(--font);
+  overflow:hidden;
+  overflow-wrap:anywhere;
+  white-space:pre-wrap;
+}
+.motion-field[data-example] > textarea:placeholder-shown::placeholder,
+.motion-field[data-editing] > textarea::placeholder,
+.motion-field > textarea:focus::placeholder { color:transparent; }
+.motion-field > textarea:not(:placeholder-shown) + .motion-example,
+.motion-field > textarea:focus + .motion-example { display:none; }
+.motion-example[data-caret]::after { content:"|"; }
+.motion-example[data-caret="blink"]::after { animation:motion-caret 900ms step-end infinite; }
+@keyframes motion-caret {
+  0% { opacity:1; }
+  50% { opacity:0; }
+}
+.home-guide-link { justify-self:start; align-self:flex-start; max-inline-size:100%; min-block-size:44px; }
+@media(prefers-reduced-motion:reduce) {
+  .motion-example { display:none; }
+  .motion-field[data-example] > textarea:placeholder-shown:not(:focus)::placeholder { color:var(--text-muted); }
+}
+
+/* Match the first visible frames to the JS reveal before either can paint fully.
+   The short CSS-only deadline guarantees readable content if a script fails. */
+@keyframes entry-paint-fallback {
+  from { opacity:0; }
+  to { opacity:1; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .entry-pending main.page,
+  .entry-pending [data-onboarding] .app {
+    animation:entry-paint-fallback 1ms steps(1,end) 720ms both;
+  }
+  .entry-pending main.page:focus-within,
+  .entry-pending [data-onboarding] .app:focus-within {
+    animation:none;
+  }
+}

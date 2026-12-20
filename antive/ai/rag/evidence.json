@@ -1,14 +1,14 @@
 {
   "alternatives": {
-    "title": "Frederick et al. (2009), Opportunity Cost Neglect",
-    "url": "https://doi.org/10.1086/599764",
-    "locator": "Journal of Consumer Research 36(4), hlm. 553–561, abstrak",
-    "summary": "Mengajak pembeli memikirkan pilihan lain yang akan tergeser dapat memengaruhi pilihan harga.",
-    "boundary": "Dasar pertanyaan reflektif, bukan bukti efektivitas Antive atau data perilaku Indonesia.",
-    "reviewed_on": "2026-12-15"
+    "title": "OpenStax, Principles of Microeconomics 3e §2.1 — Batas anggaran dan biaya peluang",
+    "url": "https://openstax.org/books/principles-microeconomics-3e/pages/2-1-how-individuals-make-choices-based-on-their-budget-constraint",
+    "locator": "§2.1: Opportunity Cost dan Marginal Analysis",
+    "summary": "Batas anggaran membatasi pilihan yang dapat dibiayai. Biaya peluang adalah alternatif terbaik yang dilepas; bandingkan tambahan manfaat dengan tambahan biaya.",
+    "boundary": "Buku pengantar mikroekonomi. Ilustrasi Antive menggunakan rupiah dan bukan contoh angka langsung dari buku atau panduan suatu bank.",
+    "reviewed_on": "2026-12-20"
   },
   "pressure": {
-    "title": "Sin et al. (2025), Dark patterns in online shopping",
+    "title": "Sin dkk., Dark patterns in online shopping (Behavioural Public Policy)",
     "url": "https://doi.org/10.1017/bpp.2022.11",
     "locator": "Behavioural Public Policy 9(1), hlm. 61–87, abstrak dan pendahuluan; daring 2022",
     "summary": "Dalam simulasi belanja, tanda kelangkaan dan tekanan waktu dapat memengaruhi dorongan membeli. Hasil intervensi bergantung pada konteks.",
@@ -16,7 +16,7 @@
     "reviewed_on": "2026-12-15"
   },
   "reflection": {
-    "title": "Moser, Schoenebeck & Resnick (2019), Impulse Buying: Design Practices and Consumer Needs",
+    "title": "Moser, Schoenebeck & Resnick, Impulse Buying: Design Practices and Consumer Needs (CHI 2019)",
     "url": "https://doi.org/10.1145/3290605.3300472",
     "locator": "CHI 2019, Participant Strategies for Self-control: Successful Strategies",
     "summary": "Sebagian responden menyebut mempertimbangkan ulang kebutuhan dan menunda sebagai strategi yang dirasa berguna.",
@@ -24,15 +24,15 @@
     "reviewed_on": "2026-12-15"
   },
   "installment_terms": {
-    "title": "OJK, Edukasi Konsumen, Triwulan IV 2023",
-    "url": "https://www.ojk.go.id/id/Publikasi/E-Magazine/Documents/Majalah%20Edukasi%20Konsumen%20Triwulan%20IV%202023.pdf#page=17",
+    "title": "OJK, Edukasi Konsumen — Tips Bijak Gunakan Paylater (hlm. 15)",
+    "url": "https://ojk.go.id/id/Publikasi/E-Magazine/Documents/Majalah%20Edukasi%20Konsumen%20Triwulan%20IV%202023.pdf#page=17",
     "locator": "Tips Bijak Gunakan Paylater, hlm. 15 (PDF 17)",
     "summary": "Periksa nilai angsuran, bunga, denda keterlambatan, kewajiban kontrak, dan waktu pembayaran.",
     "boundary": "Panduan ini membahas paylater. Daftar cek yang diterapkan pada pembelian lain bukan penjelasan kontrak, tarif atau aturan kredit kendaraan.",
     "reviewed_on": "2026-12-16"
   },
   "budgeting": {
-    "title": "OJK, Perencanaan Keuangan Keluarga",
+    "title": "OJK, Perencanaan Keuangan Keluarga — Bagian 3: Anggaran",
     "url": "https://sikapiuangmu.ojk.go.id/FrontEnd/images/FileDownload/25_Buku_Perencanaan_Keuangan.pdf#page=18",
     "locator": "Bagian 3, Apa itu Anggaran? dan Manfaat Membuat Anggaran, hlm. 30–35 (PDF 18–20)",
     "summary": "Pisahkan pemasukan rutin dan tidak rutin. Dahulukan kewajiban, bedakan kebutuhan dan keinginan, dan rencanakan tabungan untuk keperluan mendadak.",

@@ -80,9 +80,46 @@
       <p class="hint" style="text-align:center;margin-top:1rem">Antive membantu berpikir sebelum belanja, bukan nasihat keuangan.</p>
     </section>`;
 
+  let refreshInbox = () => {};
+  const modeReady = Antive.profileMode();
+  modeReady.then(mode => {
+    if (mode !== "browser_demo") return;
+    const t = (id,en) => Antive.locale === "en-US" ? en : id;
+    const reminders = page.querySelector("#h-notif").closest("section");
+    const group = reminders.querySelector(".card");
+    group.innerHTML = `
+      ${toggle("notifyPaused", "hourglass_top", "Waktu tunda selesai", t("Untuk rencana yang kamu tandai saat menunda", "For plans you marked when choosing to wait"))}
+      ${toggle("notifyBills", "receipt_long", "Tagihan dan setoran", t("Sehari sebelum jadwal contoh jatuh tempo", "One day before a sample bill or deposit is due"))}
+      ${toggle("notifyIncome", "payments", "Periode baru", t("Pada tanggal pemasukan yang dijadwalkan", "On the scheduled income date"))}
+      ${toggle("notifyWeekly", "insights", "Ringkasan mingguan", t("Setiap Senin, rangkuman keputusan pekan sebelumnya", "Every Monday, a summary of last week's decisions"))}
+      <section class="inbox" id="kotak-pengingat" aria-labelledby="inbox-title">
+        <h3 class="h-section" id="inbox-title">${t("Kotak pengingat", "Reminder inbox")}</h3>
+        <div class="inbox-date">
+          <label for="inbox-date">${t("Lihat pengingat pada tanggal simulasi", "Preview reminders on a sample date")}
+            <input class="input" id="inbox-date" type="date" aria-describedby="inbox-hint" disabled>
+          </label>
+          <button class="btn secondary" type="button" id="inbox-reset" disabled>${t("Kembali ke tanggal demo", "Reset to demo date")}</button>
+        </div>
+        <p class="hint" id="inbox-hint">${t("Tanggal ini hanya untuk melihat pengingat. Saldo dan anggaran tidak berubah.", "This date only previews reminders. It does not change your balance or budget.")}</p>
+        <p class="hint" id="inbox-status" role="status">${t("Memuat pengingat…", "Loading reminders…")}</p>
+        <ul class="inbox-items" id="inbox-items"></ul>
+      </section>`;
+    reminders.querySelector(":scope > .hint").textContent = t("Pengingat hanya tampil di Antive, tanpa notifikasi perangkat.", "Reminders only appear in Antive. No device notifications are sent.");
+    refreshInbox = window.AntiveInbox.wire(group.querySelector("#kotak-pengingat"), api, settings, t, Antive);
+    if (location.hash === "#kotak-pengingat") group.querySelector("#kotak-pengingat").scrollIntoView();
+    page.querySelector("#export .title").textContent = t("Unduh CSV riwayat", "Download history CSV");
+    page.querySelector("#export .sub").textContent = t("Keputusan belanja dan pengeluaran yang kamu catat di profil aktif. Tidak termasuk saldo, tagihan, atau transaksi contoh.", "Purchase decisions and expenses you recorded for the active profile. Balances, bills, and sample transactions are not included.");
+    const control = page.querySelector('[data-sheet="delete-sheet"]');
+    control.querySelector(".title").textContent = t("Hapus data Antive dari browser ini", "Delete Antive data from this browser");
+    control.querySelector(".sub").textContent = t("Termasuk anggaran kustom dan jurnal kedua profil, nama panggilan, PIN, dan preferensi.", "Includes both profiles’ custom budgets and journals, nicknames, PIN and preferences.");
+    document.getElementById("delete-title").textContent = t("Hapus data lokal kedua profil?", "Delete both profiles’ local data?");
+    document.querySelector("#delete-sheet p").textContent = t("Anggaran kustom, jurnal, nama panggilan, PIN dan preferensi Antive di browser ini akan dihapus. Unduh jurnal yang ingin disimpan terlebih dahulu. Angka contoh tidak ikut berubah.", "This removes both custom budgets and journals, nicknames, PIN and settings from this browser. Download any records you want to keep first. Sample balances stay unchanged.");
+  }).catch(() => {});
+
   const permissionText = document.getElementById("permission-text");
   const permissionAction = document.getElementById("permission-action");
   function syncReminders() {
+    if (!permissionAction.isConnected) return;
     const supported = "Notification" in window && window.isSecureContext;
     const status = supported ? Notification.permission : "unsupported";
     permissionText.textContent = {
@@ -152,10 +189,18 @@
       openPin(settings.appLock ? "remove" : "set");
       return;
     }
+    const previous = settings[key];
     settings[key] = input.checked;
-    saveSettings(); applySettings();
+    if (!saveSettings()) {
+      settings[key] = previous;
+      input.checked = Boolean(previous);
+      toast("Pilihan tidak tersimpan. Izinkan penyimpanan situs lalu coba lagi.");
+      return;
+    }
+    applySettings();
+    if (key.startsWith("notify")) refreshInbox();
     if (key.startsWith("notify") && input.checked && "Notification" in window && Notification.permission === "default") {
-      askNotifications().then(syncReminders);
+      modeReady.then(mode => { if (mode !== "browser_demo") return askNotifications().then(syncReminders); }).catch(() => {});
     }
   });
   page.addEventListener("click", async (event) => {
@@ -171,34 +216,43 @@
     if (event.target.closest("#export")) {
       event.preventDefault();
       try {
+        const local = await Antive.profileMode() === "browser_demo";
         const [checks, expenses] = await Promise.all([api.checks(), api.expenses()]);
         const rows = [["jenis", "tanggal", "nama", "jumlah", "status"],
           ...checks.map((check) => ["cek", check.decision?.on || check.created_on, check.item, check.price ?? "", check.decision?.action || "belum"]),
-          ...expenses.map((expense) => ["pengeluaran", expense.on, expense.item, expense.amount, expense.bucket])];
-        const csv = rows.map((row) => row.map((value) => `"${String(value).replace(/"/g, '""')}"`).join(",")).join("\n");
+          ...expenses.filter(expense => !local || expense.local).map((expense) => ["pengeluaran", expense.on, expense.item, expense.amount, expense.bucket])];
+        const cell = value => {
+          const s = String(value), safe = /^[\s]*[=+@-]/.test(s) ? "'" + s : s;
+          return '"' + safe.replace(/"/g, '""') + '"';
+        };
+        const csv = rows.map(row => row.map(cell).join(",")).join("\r\n");
         const anchor = Object.assign(document.createElement("a"), {
           href: URL.createObjectURL(new Blob([csv], { type: "text/csv" })), download: "antive-data.csv",
         });
         anchor.click();
+        setTimeout(() => URL.revokeObjectURL(anchor.href), 1000);
         toast("Data diunduh sebagai antive-data.csv.");
       } catch (error) { toast(error.message); }
       return;
     }
     if (event.target.closest("#restart")) {
       event.preventDefault();
-      try { localStorage.removeItem("antive-v2-live"); localStorage.removeItem("antive-v2-settings"); } catch { /* storage blocked */ }
-      location.href = "onboarding.html";
+      try { Antive.restartOnboarding(); location.href = "onboarding.html"; }
+      catch (error) { toast(error.message); }
     }
   });
   document.getElementById("confirm-delete").onclick = async (event) => {
-    event.currentTarget.disabled = true;
+    const button = event.currentTarget;
+    button.disabled = true;
     try {
+      const local = await Antive.profileMode() === "browser_demo";
       await api.reset();
+      if (local) { location.replace("onboarding.html"); return; }
       closeSheet();
       toast("Semua data profil ini dihapus.");
       setTimeout(() => { location.href = "beranda.html"; }, 900);
     } catch (error) {
-      event.currentTarget.disabled = false;
+      button.disabled = false;
       toast(error.message);
     }
   };

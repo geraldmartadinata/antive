@@ -14,7 +14,9 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Antive">
-<link rel="stylesheet" href="antive.css">
+<link rel="stylesheet" href="antive.css?v=16">
+<link rel="stylesheet" href="motion.css?v=14">
+<script src="motion.js?v=14"></script>
 <style>
   .setting { display: flex; align-items: center; gap: .875rem; padding: .75rem 1.25rem; min-height: 64px; border-top: 1px solid var(--hairline); }
   .setting:first-child { border-top: 0; }
@@ -30,6 +32,14 @@
   .setting[aria-disabled="true"] select { opacity: .45; pointer-events: none; }
   .danger .leading { background: var(--rose-wash); color: var(--rose); }
   .danger .title { color: var(--rose); }
+  .inbox {padding:1rem 1.25rem;border-top:1px solid var(--hairline);scroll-margin-top:6rem;}
+  .inbox-date {display:flex;align-items:end;flex-wrap:wrap;gap:.5rem;margin:.75rem 0;}
+  .inbox-date label {font-weight:600;font-size:.875rem;}
+  .inbox-date .input {display:block;margin-top:.25rem;max-width:100%;min-width:0;}
+  .inbox-date .btn {min-height:44px;}
+  .inbox-items {list-style:none;padding:0;margin:0;}
+  .inbox-items li {padding:.75rem 0;border-top:1px solid var(--hairline);overflow-wrap:anywhere;}
+  .inbox-items p {margin:.25rem 0 0;color:var(--text-muted);font-size:.875rem;}
 </style>
 </head>
 <body data-title="Pengaturan aplikasi" data-back="profil.html">
@@ -54,7 +64,9 @@
   <button class="btn ghost block" type="button" data-close-sheet>Batal</button>
 </section>
 
-<script src="shell.js"></script>
-<script src="pengaturan-aplikasi.js"></script>
+<script src="local-budget.js?v=1"></script>
+<script src="shell.js?v=16"></script>
+<script src="inbox.js"></script>
+<script src="pengaturan-aplikasi.js?v=16"></script>
 </body>
 </html>

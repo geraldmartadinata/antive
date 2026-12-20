@@ -775,3 +775,14 @@ main.page { padding-bottom: calc(var(--tabbar-h) + 3rem + env(safe-area-inset-bo
 :root[data-theme="dark"] .action-bar { background: rgba(22, 27, 33, 0.94); border-top-color: var(--hairline); }
 :root[data-theme="dark"] .rail { background-color: #12171c; }
 :root[data-theme="dark"] .rail-count { color: #1d1408; }
+
+/* Keep a failed icon font from widening navigation on phones. */
+.tabbar .icon,
+.topbar .icon-btn > .icon {
+  display: inline-block;
+  inline-size: 1em;
+  max-inline-size: 1em;
+  overflow: hidden;
+  white-space: nowrap;
+  text-align: center;
+}

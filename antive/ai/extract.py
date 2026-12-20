@@ -424,7 +424,7 @@ def _route(raw,s,d):
     return "clarify",False,"waktu_ambigu"
 
 
-SENSITIVE_INPUT = re.compile(r"\b(?:otp|password|pin kartu|nomor rekening|no\.? rek|nomor kartu|kata sandi|cvv|cvc)\b", re.IGNORECASE)
+SENSITIVE_INPUT = re.compile(r"\b(?:otp|password|pin kartu|bank account number|credit card number|card pin|one[- ]time passcode|nomor rekening|no\.? rek|nomor kartu|kata sandi|cvv|cvc)\b", re.IGNORECASE)
 
 
 def _draft_fields(text: str):

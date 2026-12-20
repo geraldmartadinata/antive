@@ -14,13 +14,23 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Antive">
-<link rel="stylesheet" href="antive.css">
+<link rel="stylesheet" href="antive.css?v=16">
+<link rel="stylesheet" href="ledger.css?v=14">
+<link rel="stylesheet" href="motion.css?v=14">
+<script src="motion.js?v=14"></script>
+<style>
+  .home-room-tools { display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap: .375rem .75rem; }
+  .home-room-tools .why { flex: 1 1 9rem; padding-top:.5rem; }
+  .home-edit { flex-shrink:0; min-height:44px; padding:.35rem .6rem; white-space:nowrap; }
+</style>
 </head>
-<body data-tab="beranda">
+<body data-tab="beranda" data-title="Beranda">
 <div class="app">
 <main class="page" id="page"></main>
 </div>
-<script src="shell.js"></script>
-<script src="beranda.js"></script>
+<script src="local-budget.js?v=1"></script>
+<script src="shell.js?v=16"></script>
+<script src="inbox.js?v=14"></script>
+<script src="beranda.js?v=16"></script>
 </body>
 </html>

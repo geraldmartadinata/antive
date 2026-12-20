@@ -1,0 +1,18 @@
+/* Desktop workspace navigation. The mobile purchase flow keeps its own back affordance. */
+body[data-workspace] .workspace-back {
+  order:-1; display:inline-flex; align-items:center; gap:.375rem;
+  min-height:44px; min-width:44px; padding:0 .75rem; border-radius:8px;
+  font-weight:650; color:var(--primary); white-space:nowrap;
+}
+body[data-workspace] .workspace-back:hover { background:var(--primary-soft); }
+@media(max-width:1023px) {
+  body[data-workspace] .topbar { justify-content:space-between; padding:env(safe-area-inset-top,0px) .5rem 0; }
+  body[data-workspace] .topbar h1 { text-align:end; padding-right:.75rem; overflow-wrap:anywhere; font-size:.9375rem; line-height:1.25; }
+}
+@media(min-width:1024px) {
+  :root:not([data-layout="phone"]) body[data-workspace].flow .topbar {
+    padding-inline:clamp(1.5rem,4vw,3rem); height:64px;
+    position:relative; z-index:auto; gap:1rem; border:0; background:transparent;
+  }
+  :root:not([data-layout="phone"]) body[data-workspace] .topbar h1 { font-size:1rem; }
+}

@@ -6,8 +6,9 @@
     if (!state.profile) return;
     loading(page);
     try {
-      const profile = await api.profile();
+      const [profile, mode] = await Promise.all([api.profile(), Antive.profileMode()]);
       const { budget, settings } = profile;
+      const localBudget = mode === "browser_demo" && Antive.runtime?.()?.capabilities?.local_budget_edit === true;
       const alternate = profile.template === "pekerja" ? "mahasiswa" : "pekerja";
       const rows = [
         ["saldo", "account_balance_wallet", "Saldo", rupiah(budget.balance)],
@@ -18,6 +19,12 @@
       ];
       const link = (href, symbol, title, sub) => `<li><a class="row" href="${href}"><span class="leading">${icon(symbol)}</span>
         <span class="grow"><span class="title" style="display:block">${title}</span><span class="sub">${escape(sub)}</span></span>${icon("chevron_right", "muted")}</a></li>`;
+      const readOnly = (symbol, title, sub) => `<li><div class="row"><span class="leading">${icon(symbol)}</span>
+        <span class="grow"><span class="title" style="display:block">${title}</span><span class="sub">${escape(sub)}</span></span></div></li>`;
+      const profileHint = localBudget ? (Antive.locale === "en-US"
+        ? "Edits to spending limits, bills and savings goals are saved in this browser."
+        : "Perubahan batas belanja, tagihan, dan tujuan tabungan hanya tersimpan di browser ini.")
+        : Antive.locale === "en-US" ? "This demo uses fixed sample figures." : "Versi demo memakai angka contoh yang tetap.";
       page.removeAttribute("aria-busy");
       page.innerHTML = `<section class="card hstack" style="gap:1rem">
           <span class="avatar" style="width:56px;height:56px">${icon("person")}</span>
@@ -26,7 +33,8 @@
           <button class="icon-btn" type="button" id="rename" aria-label="Ubah nama">${icon("edit")}</button>
         </section>
         <section class="stack col-6" aria-labelledby="money"><h2 class="h-section" id="money">Keuangan</h2>
-          <ul class="list card flush">${rows.map(([id, symbol, label, value]) => link("pengaturan.html#" + id, symbol, label, value)).join("")}</ul>
+          <ul class="list card flush">${rows.map(([id, symbol, label, value]) => (mode === "writable" || id === "tagihan" || id === "tujuan" || (localBudget && id === "batas")) ? link("pengaturan.html#" + id, symbol, label, value) : readOnly(symbol, label, value)).join("")}</ul>
+          ${mode === "writable" ? "" : `<p class="hint">${profileHint}</p>`}
         </section>
         <section class="stack col-6" aria-labelledby="app"><h2 class="h-section" id="app">Aplikasi</h2>
           <ul class="list card flush">
@@ -34,7 +42,7 @@
             <li><button class="row" id="switch" type="button" style="width:100%;border:0;border-top:1px solid var(--hairline);background:none;text-align:left;cursor:pointer">
               <span class="leading">${icon("swap_horiz")}</span><span class="grow"><span class="title" style="display:block">Beralih ke ${templates[alternate]}</span>
               <span class="sub">Kedua profil punya anggaran dan riwayat sendiri</span></span>${icon("chevron_right", "muted")}</button></li>
-            ${link("pengaturan.html#tanggal-demo", "event_upcoming", "Majukan tanggal demo", "Hitung pemasukan dan tagihan berikutnya")}
+            ${mode === "writable" ? link("pengaturan.html#tanggal-demo", "event_upcoming", "Majukan tanggal demo", "Hitung pemasukan dan tagihan berikutnya") : ""}
           </ul>
         </section>`;
       document.getElementById("rename").onclick = () => {
