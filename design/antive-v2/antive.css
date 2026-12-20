@@ -786,3 +786,38 @@ main.page { padding-bottom: calc(var(--tabbar-h) + 3rem + env(safe-area-inset-bo
   white-space: nowrap;
   text-align: center;
 }
+
+/* On smaller screens, the wordmark replaces the desktop rail's branding. */
+.topbar :is(.mobile-brand, .mobile-back-icon) { display: none; }
+@media (width < 1024px) {
+  .topbar {
+    height: auto;
+    min-height: calc(var(--header-h) + env(safe-area-inset-top, 0px));
+    padding-inline: max(var(--page-x), env(safe-area-inset-left, 0px))
+      max(.5rem, env(safe-area-inset-right, 0px));
+    gap: .625rem;
+  }
+  .topbar .mobile-brand {
+    display: inline-flex; flex: none; align-items: center;
+    min-width: 44px; min-height: 44px; border-radius: 6px;
+  }
+  .topbar .mobile-brand .wordmark { width: 80px; height: 27px; }
+  .topbar .mobile-brand img { width: 133px; height: 133px; }
+  .topbar h1 {
+    min-width: 0; padding-block: .375rem; color: var(--text);
+    font: 650 .9375rem/1.25 var(--font); letter-spacing: 0;
+    overflow-wrap: anywhere;
+  }
+  .topbar .icon-btn { flex: 0 0 44px; }
+  .topbar [data-back-link] { order: 2; justify-content: center; }
+  .topbar [data-back-link] > .icon { display: none; }
+  .topbar .mobile-back-icon { display: block; flex: none; }
+  .topbar.topbar-has-back .topbar-profile { display: none; }
+  body[data-workspace] .topbar .workspace-back {
+    order: 2; flex: 0 0 44px; padding-inline: 0; border-radius: 50%;
+  }
+  .topbar .workspace-back > span:not(.icon) { display: none; }
+  .topbar a:focus-visible, .tabbar .tab:focus-visible {
+    outline: 2px solid var(--primary); outline-offset: -2px;
+  }
+}

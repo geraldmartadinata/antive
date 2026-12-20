@@ -123,3 +123,10 @@ body.check-workspace main#check-main {
 @keyframes read-progress-loop { to { transform:rotate(1turn); } }
 @media(prefers-reduced-motion:reduce) { .read-spinner { animation:none; } }
 .check-controls #next:disabled { background:var(--primary); box-shadow:none; transform:none; }
+
+/* Leave room for the fixed mobile tabs and the phone's home indicator. */
+@media (width < 1024px) {
+  body.check-workspace[data-flow-tabs] main#check-main {
+    padding-block-end: calc(var(--tabbar-h) + 2rem + env(safe-area-inset-bottom, 0px));
+  }
+}

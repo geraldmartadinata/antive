@@ -571,18 +571,20 @@
     const workspace = document.body.hasAttribute("data-workspace");
     const flow = document.body.classList.contains("flow");
     const bar = document.createElement("header");
-    bar.className = "topbar";
+    bar.className = `topbar${back ? " topbar-has-back" : ""}`;
+    const backArrow = `${icon("arrow_back")}<svg class="mobile-back-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 5-7 7 7 7m-7-7h14" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
     bar.innerHTML = `
-      ${back ? `<a class="icon-btn" href="${escape(back)}" data-back-link aria-label="Kembali">${icon("arrow_back")}</a>` : ""}
+      ${title ? `<a class="mobile-brand" href="beranda.html" data-close-flow>${wordmark}</a>` : ""}
+      ${back ? `<a class="icon-btn" href="${escape(back)}" data-back-link aria-label="Kembali">${backArrow}</a>` : ""}
       ${title ? `<h1>${escape(title)}</h1>` : `<a class="brand" href="beranda.html">${wordmark}</a>`}
-      ${flow ? workspace && !back ? `<a class="workspace-back" href="beranda.html" data-back-link data-close-flow aria-label="Kembali ke Beranda">${icon("arrow_back")} <span>Kembali</span></a>` : workspace ? "" : `<a class="icon-btn" href="beranda.html" data-close-flow aria-label="Tutup dan kembali ke Beranda">${icon("close")}</a>`
-        : `<a class="icon-btn" href="profil.html" aria-label="Profil dan pengaturan">${icon("account_circle")}</a>`}`;
+      ${flow ? workspace && !back ? `<a class="workspace-back" href="beranda.html" data-back-link data-close-flow aria-label="Kembali ke Beranda">${backArrow} <span>Kembali</span></a>` : workspace ? "" : `<a class="icon-btn" href="beranda.html" data-close-flow aria-label="Tutup dan kembali ke Beranda">${icon("close")}</a>`
+        : `<a class="icon-btn topbar-profile" href="profil.html" aria-label="Profil dan pengaturan">${icon("account_circle")}</a>`}`;
     document.querySelector(".app").prepend(bar);
     window.addEventListener("scroll", () => bar.classList.toggle("scrolled", scrollY > 4), { passive: true });
   }
 
   function tabbar() {
-    if (document.body.classList.contains("flow")) return;
+    if (document.body.classList.contains("flow") && !document.body.hasAttribute("data-flow-tabs")) return;
     const active = document.body.dataset.tab;
     const nav = document.createElement("nav");
     nav.className = "tabbar";
