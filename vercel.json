@@ -1,0 +1,8 @@
+{
+  "framework": "fastapi",
+  "functions": {
+    "antive/ai/local.py": {
+      "includeFiles": "{design/antive-v2/**,antive/ai/**}"
+    }
+  }
+}
