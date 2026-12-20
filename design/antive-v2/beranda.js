@@ -3,7 +3,84 @@
   const page = document.getElementById("page");
   const en = Antive.locale === "en-US";
   const t = (id, english) => en ? english : id;
-  const waitReturnId = Antive.popWaitReturn?.();
+  let waitReturnId = Antive.popWaitReturn?.();
+
+  function announcePause(saved) {
+    const live = document.getElementById("home-wait-status");
+    const notice = document.createElement("section");
+    notice.className = "pause-confirmation";
+    notice.setAttribute("data-no-i18n", "");
+    notice.setAttribute("aria-labelledby", "home-pause-title");
+    notice.innerHTML = `
+      <div class="pause-confirmation-copy">
+        <h2 id="home-pause-title" class="pause-confirmation-title"></h2>
+        <p class="pause-confirmation-detail"><strong></strong><time></time></p>
+        <a class="pause-confirmation-link" href="ditunda.html"></a>
+      </div>
+      <button class="pause-confirmation-close" type="button"><span aria-hidden="true">×</span></button>`;
+    const title = t("Penundaan tersimpan", "Purchase paused");
+    const date = day(saved.decision.until);
+    const detail = notice.querySelector(".pause-confirmation-detail");
+    notice.querySelector("h2").textContent = title;
+    detail.querySelector("strong").textContent = saved.item;
+    detail.querySelector("time").dateTime = saved.decision.until;
+    detail.querySelector("time").textContent = date;
+    notice.querySelector("a").textContent = t("Lihat di Ditunda", "View paused plans");
+    const close = notice.querySelector("button");
+    close.setAttribute("aria-label", t("Tutup notifikasi", "Dismiss notification"));
+
+    let expiry, fallback, previousFocus, expired = false, leaving = false;
+    function remove() {
+      clearTimeout(expiry);
+      clearTimeout(fallback);
+      window.removeEventListener("pagehide", remove);
+      notice.remove();
+      live.textContent = "";
+    }
+    function dismiss() {
+      if (leaving) return;
+      leaving = true;
+      clearTimeout(expiry);
+      // Never focus the incoming notice. On manual dismissal, return focus only
+      // when the keyboard was inside it, so it doesn't fall back to the body.
+      if (notice.contains(document.activeElement)) {
+        const next = previousFocus?.isConnected && previousFocus !== document.body &&
+          !previousFocus.closest("[hidden],[inert]") ? previousFocus : page;
+        next.focus({preventScroll: true});
+        if (notice.contains(document.activeElement)) page.focus({preventScroll: true});
+      }
+      notice.inert = true;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        remove();
+        return;
+      }
+      notice.classList.add("is-leaving");
+      notice.addEventListener("animationend", event => {
+        if (event.target === notice && event.animationName === "pause-confirmation-out") remove();
+      });
+      fallback = setTimeout(remove, 240);
+    }
+
+    close.addEventListener("click", dismiss);
+    notice.addEventListener("keydown", event => {
+      if (event.key === "Escape") { event.preventDefault(); dismiss(); }
+    });
+    notice.addEventListener("focusin", event => {
+      if (!notice.contains(event.relatedTarget)) previousFocus = event.relatedTarget;
+    });
+    notice.addEventListener("focusout", () => {
+      if (expired) queueMicrotask(() => {
+        if (!notice.contains(document.activeElement)) dismiss();
+      });
+    });
+    window.addEventListener("pagehide", remove, {once: true});
+    document.querySelector(".app").append(notice);
+    live.textContent = `${title}. ${saved.item} · ${date}.`;
+    expiry = setTimeout(() => {
+      expired = true;
+      if (!notice.contains(document.activeElement)) dismiss();
+    }, 5000);
+  }
 
   async function render() {
     if (!Antive.state.profile) return;
@@ -42,15 +119,6 @@
           <p class="eyebrow">${mode === "browser_demo" ? t("Tanggal simulasi · ", "Simulation date · ") : ""}${day(budget.today)}${named ? "" : " · " + escape(profile.name)}</p>
           ${named ? `<h1 class="serif" style="font-size:30px;line-height:36px;margin:.375rem 0 0">Halo, ${escape(profile.name)}.</h1>` : ""}
         </section>
-
-        ${saved ? `<section class="card stack col-12" aria-labelledby="home-wait-saved">
-          <div role="status">
-            <h2 class="h-section" id="home-wait-saved">${t("Penundaan tersimpan", "Purchase paused")}</h2>
-            <p class="small muted" style="margin:.25rem 0 0"><b>${escape(saved.item)}</b> · ${day(saved.decision.until)}.${
-              saved.decision.reminder === true && preferences.notifyPaused ? " " + t("Ditandai di Beranda.", "Shown on Home.") : ""}</p>
-          </div>
-          <a class="journal-link" href="ditunda.html">${t("Lihat belanja yang ditunda", "View paused plans")}</a>
-        </section>` : ""}
 
         <section class="card decision-hero stack col-7 stretch" aria-labelledby="room-label">
           <span class="stamp" style="right:18px;top:18px" aria-hidden="true">${t("SISA", "LEFT")}</span>
@@ -136,6 +204,10 @@
             <a class="btn secondary home-guide-link" href="sumber.html#cari-panduan">${t("Cari panduan", "Find guidance")} ${icon("chevron_right")}</a>
           </section>
         </div>`;
+      if (saved) {
+        waitReturnId = null;
+        announcePause(saved);
+      }
     } catch (error) { showError(page, error, render); }
   }
 
