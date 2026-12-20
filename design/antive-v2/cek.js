@@ -5,6 +5,7 @@
   const copy = (id,en) => window.AntivePrefs?.lang === "en" ? en : id;
   const next = $("next"), notice = $("parse-notice"), status = $("check-status");
   const payButtons = [...document.querySelectorAll("[data-pay]")];
+  let priceEdited=false;
   const dialog = $("socratic-dialog");
   const dialogForm = $("socratic-form");
   const dialogQuestion = $("socratic-question");
@@ -311,6 +312,8 @@
   }
 
   function fill(purchase={},fromText=false,displayDetails=null) {
+    $("receipt-draft-status").hidden=true;
+    priceEdited=false;
     $("item").value=purchase.item||"";
     renderQuote(purchase.fx_quote || displayDetails?.fxQuote);
     $("price").value=formatted(fromText&&draftQuote ? null : purchase.price);
@@ -365,6 +368,7 @@
   $("fx-apply").onclick=()=>{
     if (!draftQuote || draftQuote.stale) return;
     $("price").value=formatted(draftQuote.idr);
+    priceEdited=true;
     $("price").focus();
     check();
   };
@@ -374,6 +378,41 @@
     $("text").value=english() && b.dataset.exampleEn ? b.dataset.exampleEn : b.dataset.example;
     setNotice(); check(); $("text").focus();
   }));
+
+  // OCR only transfers a verified local final total into the unsaved review form.
+  const receiptDock=$("receipt-dock"), receiptStatus=$("receipt-draft-status");
+  let receiptAttempt=0, receiptAccepted=0, priceAtScan="";
+  receiptDock.addEventListener("antive:receipt-start",event=>{
+    const r=event.detail;
+    if (r?.source==="receipt_ocr"&&Number.isSafeInteger(r.attempt)&&r.attempt>receiptAttempt) {
+      receiptAttempt=r.attempt;
+      priceAtScan=$("price").value;
+      cancelRead();
+    }
+  });
+  receiptDock.addEventListener("antive:receipt-draft",event=>{
+    const r=event.detail;
+    if (!r || r.source!=="receipt_ocr" || r.attempt!==receiptAttempt || r.attempt<=receiptAccepted ||
+        !valid(r.amount_idr,1) || r.amount_idr>1e9 || r.kind!=="total" || r.auto!==true || r.verified_final!==true) return;
+    receiptAccepted=r.attempt;
+    cancelRead();
+    const preservePrice=step===2 && $("price").value.trim() && (priceEdited || $("price").value!==priceAtScan);
+    if (step===1) fill();
+    const name=typeof r.item==="string" ? r.item.trim() : "";
+    if (/^[\p{L}\p{N}][\p{L}\p{N}\s'’()\-+]{1,71}$/u.test(name)&&!$("item").value.trim()) $("item").value=name;
+    if (!preservePrice) {
+      $("price").value=formatted(r.amount_idr);
+      renderQuote(null);
+    }
+    setNotice();
+    show(2);
+    say(receiptStatus,preservePrice
+      ? copy("Harga yang kamu ubah tetap dipakai. Periksa nama dan cara bayar.","Your edited price was kept. Review the item and payment method.")
+      : copy("Total dari screenshot terisi di draf. Periksa nama, harga, dan cara bayar sebelum lanjut.","The screenshot total is in your draft. Review or edit the item, price and payment method before continuing."));
+    receiptStatus.hidden=false;
+    ($("item").value.trim() ? $("price") : $("item")).focus();
+  });
+  $("price").addEventListener("input",()=>{priceEdited=true;receiptStatus.hidden=true;});
 
   $("manual").onclick=()=>{cancelRead();fill();setNotice();show(2);};
   $("back").onclick=()=>{setNotice();show(1);};
@@ -501,6 +540,7 @@
   const previous=draft();
   if(new URLSearchParams(location.search).get("edit")==="1"&&previous){
     fill({...previous.purchase,payment_method:previous.purchase.installment?"installment":"cash"},false,previous.displayDetails);
+    priceEdited=Boolean($("price").value.trim());
     show(2);
   }
   if(state.profile) loadProfile();
