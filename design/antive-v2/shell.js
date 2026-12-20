@@ -31,13 +31,15 @@
   const state = {
     profile: saved?.profile ?? legacyProfile,
     profiles: saved?.profiles ?? (legacyProfile ? { [legacyProfile]: legacyProfile } : {}),
-    layout: modes.includes(saved?.layout) ? saved.layout : "auto",
+    layout: "auto",
+    nickname: typeof saved?.nickname === "string" ? saved.nickname.slice(0, 30) : "",
   };
   const save = () => write("localStorage", storageKey, state);
 
   /* App preferences (Pengaturan aplikasi). Kept in this browser; the backend stores money data only. */
   const settingsKey = "antive-v2-settings";
   const settingDefaults = {
+    theme: "light", language: "id",
     notifyAsked: false, notifyPaused: true, notifyBills: true, notifyIncome: true, notifyWeekly: false, reminderTime: "19:00",
     defaultWait: "3", showQuestion: true, showIncomeDays: true, textSize: "normal", hideAmounts: false, appLock: false,
   };
@@ -47,6 +49,8 @@
      Checked whenever Antive opens; each reminder is sent once. Background push needs a push server. */
   const iconPath = "icons/icon-192.png";
   async function notify(title, body, tag) {
+    const t = window.AntivePrefs?.t || ((text) => text);
+    title = t(title); body = t(body);
     if (!("Notification" in window) || Notification.permission !== "granted") return false;
     try {
       const registration = await navigator.serviceWorker?.getRegistration();
@@ -198,13 +202,15 @@
   function applySettings() {
     document.documentElement.classList.toggle("text-large", settings.textSize === "large");
     document.body.classList.toggle("hide-amounts", Boolean(settings.hideAmounts));
+    window.AntivePrefs?.applyTheme(settings);
   }
-  const rupiah = (value) => "Rp" + Number(value).toLocaleString("id-ID");
-  const numeric = (value) => Number(value).toLocaleString("id-ID");
+  const locale = window.AntivePrefs?.locale || "id-ID";
+  const rupiah = (value) => "Rp" + Number(value).toLocaleString(locale);
+  const numeric = (value) => Number(value).toLocaleString(locale);
   const escape = (value) => String(value ?? "").replace(/[&<>"']/g,
     (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character]);
   const icon = (name, style = "") => `<span class="icon ${style}" aria-hidden="true">${name}</span>`;
-  const day = (value) => value ? new Intl.DateTimeFormat("id-ID", {
+  const day = (value) => value ? new Intl.DateTimeFormat(locale === "en-US" ? "en-GB" : "id-ID", {
     day: "numeric", month: "short", year: "numeric", timeZone: "UTC",
   }).format(new Date(value + 'T00:00:00Z')) : "Belum ditentukan";
   const daysBetween = (start, end) => Math.round((Date.parse(end) - Date.parse(start)) / 86400000);
@@ -301,30 +307,17 @@
 
   const resultLink = (id) => `hasil.html?check=${encodeURIComponent(id)}&profile=${encodeURIComponent(state.profile)}`;
 
-  function setLayout(value) {
-    state.layout = modes.includes(value) ? value : "auto";
-    document.documentElement.dataset.layout = state.layout;
-    save();
-  }
-
   function header() {
     const { title, back } = document.body.dataset;
     const flow = document.body.classList.contains("flow");
     const bar = document.createElement("header");
     bar.className = "topbar";
     bar.innerHTML = `
-      ${back ? `<a class="icon-btn" href="${escape(back)}" aria-label="Kembali">${icon("arrow_back")}</a>` : ""}
+      ${back ? `<a class="icon-btn" href="${escape(back)}" data-back-link aria-label="Kembali">${icon("arrow_back")}</a>` : ""}
       ${title ? `<h1>${escape(title)}</h1>` : `<a class="brand" href="beranda.html">${wordmark}</a>`}
-      ${!title && !flow ? `<label class="layout-picker"><span class="sr-only">Tampilan demo</span>
-        <select><option value="auto">Otomatis</option><option value="phone">Ponsel</option><option value="desktop">Desktop</option></select></label>` : ""}
-      ${flow ? `<a class="icon-btn" href="beranda.html" aria-label="Tutup dan kembali ke Beranda">${icon("close")}</a>`
+      ${flow ? `<a class="icon-btn" href="beranda.html" data-close-flow aria-label="Tutup dan kembali ke Beranda">${icon("close")}</a>`
         : `<a class="icon-btn" href="profil.html" aria-label="Profil dan pengaturan">${icon("account_circle")}</a>`}`;
     document.querySelector(".app").prepend(bar);
-    const layout = bar.querySelector("select");
-    if (layout) {
-      layout.value = state.layout;
-      layout.addEventListener("change", () => setLayout(layout.value));
-    }
     window.addEventListener("scroll", () => bar.classList.toggle("scrolled", scrollY > 4), { passive: true });
   }
 
@@ -425,11 +418,47 @@
     page.innerHTML = '<p role="status" class="well">Memuat data…</p>';
   }
 
+  /* A 404 usually means the server lost this device's profile (for example after a restart with a
+     temporary database). Recreate the same sample profile and carry on instead of showing a dead end. */
+  let recovering = false;
+  async function profileMissing() {
+    try { await request(profilePath()); return false; }
+    catch (error) { return error.status === 404; }
+  }
+  async function recoverProfile() {
+    const template = Object.keys(state.profiles).find((key) => state.profiles[key] === state.profile)
+      || Object.keys(templates).find((key) => String(state.profile || "").startsWith(key + "-")) || "pekerja";
+    delete state.profiles[template];
+    await selectProfile(template);
+    if (state.nickname) await request(profilePath(), "PATCH", { name: state.nickname }).catch(() => {});
+  }
   function showError(page, error, retry) {
     page.removeAttribute("aria-busy");
-    page.innerHTML = `<section class="card stack"><p role="alert" style="margin:0">${escape(error.message)}</p>
-      <button class="btn secondary" type="button">Coba lagi</button></section>`;
-    page.querySelector("button").onclick = retry;
+    const draw = (message, label, action) => {
+      page.innerHTML = `<section class="card stack"><p role="alert" style="margin:0">${escape(message)}</p>
+        <button class="btn secondary" type="button">${label}</button></section>`;
+      page.querySelector("button").onclick = action;
+    };
+    if (error.status === 404 && state.profile && !recovering) {
+      recovering = true;
+      page.innerHTML = '<section class="card"><p style="margin:0">Menyiapkan ulang profil…</p></section>';
+      profileMissing().then(async (missing) => {
+        if (missing) {
+          await recoverProfile();
+          toast("Server dimulai ulang tanpa data lama, jadi profil contoh dibuat lagi.");
+          recovering = false;
+          retry();
+        } else {
+          recovering = false;
+          draw("Data ini sudah tidak ada. Mungkin sudah dihapus atau profilnya direset.", "Kembali ke Beranda", () => { location.href = "beranda.html"; });
+        }
+      }).catch((failure) => {
+        recovering = false;
+        draw(failure.message || error.message, "Pilih profil contoh", () => { location.href = "onboarding.html"; });
+      });
+      return;
+    }
+    draw(error.message, "Coba lagi", retry);
   }
 
   let activeSheet = null;
@@ -483,12 +512,13 @@
   });
 
   window.Antive = {
-    api, state, templates, selectProfile, saveDraft, draft, resultLink, rupiah, numeric, escape, icon,
+    api, state, saveState: save, templates, selectProfile, saveDraft, draft, resultLink, rupiah, numeric, escape, icon,
     day, daysBetween, whenLabel, toast, loading, showError, sheet, closeSheet, settings, saveSettings, applySettings,
-    notify, askNotifications, lock, keypad,
+    notify, askNotifications, lock, keypad, locale,
   };
 
-  document.documentElement.dataset.layout = state.layout;
+  state.layout = "auto"; // the layout follows the screen width
+  document.documentElement.dataset.layout = "auto";
   applySettings();
   document.addEventListener("click", (event) => {
     if (document.body.classList.contains("hide-amounts") && event.target.closest('[data-tab="beranda"] .amount, [data-tab="beranda"] .h-display')) {

@@ -11,9 +11,9 @@ python -m pip install -r backend/requirements.txt
 python -m uvicorn antive.ai.local:app --host 127.0.0.1 --port 8000
 ```
 
-Open [Antive on localhost](http://127.0.0.1:8000/). Start with a fictional profile, check a purchase, review the parsed amount, then compare the payment options. Use the display selector on Beranda to preview the phone or desktop layout. Profil lets you switch between the two demo profiles and advance the simulated date.
+Open [Antive on localhost](http://127.0.0.1:8000/). Start with a fictional profile, check a purchase, review the parsed amount, then compare the payment options. The layout follows the screen width: phone, tablet or desktop. Profil lets you switch between the two demo profiles and advance the simulated date.
 
-The default database is `data/antive.sqlite3`. For an isolated demo on PowerShell, set `$env:ANTIVE_DB = ':memory:'` before launching. The browser retains the selected demo profile and the short-lived purchase draft. SQLite holds purchase decisions and recorded expenses.
+The default database is `data/antive.sqlite3`, which keeps profiles between restarts. For a throwaway demo on PowerShell, set `$env:ANTIVE_DB = ':memory:'` before launching; profiles then disappear when the server stops, and the app recreates the sample profile on the next visit. The browser retains the selected demo profile and the short-lived purchase draft. SQLite holds purchase decisions and recorded expenses.
 
 ## Use it on a phone
 
@@ -47,7 +47,7 @@ Type: Newsreader for headings, Manrope for interface text and amounts, JetBrains
 | Tablet, 600–1023 px | Bottom tab bar | Wider column; two columns from 900 px | Centred dialogs |
 | Desktop, 1024 px and up | Sidebar with wordmark, menu and Profil | 12-column dashboard (`col-5`, `col-6`, `col-7`) | Centred dialogs; action buttons stick to the bottom of the content |
 
-The display selector on Beranda still works: **Ponsel** forces the phone layout at any width; **Otomatis** and **Desktop** follow the screen width.
+There is no layout switch: resize the window or use the browser's device mode to see each layout.
 
 ## Interaction details
 
@@ -89,3 +89,20 @@ python -m unittest discover -s tests -v
 ```
 
 Tests for frozen models require their corresponding local artifacts. API tests use an in-memory database. The demo backend is intended for localhost and requires user isolation and persistent storage before public deployment. See the [backend API guide](../../backend/README.md) and the [development proposal](../../docs/proposal-pengembangan-antive.md).
+
+## Language and theme
+
+**Pengaturan aplikasi → Tampilan** has two settings that apply to every page:
+
+- **Tema**: Terang (light), Gelap (dark) or Ikuti perangkat (follows the phone or computer).
+- **Bahasa**: Indonesia or English.
+
+Both are handled by `prefs.js`, which every page loads in its `<head>` so nothing flashes in the wrong colours or language.
+
+- **Dark mode** is the `:root[data-theme="dark"]` block at the end of `antive.css`. New components that use the palette variables (`--card`, `--text` and so on) get dark mode for free; a hardcoded colour such as `#fff` needs its own dark rule there.
+- **English** is a translation layer. The pages are written in Indonesian, and `prefs.js` swaps each text for its English as it appears, including text the page scripts add later. Numbers, rupiah amounts and dates are matched as `{0}`, `{1}` so one entry covers every amount.
+
+When you add Indonesian text, add its English to `EXACT` in `prefs.js`, or to `TEMPLATES` if it contains a number. Text without an entry stays in Indonesian. Two rules keep this working:
+
+- Don't find elements by their visible text or `aria-label` in code, because English changes them. Use an id or a `data-` attribute (for example `data-back-link`, `data-close-flow`).
+- Put `data-no-i18n` on text that must stay as typed. The example sentences on Cek use it because the text reader only understands Indonesian for now.

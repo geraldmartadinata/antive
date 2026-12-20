@@ -45,9 +45,8 @@
       <div class="card flush">
         ${segment("textSize", "format_size", "Ukuran teks", "Berlaku di semua halaman", [["normal", "Normal"], ["large", "Besar"]])}
         ${toggle("hideAmounts", "visibility_off", "Sembunyikan nominal di Beranda", "Ketuk angkanya untuk melihat. Berguna di tempat umum")}
-        <div class="setting stacked"><span class="leading">${icon("translate")}</span>
-          <span class="grow"><span class="title" id="l-lang">Bahasa</span><span class="sub">Bahasa Inggris segera hadir</span></span>
-          <select class="input" aria-labelledby="l-lang"><option selected>Bahasa Indonesia</option><option disabled>English (segera)</option></select></div>
+        ${segment("theme", "dark_mode", "Tema", "Ikuti tema perangkat bila dipilih", [["light", "Terang"], ["dark", "Gelap"], ["system", "Ikuti perangkat"]])}
+        ${segment("language", "translate", "Bahasa", "Berlaku di semua halaman", [["id", "Indonesia"], ["en", "English"]])}
       </div>
     </section>
 
@@ -162,8 +161,10 @@
   page.addEventListener("click", async (event) => {
     const option = event.target.closest("[data-seg]");
     if (option) {
+      const changedLanguage = option.dataset.seg === "language" && settings.language !== option.dataset.value;
       settings[option.dataset.seg] = option.dataset.value;
       saveSettings(); applySettings();
+      if (changedLanguage) { location.reload(); return; }
       option.parentElement.querySelectorAll("button").forEach((button) => button.setAttribute("aria-pressed", String(button === option)));
       return;
     }
