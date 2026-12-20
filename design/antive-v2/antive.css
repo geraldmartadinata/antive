@@ -634,6 +634,12 @@ main.page { padding-bottom: calc(var(--tabbar-h) + 3rem + env(safe-area-inset-bo
   .workspace-rail .rail-profile-label { font-weight: 650; }
   .workspace-rail .rail-item:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
   :root:not([data-layout="phone"]) .workspace-collapsed .workspace-rail { padding-inline: .75rem; }
+  /* Keep the logo slot in layout, but keep its hidden link unfocusable. */
+  .workspace-rail .workspace-brand { flex-shrink: 0; }
+  .workspace-collapsed .workspace-rail .workspace-brand[hidden] {
+    display: block !important;
+    visibility: hidden; pointer-events: none; overflow: hidden;
+  }
   .workspace-collapsed .workspace-rail :is(.workspace-toggle, .rail-item, .rail-profile) {
     justify-content: center; padding-inline: 0;
   }
