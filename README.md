@@ -13,6 +13,19 @@ python -m pip install -r backend/requirements.txt
 uvicorn backend.main:app --reload
 ~~~
 
+## Vercel preview
+
+Set **Root Directory** to the repository root (not `design/antive-v2`). Use the
+FastAPI preset and its default build/output settings. Vercel discovers `app.py`;
+it serves the existing screens at `/` and the API on the same origin. Smoke-test
+`GET /health` and `POST /profiles/mahasiswa/checks/evaluate` with fictional data.
+
+This is a **read-only demo**, not a personal finance database. It seeds only
+the two example profiles in memory and rejects profile/ledger edits with 403.
+Use `antive.ai.local:app` locally for the writable flow. Model artifacts ignored
+by Git are not supplied by the deployment configuration; missing models retain
+the existing manual fallback or unavailable response. No LLM API key is needed.
+
 ## Open it on a phone
 
 On Windows, run `.\run-phone.ps1` from the repository root and open the printed address on a phone on the same Wi-Fi. See [the screens README](design/antive-v2/README.md#use-it-on-a-phone) for installing to the home screen and notifications.
