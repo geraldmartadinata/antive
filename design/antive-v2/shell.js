@@ -31,6 +31,8 @@
   const state = {
     profile: saved?.profile ?? legacyProfile,
     profiles: saved?.profiles ?? (legacyProfile ? { [legacyProfile]: legacyProfile } : {}),
+    demoNames: Object.fromEntries(Object.keys(templates).filter((key) =>
+      typeof saved?.demoNames?.[key] === "string").map((key) => [key, saved.demoNames[key].slice(0, 30)])),
     layout: "auto",
     nickname: typeof saved?.nickname === "string" ? saved.nickname.slice(0, 30) : "",
   };
@@ -248,13 +250,50 @@
     } catch {
       throw new Error("Koneksi ke server terputus. Coba lagi.");
     }
-    if (!response.ok) throw new ApiError(response.status);
+    if (!response.ok) {
+      const error = new ApiError(response.status);
+      if (response.status === 403 && (await response.json().catch(() => null))?.code === "read_only_demo") {
+        error.message = "Demo ini hanya untuk mencoba perhitungan. Perubahan keuangan tidak disimpan.";
+      }
+      throw error;
+    }
     return response.status === 204 ? null : response.json();
+  }
+
+  // The server declares this capability, not its hostname or a failed write.
+  // A network error is retryable; it must never turn into an offline success.
+  let modeRequest;
+  function profileMode() {
+    if (!modeRequest) modeRequest = request("/health").then((health) => {
+      if (!health.ok || !["browser_demo", "writable"].includes(health.profile_mode)) {
+        throw new Error("Mode profil tidak tersedia. Coba lagi.");
+      }
+      return health.profile_mode;
+    }).catch((error) => { modeRequest = null; throw error; });
+    return modeRequest;
+  }
+
+  const storageError = () => new Error("Browser tidak bisa menyimpan profil. Izinkan penyimpanan situs lalu coba lagi.");
+  async function readProfile() {
+    const [profile, mode] = await Promise.all([request(profilePath()), profileMode()]);
+    const name = mode === "browser_demo" && state.demoNames[profile.id];
+    return name ? { ...profile, name } : profile;
+  }
+  async function setNickname(name) {
+    if (await profileMode() === "browser_demo") {
+      if (!Object.hasOwn(templates, state.profile)) throw new Error("Pilih profil contoh.");
+      state.demoNames[state.profile] = name;
+      if (!save()) throw storageError();
+    } else {
+      await request(profilePath(), "PATCH", { name });
+      state.nickname = name;
+      save();
+    }
   }
 
   const profilePath = () => "/profiles/" + encodeURIComponent(state.profile);
   const api = {
-    profile: () => request(profilePath()),
+    profile: readProfile,
     updateProfile: (settings) => request(profilePath(), "PATCH", settings),
     advance: (to) => request(profilePath() + "/advance", "POST", { to }),
     preview: (text) => request(profilePath() + "/parse", "POST", { text }),
@@ -271,8 +310,16 @@
 
   async function selectProfile(template) {
     if (!Object.hasOwn(templates, template)) throw new Error("Pilih profil contoh.");
+    if (await profileMode() === "browser_demo") {
+      // Use the genuine budget and stateless AI endpoints for this exact seed.
+      await request("/profiles/" + template);
+      state.profile = template;
+      // Keep any native profile mapping intact; do not create a shared record.
+      if (!save()) throw storageError();
+      return;
+    }
     let id = state.profiles[template];
-    if (!id) {
+    if (!id || Object.hasOwn(templates, id)) {
       id = template + "-" + crypto.randomUUID().replaceAll("-", "").slice(0, 25);
       state.profiles[template] = id;
       save();
@@ -426,11 +473,12 @@
     catch (error) { return error.status === 404; }
   }
   async function recoverProfile() {
-    const template = Object.keys(state.profiles).find((key) => state.profiles[key] === state.profile)
+    const template = (Object.hasOwn(templates, state.profile) ? state.profile : null)
+      || Object.keys(state.profiles).find((key) => state.profiles[key] === state.profile)
       || Object.keys(templates).find((key) => String(state.profile || "").startsWith(key + "-")) || "pekerja";
     delete state.profiles[template];
     await selectProfile(template);
-    if (state.nickname) await request(profilePath(), "PATCH", { name: state.nickname }).catch(() => {});
+    if (state.nickname && await profileMode() === "writable") await setNickname(state.nickname).catch(() => {});
   }
   function showError(page, error, retry) {
     page.removeAttribute("aria-busy");
@@ -512,7 +560,7 @@
   });
 
   window.Antive = {
-    api, state, saveState: save, templates, selectProfile, saveDraft, draft, resultLink, rupiah, numeric, escape, icon,
+    api, state, saveState: save, templates, selectProfile, profileMode, setNickname, saveDraft, draft, resultLink, rupiah, numeric, escape, icon,
     day, daysBetween, whenLabel, toast, loading, showError, sheet, closeSheet, settings, saveSettings, applySettings,
     notify, askNotifications, lock, keypad, locale,
   };

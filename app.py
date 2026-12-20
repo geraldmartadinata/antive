@@ -14,6 +14,7 @@ from backend.app import create_app
 app = create_app(db_path=":memory:", rag_settings=None)
 # Seed the two fictional templates first, then make the connection read-only.
 app.state.store.db.execute("PRAGMA query_only = ON")
+app.state.profile_mode = "browser_demo"
 app.include_router(ai_router)
 
 # POST also carries stateless calculations. Allow only those handlers, not ledger
@@ -31,7 +32,7 @@ async def read_only_preview(request, call_next):
         request.method == "POST" and (path in _STATELESS or _PROFILE_CALCULATION.fullmatch(path))
     ):
         return JSONResponse(
-            {"detail": "Preview hanya memakai profil contoh; perubahan tidak disimpan."},
+            {"code": "read_only_demo", "detail": "Preview hanya memakai profil contoh; perubahan tidak disimpan."},
             status_code=403,
         )
     return await call_next(request)

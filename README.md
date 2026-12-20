@@ -22,6 +22,13 @@ it serves the existing screens at `/` and the API on the same origin. Smoke-test
 
 This is a **read-only demo**, not a personal finance database. It seeds only
 the two example profiles in memory and rejects profile/ledger edits with 403.
+Onboarding selects the matching seed directly; the optional nickname and selection
+stay in this browser's site storage, not on the server. Each template has its own
+local display name. Clearing site data removes these choices. The dashboard and
+stateless purchase checks use the selected example's real budget calculation;
+the public demo does not save purchases, expenses, decisions or budgets.
+`GET /health` identifies the deployment as `profile_mode: browser_demo`
+(`writable` on the local app).
 Use `antive.ai.local:app` locally for the writable flow. Model artifacts ignored
 by Git are not supplied by the deployment configuration; missing models retain
 the existing manual fallback or unavailable response. No LLM API key is needed.
