@@ -1,189 +1,399 @@
 (() => {
-  const { api, state, draft, saveDraft, numeric, toast } = Antive;
-  const byId = (id) => document.getElementById(id);
-  const next = byId("next");
-  const notice = byId("parse-notice");
-  const decimal = (value) => String(value ?? "").replace(/\D/g, "");
-  const format = (value) => Number.isSafeInteger(value) ? numeric(value) : "";
-  const fieldAmount = (id) => {
-    const digits = decimal(byId(id).value);
-    return digits ? Number(digits) : null;
-  };
-  const maxPrice = 1e12;
-  let step = 1;
-  let pay = "cash";
-  let today = null;
-  let reading = false;
+  "use strict";
+  const {api,state,draft,saveDraft,numeric,rupiah,toast,day} = Antive;
+  const $ = id => document.getElementById(id);
+  const copy = (id,en) => window.AntivePrefs?.lang === "en" ? en : id;
+  const next = $("next"), notice = $("parse-notice"), status = $("check-status");
+  const payButtons = [...document.querySelectorAll("[data-pay]")];
+  const formatted = value => Number.isSafeInteger(value) ? numeric(value) : "";
+  const maxIDR=1e12;
+  const valid = (value,min) => Number.isSafeInteger(value) && value>=min && value<=maxIDR;
+  const majorUnits={rb:1000,ribu:1000,k:1000,jt:1e6,juta:1e6,miliar:1e9,milyar:1e9};
 
-  function setNotice(message) {
-    notice.textContent = message || "";
-    notice.hidden = !message;
+  function parseIDR(raw, english=false) {
+    const text=String(raw ?? "").trim().replace(/^rp\.?\s*/i,"").toLowerCase();
+    if (/^\d{1,13}$/.test(text)) return Number(text);
+    const scaled=text.match(/^(\d{1,13})(?:[.,](\d{1,2}))?\s*(ribu|rb|k|juta|jt|miliar|milyar)$/);
+    if (scaled) {
+      const [,whole,fraction="",unit]=scaled, places=10**fraction.length;
+      return Number(whole)*majorUnits[unit]+(fraction ? Number(fraction)*(majorUnits[unit]/places) : 0);
+    }
+    // Both common full currency shapes are unambiguous when the cents marker is explicit.
+    const idCents=text.match(/^(\d{1,3}(?:\.\d{3})+),00$/);
+    if (idCents) return Number(idCents[1].replaceAll(".",""));
+    const enCents=text.match(/^(\d{1,3}(?:,\d{3})+)\.00$/);
+    if (enCents) return Number(enCents[1].replaceAll(",",""));
+    const cents=english ? /^(\d{1,13})\.00$/ : /^(\d{1,13}),00$/;
+    const zeroCents=text.match(cents);
+    if (zeroCents) return Number(zeroCents[1]);
+    const grouped=english ? /^\d{1,3}(?:,\d{3})+$/ : /^\d{1,3}(?:\.\d{3})+$/;
+    if (grouped.test(text)) return Number(text.replaceAll(english ? "," : ".",""));
+    return null;
   }
 
-  const validAmount = (value, min) => Number.isSafeInteger(value) && value >= min && value <= maxPrice;
+  const english=()=>window.AntivePrefs?.lang === "en";
+  const amount = id => parseIDR($(id).value,english());
+  const termValue = () => /^\d{1,2}$/.test(String($("months").value).trim()) ? Number($("months").value) : NaN;
+  let step=1, pay=null, today=null, reading=false, readGeneration=0, draftQuote=null;
+
+  if (window.AntivePrefs?.lang === "en") {
+    const localized = {
+      "#write-title label":"What are you considering buying?",
+      "#write-hint":"Include the item, its cash price and how you plan to pay.",
+      "#examples-title":"Use an example",
+      "#examples button:first-child":"Shoes Rp500,000, cash",
+      "#examples button:nth-child(2)":"Phone Rp4m, instalments",
+      "#confirm-title":"Check the purchase details",
+      "#confirm .check-intro p":"We’ll use the amounts and payment method you confirm to calculate the impact.",
+      "#pay-label":"Payment method",
+      "#plan legend":"Instalment details",
+      "label[for=payment]":"Monthly payment",
+      "label[for=months]":"Term (months)",
+      "label[for=first]":"First payment date",
+      "label[for=upfront]":"Upfront cost / deposit",
+      "#fee-label":"Extra monthly fees",
+      "#fee-optional":"Optional",
+      "#fee-hint":"Enter only costs not included in the instalment, such as a subscription or monthly service fee. Leave blank to exclude them.",
+      "#fx-apply":"Use estimate",
+      "#fx-source":"View source",
+      "#check-context summary span:first-child":"Purchase context",
+      "#context-active":"Optional",
+      "#profile-error [role=alert]":"The budget hasn’t loaded. Try again before calculating.",
+      "#discard-sheet p":"The text and amounts on this page will not be saved.",
+    };
+    for (const [selector,text] of Object.entries(localized)) document.querySelectorAll(selector).forEach(n=>{ n.textContent=text; });
+    $("text").placeholder="I want to buy shoes for Rp500,000 in cash";
+    $("upfront").placeholder="0 if there is no upfront cost";
+    $("check-main").querySelector(".check-progress").setAttribute("aria-label","Purchase check steps");
+  }
+
+  const say = (node,text) => { if(node.textContent!==text) node.textContent=text; };
+  const amountFormatHelp = () => copy("Isi rupiah utuh, misalnya 275.000 atau 275rb.","Enter whole rupiah, for example 275,000 or 275rb.");
+  const amountRangeHelp = () => copy("Nominal tidak boleh melebihi Rp1 triliun.","The amount can’t exceed Rp1 trillion.");
+  function moneyError(id,message) {
+    const node=$(id+"-warn"), field=$(id);
+    say(node,message); node.hidden=!message;
+    if(message) field.setAttribute("aria-invalid","true");
+    else field.removeAttribute("aria-invalid");
+  }
+  function amountError(id,min) {
+    if (!$(id).value.trim() || valid(amount(id),min)) return "";
+    if (amount(id)>maxIDR) return amountRangeHelp();
+    if (min>0 && amount(id)===0) return copy("Isi nominal lebih dari nol.","Enter an amount greater than zero.");
+    return amountFormatHelp();
+  }
+  function setNotice(message = "") {
+    say(notice,message);
+    notice.hidden=!message;
+  }
 
   function check() {
-    if (step === 1) {
-      next.disabled = reading || byId("text").value.trim().length < 3;
+    if (step===1) {
+      const missing=$("text").value.trim().length<3;
+      next.disabled=reading||missing;
+      say(status,"");
       return;
     }
-    const item = byId("item").value.trim();
-    const price = fieldAmount("price");
-    const priceReady = validAmount(price, 0);
-    byId("price-warn").hidden = priceReady;
-    byId("price").classList.toggle("missing", !priceReady);
-    const missing = [];
-    if (pay === "plan") {
-      if (!validAmount(fieldAmount("payment"), 1)) missing.push("cicilan per bulan");
-      const months = Number(byId("months").value);
-      if (!Number.isInteger(months) || months < 1 || months > 60) missing.push("jumlah bulan (1–60)");
-      const date = byId("first").value;
-      if (!date || (today && date <= today)) missing.push("tanggal pertama setelah hari ini");
-      if (!validAmount(fieldAmount("upfront"), 0)) missing.push("biaya awal (isi 0 bila tidak ada)");
+    const itemReady=Boolean($("item").value.trim()), priceReady=valid(amount("price"),0);
+    moneyError("price",amountError("price",0));
+    const missing=[];
+    if(!itemReady) missing.push(copy("barang","item"));
+    if(!priceReady) missing.push(copy("harga tunai","cash price"));
+    if(!pay) missing.push(copy("cara bayar","payment method"));
+    if(pay==="plan") {
+      const payment=amount("payment"), fee=amount("monthly-fee"), hasFee=Boolean($("monthly-fee").value.trim());
+      const validPayment=valid(payment,1), validFee=!hasFee||valid(fee,0);
+      const tooMuch=validPayment&&validFee&&payment+(fee??0)>maxIDR;
+      moneyError("payment",amountError("payment",1));
+      moneyError("upfront",amountError("upfront",0));
+      moneyError("monthly-fee",tooMuch ? copy("Total cicilan dan biaya tambahan melebihi Rp1 triliun.","The instalment and extra fees together exceed Rp1 trillion.") : amountError("monthly-fee",0));
+      if(!validPayment) missing.push(copy("cicilan per bulan","monthly payment"));
+      const summary=$("fee-summary"), hasTotal=hasFee&&validPayment&&validFee&&!tooMuch;
+      summary.hidden=!hasTotal;
+      say(summary,hasTotal ? copy("Total per bulan: ","Monthly total: ")+rupiah(payment+fee) : "");
+      if(!validFee||tooMuch) missing.push(copy("biaya tambahan per bulan","extra monthly fees"));
+      const term=termValue();
+      if(!Number.isInteger(term)||term<1||term>60) missing.push(copy("tenor 1–60 bulan","term of 1–60 months"));
+      const date=$("first").value;
+      if(!date||today&&date<=today) missing.push(copy("tanggal bayar pertama","first payment date"));
+      if(!valid(amount("upfront"),0)) missing.push(copy("biaya awal (isi 0 jika tidak ada)","upfront cost (enter 0 if none)"));
     }
-    byId("plan-warn").hidden = !missing.length;
-    byId("plan-warn-text").textContent = missing.length ? "Periksa " + missing.join(", ") + "." : "";
-    next.disabled = !item || !priceReady || Boolean(missing.length) || !today;
+    const ctx=[$("promo").checked?copy("Promo","Promotion"):"",$("urgent").checked?copy("Mendesak","Urgent"):""].filter(Boolean);
+    say($("context-active"),ctx.length ? ctx.join(" · ") : copy("Opsional","Optional"));
+    say(status,missing.length ? copy("Lengkapi: ","Still needed: ")+missing.join(", ")+"."
+      : !today ? copy("Menunggu anggaran.","Waiting for the budget.") : "");
+    next.disabled=missing.length>0||!today;
   }
 
-  function setPay(value) {
-    pay = value;
-    document.querySelectorAll("[data-pay]").forEach((button) =>
-      button.setAttribute("aria-pressed", String(button.dataset.pay === value)));
-    byId("plan").hidden = value !== "plan";
+  function selectMethod(value) {
+    pay=value;
+    payButtons.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.pay===pay)));
+    $("plan").hidden=pay!=="plan";
     check();
   }
 
   function show(value) {
-    step = value;
-    byId("write").hidden = step !== 1;
-    byId("confirm").hidden = step !== 2;
-    byId("back").hidden = step !== 2;
-    byId("s1").className = step === 1 ? "step current" : "step done";
-    byId("s2").className = step === 2 ? "step current" : "step";
-    byId("s1").setAttribute("aria-current", step === 1 ? "step" : "false");
-    byId("s2").setAttribute("aria-current", step === 2 ? "step" : "false");
-    next.textContent = step === 1 ? "Lanjut" : "Lihat dampaknya";
-    window.scrollTo(0, 0);
-    byId(step === 1 ? "text" : "item").focus({ preventScroll: true });
+    step=value;
+    $("write").hidden=step!==1;
+    $("confirm").hidden=step!==2;
+    $("manual").hidden=step!==1;
+    $("back").hidden=step!==2;
+    const [s1,s2]=[$("s1"),$("s2")];
+    s1.toggleAttribute("data-done",step===2);
+    s1.toggleAttribute("aria-current",step===1);
+    s2.toggleAttribute("aria-current",step===2);
+    (step===1?s1:s2).setAttribute("aria-current","step");
+    say(next,step===1 ? copy("Baca rencana","Read plan") : copy("Lihat dampaknya","See impact"));
+    const back=document.querySelector(".workspace-back");
+    if(back) {
+      const title=step===1?copy("Kembali ke Beranda","Back to Home"):copy("Kembali ke tulisan","Back to your text");
+      back.setAttribute("aria-label",title);
+    }
+    window.scrollTo(0,0);
+    if(value===2) {
+      const heading=$("confirm-title");
+      heading.tabIndex=-1;
+      heading.focus({preventScroll:true});
+    } else $("text").focus({preventScroll:true});
     check();
   }
 
-  function fill(purchase = {}) {
-    byId("item").value = purchase.item || "";
-    byId("price").value = format(purchase.price);
-    byId("promo").checked = Boolean(purchase.pressure);
-    byId("urgent").checked = Boolean(purchase.urgent);
-    const terms = purchase.installment;
-    byId("payment").value = format(terms?.payment);
-    byId("months").value = terms?.months ?? "";
-    byId("first").value = terms?.first_due || "";
-    byId("upfront").value = format(terms?.upfront);
-    document.querySelector('[data-read="item"]').hidden = !purchase.item;
-    document.querySelector('[data-read="price"]').hidden = purchase.price == null;
-    setPay(terms ? "plan" : "cash");
+  function explain(purchase) {
+    const details=$("how-read"), panel=$("model-note");
+    details.open=false; panel.replaceChildren();
+    details.hidden=!purchase || (!purchase.model&&!purchase.field_source);
+    if(details.hidden) return;
+    const add=(tag,value,parent=panel)=>{const el=document.createElement(tag);el.textContent=value;parent.append(el);return el;};
+    const names={
+      purchase:copy("rencana beli","purchase plan"),
+      expense:copy("pengeluaran yang sudah terjadi","past expense"),
+      clarify:copy("perlu penjelasan","needs clarification"),
+    };
+    if (purchase.model==="V4") add("p",copy("Model V4 membaca jenis transaksi: ","Model V4 reads the transaction type as: ")+(names[purchase.intent]||names.clarify)+".");
+    if (purchase.field_source==="rules") add("p",copy("Usulan barang, harga, cara bayar dan cicilan berasal dari aturan teks, bukan keputusan model. Periksa sebelum menghitung.","Suggestions for the item, price, payment method and instalments come from text rules, not the model’s decision. Check them before calculating."));
+    const shap=purchase.shap, contrast=shap?.contrast;
+    if(!Array.isArray(contrast?.top_groups)||!contrast.top_groups.length) return;
+    add("p",copy("SHAP membandingkan dua bacaan model, bukan mengukur impulsivitas.","SHAP compares two interpretations of the input. It does not measure impulsiveness."));
+    const list=add("ul","");
+    const groups={
+      lexical:copy("Ejaan, kata, dan frasa","Spelling, words and phrases"),
+      sequence:copy("Urutan isyarat bahasa","Sequence of language cues"),
+      situation:copy("Konteks dan peristiwa","Situation and event"),
+    };
+    for(const group of contrast.top_groups.slice(0,3).filter(x=>Number.isFinite(x.phi))){
+      const label=groups[group.group]||shap.groups?.[group.group]||group.group;
+      const meaning=group.phi===0 ? copy("netral","neutral")
+        : copy("mendukung ","supports ")+(names[group.phi>0?contrast.target:contrast.foil]||names.clarify);
+      add("li",label+": "+meaning+".",list);
+    }
+    if(shap.decision?.final_differs) add("p",copy("Aturan konfirmasi mengubah hasil akhir dari bacaan awal model.","The confirmation rules changed the model’s initial interpretation."));
+  }
+
+  function quoteData(raw) {
+    if (!raw || typeof raw!=="object" || !/^[A-Z]{3}$/.test(raw.currency) || raw.currency==="IDR") return null;
+    const decimal=value=>typeof value==="number" || (typeof value==="string" && /^\d+(?:\.\d+)?$/.test(value)) ? Number(value) : NaN;
+    const amount=decimal(raw.amount), rate=decimal(raw.rate_idr);
+    const price=decimal(raw.idr), asOf=raw.as_of, stamp=Date.parse(asOf);
+    if (!(Number.isFinite(amount)&&amount>0&&Number.isFinite(rate)&&rate>0&&valid(price,1)) ||
+        typeof asOf!=="string" || !/^\d{4}-\d{2}-\d{2}$/.test(asOf) || !Number.isFinite(stamp) ||
+        new Date(stamp).toISOString().slice(0,10)!==asOf) return null;
+    let url=null;
+    try {
+      const ref=new URL(raw.source_url);
+      if (ref.protocol==="https:" && ["www.ecb.europa.eu","data.ecb.europa.eu","ecb.europa.eu"].includes(ref.hostname) &&
+          !ref.username&&!ref.password&&!ref.port) url=ref.href;
+    } catch {}
+    const source=typeof raw.source==="string" ? raw.source.trim().slice(0,100) : "";
+    return {currency:raw.currency,amount,idr:price,rate_idr:rate,as_of:asOf,source,source_url:url,stale:raw.stale===true};
+  }
+
+  function renderQuote(raw) {
+    draftQuote=quoteData(raw);
+    $("fx-quote").hidden=!draftQuote;
+    const link=$("fx-source");
+    link.hidden=!(draftQuote?.source_url); link.removeAttribute("href");
+    if (!draftQuote) return;
+    const {currency,amount,idr,rate_idr:rate,as_of:asOf,source,source_url:url,stale}=draftQuote;
+    const digits=value=>value.toLocaleString(english()?"en-US":"id-ID",{maximumFractionDigits:8});
+    say($("fx-summary"), currency+" "+digits(amount)+" ≈ "+rupiah(idr));
+    say($("fx-detail"), "1 "+currency+" ≈ Rp"+digits(rate)+" · "+day(asOf)+(source ? " · "+source : ""));
+    say($("fx-advice"),stale
+      ? copy("Ini kurs referensi lama, bukan kurs terkini. Isi harga rupiah dari penawaran yang sebenarnya.","This older reference rate is not current. Enter the rupiah price from the actual offer.")
+      : copy("Ini estimasi dari kurs referensi, bukan kurs real-time dan belum termasuk biaya konversi. Pakai estimasi atau isi harga rupiah sendiri.","This estimate uses a reference rate, not a live rate, and excludes conversion fees. Use the estimate or enter your own rupiah price."));
+    $("fx-apply").hidden=stale;
+    if(url) link.href=url;
+  }
+
+  function fill(purchase={},fromText=false,displayDetails=null) {
+    $("item").value=purchase.item||"";
+    renderQuote(purchase.fx_quote || displayDetails?.fxQuote);
+    $("price").value=formatted(fromText&&draftQuote ? null : purchase.price);
+    $("promo").checked=Boolean(purchase.pressure);
+    $("urgent").checked=Boolean(purchase.urgent);
+    $("check-context").open=false;
+    const plan=purchase.installment;
+    const base=displayDetails?.basePayment, fee=displayDetails?.monthlyFee;
+    const restored=valid(base,1) && (fee===null||valid(fee,0)) && base+(fee??0)===plan?.payment;
+    $("payment").value=formatted(restored ? base : plan?.payment);
+    $("monthly-fee").value=formatted(restored ? fee : null);
+    $("months").value=plan?.months??"";
+    $("first").value=plan?.first_due||"";
+    $("upfront").value=formatted(plan?.upfront);
+    const rawCosts=purchase.costs, cues=[];
+    const recurring=rawCosts?.recurring_idr;
+    const feeHelp=copy("Isi hanya biaya yang belum masuk cicilan, misalnya langganan atau biaya admin bulanan. Kosong berarti tidak dihitung.",
+      "Enter only costs not included in the instalment, such as a subscription or monthly service fee. Leave blank to exclude them.");
+    say($("fee-hint"), fromText && valid(recurring,1)
+      ? copy("Biaya bulanan terbaca: ", "Monthly cost detected: ")+rupiah(recurring)+copy(". Tambahkan hanya kalau belum termasuk cicilan. ", ". Include it only if it is outside the instalment. ")+feeHelp
+      : feeHelp);
+    if (fromText && plan?.upfront==null && rawCosts) {
+      if (valid(rawCosts.down_payment_idr,0)) cues.push(copy("DP terbaca: ","Deposit found: ")+rupiah(rawCosts.down_payment_idr));
+      if (valid(rawCosts.one_off_fees_idr,0)) cues.push(copy("Biaya sekali bayar terbaca: ","One-off fees found: ")+rupiah(rawCosts.one_off_fees_idr));
+    }
+    $("upfront-cues").hidden=!cues.length;
+    say($("upfront-cues"),cues.length ? cues.join(" · ")+copy(". Cek total biaya awal sebelum mengisi.",". Check the total upfront cost before entering it.") : "");
+    const method=plan||purchase.payment_method==="installment"?"plan":purchase.payment_method==="cash"?"cash":null;
+    selectMethod(method);
+    explain(fromText ? purchase : null);
   }
 
   async function loadProfile() {
-    const error = byId("profile-error");
     try {
-      const profile = await api.profile();
-      today = profile.budget.today;
-      byId("first").min = new Date(Date.parse(today) + 86400000).toISOString().slice(0, 10);
-      error.hidden = true;
+      const profile=await api.profile();
+      today=profile.budget.today;
+      const tomorrow = new Date(Date.parse(today) + 86400000).toISOString().slice(0,10);
+      $("first").min=tomorrow;
+      say($("date-hint"),copy("Pilih tanggal mulai ","Choose a date from ")+day(tomorrow)+".");
+      $("profile-error").hidden=true;
       check();
     } catch {
-      error.hidden = false;
+      $("profile-error").hidden=false;
     }
   }
 
-  byId("retry-profile").onclick = loadProfile;
-  byId("text").addEventListener("input", check);
-  byId("item").addEventListener("input", check);
-  for (const id of ["price", "payment", "upfront"]) {
-    byId(id).addEventListener("input", () => {
-      byId(id).value = format(fieldAmount(id));
-      check();
-    });
+  $("retry-profile").onclick=loadProfile;
+  $("text").addEventListener("input",()=>{if(!reading) setNotice();check();});
+  for(const id of ["item","price","payment","upfront","monthly-fee","months","first","promo","urgent"]) {
+    $(id).addEventListener("input",check);
   }
-  byId("first").addEventListener("input", check);
-  byId("months").addEventListener("input", () => {
-    byId("months").value = decimal(byId("months").value).slice(0, 2);
+  $("fx-apply").onclick=()=>{
+    if (!draftQuote || draftQuote.stale) return;
+    $("price").value=formatted(draftQuote.idr);
+    $("price").focus();
     check();
-  });
-
-  document.querySelectorAll("[data-pay]").forEach((button) =>
-    button.addEventListener("click", () => setPay(button.dataset.pay)));
-  document.querySelectorAll("#examples button").forEach((button) =>
-    button.addEventListener("click", () => {
-      byId("text").value = "Mau beli " + button.textContent.trim();
-      check();
-      byId("text").focus();
-    }));
-
-  byId("manual").onclick = () => {
-    setNotice("");
-    fill();
-    show(2);
   };
-  byId("back").onclick = () => { setNotice(""); show(1); };
+  payButtons.forEach(b=>b.addEventListener("click",()=>selectMethod(b.dataset.pay)));
+  document.querySelectorAll("#examples button").forEach(b=>b.addEventListener("click",()=>{
+    cancelRead();
+    $("text").value=english() && b.dataset.exampleEn ? b.dataset.exampleEn : b.dataset.example;
+    setNotice(); check(); $("text").focus();
+  }));
 
-  next.onclick = async () => {
-    if (step === 1) {
-      const text = byId("text").value;
-      reading = true;
-      check();
-      setNotice("Membaca rencana belanja…");
-      try {
-        const { intent, draft: purchase } = await api.preview(text);
-        if (step !== 1 || text !== byId("text").value) return;
-        fill(purchase);
-        if (intent === "expense") {
-          setNotice("Teks ini tampaknya pengeluaran yang sudah dibayar. Catat pengeluaran tersebut dari Riwayat, atau ubah isian untuk cek rencana baru.");
-        } else {
-          setNotice(purchase.question || (purchase.confirm_price ? "Periksa harga setelah potongan." : ""));
-        }
-        show(2);
-      } catch (error) {
-        if (step === 1 && text === byId("text").value) {
-          setNotice(error.status === 422
-            ? "Coba tulis barang dan harga tanpa data pribadi. Anda juga bisa isi manual."
-            : "Pembacaan otomatis belum tersedia. Coba lagi atau pilih Isi manual.");
-        }
-      } finally {
-        reading = false;
-        if (step === 1 && text !== byId("text").value) setNotice("");
-        check();
-      }
-      return;
-    }
+  $("manual").onclick=()=>{cancelRead();fill();setNotice();show(2);};
+  $("back").onclick=()=>{setNotice();show(1);};
 
-    const purchase = {
-      item: byId("item").value.trim(), price: fieldAmount("price"),
-      pressure: byId("promo").checked, urgent: byId("urgent").checked,
-      installment: pay === "plan" ? {
-        payment: fieldAmount("payment"), months: Number(byId("months").value),
-        first_due: byId("first").value, upfront: fieldAmount("upfront"),
-      } : null,
-    };
+  function setReadMessage(message) {
+    say($("read-caption"),message);
+    say($("read-announcement"),message);
+  }
+
+  function setReading(active) {
+    reading=active;
+    $("read-overlay").hidden=!active;
+    $("text").readOnly=active;
+    if(active) $("text").setAttribute("aria-busy","true");
+    else { $("text").removeAttribute("aria-busy"); setReadMessage(""); }
+    check();
+  }
+
+  // Manual entry and example buttons stay usable even on a slow first load.
+  function cancelRead() {
+    if(reading) { ++readGeneration; setReading(false); }
+  }
+
+  async function readText() {
+    const text=$("text").value.trim(), generation=++readGeneration;
+    const current=()=>generation===readGeneration && step===1 && text===$("text").value.trim();
+    const started=copy("Membaca rencana…","Reading your plan…");
+    setReading(true);
+    setReadMessage(started);
+    const firstLoadHint=setTimeout(()=>{
+      if(current()&&reading)
+        setReadMessage(copy("Masih membaca…","Still reading…"));
+    },2300);
     try {
-      saveDraft(purchase);
-      location.href = "hasil.html";
-    } catch (error) { toast(error.message); }
+      const data=await api.preview(text);
+      const purchase={...data.draft};
+      const intent=purchase.intent || data.intent;
+      for (const key of ["language","fx_quote","fx_status","fx_reason","costs"]) {
+        if (purchase[key]==null && data[key]!=null) purchase[key]=data[key];
+      }
+      if(!current()) return;
+      const quote=quoteData(purchase.fx_quote);
+      // A legacy response may not declare FX support. Never treat a foreign quote as raw rupiah.
+      const foreignText=/(?:[$€£¥￥]\s*\d|\b(?:usd|gbp|eur|jpy|cny|rmb|aud|sgd|cad|myr|hkd|sar|aed|krw|thb|inr)\b\s*\d|\d[\d.,]*\s*(?:usd|gbp|eur|jpy|cny|rmb|aud|sgd|cad|myr|hkd|sar|aed|krw|thb|inr|dollars?|euros?|pounds?|yen|yuan)\b)/iu.test(text);
+      const fxNeedsRupiah=!quote&&(foreignText||Boolean(purchase.fx_status)&&
+        !["none","not_present","not_applicable","no_foreign_amount"].includes(purchase.fx_status));
+      if(fxNeedsRupiah) {
+        purchase.price=null;
+        purchase.costs=null;
+        if(purchase.installment) purchase.installment={...purchase.installment,payment:null,upfront:null};
+      }
+      const hasSignal=purchase.installment||purchase.payment_method||valid(purchase.price,0)||quote||fxNeedsRupiah||intent==="expense";
+      const manualHelp=copy("Periksa barang, harga, dan cara bayarnya. Kalau ada yang belum terbaca, isi secara manual.","Check the item, price and payment method. You can fill in anything we could not read.");
+      if(!hasSignal) {
+        setNotice(purchase.model ? copy("Belum cukup untuk menghitung. Tambahkan harga barang dan cara bayar, atau pilih Isi manual.","There isn’t enough information yet. Add the price and payment method, or choose Enter manually.") : manualHelp);
+        $("text").focus();
+        return;
+      }
+      fill(purchase,true);
+      if(fxNeedsRupiah) setNotice(copy("Kurs referensi tidak tersedia untuk harga ini. Masukkan harga yang sudah kamu konversi ke rupiah.","A reference rate is unavailable for this price. Enter the amount converted into rupiah."));
+      else if(intent==="expense") setNotice(copy("Sepertinya transaksi ini sudah dibayar. Lanjutkan hanya jika kamu ingin menyimulasikan pembelian.","This looks like an expense you already paid. Continue only if you want to simulate a purchase."));
+      else if(!purchase.model&&purchase.language!=="en"&&!quote) setNotice(manualHelp);
+      else if(purchase.confirm_price) setNotice(copy("Periksa harga setelah potongan.","Check the price after the discount."));
+      else if(intent==="clarify"&&purchase.question) setNotice(copy(purchase.question,"Check whether this is a purchase plan or an expense you already paid."));
+      else setNotice();
+      show(2);
+    } catch(error) {
+      if(current()) setNotice(error.status===422
+        ? copy("Coba tulis barang dan harga tanpa data pribadi, atau pilih Isi manual.","Try entering the item and price without personal data, or choose Enter manually.")
+        : copy("Pembacaan otomatis belum tersedia. Isi harga dan cara bayar secara manual.","Automatic reading is unavailable. Enter the price and payment method manually."));
+    } finally {
+      clearTimeout(firstLoadHint);
+      if(generation===readGeneration) setReading(false);
+    }
+  }
+
+  next.onclick=async()=>{
+    if(next.disabled) return;
+    if(step===1){ await readText();return; }
+    const basePayment=pay==="plan" ? amount("payment") : null;
+    const monthlyFee=pay==="plan"&&$("monthly-fee").value.trim() ? amount("monthly-fee") : null;
+    const payload={
+      item:$("item").value.trim(),price:amount("price"),pressure:$("promo").checked,urgent:$("urgent").checked,
+      installment:pay==="plan" ? {payment:basePayment+(monthlyFee??0),months:termValue(),first_due:$("first").value,upfront:amount("upfront")} : null,
+    };
+    try{ saveDraft(payload,{basePayment,monthlyFee,fxQuote:draftQuote}); location.href="hasil.html"; }
+    catch(error){toast(error.message);}
   };
 
-  const previous = draft();
-  if (new URLSearchParams(location.search).get("edit") === "1" && previous) {
-    fill(previous.purchase);
+  const previous=draft();
+  if(new URLSearchParams(location.search).get("edit")==="1"&&previous){
+    fill({...previous.purchase,payment_method:previous.purchase.installment?"installment":"cash"},false,previous.displayDetails);
     show(2);
   }
-  if (state.profile) loadProfile();
+  if(state.profile) loadProfile();
   check();
+  say(next,step===1 ? copy("Baca rencana","Read plan") : copy("Lihat dampaknya","See impact"));
 
-  // Leaving mid-check loses typed input, so confirm first (error prevention).
-  document.querySelector('.topbar a[data-close-flow]')?.addEventListener("click", (event) => {
-    if (step === 2 || byId("text").value.trim()) {
+  document.querySelector(".app").addEventListener("click",event=>{
+    const link=event.target.closest(".workspace-back, .workspace-rail a[href], .rail a[href], [data-close-flow]");
+    if(!link||event.button>0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey) return;
+    if(step===2&&link.matches(".workspace-back")) {event.preventDefault();$("back").click();return;}
+    if(step===2||$("text").value.trim()) {
       event.preventDefault();
+      $("discard-continue").href=link.href;
+      link.focus();
       Antive.sheet("discard-sheet");
     }
   });

@@ -14,7 +14,9 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Antive">
-<link rel="stylesheet" href="antive.css">
+<link rel="stylesheet" href="antive.css?v=16">
+<link rel="stylesheet" href="motion.css?v=14">
+<script src="motion.js?v=14"></script>
 <style>
   .doc { display: flex; flex-direction: column; gap: 1rem; max-width: 720px; }
   .doc h2 { margin-top: .5rem; }
@@ -29,11 +31,33 @@
   .ref { display: flex; flex-direction: column; gap: .25rem; padding: 1rem 1.25rem; border-top: 1px solid var(--hairline); }
   .ref:first-child { border-top: 0; }
   .ref a { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .guide-examples { display: grid; gap: .375rem; min-inline-size: 0; }
+  .guide-examples p { margin: 0; }
+  .guide-examples-list { display: flex; flex-wrap: wrap; gap: .375rem .5rem; }
+  .guide-examples-list .chip { min-block-size: 44px; max-inline-size: 100%; white-space: normal; text-align: start; background: transparent; border-color: var(--hairline-strong); }
+  .guide-examples-list .chip:hover { background: var(--well); }
 </style>
 </head>
 <body data-title="Sumber referensi" data-back="pengaturan-aplikasi.html">
 <div class="app">
 <main class="page doc">
+<section class="card stack" id="cari-panduan" aria-labelledby="guide-heading">
+  <p class="eyebrow" data-no-i18n data-guide-en="Shopping guidance">Panduan belanja</p><h2 class="h-section" id="guide-heading" data-no-i18n data-guide-en="What are you still considering?">Apa yang masih kamu pertimbangkan?</h2>
+  <p class="hint" data-no-i18n data-guide-en="Find a short answer from Antive’s curated references. This is not personalized advice.">Cari jawaban singkat dari rujukan pilihan Antive. Ini bukan nasihat pribadi.</p>
+  <div class="guide-examples" data-no-i18n>
+    <p class="hint" id="guide-examples-label" data-en="Fill in an example question">Isi dengan contoh pertanyaan</p>
+    <div class="guide-examples-list" id="guide-examples" role="group" aria-labelledby="guide-examples-label">
+      <button type="button" class="chip" data-en="Sale pressure" data-query="Gimana cara menahan FOMO karena promo flash sale?" data-query-en="How do I avoid FOMO during a flash sale?">Promo &amp; FOMO</button>
+      <button type="button" class="chip" data-en="Fits my budget?" data-query="Cara tahu belanja masih muat di anggaran bulanan?" data-query-en="How can I tell if a purchase fits my monthly budget?">Muat di anggaran?</button>
+      <button type="button" class="chip" data-en="Cash or installments?" data-query="Cara menghitung total biaya cicilan dibandingkan harga tunai?" data-query-en="How do I compare the total installment cost with the cash price?">Tunai atau cicilan?</button>
+      <button type="button" class="chip" data-en="Emergency fund" data-query="Gimana mulai menyisihkan dana darurat?" data-query-en="How do I start setting aside an emergency fund?">Dana darurat</button>
+      <button type="button" class="chip" data-en="Should I wait?" data-query="Apa manfaat menunda pembelian kalau masih ragu?" data-query-en="Why wait before buying something I am unsure about?">Perlu tunda?</button>
+    </div>
+  </div>
+  <form class="field stack" id="guide-form"><label for="guide-query" data-no-i18n data-en="Your question">Pertanyaanmu</label><div class="motion-field"><textarea class="input" id="guide-query" aria-describedby="guide-privacy" required maxlength="500" rows="2" placeholder="Cara tahu belanja masih muat di anggaran bulanan?" data-placeholder-en="How can I tell if a purchase fits my monthly budget?"></textarea><span class="motion-example" aria-hidden="true" data-no-i18n hidden></span></div><p class="hint" id="guide-privacy" data-no-i18n data-guide-en="Antive sends this question to its server to find relevant references. Leave out personal details.">Pertanyaan dikirim ke server Antive untuk mencari rujukan. Jangan sertakan data pribadi.</p><button type="submit" class="btn secondary" data-no-i18n data-guide-en="Find guidance">Cari panduan</button></form>
+  <div id="guide-answer" class="stack" aria-live="polite" data-no-i18n></div>
+</section>
+
 
 <p class="muted" style="margin:0">Pertanyaan refleksi di halaman hasil diambil dari sumber berikut. Setiap sumber dipakai sebagai dasar pertanyaan, bukan bukti bahwa Antive efektif.</p>
 <section class="card flush">
@@ -54,9 +78,10 @@
   <div class="ref"><a href="https://www.bi.go.id/id/fungsi-utama/sistem-pembayaran/ritel/kanal-layanan/qris/default.aspx" target="_blank" rel="noopener">Bank Indonesia, QRIS</a>
     <span class="small muted">Standar pembayaran kode QR di Indonesia.</span></div>
 </section>
-<p class="hint">Daftar ini sama dengan sumber di antive/ai/rag/evidence.json.</p>
 </main>
 </div>
-<script src="shell.js"></script>
+<script src="local-budget.js?v=1"></script>
+<script src="shell.js?v=16"></script>
+<script src="guide-examples.js?v=1"></script>
 </body>
 </html>

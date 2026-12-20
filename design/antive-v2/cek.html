@@ -4,121 +4,158 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f4ede4">
-<script src="prefs.js"></script>
+<script src="prefs.js?v=14"></script>
 <title>Cek sebelum beli · Antive</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" rel="stylesheet">
+
+
+
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Antive">
-<link rel="stylesheet" href="antive.css">
-<style>
-  [hidden] { display: none !important; }
-  .read { margin-left: auto; text-transform: none; letter-spacing: 0; font-family: var(--font); font-size: 12px; font-weight: 600; color: var(--sage); display: inline-flex; gap: 2px; align-items: center; }
-  .read .icon { font-size: 15px; }
-  .field .label-row { display: flex; align-items: center; }
-  .two { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
-  .input.missing { border-color: var(--ochre); background: #fffcf3; }
-</style>
+<script>
+  if (typeof IntersectionObserver === "function" && typeof MutationObserver === "function" && Element.prototype.animate) {
+    document.documentElement.classList.add("entry-pending");
+  }
+</script>
+<link rel="stylesheet" href="antive.css?v=16">
+<link rel="stylesheet" href="workspace.css?v=14">
+<link rel="stylesheet" href="cek.css?v=14">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" rel="stylesheet">
+<link rel="stylesheet" href="ledger.css?v=14">
+<link rel="stylesheet" href="motion.css?v=14">
 </head>
-<body class="flow narrow" data-tab="cek" data-title="Cek sebelum beli">
+<body class="flow narrow check-workspace ledger-check" data-workspace data-tab="cek" data-title="Cek sebelum beli">
 <div class="app">
-<main class="page">
-  <div class="steps" aria-label="Langkah">
-    <span class="step current" id="s1"><b>1</b>Tulis</span><span class="line"></span>
-    <span class="step" id="s2"><b>2</b>Pastikan</span><span class="line"></span>
-    <span class="step"><b>3</b>Hasil</span>
+<main class="page" id="check-main">
+  <ol class="check-progress" aria-label="Langkah cek belanja">
+    <li id="s1" aria-current="step"><span aria-hidden="true">1</span><span>Tulis</span></li>
+    <li id="s2"><span aria-hidden="true">2</span><span>Pastikan</span></li>
+    <li><span aria-hidden="true">3</span><span>Hasil</span></li>
+  </ol>
+  <div class="check-task">
+    <section id="write" class="check-step" aria-labelledby="write-title">
+      <header class="check-intro">
+        <h2 id="write-title"><label for="text">Apa yang mau kamu beli?</label></h2>
+        <p class="hint" id="write-hint">Sebutkan barang, harga tunai, dan cara bayarnya. Bahasa sehari-hari boleh.</p>
+      </header>
+      <div class="motion-field read-field">
+        <textarea class="input" id="text" rows="3" maxlength="500" aria-describedby="write-hint" placeholder="Mau beli sepatu Rp500 ribu, bayar tunai"></textarea>
+        <span class="motion-example" aria-hidden="true" data-no-i18n hidden></span>
+        <div class="read-overlay" id="read-overlay" aria-hidden="true" hidden>
+          <span class="read-progress"><span class="read-spinner"></span><span id="read-caption" data-no-i18n></span></span>
+        </div>
+        <span class="sr-only" id="read-announcement" role="status" aria-atomic="true" data-no-i18n></span>
+      </div>
+      <div class="check-examples">
+        <p class="hint" id="examples-title">Pakai contoh</p>
+        <div id="examples" aria-labelledby="examples-title">
+          <button type="button" class="chip" data-example="Mau beli sepatu Rp500 ribu, bayar tunai" data-example-en="I want to buy shoes for Rp500,000 in cash">Sepatu Rp500.000, tunai</button>
+          <button type="button" class="chip" data-example="Mau beli HP Rp4 juta, cicil Rp500 ribu x 8 bulan" data-example-en="I want to buy a phone for Rp4 million in 8 monthly payments of Rp500,000">HP Rp4 juta, cicilan</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="confirm" class="check-step" aria-labelledby="confirm-title" hidden>
+      <header class="check-intro">
+        <h2 id="confirm-title">Pastikan detail pembelian</h2>
+        <p class="hint">Angka dan cara bayar yang kamu konfirmasi dipakai untuk menghitung dampaknya.</p>
+      </header>
+      <div class="check-fields">
+        <div class="field">
+          <div class="label-row"><label for="item">Barang</label></div>
+          <input class="input" id="item" maxlength="100" autocomplete="off">
+        </div>
+        <div class="field">
+          <div class="label-row"><label for="price">Harga tunai</label></div>
+          <div class="input-prefix"><span>Rp</span><input class="input" id="price" inputmode="numeric" autocomplete="off" aria-describedby="price-warn"></div>
+          <p class="hint form-error" id="price-warn" hidden></p>
+        </div>
+      </div>
+      <div class="well check-fx" id="fx-quote" hidden>
+        <p id="fx-summary"></p>
+        <p class="hint" id="fx-detail"></p>
+        <p class="hint" id="fx-advice"></p>
+        <div class="hstack">
+          <button type="button" class="btn secondary" id="fx-apply">Pakai estimasi</button>
+          <a id="fx-source" target="_blank" rel="noopener noreferrer" hidden>Lihat sumber</a>
+        </div>
+      </div>
+      <div class="field pay-field">
+        <div class="label-row"><span class="label" id="pay-label">Cara bayar</span></div>
+        <div class="check-method segmented" role="group" aria-labelledby="pay-label">
+          <button type="button" data-pay="cash" aria-pressed="false">Tunai saja</button>
+          <button type="button" data-pay="plan" aria-pressed="false">Ada cicilan</button>
+        </div>
+      </div>
+
+      <fieldset id="plan" class="check-plan" hidden>
+        <legend>Rincian cicilan</legend>
+        <div class="check-fields">
+          <div class="field">
+            <label for="payment">Cicilan per bulan</label>
+            <div class="input-prefix"><span>Rp</span><input class="input" id="payment" inputmode="numeric" aria-describedby="payment-warn"></div>
+            <p class="hint form-error" id="payment-warn" hidden></p>
+          </div>
+          <div class="field"><label for="months">Tenor (bulan)</label><input class="input" id="months" inputmode="numeric" placeholder="1–60"></div>
+          <div class="field"><label for="first">Tanggal bayar pertama</label><input class="input" id="first" type="date" aria-describedby="date-hint"></div>
+          <div class="field">
+            <label for="upfront">Biaya awal / DP</label>
+            <div class="input-prefix"><span>Rp</span><input class="input" id="upfront" inputmode="numeric" placeholder="0 jika tidak ada" aria-describedby="upfront-cues upfront-warn"></div>
+            <p class="hint" id="upfront-cues" hidden></p>
+            <p class="hint form-error" id="upfront-warn" hidden></p>
+          </div>
+          <div class="field check-fee">
+            <label for="monthly-fee"><span id="fee-label">Biaya tambahan per bulan</span> <span class="hint" id="fee-optional">Opsional</span></label>
+            <div class="input-prefix"><span>Rp</span><input class="input" id="monthly-fee" inputmode="numeric" aria-describedby="fee-hint monthly-fee-warn fee-summary"></div>
+            <p class="hint" id="fee-hint">Isi hanya biaya yang belum masuk cicilan, misalnya langganan atau biaya admin bulanan. Kosong berarti tidak dihitung.</p>
+            <p class="hint form-error" id="monthly-fee-warn" hidden></p>
+            <p class="hint" id="fee-summary" hidden></p>
+          </div>
+        </div>
+        <p class="hint" id="date-hint"></p>
+      </fieldset>
+      <div class="check-extras">
+        <details class="check-detail" id="check-context">
+          <summary><span>Konteks pembelian</span><span class="hint" id="context-active">Opsional</span></summary>
+          <label class="check-context-option"><input type="checkbox" id="promo"><span>Ada promo atau batas waktu</span></label>
+          <label class="check-context-option"><input type="checkbox" id="urgent"><span>Dibutuhkan segera</span></label>
+        </details>
+        <details class="check-detail model-note" id="how-read" hidden>
+          <summary>Bagaimana teks ini dibaca?</summary><div class="stack" id="model-note"></div>
+        </details>
+      </div>
+    </section>
+    <p class="check-notice" id="parse-notice" role="status" hidden></p>
+    <div class="check-notice check-error" id="profile-error" hidden>
+      <span role="alert">Anggaran belum termuat. Coba lagi sebelum menghitung.</span><button class="btn secondary" type="button" id="retry-profile">Coba lagi</button>
+    </div>
+    <div class="check-actions">
+      <p class="hint" id="check-status" aria-live="polite"></p>
+      <div class="check-controls">
+        <button type="button" class="btn ghost" id="manual">Isi manual</button>
+        <button type="button" class="btn ghost" id="back" hidden>Ubah tulisan</button>
+        <button type="button" class="btn primary" id="next" disabled>Baca rencana</button>
+      </div>
+    </div>
   </div>
-
-  <!-- Step 1: free text -->
-  <p class="well" id="parse-notice" role="status" hidden></p>
-  <div class="well stack" id="profile-error" hidden><span role="alert">Anggaran belum terhubung.</span><button class="btn secondary" type="button" id="retry-profile">Coba lagi</button></div>
-  <section id="write" class="stack" style="gap:1.25rem">
-    <div class="field">
-      <label for="text" style="font:500 25px/32px var(--serif);letter-spacing:-.015em;text-transform:none;color:var(--text)">Apa yang mau kamu beli?</label>
-      <p class="hint" style="margin:0">Tulis seperti chat biasa. Sebutkan harga, dan cicilan kalau ada.</p>
-      <textarea class="input" id="text" rows="4" maxlength="500" placeholder="Contoh: mau beli sepatu flash sale 275rb"></textarea>
-    </div>
-    <div>
-      <p class="eyebrow" style="margin-bottom:.5rem">Coba contoh</p>
-      <div class="chips" id="examples" data-no-i18n>
-        <button class="chip" type="button">HP bekas 1,5jt, cicil 300rb x 6 bulan mulai 25 Jan tanpa DP</button>
-        <button class="chip" type="button">Sepatu flash sale 275rb</button>
-        <button class="chip" type="button">Headphone 650rb</button>
-      </div>
-      <p class="muted small en-only" style="margin:.5rem 0 0">Pembaca teks baru mengerti Bahasa Indonesia. Kamu juga bisa isi manual.</p>
-    </div>
-    <button type="button" class="btn ghost" id="manual">Isi manual</button>
-  </section>
-
-  <!-- Step 2: confirm what was read -->
-  <section id="confirm" class="stack" style="gap:1.25rem" hidden>
-    <div class="well small hstack" style="align-items:flex-start">
-      <span class="icon" style="font-size:18px">info</span>
-      <span>Periksa hasil bacaan Antive. Angka di sini yang dipakai untuk menghitung dampaknya.</span>
-    </div>
-
-    <div class="field">
-      <div class="label-row"><label for="item">Barang</label><span class="read" data-read="item"><span class="icon">check</span>Terbaca</span></div>
-      <input class="input" id="item" maxlength="100" autocomplete="off">
-    </div>
-    <div class="field">
-      <div class="label-row"><label for="price">Harga tunai</label><span class="read" data-read="price"><span class="icon">check</span>Terbaca</span></div>
-      <div class="input-prefix"><span>Rp</span><input class="input" id="price" inputmode="numeric" autocomplete="off"></div>
-      <p class="hint warn" id="price-warn" hidden><span class="icon">error</span>Harga belum terbaca. Isi dulu, ya.</p>
-    </div>
-
-    <div class="field">
-      <span class="label" id="pay-label">Cara bayar yang ditawarkan</span>
-      <div class="segmented" role="group" aria-labelledby="pay-label">
-        <button type="button" data-pay="cash" aria-pressed="true">Tunai saja</button>
-        <button type="button" data-pay="plan" aria-pressed="false">Ada cicilan</button>
-      </div>
-    </div>
-
-    <div id="plan" class="card stack" style="gap:1rem" hidden>
-      <div class="two">
-        <div class="field"><label for="payment">Per bulan</label><div class="input-prefix"><span>Rp</span><input class="input" id="payment" inputmode="numeric"></div></div>
-        <div class="field"><label for="months">Berapa bulan</label><input class="input" id="months" inputmode="numeric" maxlength="2"></div>
-      </div>
-      <div class="two">
-        <div class="field"><label for="first">Bayar pertama</label><input class="input" id="first" type="date"></div>
-        <div class="field"><label for="upfront">Biaya awal / DP</label><div class="input-prefix"><span>Rp</span><input class="input" id="upfront" inputmode="numeric"></div></div>
-      </div>
-      <p class="hint warn" id="plan-warn" hidden><span class="icon">error</span><span id="plan-warn-text"></span></p>
-    </div>
-
-    <div class="card flush">
-      <label class="toggle-row" style="padding:0 1.25rem">
-        <span class="grow"><span style="display:block;font-weight:600">Ada promo atau batas waktu</span><span class="small muted">Flash sale, diskon terbatas, ikut-ikutan</span></span>
-        <input type="checkbox" class="switch" id="promo">
-      </label>
-      <label class="toggle-row" style="padding:0 1.25rem;border-top:1px solid var(--hairline)">
-        <span class="grow"><span style="display:block;font-weight:600">Dibutuhkan segera</span><span class="small muted">Pengganti barang rusak, kebutuhan kerja</span></span>
-        <input type="checkbox" class="switch" id="urgent">
-      </label>
-    </div>
-  </section>
 </main>
-
-<div class="action-bar">
-  <button class="btn primary block" id="next" disabled>Lanjut</button>
-  <button class="btn ghost block" id="back" hidden>Ubah tulisan</button>
-</div>
 </div>
 
 <div class="scrim"></div>
 <section class="sheet" id="discard-sheet" role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="discard-title" aria-hidden="true">
-  <h2 class="h-section" id="discard-title" style="font-size:18px">Tinggalkan cek ini?</h2>
-  <p class="muted" style="margin:-.5rem 0 0">Tulisan dan angka yang sudah kamu isi akan hilang.</p>
+  <h2 class="h-section" id="discard-title">Tinggalkan cek ini?</h2>
+  <p class="muted">Tulisan dan angka pada halaman ini tidak akan disimpan.</p>
   <button class="btn primary block" type="button" data-close-sheet>Lanjutkan cek</button>
-  <a class="btn ghost block" href="beranda.html" style="color:var(--rose)">Buang dan keluar</a>
+  <a class="btn ghost block" id="discard-continue" href="beranda.html">Buang dan keluar</a>
 </section>
 
-<script src="shell.js"></script>
-<script src="cek.js"></script>
+<script src="local-budget.js?v=1"></script>
+<script src="shell.js?v=16"></script>
+<script src="cek.js?v=14"></script>
+<script src="motion.js?v=14"></script>
 </body>
 </html>

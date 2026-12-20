@@ -14,11 +14,14 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Antive">
-<link rel="stylesheet" href="antive.css">
+<link rel="stylesheet" href="antive.css?v=16">
+<link rel="stylesheet" href="motion.css?v=14">
+<script src="motion.js?v=14"></script>
 <style>
   body main.page { padding-bottom: calc(var(--tabbar-h) + 7rem); }
   .action-bar.above-tabs { bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px)); }
   section[id] { scroll-margin-top: calc(var(--header-h) + 1rem); }
+  .local-budget-actions { display:flex; align-items:center; flex-wrap:wrap; gap:.5rem; }
 </style>
 </head>
 <body data-title="Pengaturan keuangan" data-back="profil.html">
@@ -34,7 +37,8 @@
   <a class="btn ghost block" href="profil.html" style="color:var(--rose)">Buang perubahan</a>
   <button class="btn ghost block" type="button" data-close-sheet>Tetap di sini</button>
 </section>
-<script src="shell.js"></script>
-<script src="pengaturan.js"></script>
+<script src="local-budget.js?v=1"></script>
+<script src="shell.js?v=16"></script>
+<script src="pengaturan.js?v=16"></script>
 </body>
 </html>

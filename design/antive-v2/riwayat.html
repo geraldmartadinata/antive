@@ -14,12 +14,68 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Antive">
-<link rel="stylesheet" href="antive.css">
-<style>[hidden] { display: none !important; }</style>
+<link rel="stylesheet" href="antive.css?v=16">
+<link rel="stylesheet" href="motion.css?v=14">
+<script src="motion.js?v=14"></script>
+<style>
+[hidden] { display:none!important; }
+.history-sections .history-heading {display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.25rem .625rem; min-height:44px;}
+.history-heading h2 {margin:0;}
+.history-filter-controls {min-inline-size:0; container: history-filters / inline-size;}
+.history-sections .chips {
+  display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.375rem; overflow:visible;
+}
+.history-sections .chips .chip {
+  grid-column:span 2;
+  min-inline-size:0; min-block-size:44px; padding:.35rem .2rem;
+  flex-direction:column; justify-content:center; gap:.125rem;
+  text-align:center; white-space:normal; overflow-wrap:anywhere; line-height:1.15;
+}
+.history-sections .chips .chip:last-child {grid-column:2 / span 2;}
+.history-filter-count {font-size:.7rem;}
+@container history-filters (min-width:15.5rem) {
+  .history-sections .chips {grid-template-columns:repeat(6,minmax(0,1fr));}
+  .history-sections .chips .chip:nth-child(4) {grid-column:2 / span 2;}
+  .history-sections .chips .chip:last-child {grid-column:4 / span 2;}
+}
+@container history-filters (min-width:25rem) {
+  .history-sections .chips {grid-template-columns:repeat(5,minmax(0,1fr));}
+  .history-sections .chips .chip:nth-child(n) {grid-column:auto;}
+}
+@container history-filters (min-width:32rem) {
+  .history-sections .chips .chip {flex-direction:row; gap:.375rem;}
+}
+/* Phone keeps the expense heading/action together; desktop shares all
+   three row heights with the decisions panel, even if the filters wrap. */
+.history-expense-panel {display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:.75rem .625rem;}
+.history-expense-panel .history-heading {min-inline-size:0; overflow-wrap:anywhere;}
+.history-expense-panel > :last-child {grid-column:1 / -1; margin:0;}
+.history-actions.section-head {display:flex; justify-content:flex-end; align-items:center; margin:0;}
+.history-actions .btn {font-size:.8125rem; min-height:44px; padding:.475rem .875rem;}
+@media (min-width:900px) {
+  @supports (grid-template-rows:subgrid) {
+    :root:not([data-layout="phone"]) .history-sections {
+      grid-template-rows:auto auto auto; row-gap:.75rem;
+    }
+    :root:not([data-layout="phone"]) .history-sections > section {
+      display:grid; grid-row:1 / span 3; grid-template-rows:subgrid;
+      grid-template-columns:minmax(0,1fr); align-self:stretch; align-items:start;
+      row-gap:inherit;
+    }
+    :root:not([data-layout="phone"]) .history-filter-panel {grid-column:1;}
+    :root:not([data-layout="phone"]) .history-expense-panel {grid-column:2;}
+    :root:not([data-layout="phone"]) .history-expense-panel > .history-actions {align-self:center;}
+  }
+  @supports not (grid-template-rows:subgrid) {
+    :root:not([data-layout="phone"]) .history-sections {grid-template-columns:minmax(0,1fr);}
+  }
+}
+.history-sections .row {flex-wrap:wrap;}
+.history-sections .row .grow {flex:1 1 7rem;}
+</style>
 </head>
 <body data-tab="riwayat" data-title="Riwayat">
 <div class="app">
-<div class="page-tools"><button type="button" class="btn primary" data-sheet="expense-sheet" disabled>Catat pengeluaran</button></div>
 <main class="page" id="page"></main>
 </div>
 
@@ -35,7 +91,7 @@
         <label class="radio-choice"><input type="radio" name="bucket" value="flexible" checked> Keinginan</label>
         <label class="radio-choice"><input type="radio" name="bucket" value="essential"> Kebutuhan pokok</label>
       </div>
-      <p class="hint">Keinginan mengurangi batas belanja. Kebutuhan pokok hanya mengurangi saldo.</p>
+      <p class="hint" id="expense-policy" data-no-i18n>Keinginan mengurangi batas belanja. Kebutuhan pokok hanya mengurangi saldo.</p>
     </div>
     <p class="hint warn" id="expense-error" role="alert" hidden></p>
     <button class="btn primary block" type="submit">Simpan</button>
@@ -43,7 +99,8 @@
   </form>
 </section>
 
-<script src="shell.js"></script>
-<script src="riwayat.js"></script>
+<script src="local-budget.js?v=1"></script>
+<script src="shell.js?v=16"></script>
+<script src="riwayat.js?v=1"></script>
 </body>
 </html>

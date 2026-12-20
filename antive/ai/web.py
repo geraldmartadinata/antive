@@ -46,7 +46,10 @@ def predict_intent(text: str) -> str:
 
 
 def analyze(text: str, today: date) -> dict:
-    return drafts.analyze(text, today, parse_fn=_parse, explain_fn=_explanation)
+    try:
+        return drafts.analyze(text, today, parse_fn=_parse, explain_fn=_explanation)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
 
 
 def purchase_guidance(signals: PurchaseSignals, settings: RagSettings | None = None) -> dict:

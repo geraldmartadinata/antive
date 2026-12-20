@@ -20,8 +20,10 @@
               <a class="btn ${isReady ? "primary" : "secondary"}" style="min-height:40px" href="${escape(resultLink(check.id))}">Cek ulang</a>
             </div>
           </li>`;
+      const local = Antive.runtime?.().capabilities?.local_journal === true;
+      const en = Antive.locale === "en-US";
       page.innerHTML = waiting.length ? `
-        <p class="muted" style="margin:0">Rencana beli yang sedang kamu beri jeda. Cek ulang menghitung dengan anggaran terbaru.</p>
+        <p class="muted" style="margin:0">${local ? (en ? "Open a paused plan to review its saved result and decision." : "Buka rencana yang ditunda untuk meninjau hasil cek dan keputusannya.") : "Rencana beli yang sedang kamu beri jeda. Cek ulang menghitung dengan anggaran terbaru."}</p>
         ${ready.length ? `<section><div class="section-head"><h2 class="h-section">Siap diputuskan</h2></div>
           <ul class="list stack cards-grid">${ready.map((check) => card(check, true)).join("")}</ul></section>` : ""}
         ${later.length ? `<section><div class="section-head"><h2 class="h-section">Masih menunggu</h2></div>

@@ -29,7 +29,7 @@
   const legacyProfile = legacy?.onboarded && Object.hasOwn(templates, legacy.profile)
     ? legacy.profile : null;
   const state = {
-    profile: saved?.profile ?? legacyProfile,
+    profile: saved && Object.hasOwn(saved, "profile") ? saved.profile : legacyProfile,
     profiles: saved?.profiles ?? (legacyProfile ? { [legacyProfile]: legacyProfile } : {}),
     demoNames: Object.fromEntries(Object.keys(templates).filter((key) =>
       typeof saved?.demoNames?.[key] === "string").map((key) => [key, saved.demoNames[key].slice(0, 30)])),
@@ -38,7 +38,7 @@
   };
   const save = () => write("localStorage", storageKey, state);
 
-  /* App preferences (Pengaturan aplikasi). Kept in this browser; the backend stores money data only. */
+  /* Preferences stay in this browser in both runtime modes. */
   const settingsKey = "antive-v2-settings";
   const settingDefaults = {
     theme: "light", language: "id",
@@ -71,6 +71,7 @@
     if (!(settings.notifyPaused || settings.notifyBills || settings.notifyIncome || settings.notifyWeekly)) return;
     try {
       const [profile, checks] = await Promise.all([api.profile(), api.checks()]);
+      if (runtimeInfo.profile_mode === "browser_demo") return; // Simulation never sends device notifications.
       const { budget, summary } = profile;
       const sentKey = "antive-v2-notified";
       const sent = read("localStorage", sentKey) || {};
@@ -176,7 +177,7 @@
       if (!forgot.dataset.armed) {
         forgot.dataset.armed = "true";
         forgot.textContent = "Ketuk lagi untuk menghapus kunci dan keluar";
-        status.textContent = "Profil di perangkat ini akan dilepas. Data di server tetap ada.";
+        status.textContent = settings.language === "en" ? "This signs out of the profile on this device. Your journal is not deleted." : "Profil di perangkat ini akan dilepas. Jurnal tidak dihapus.";
         return;
       }
       lock.clear(); settings.appLock = false; saveSettings();
@@ -201,6 +202,12 @@
     }
   });
 
+  window.addEventListener("storage", event => {
+    if (event.storageArea === localStorage && event.key === storageKey && event.newValue === null && state.profile && runtimeInfo.profile_mode === "browser_demo") {
+      sessionStorage.removeItem(draftKey); sessionStorage.removeItem(unlockedKey);
+      location.replace("onboarding.html");
+    }
+  });
   function applySettings() {
     document.documentElement.classList.toggle("text-large", settings.textSize === "large");
     document.body.classList.toggle("hide-amounts", Boolean(settings.hideAmounts));
@@ -253,7 +260,7 @@
     if (!response.ok) {
       const error = new ApiError(response.status);
       if (response.status === 403 && (await response.json().catch(() => null))?.code === "read_only_demo") {
-        error.message = "Demo ini hanya untuk mencoba perhitungan. Perubahan keuangan tidak disimpan.";
+        error.message = "Anggaran contoh tidak dapat diubah. Keputusan dan pengeluaran dapat dicatat di riwayat browser ini.";
       }
       throw error;
     }
@@ -263,21 +270,96 @@
   // The server declares this capability, not its hostname or a failed write.
   // A network error is retryable; it must never turn into an offline success.
   let modeRequest;
+  let runtimeInfo = {};
   function profileMode() {
     if (!modeRequest) modeRequest = request("/health").then((health) => {
       if (!health.ok || !["browser_demo", "writable"].includes(health.profile_mode)) {
         throw new Error("Mode profil tidak tersedia. Coba lagi.");
       }
+      runtimeInfo = { ...health, capabilities: {
+        ...health.capabilities,
+        ...(health.profile_mode === "browser_demo" ? {
+          local_journal: true, local_budget_edit: Boolean(budgetEngine()),
+        } : { local_budget_edit: false }),
+      }};
       return health.profile_mode;
     }).catch((error) => { modeRequest = null; throw error; });
     return modeRequest;
   }
 
   const storageError = () => new Error("Browser tidak bisa menyimpan profil. Izinkan penyimpanan situs lalu coba lagi.");
+  const budgetFields = new Set(["flex_limit", "obligations", "goal"]);
+  const budgetKey = id => "antive-v2-budget:" + id;
+  const seedKey = id => "antive-v2-seed:" + id;
+  const seedCache = new Map();
+  function budgetEngine() {
+    const engine = window.AntiveLocalBudget;
+    return engine && ["normalize","profile","check"].every(key => typeof engine[key] === "function") ? engine : null;
+  }
+  function overridesFor(id) {
+    if (!Object.hasOwn(templates, id)) throw new ApiError(422);
+    const raw = localStorage.getItem(budgetKey(id));
+    if (raw === null) return null;
+    const data = JSON.parse(raw);
+    if (!data || typeof data !== "object" || !Object.keys(data).length || !Object.keys(data).every(k=>budgetFields.has(k))) throw new ApiError(422);
+    return data;
+  }
+  async function seedFor(id, fresh = false) {
+    if (!Object.hasOwn(templates, id)) throw new ApiError(422);
+    if (!fresh) {
+      const cached = seedCache.get(id) || read("sessionStorage", seedKey(id));
+      if (cached?.id === id && cached.settings && cached.budget) return cached;
+    }
+    const seed = await request("/profiles/" + encodeURIComponent(id));
+    if (seed?.id !== id || !seed.settings || !seed.budget) throw new ApiError(422);
+    seedCache.set(id, seed);
+    return seed;
+  }
+  function withBudget(seed, changes) {
+    if (!changes) return seed;
+    const engine = budgetEngine();
+    if (!engine) throw new Error(locale === "en-US" ? "Your local budget could not be loaded. Reload and try again." : "Anggaran lokal belum dapat dimuat. Muat ulang lalu coba lagi.");
+    return engine.profile(seed, changes);
+  }
+  async function editProfile(patch) {
+    const id = state.profile;
+    if (await profileMode() !== "browser_demo") return request("/profiles/" + encodeURIComponent(id), "PATCH", patch);
+    if (!budgetEngine() || !patch || !Object.keys(patch).length || !Object.keys(patch).every(k=>budgetFields.has(k))) throw new ApiError(422);
+    const seed = await seedFor(id);
+    const prior = overridesFor(id);
+    const safe = budgetEngine().normalize(withBudget(seed, prior).settings, patch);
+    if (!safe || !Object.keys(safe).length || !Object.keys(safe).every(k=>budgetFields.has(k))) throw new ApiError(422);
+    const merged = {...(prior || {}), ...safe};
+    const profile = withBudget(seed, merged);
+    if (!write("localStorage", budgetKey(id), merged)) throw storageError();
+    // This is only the unmodified, publicly available seed, never the user's data.
+    write("sessionStorage", seedKey(id), seed);
+    return profile;
+  }
+  async function evaluatePurchase(purchase) {
+    const id = state.profile;
+    if (await profileMode() === "browser_demo") {
+      const overrides = overridesFor(id);
+      if (overrides) {
+        const effective = withBudget(await seedFor(id), overrides);
+        return {...budgetEngine().check(effective, purchase), calculation_mode:"browser_local"};
+      }
+    }
+    return request("/profiles/" + encodeURIComponent(id) + "/checks/evaluate", "POST", purchase);
+  }
   async function readProfile() {
-    const [profile, mode] = await Promise.all([request(profilePath()), profileMode()]);
-    const name = mode === "browser_demo" && state.demoNames[profile.id];
-    return name ? { ...profile, name } : profile;
+    const id = state.profile;
+    if (await profileMode() !== "browser_demo") return request("/profiles/" + encodeURIComponent(id));
+    const seed = await seedFor(id, true), updates = overridesFor(id);
+    if (updates) write("sessionStorage", seedKey(id), seed);
+    const profile = withBudget(seed, updates), name = state.demoNames[id];
+    const rows = journal(), skipped = rows.filter(x => x.decision?.action === "skip");
+    return {...profile, name:name || profile.name, summary:{
+      ...profile.summary, checks:rows.length, skipped:skipped.length,
+      money_kept:skipped.reduce((sum,r) => sum + (r.price || 0), 0),
+      bought:rows.filter(r => r.decision?.action?.startsWith("buy")).length,
+      open:rows.filter(r => !r.decision || r.decision.action === "wait").length,
+    }};
   }
   async function setNickname(name) {
     if (await profileMode() === "browser_demo") {
@@ -291,21 +373,139 @@
     }
   }
 
+  // A decision journal, not a shared account or an amendment to the fixture balance.
+  const journalPrefix = () => "antive-journal-v1:" + state.profile + ":";
+  function journal() {
+    return Object.keys(localStorage).filter(k => k.startsWith(journalPrefix())).map(k => {
+      const r = read("localStorage", k);
+      if (!r || typeof r.id !== "string" || !r.comparison) throw new Error("Riwayat lokal tidak dapat dibaca.");
+      return r;
+    }).sort((a,b) => b.recorded_at.localeCompare(a.recorded_at));
+  }
+  function storeEntry(entry) {
+    if (!write("localStorage", journalPrefix() + entry.id, entry)) throw storageError();
+    return entry;
+  }
+  function getLocal(id) {
+    const rec = read("localStorage", journalPrefix() + id);
+    if (!rec) throw new ApiError(404);
+    return rec;
+  }
+  function expensePrefix(profile) {
+    if (!Object.hasOwn(templates, profile)) throw new ApiError(422);
+    return "antive-v2-expense:" + profile + ":";
+  }
+  function localExpenses(profile) {
+    const prefix = expensePrefix(profile);
+    return Object.keys(localStorage).filter(k => k.startsWith(prefix)).map(k => {
+      const row = read("localStorage", k);
+      if (!row?.local || !Number.isSafeInteger(row.amount) || !/^\d{4}-\d{2}-\d{2}$/.test(row.on) ||
+          !row.recorded_at || typeof row.item !== "string") throw new Error("Catatan pengeluaran lokal tidak dapat dibaca.");
+      return row;
+    }).sort((a,b) => b.recorded_at.localeCompare(a.recorded_at) || b.id.localeCompare(a.id));
+  }
+  async function recordExpense(expense) {
+    const profile = state.profile;
+    if (await profileMode() !== "browser_demo") return request("/profiles/" + encodeURIComponent(profile) + "/expenses", "POST", expense);
+    const prefix = expensePrefix(profile), {amount, bucket, request_id:id} = expense;
+    const item = typeof expense.item === "string" ? expense.item.trim() : "";
+    if (!item || item.length > 100 || !Number.isSafeInteger(amount) || amount < 1 || amount > 1e12 ||
+      !["essential","flexible"].includes(bucket) || typeof id !== "string" || !/^[A-Za-z0-9_-]{1,100}$/.test(id)) throw new ApiError(422);
+    const fixture = await request("/profiles/" + encodeURIComponent(profile));
+    const key = prefix + id, prior = read("localStorage", key);
+    if (prior) {
+      if (prior.item !== item || prior.amount !== amount || prior.bucket !== bucket) throw new ApiError(409);
+      return prior;
+    }
+    const row = {id, on:fixture.settings.today, item, amount, bucket, local:true, recorded_at:new Date().toISOString()};
+    if (!write("localStorage", key, row)) throw storageError();
+    return row;
+  }
+  function clearJournal() {
+    seedCache.clear();
+    for (const store of [localStorage,sessionStorage]) {
+      Object.keys(store).filter(k => k === "antive-v2" || k.startsWith("antive-v2-") || k.startsWith("antive-journal-v1:")).forEach(k => store.removeItem(k));
+    }
+  }
+  const waitReturnKey = "antive-v2-wait-return";
+  const dateAfter = (today, until) => {
+    if (!/^[1-9]\d{3}-\d{2}-\d{2}$/.test(until) || until <= today) return false;
+    const stamp = Date.parse(until);
+    return Number.isFinite(stamp) && new Date(stamp).toISOString().slice(0, 10) === until;
+  };
+  const showWaitReturn = (id) => write("sessionStorage", waitReturnKey, {id, profile:state.profile});
+  const popWaitReturn = () => {
+    const notice = read("sessionStorage", waitReturnKey);
+    try { sessionStorage.removeItem(waitReturnKey); } catch { /* local storage unavailable */ }
+    return notice?.profile === state.profile ? notice.id : null;
+  };
   const profilePath = () => "/profiles/" + encodeURIComponent(state.profile);
   const api = {
     profile: readProfile,
-    updateProfile: (settings) => request(profilePath(), "PATCH", settings),
+    updateProfile: editProfile,
     advance: (to) => request(profilePath() + "/advance", "POST", { to }),
     preview: (text) => request(profilePath() + "/parse", "POST", { text }),
-    checks: () => request(profilePath() + "/checks"),
-    check: (id) => request(profilePath() + "/checks/" + encodeURIComponent(id)),
-    evaluate: (draft) => request(profilePath() + "/checks/evaluate", "POST", draft),
-    saveCheck: (draft, requestId) => request(profilePath() + "/checks", "POST", { ...draft, request_id: requestId }),
-    decide: (id, decision) => request(profilePath() + "/checks/" + encodeURIComponent(id) + "/decision", "POST", decision),
+    checks: async () => (await profileMode()) === "browser_demo" ? journal() : request(profilePath() + "/checks"),
+    check: async (id) => {
+      if (await profileMode() !== "browser_demo") return request(profilePath() + "/checks/" + encodeURIComponent(id));
+      const row = getLocal(id);
+      if (row.decision && row.decision.action !== "wait" || !overridesFor(state.profile)) return row;
+      const purchase = Object.fromEntries(["item","price","installment","bucket","pressure","urgent","text"].filter(key=>Object.hasOwn(row,key)).map(key=>[key,row[key]]));
+      return {...row, ...await evaluatePurchase(purchase), id:row.id, created_on:row.created_on, recorded_at:row.recorded_at, decision:row.decision};
+    },
+    evaluate: evaluatePurchase,
+    saveCheck: async (draft, requestId) => {
+      if (await profileMode() !== "browser_demo") return request(profilePath() + "/checks", "POST", {...draft, request_id:requestId});
+      const existing = read("localStorage", journalPrefix() + requestId);
+      if (existing) return existing;
+      const result = await api.evaluate(draft);
+      return storeEntry({...result, id:requestId, created_on:result.comparison.today,
+        recorded_at:new Date().toISOString(), decision:null});
+    },
+    saveLocalWait: async (id, result, until) => {
+      if (await profileMode() !== "browser_demo") throw new ApiError(409);
+      if (typeof id !== "string" || !id || !result?.comparison?.today) throw new ApiError(422);
+      const current = read("localStorage", journalPrefix() + id);
+      if (current?.decision && current.decision.action !== "wait") throw new ApiError(409);
+      const on = (current || result).comparison.today;
+      if (!dateAfter(on, until)) throw new ApiError(422);
+      if (current?.decision?.until === until) return current;
+      const entry = current || {...result, id, created_on:on, recorded_at:new Date().toISOString()};
+      return storeEntry({...entry, decision:{action:"wait", on, until, reminder:false}});
+    },
+    setLocalWaitReminder: async (id, until) => {
+      if (await profileMode() !== "browser_demo") throw new ApiError(409);
+      const entry = getLocal(id), prior = entry.decision;
+      if (prior?.action !== "wait" || prior.until !== until) throw new ApiError(409);
+      if (prior.reminder === true) return entry;
+      return storeEntry({...entry, decision:{...prior, reminder:true}});
+    },
+    decide: async (id, choice) => {
+      if (await profileMode() !== "browser_demo") return request(profilePath() + "/checks/" + encodeURIComponent(id) + "/decision", "POST", choice);
+      // Freeze the comparison the user is deciding on, not an earlier draft
+      // computed before they changed this browser's budget.
+      const entry = await api.check(id), on = entry.comparison.today;
+      if (entry.decision && entry.decision.action !== "wait") {
+        if (entry.decision.action === choice.action) return entry;
+        throw new ApiError(409);
+      }
+      if (!["wait","buy_cash","buy_installment","skip"].includes(choice.action)) throw new ApiError(422);
+      const decision = {action:choice.action, on};
+      if (choice.action === "wait") {
+        if (!Number.isInteger(choice.days) || choice.days < 1 || choice.days > 30) throw new ApiError(422);
+        decision.until = new Date(Date.parse(on) + choice.days * 86400000).toISOString().slice(0,10);
+      }
+      return storeEntry({...entry, decision});
+    },
+    searchGuide: (text) => request("/api/ai/search", "POST", {text}),
     guidance: (signals) => request("/guidance", "POST", signals),
-    expenses: () => request(profilePath() + "/expenses"),
-    logExpense: (expense) => request(profilePath() + "/expenses", "POST", expense),
-    reset: () => request(profilePath() + "/reset", "POST"),
+    expenses: async () => {
+      const profile = state.profile;
+      const [sample, mode] = await Promise.all([request(profilePath() + "/expenses"), profileMode()]);
+      return mode === "browser_demo" ? [...localExpenses(profile), ...sample] : sample;
+    },
+    logExpense: recordExpense,
+    reset: async () => (await profileMode()) === "browser_demo" ? clearJournal() : request(profilePath() + "/reset", "POST"),
   };
 
   async function selectProfile(template) {
@@ -340,9 +540,21 @@
     save();
   }
 
-  function saveDraft(purchase) {
+  function restartOnboarding() {
+    // Forget only the current selection. Selecting a persona again must restore
+    // its original ledger, nickname and settings, including the display PIN.
+    const old = state.profile;
+    state.profile = null;
+    if (!save()) { state.profile = old; throw storageError(); }
+    sessionStorage.removeItem(draftKey);
+    sessionStorage.removeItem(unlockedKey);
+    sessionStorage.removeItem(waitReturnKey);
+  }
+
+  function saveDraft(purchase, displayDetails = null) {
     const savedDraft = write("sessionStorage", draftKey, {
       profile: state.profile, purchase, requestId: crypto.randomUUID(),
+      ...(displayDetails ? { displayDetails } : {}),
     });
     if (!savedDraft) throw new Error("Browser tidak bisa menyimpan isian untuk halaman Hasil.");
   }
@@ -356,13 +568,14 @@
 
   function header() {
     const { title, back } = document.body.dataset;
+    const workspace = document.body.hasAttribute("data-workspace");
     const flow = document.body.classList.contains("flow");
     const bar = document.createElement("header");
     bar.className = "topbar";
     bar.innerHTML = `
       ${back ? `<a class="icon-btn" href="${escape(back)}" data-back-link aria-label="Kembali">${icon("arrow_back")}</a>` : ""}
       ${title ? `<h1>${escape(title)}</h1>` : `<a class="brand" href="beranda.html">${wordmark}</a>`}
-      ${flow ? `<a class="icon-btn" href="beranda.html" data-close-flow aria-label="Tutup dan kembali ke Beranda">${icon("close")}</a>`
+      ${flow ? workspace && !back ? `<a class="workspace-back" href="beranda.html" data-back-link data-close-flow aria-label="Kembali ke Beranda">${icon("arrow_back")} <span>Kembali</span></a>` : workspace ? "" : `<a class="icon-btn" href="beranda.html" data-close-flow aria-label="Tutup dan kembali ke Beranda">${icon("close")}</a>`
         : `<a class="icon-btn" href="profil.html" aria-label="Profil dan pengaturan">${icon("account_circle")}</a>`}`;
     document.querySelector(".app").prepend(bar);
     window.addEventListener("scroll", () => bar.classList.toggle("scrolled", scrollY > 4), { passive: true });
@@ -387,8 +600,9 @@
     const lens = container.querySelector(".lens");
     const items = [...container.querySelectorAll(selector)];
     const home = () => items.find((item) => item.getAttribute("aria-current") === "page");
+    const active = () => items.includes(document.activeElement) ? document.activeElement : home();
     const place = (item, instant) => {
-      if (!item) { lens.style.opacity = "0"; return; }
+      if (!item) { lens.style.opacity = "0"; container.classList.remove("lens-away"); return; }
       const box = container.getBoundingClientRect();
       const rect = item.getBoundingClientRect();
       if (instant) lens.classList.add("instant");
@@ -404,39 +618,61 @@
       item.addEventListener("focus", () => place(item));
       item.addEventListener("pointerdown", () => { place(item); lens.classList.add("pressed"); });
     }
-    const release = () => lens.classList.remove("pressed");
+    const release = () => { lens.classList.remove("pressed"); };
     container.addEventListener("pointerup", release);
     container.addEventListener("pointercancel", release);
-    container.addEventListener("pointerleave", () => { release(); place(home()); });
+    container.addEventListener("pointerleave", () => { release(); place(active()); });
     container.addEventListener("focusout", (event) => { if (!container.contains(event.relatedTarget)) place(home()); });
-    const settle = () => place(home(), true);
+    const settle = () => place(active(), true);
     window.addEventListener("resize", settle);
     if (document.fonts?.ready) document.fonts.ready.then(settle);
     settle();
+    return settle;
   }
 
-  /* Desktop sidebar: the same destinations as the tab bar, plus Profil. CSS shows it from 1024px. */
+  /* One collapsible desktop rail for the app and the purchase flow. */
   function rail() {
-    if (document.body.classList.contains("flow")) return;
+    if (document.body.classList.contains("flow") && !document.body.hasAttribute("data-workspace")) return;
     const active = document.body.dataset.tab;
     const onProfile = /profil|pengaturan/.test(location.pathname);
+    const en = window.AntivePrefs?.lang === "en";
     const aside = document.createElement("aside");
-    aside.className = "rail";
+    aside.className = "rail workspace-rail";
     aside.innerHTML = `
-      <a class="rail-brand" href="beranda.html">${wordmark}</a>
-      <p class="eyebrow rail-label">Ruang utama</p>
-      <nav aria-label="Menu utama (desktop)"><span class="lens" aria-hidden="true"></span>
-        ${tabs.map(([id, label, symbol], index) => `
-          <a class="rail-item" href="${id}.html" ${id === active ? 'aria-current="page"' : ""}>
-            ${icon(symbol, id === active ? "filled" : "")}<span>${label}</span><span class="rail-index">0${index + 1}</span></a>`).join("")}
+      <div class="workspace-brand" id="workspace-brand"><a class="rail-brand" href="beranda.html">${wordmark}</a></div>
+      <button class="workspace-toggle" type="button" aria-controls="workspace-brand" aria-expanded="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M9 5v14M12 10h5m-5 4h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span class="workspace-toggle-label"></span>
+      </button>
+      <nav aria-label="${en ? "Main menu (desktop)" : "Menu utama (desktop)"}"><span class="lens" aria-hidden="true"></span>
+        ${tabs.map(([id,label,symbol]) => `
+          <a class="rail-item" href="${id}.html" aria-label="${label}" title="${label}" ${id===active?'aria-current="page"':""}>
+            ${icon(symbol,id===active?"filled":"")}<span class="rail-item-label">${label}</span>
+          </a>`).join("")}
       </nav>
-      <a class="rail-profile" href="profil.html" ${onProfile ? 'aria-current="page"' : ""}>
+      <a class="rail-profile" href="profil.html" aria-label="Profil" title="Profil" ${onProfile?'aria-current="page"':""}>
         <span class="avatar">${icon("person")}</span>
-        <span><span style="display:block;font-weight:600">Profil</span><span class="small muted">Keuangan dan pengaturan</span></span>
+        <span class="rail-item-label"><span class="rail-profile-label">Profil</span><span class="small muted">Keuangan dan pengaturan</span></span>
       </a>`;
     document.querySelector(".app").prepend(aside);
     document.body.classList.add("has-rail");
-    glassLens(aside.querySelector("nav"), ".rail-item");
+    const button=aside.querySelector(".workspace-toggle");
+    const brand=aside.querySelector(".workspace-brand");
+    const labelNode=button.querySelector(".workspace-toggle-label");
+    const key="antive-v2-workspace-compact";
+    const update=compact=>{
+      document.body.classList.toggle("workspace-collapsed",compact);
+      brand.hidden=compact;
+      button.setAttribute("aria-expanded",String(!compact));
+      const label=compact?(en?"Expand navigation":"Lebarkan navigasi"):(en?"Collapse navigation":"Ciutkan navigasi");
+      button.setAttribute("aria-label",label);button.title=label;labelNode.textContent=label;
+    };
+    update(read("localStorage",key)===true);
+    const align=glassLens(aside.querySelector("nav"),".rail-item");
+    button.addEventListener("click",()=>{
+      const compact=button.getAttribute("aria-expanded")==="true";
+      update(compact);write("localStorage",key,compact);requestAnimationFrame(align);
+    });
   }
 
   /* A toast can carry one action, used for "Urungkan" (undo). */
@@ -515,6 +751,7 @@
 
   function closeSheet() {
     if (!activeSheet) return;
+    const closed = activeSheet;
     activeSheet.classList.remove("open");
     activeSheet.setAttribute("aria-hidden", "true");
     document.body.classList.remove("sheet-open");
@@ -522,6 +759,7 @@
     sheetTrigger?.focus();
     activeSheet = null;
     sheetTrigger = null;
+    closed.dispatchEvent(new Event("antive:sheetclosed"));
   }
 
   function sheet(id) {
@@ -560,9 +798,9 @@
   });
 
   window.Antive = {
-    api, state, saveState: save, templates, selectProfile, profileMode, setNickname, saveDraft, draft, resultLink, rupiah, numeric, escape, icon,
+    api, state, saveState: save, templates, selectProfile, profileMode, setNickname, restartOnboarding, saveDraft, draft, resultLink, rupiah, numeric, escape, icon,
     day, daysBetween, whenLabel, toast, loading, showError, sheet, closeSheet, settings, saveSettings, applySettings,
-    notify, askNotifications, lock, keypad, locale,
+    notify, askNotifications, lock, keypad, locale, dateAfter, showWaitReturn, popWaitReturn, runtime: () => runtimeInfo,
   };
 
   state.layout = "auto"; // the layout follows the screen width
@@ -583,8 +821,24 @@
     setTimeout(checkReminders, 1500);
   }
 
+  if (document.getElementById("privacy-info")) profileMode().then(mode => {
+    if (mode !== "browser_demo") return;
+    const en = locale === "en-US";
+    const sections = en ? [
+      ["Where is my plan processed?", "Purchase text is sent to Antive’s server for reading, and guide questions are sent to look up sources. Without a custom budget, the server calculates the impact using sample figures. Once you edit a supported budget field, the comparison runs in this browser; the values you set are not sent to the server."],
+      ["What stays in this browser?", "Your custom spending limit, bills and savings goal, nickname, purchase decisions, expense journal and settings stay in this browser, not in a shared account. A purchase draft lasts only for this tab session. A display PIN does not encrypt the data."],
+      ["Download or delete", "Export decisions and expenses you recorded for the active profile as CSV. Delete removes both profiles’ custom budgets, local journals, settings, nicknames and PIN. It cannot remove copies you downloaded."]
+    ] : [
+      ["Di mana rencana diproses?", "Teks pembelian dikirim ke server Antive untuk dibaca. Pertanyaan Panduan juga dikirim untuk mencari rujukan. Jika anggaran belum diubah, server menghitung dampaknya dengan angka contoh. Setelah kamu mengedit anggaran yang didukung, perbandingan dihitung di browser tanpa mengirim nilai anggaranmu ke server."],
+      ["Apa yang tinggal di browser?", "Batas belanja, tagihan, dan tujuan tabungan yang kamu edit, bersama nama panggilan, keputusan belanja, catatan pengeluaran, dan pengaturan, tersimpan di browser ini, bukan di akun bersama. Draf cek hanya untuk sesi tab ini. PIN tampilan tidak mengenkripsi data."],
+      ["Unduh atau hapus", "Unduh keputusan dan pengeluaran yang kamu catat untuk profil aktif sebagai CSV. Hapus data menghapus anggaran kustom dan jurnal kedua profil, preferensi, nama panggilan, dan PIN dari browser ini. Salinan yang sudah diunduh tetap ada."]
+    ];
+    document.getElementById("privacy-info").innerHTML = sections.map(([title, body], i) =>
+      `<section class="card stack" data-no-i18n><h2 class="h-section">${title}</h2><p>${body}</p>${i === 2 ? `<a class="btn secondary" href="pengaturan-aplikasi.html#h-data">${en ? "Open data settings" : "Buka pengaturan data"}</a>` : ""}</section>`).join("");
+
+  }).catch(() => {});
   // Installable app shell (works on localhost and HTTPS).
   if ("serviceWorker" in navigator && window.isSecureContext) {
-    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js?v=5", { updateViaCache: "none" }).catch(() => {}));
   }
 })();

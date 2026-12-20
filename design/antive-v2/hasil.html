@@ -4,34 +4,47 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f4ede4">
-<script src="prefs.js"></script>
+<script src="prefs.js?v=14"></script>
 <title>Hasil cek · Antive</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" rel="stylesheet">
+
+
+
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Antive">
-<link rel="stylesheet" href="antive.css">
+<script>
+  if (typeof IntersectionObserver === "function" && typeof MutationObserver === "function" && Element.prototype.animate) {
+    document.documentElement.classList.add("entry-pending");
+  }
+</script>
+<link rel="stylesheet" href="antive.css?v=16">
+<link rel="stylesheet" href="workspace.css?v=14">
 <style>
-  body.flow main.page { padding-bottom: calc(9.5rem + env(safe-area-inset-bottom, 0px)); }
-  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
   .question { font-size: 17px; line-height: 26px; font-weight: 600; margin: .375rem 0 .75rem; }
   .choice.preferred { border: 1.5px solid var(--primary); }
+  #wait-sheet .choice { min-height: 48px; padding: .6rem .75rem; }
+  #wait-sheet .choice[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--primary); }
+  #wait-date-group { margin-top: .75rem; min-width: 0; }
+  #wait-date { box-sizing: border-box; max-width:100%; min-height: 44px; }
+  #wait-status { margin: 0; }
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" rel="stylesheet">
+<link rel="stylesheet" href="ledger.css?v=14">
+<link rel="stylesheet" href="motion.css?v=14">
+<link rel="stylesheet" href="result-island.css?v=14">
 </head>
-<body class="flow" data-tab="cek" data-title="Hasil cek" data-back="cek.html?edit=1">
+<body class="flow ledger-result" data-workspace data-tab="cek" data-title="Hasil cek" data-back="cek.html?edit=1">
 <div class="app">
 <main class="page" id="page"></main>
 
-<div class="action-bar" hidden>
-  <div class="pair">
-    <button class="btn secondary" data-sheet="buy-sheet">Catat pembelian</button>
-    <button class="btn primary" data-sheet="wait-sheet">Tunda dulu</button>
-  </div>
-  <button class="btn ghost block" id="skip">Nggak jadi beli</button>
+<div class="action-bar result-island" hidden>
+  <button type="button" class="btn secondary" data-sheet="buy-sheet">Catat pembelian</button>
+  <button type="button" class="btn primary" data-sheet="wait-sheet">Tunda dulu</button>
+  <button type="button" class="btn ghost" id="skip">Nggak jadi beli</button>
 </div>
 </div>
 
@@ -40,12 +53,21 @@
   <h2 class="h-section" id="wait-title" style="font-size:18px">Tunda berapa lama?</h2>
   <p class="muted" style="margin:-.5rem 0 0">Buka rencana ini lagi untuk menghitung ulang dengan anggaran terbaru.</p>
   <div class="stack" id="wait-options"></div>
-  <button class="btn ghost block" data-close-sheet>Batal</button>
+  <form hidden id="wait-date-form" class="stack" novalidate>
+    <div id="wait-date-group" hidden>
+      <label for="wait-date">Tanggal cek ulang</label>
+      <input type="date" id="wait-date" aria-describedby="wait-status" class="input">
+    </div>
+    <p id="wait-status" class="small muted" aria-live="polite"></p>
+    <button class="btn primary block" type="submit" id="wait-save">Simpan penundaan</button>
+  </form>
+  <button class="btn ghost block" type="button" data-close-sheet>Batal</button>
 </section>
 <section class="sheet" id="notify-sheet" role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="notify-title" aria-hidden="true">
   <span class="leading" style="background:var(--amber-wash);color:var(--amber);align-self:flex-start"><span class="icon">notifications_active</span></span>
   <h2 class="h-section" id="notify-title" style="font-size:18px">Mau diingatkan saat waktunya habis?</h2>
-  <p class="muted" style="margin:-.5rem 0 0">Antive mengirim satu pengingat saat rencana ini siap diputuskan. Bisa dimatikan di Pengaturan aplikasi.</p>
+  <p class="muted" id="wait-reminder-date" style="margin:-.5rem 0 0"></p>
+  <p class="small muted" id="wait-reminder-detail" aria-live="polite">Antive mengirim satu pengingat saat rencana ini siap diputuskan. Bisa dimatikan di Pengaturan aplikasi.</p>
   <button class="btn primary block" type="button" id="notify-yes">Ya, ingatkan aku</button>
   <button class="btn ghost block" type="button" id="notify-no">Nanti saja</button>
 </section>
@@ -56,7 +78,9 @@
   <button class="btn ghost block" data-close-sheet>Batal</button>
 </section>
 
-<script src="shell.js"></script>
-<script src="hasil.js"></script>
+<script src="local-budget.js?v=1"></script>
+<script src="shell.js?v=16"></script>
+<script src="hasil.js?v=16"></script>
+<script src="motion.js?v=14"></script>
 </body>
 </html>

@@ -14,7 +14,9 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Antive">
-<link rel="stylesheet" href="antive.css">
+<link rel="stylesheet" href="antive.css?v=16">
+<link rel="stylesheet" href="motion.css?v=14">
+<script src="motion.js?v=14"></script>
 <style>
   .doc { display: flex; flex-direction: column; gap: 1rem; max-width: 720px; }
   .doc h2 { margin-top: .5rem; }
@@ -33,11 +35,11 @@
 </head>
 <body data-title="Privasi dan data" data-back="pengaturan-aplikasi.html">
 <div class="app">
-<main class="page doc">
+<main class="page doc" id="privacy-info">
 
 <p class="muted" style="margin:0">Antive versi ini adalah demo dengan profil contoh. Berikut data yang disimpan dan cara menghapusnya.</p>
 <section class="card stack">
-  <h2 class="h-section">Yang disimpan di server Antive</h2>
+  <h2 class="h-section">Pada versi dengan penyimpanan server</h2>
   <ul style="margin:0;padding-left:1.25rem">
     <li>Angka anggaran yang kamu isi: saldo, pemasukan, tagihan, setoran, batas belanja, dan tujuan tabungan.</li>
     <li>Cek belanja: nama barang, harga, rincian cicilan, dan keputusanmu.</li>
@@ -62,6 +64,7 @@
 </section>
 </main>
 </div>
-<script src="shell.js"></script>
+<script src="local-budget.js?v=1"></script>
+<script src="shell.js?v=16"></script>
 </body>
 </html>

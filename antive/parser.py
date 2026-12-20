@@ -103,6 +103,7 @@ def preview(text: str, today: date, *, slots=None) -> dict:
         "item": item,
         "price": price,
         "payment_method": method,
+        "costs": {"down_payment_idr": dp, "one_off_fees_idr": fee, "recurring_idr": val("recurring_idr") if "recurring_idr" in slots else None},
         "on": today - timedelta(days=1) if re.search(r"\bkemarin\b", text, re.I) else today,
         "bucket": category,
         "urgent": _asserted(URGENCY, text),
