@@ -1,8 +1,15 @@
 (() => {
-  const { api, state, draft, resultLink, rupiah, day, daysBetween, escape, icon, toast, showError, sheet, closeSheet, settings, saveSettings } = Antive;
+  const { api, state, draft, resultLink, rupiah, day: formatDate, daysBetween, escape, icon, toast, showError, sheet, closeSheet, settings, saveSettings } = Antive;
   const UNDO_MS = 6000;
   const englishUI = Antive.locale === "en-US";
   const reflectionText = (id, en) => englishUI ? en : id;
+  const day = (value) => value ? formatDate(value) : reflectionText("Belum ditentukan", "Not specified");
+  const number = (value) => value.toLocaleString(Antive.locale);
+  const count = (value, id, one, many) => `${number(value)} ${reflectionText(id, value === 1 ? one : many)}`;
+  function localizedError(error) {
+    if (englishUI && error.message === "Riwayat lokal tidak dapat dibaca.") return "History saved in this browser could not be read.";
+    return window.AntivePrefs?.t(error.message) || error.message;
+  }
 
   // Translate the exact editorial response. The engine remains the only authority on which prompt and source apply.
   const englishReflections = new Map([
@@ -49,6 +56,9 @@
   const waitDateGroup = document.getElementById("wait-date-group");
   const waitStatus = document.getElementById("wait-status");
   const notifySheet = document.getElementById("notify-sheet");
+  // These controls are shared by both result runtimes.
+  waitDateGroup.querySelector("label").textContent = reflectionText("Tanggal cek ulang", "Review date");
+  document.getElementById("wait-save").textContent = reflectionText("Simpan penundaan", "Save pause");
   let localWaitChoice = null;
   let waitingReminder = null;
   let reminderBusy = false;
@@ -58,35 +68,46 @@
   const canSave = () => mode === "writable" || localMode();
 
   const labels = {
-    cash_now: "Bayar sekarang",
-    next_income: "Bayar saat pemasukan masuk",
-    installment: "Bayar dengan cicilan",
+    cash_now: reflectionText("Bayar sekarang", "Pay now"),
+    next_income: reflectionText("Bayar saat pemasukan masuk", "Pay when income arrives"),
+    installment: reflectionText("Bayar dengan cicilan", "Pay in instalments"),
   };
   const fields = {
-    price: "harga tunai", payment: "cicilan per bulan", months: "jumlah bulan",
-    first_due: "tanggal bayar pertama", upfront: "biaya awal",
+    price: reflectionText("harga tunai", "cash price"),
+    payment: reflectionText("cicilan per bulan", "monthly payment"),
+    months: reflectionText("jumlah bulan", "number of months"),
+    first_due: reflectionText("tanggal bayar pertama", "first payment date"),
+    upfront: reflectionText("biaya awal", "upfront cost"),
   };
   const decisions = {
-    buy_cash: "Dibeli tunai", buy_installment: "Dibeli dengan cicilan", wait: "Ditunda", skip: "Batal dibeli",
+    buy_cash: reflectionText("Dibeli tunai", "Bought in cash"),
+    buy_installment: reflectionText("Dibeli dengan cicilan", "Bought in instalments"),
+    wait: reflectionText("Ditunda", "Paused"),
+    skip: reflectionText("Batal dibeli", "Decided not to buy"),
   };
 
-  const money = (value) => value === null ? "Belum dikonfirmasi" : rupiah(value);
+  const money = (value) => value === null ? reflectionText("Belum dikonfirmasi", "Not confirmed") : rupiah(value);
   const notReady = (option) => option.status !== "ready";
   const canRecordPurchase = () => result.comparison.options.some((option) =>
     option.kind !== "next_income" && !notReady(option));
 
   function contributions(option) {
     if (notReady(option)) {
-      return [[ "amber", "Lengkapi " + option.missing.map((name) => fields[name] || name).join(", ") + "." ]];
+      const missing = option.missing.map((name) => fields[name]).filter(Boolean);
+      return [["amber", missing.length
+        ? reflectionText("Lengkapi: ", "Still needed: ") + missing.join(", ") + "."
+        : reflectionText("Periksa rincian pembayaran.", "Check the payment details.")]];
     }
     const points = [];
     if (option.purchase_gap) {
-      points.push(["rose", `Melebihi ruang belanja hingga ${rupiah(option.purchase_gap)} per pembayaran`]);
+      points.push(["rose", reflectionText(`Melebihi ruang belanja hingga ${rupiah(option.purchase_gap)} per pembayaran`,
+        `Up to ${rupiah(option.purchase_gap)} over your spending room per payment`)]);
     }
     for (const gap of [...option.bill_gaps, ...option.goal_gaps]) {
-      points.push(["rose", `${gap.name} (${day(gap.due)}) kurang ${rupiah(gap.short)}`]);
+      points.push(["rose", reflectionText(`${gap.name} (${day(gap.due)}) kurang ${rupiah(gap.short)}`,
+        `${gap.name} (due ${day(gap.due)}): ${rupiah(gap.short)} short`)]);
     }
-    if (option.checked_until) points.push(["muted", "Tagihan dan setoran diperhitungkan sampai " + day(option.checked_until)]);
+    if (option.checked_until) points.push(["muted", reflectionText("Tagihan dan setoran diperhitungkan sampai ", "Includes bills and savings deposits through ") + day(option.checked_until)]);
     if (option.terms) {
       const { payment, months, first_due, upfront } = option.terms;
       const details = !checkId ? draftEntry?.displayDetails : null;
@@ -96,34 +117,40 @@
         base + monthlyFee === payment && payment * months + upfront === option.total;
       if (hasSeparateFee) {
         const breakdown = `${rupiah(base)} + ${rupiah(monthlyFee)}`;
-        points.push(["muted", Antive.locale === "en-US"
-          ? `${breakdown} monthly (instalment + separate fee), for ${months} months from ${day(first_due)}`
-          : `${breakdown} per bulan (cicilan + biaya terpisah), selama ${months} bulan mulai ${day(first_due)}`]);
+        points.push(["muted", reflectionText(
+          `${breakdown} per bulan (cicilan + biaya terpisah), selama ${count(months, "bulan", "month", "months")} mulai ${day(first_due)}`,
+          `${breakdown} monthly (instalment + separate fee), for ${count(months, "bulan", "month", "months")} from ${day(first_due)}`)]);
       } else {
-        points.push(["muted", `${rupiah(payment)} × ${months} bulan, mulai ${day(first_due)}`]);
+        points.push(["muted", reflectionText(`${rupiah(payment)} × ${count(months, "bulan", "month", "months")}, mulai ${day(first_due)}`,
+          `${rupiah(payment)} × ${count(months, "bulan", "month", "months")}, starting ${day(first_due)}`)]);
       }
-      points.push(["muted", `Biaya awal ${rupiah(upfront)} · Total ${rupiah(option.total)}`]);
+      points.push(["muted", reflectionText(`Biaya awal ${rupiah(upfront)} · Total ${rupiah(option.total)}`,
+        `Upfront cost ${rupiah(upfront)} · Total ${rupiah(option.total)}`)]);
       points.push(["muted", hasSeparateFee
-        ? Antive.locale === "en-US"
-          ? "Total includes the confirmed separate monthly fee. Other costs are not added automatically."
-          : "Total sudah termasuk biaya bulanan terpisah yang dikonfirmasi. Biaya lain tidak ditambahkan otomatis."
-        : "Total hanya mencakup cicilan dan biaya awal yang kamu isi. Bunga, biaya layanan dan langganan bulanan tidak ditambahkan otomatis. Pastikan nilainya sudah sesuai penawaran."]);
-      if (option.extra_cost > 0) points.push(["amber", `Lebih mahal ${rupiah(option.extra_cost)} dari harga tunai`]);
-      if (option.extra_cost < 0) points.push(["sage", `Lebih murah ${rupiah(-option.extra_cost)} dari harga tunai`]);
+        ? reflectionText("Total sudah termasuk biaya bulanan terpisah yang dikonfirmasi. Biaya lain tidak ditambahkan otomatis.",
+          "The total includes the separate monthly fee you entered. Other costs aren't added automatically.")
+        : reflectionText("Total hanya mencakup cicilan dan biaya awal yang kamu isi. Bunga, biaya layanan dan langganan bulanan tidak ditambahkan otomatis. Pastikan nilainya sudah sesuai penawaran.",
+          "The total covers the instalments and upfront cost you entered. Interest, service fees and monthly subscriptions aren't added automatically. Check the amounts against the offer.")]);
+      if (option.extra_cost > 0) points.push(["amber", reflectionText(`Lebih mahal ${rupiah(option.extra_cost)} dari harga tunai`,
+        `${rupiah(option.extra_cost)} more than the cash price`)]);
+      if (option.extra_cost < 0) points.push(["sage", reflectionText(`Lebih murah ${rupiah(-option.extra_cost)} dari harga tunai`,
+        `${rupiah(-option.extra_cost)} less than the cash price`)]);
     }
     return points;
   }
 
   // One plain sentence on top of each option: the thing that matters most.
   function verdict(option) {
-    if (notReady(option)) return "Lengkapi rincian dulu untuk melihat dampaknya";
+    if (notReady(option)) return reflectionText("Lengkapi rincian dulu untuk melihat dampaknya", "Complete the payment details to see the impact");
     if (option.fits) return option.kind === "installment" && option.extra_cost > 0
-      ? `Muat di anggaran, tapi total lebih mahal ${rupiah(option.extra_cost)}` : "Muat di anggaranmu";
+      ? reflectionText(`Muat di anggaran, tapi total lebih mahal ${rupiah(option.extra_cost)}`,
+        `Fits your budget, but costs ${rupiah(option.extra_cost)} more than paying cash`)
+      : reflectionText("Muat di anggaranmu", "Fits your budget");
     const bills = option.bill_gaps.reduce((sum, gap) => sum + gap.short, 0);
-    if (bills) return `Tagihan jadi kurang ${rupiah(bills)}`;
-    if (option.purchase_gap) return `Lebih ${rupiah(option.purchase_gap)} dari ruang belanja`;
+    if (bills) return reflectionText(`Tagihan jadi kurang ${rupiah(bills)}`, `${rupiah(bills)} short for bills`);
+    if (option.purchase_gap) return reflectionText(`Lebih ${rupiah(option.purchase_gap)} dari ruang belanja`, `${rupiah(option.purchase_gap)} over your spending room`);
     const goals = option.goal_gaps.reduce((sum, gap) => sum + gap.short, 0);
-    return `Setoran tabungan kurang ${rupiah(goals)}`;
+    return reflectionText(`Setoran tabungan kurang ${rupiah(goals)}`, `${rupiah(goals)} short for savings deposits`);
   }
 
   function optionCard(option) {
@@ -134,7 +161,7 @@
       ${option.pay_on ? `<span class="small muted">${day(option.pay_on)}</span>` : ""}</div>
       </div>
       <p class="verdict ${tone}">${icon(notReady(option) ? "edit_note" : option.fits ? "check_circle" : "error", "filled")}<span>${escape(verdict(option))}</span></p>
-      <ul>${contributions(option).map(([style, text]) => `<li>${icon(signs[style], style)}<span>${escape(text)}</span></li>`).join("")}</ul>
+      <ul>${contributions(option).map(([style, text]) => `<li>${icon(signs[style], style)}<span data-no-i18n>${escape(text)}</span></li>`).join("")}</ul>
     </article>`;
   }
 
@@ -149,7 +176,7 @@
   }
 
   function leadSummary(option, installment) {
-    const en = Antive.locale === "en-US", t = (id, english) => en ? english : id;
+    const t = reflectionText;
     const p = option?.payments?.[0];
     if (!option || notReady(option) || !p ||
         !Number.isSafeInteger(p.room) || !Number.isSafeInteger(p.amount)) {
@@ -193,18 +220,19 @@
     }
     page.removeAttribute("aria-busy");
     page.innerHTML = `
-      <ol class="check-progress ledger-result-progress" aria-label="Langkah cek belanja">
-        <li data-done><span aria-hidden="true">1</span><span>Tulis</span></li>
-        <li data-done><span aria-hidden="true">2</span><span>Pastikan</span></li>
-        <li aria-current="step"><span aria-hidden="true">3</span><span>Hasil</span></li>
+      <ol class="check-progress ledger-result-progress" aria-label="${reflectionText("Langkah cek belanja", "Purchase check steps")}">
+        <li data-done><span aria-hidden="true">1</span><span>${reflectionText("Tulis", "Write")}</span></li>
+        <li data-done><span aria-hidden="true">2</span><span>${reflectionText("Pastikan", "Confirm")}</span></li>
+        <li aria-current="step"><span aria-hidden="true">3</span><span>${reflectionText("Hasil", "Result")}</span></li>
       </ol>
-      <section class="card decision-hero stack ledger-receipt" aria-label="Rincian rencana beli">
-        <p class="ledger-receipt-label">Rencana beli</p>
-        <div class="between result-heading"><h2 class="h-section">${escape(item)}</h2>
+      <section class="card decision-hero stack ledger-receipt" aria-label="${reflectionText("Rincian rencana beli", "Purchase plan details")}">
+        <p class="ledger-receipt-label">${reflectionText("Rencana beli", "Purchase plan")}</p>
+        <div class="between result-heading"><h2 class="h-section" data-no-i18n>${escape(item)}</h2>
           <span class="amount">${money(price)}</span></div>
-        ${settings.showIncomeDays && comparison.price_in_income_days ? `<div class="hstack"><span class="badge">${icon("schedule")} Setara ${comparison.price_in_income_days.toLocaleString(Antive.locale)} hari pemasukan</span></div>` : ""}
+        ${settings.showIncomeDays && comparison.price_in_income_days ? `<div class="hstack"><span class="badge">${icon("schedule")} ${reflectionText(`Setara ${count(comparison.price_in_income_days, "hari", "day", "days")} pemasukan`,
+          `Equivalent to ${count(comparison.price_in_income_days, "hari", "day", "days")} of income`)}</span></div>` : ""}
         ${leadSummary(selected, installment)}
-        ${!checkId && draftEntry ? '<a class="btn secondary" href="cek.html?edit=1">Ubah angka atau cara bayar</a>' : ""}
+        ${!checkId && draftEntry ? `<a class="btn secondary" href="cek.html?edit=1">${reflectionText("Ubah angka atau cara bayar", "Edit amounts or payment method")}</a>` : ""}
         ${mode === "browser_demo" ? `<p class="hint">${localMode()
           ? (result.calculation_mode === "browser_local"
             ? reflectionText("Perhitungan dan keputusan memakai anggaran yang tersimpan di browser ini.", "This result uses the budget saved in this browser. Your decision stays here too.")
@@ -212,11 +240,11 @@
               "Antive’s server calculates the result. Decisions stay in this browser; sample balances and bills do not change."))
           : reflectionText("Demo ini hanya untuk perhitungan. Keputusan tidak disimpan.", "This demo is for calculations only. Decisions are not saved.")}</p>` : ""}
         ${decision ? `<p class="small" style="margin:0">${decisions[decision.action]} · ${day(decision.until || decision.on)}</p>` : ""}
-        ${final ? '<a class="btn secondary" href="riwayat.html">Lihat riwayat</a>' : ""}
+        ${final ? `<a class="btn secondary" href="riwayat.html">${reflectionText("Lihat riwayat", "View history")}</a>` : ""}
       </section>
       ${final ? "" : `<div class="panel-grid">
         <section aria-labelledby="options-title">
-          <div class="section-head"><h2 id="options-title" class="h-section">Dampak ke anggaran</h2></div>
+          <div class="section-head"><h2 id="options-title" class="h-section">${reflectionText("Dampak ke anggaran", "Impact on your budget")}</h2></div>
           <div class="stack">${comparison.options.map(optionCard).join("")}</div>
         </section>
         ${settings.showQuestion ? `<section class="card guidance-card" aria-labelledby="ask-title">
@@ -232,11 +260,11 @@
     const date = comparison.today;
     const income = comparison.options.find((option) => option.kind === "next_income");
     const payDay = income?.pay_on ? daysBetween(date, income.pay_on) : 0;
-    const waits = [[1, "Besok"], [3, "Tiga hari"]];
+    const waits = [[1, reflectionText("Besok", "Tomorrow")], [3, reflectionText("Tiga hari", "Three days")]];
     if (payDay > 0 && payDay <= 30) {
       const existing = waits.find((option) => option[0] === payDay);
-      if (existing) existing[1] += " · saat pemasukan masuk";
-      else waits.push([payDay, "Saat pemasukan masuk · " + day(income.pay_on)]);
+      if (existing) existing[1] += reflectionText(" · saat pemasukan masuk", " · on payday");
+      else waits.push([payDay, reflectionText("Saat pemasukan masuk", "On payday")]);
     }
     const preferred = settings.defaultWait === "payday" ? (payDay > 0 && payDay <= 30 ? payDay : 3) : Number(settings.defaultWait);
     if (localMode()) {
@@ -245,11 +273,11 @@
       waitDate.min = plusDays(date, 1);
       waitDate.max = "9999-12-31";
       waitOptions.setAttribute("role", "group");
-      waitOptions.setAttribute("aria-label", "Lama penundaan");
+      waitOptions.setAttribute("aria-label", reflectionText("Lama penundaan", "How long to wait"));
       waitOptions.innerHTML = waits.map(([n, label]) => {
         const until = plusDays(date, n);
-        return `<button type="button" class="choice" data-until="${until}" aria-pressed="false">${icon("hourglass_top")}<span>${escape(label.split(" · ")[0])}<br><span class="small muted">${day(until)}</span></span></button>`;
-      }).join("") + `<button type="button" class="choice" data-until="custom" aria-pressed="false">${icon("calendar_month")} Pilih tanggal sendiri</button>`;
+        return `<button type="button" class="choice" data-until="${until}" aria-pressed="false">${icon("hourglass_top")}<span>${escape(label)}<br><span class="small muted">${day(until)}</span></span></button>`;
+      }).join("") + `<button type="button" class="choice" data-until="custom" aria-pressed="false">${icon("calendar_month")} ${reflectionText("Pilih tanggal sendiri", "Choose a date")}</button>`;
       const preset = waits.some(([n]) => plusDays(date,n) === initial);
       waitDate.value = preset ? "" : initial;
       chooseLocalWait(preset ? initial : "custom");
@@ -260,14 +288,14 @@
       waitDate.max = plusDays(date, 30);
       waitDate.value = "";
       waitOptions.innerHTML = waits.map(([days, label]) =>
-        `<button type="button" class="choice${days === preferred ? " preferred" : ""}" data-days="${days}">${icon("hourglass_top")}${escape(label)}</button>`).join("") +
+        `<button type="button" class="choice${days === preferred ? " preferred" : ""}" data-days="${days}">${icon("hourglass_top")}${escape(label)}${days === payDay && ![1, 3].includes(days) ? ` · ${day(income.pay_on)}` : ""}</button>`).join("") +
         `<button type="button" class="choice" data-custom-wait>${icon("calendar_month")}${reflectionText("Pilih tanggal sendiri","Choose a date")}</button>`;
     }
     buyOptions.innerHTML = comparison.options.filter((option) => option.kind !== "next_income" && !notReady(option))
       .map((option) => `
         <button type="button" class="choice" data-buy="${option.kind === "installment" ? "buy_installment" : "buy_cash"}">
           ${icon(option.kind === "installment" ? "calendar_month" : "payments")}
-          <span><strong>${labels[option.kind]}</strong><br><span class="small">${rupiah(option.total)} · ${option.fits ? "Muat di anggaran" : "Belum muat di anggaran"}</span></span>
+          <span><strong>${labels[option.kind]}</strong><br><span class="small">${rupiah(option.total)} · ${option.fits ? reflectionText("Muat di anggaran", "Fits your budget") : reflectionText("Belum muat di anggaran", "Does not fit your budget")}</span></span>
         </button>`).join("");
     actions.querySelector('[data-sheet="buy-sheet"]').disabled = !canRecordPurchase();
     if (settings.showQuestion) drawGuidance(result.signals, ++revision);
@@ -285,13 +313,13 @@
       const title = english ? english[0] : guide.source.title;
       const locator = englishUI ? english?.[1] : guide.sources?.[0]?.locator;
       const text = englishUI
-        ? englishReflections.get(guide.text) || "This reflection isn't available in English yet. The budget comparison still works."
+        ? englishReflections.get(guide.text?.replace(/\s+/g, " ").trim()) || "This reflection isn't available in English yet. The budget comparison still works."
         : guide.text;
       const scope = guide.source_scope && reflectionText(guide.source_scope,
         "Educational reading for this reflection, not a direct quotation or an assessment of your ability to pay.");
       node.setAttribute("aria-busy", "false");
       node.innerHTML = `<p class="question">${escape(text)}</p><p class="source">${icon("menu_book", "muted")}
-        <span>${reflectionText("Sumber edukasi", "Educational reference")}: <a href="${escape(url.href)}" target="_blank" rel="noopener noreferrer">${escape(title)}</a></span></p>
+        <span>${reflectionText("Sumber edukasi", "Educational reference")}: <a href="${escape(url.href)}" target="_blank" rel="noopener noreferrer" data-no-i18n>${escape(title)}</a></span></p>
         ${locator ? `<p class="small muted">${escape(locator)}</p>` : ""}
         ${scope ? `<p class="hint">${escape(scope)}</p>` : ""}
         <a class="journal-link" href="sumber.html#cari-panduan">${reflectionText("Cari rujukan tentang tren, anggaran, atau cicilan", "Find reading on trends, budgeting or instalments")}</a>`;
@@ -320,7 +348,9 @@
     if (!state.profile) return;
     const selectedProfile = new URLSearchParams(location.search).get("profile");
     if ((checkId && selectedProfile !== state.profile) || (!checkId && !draftEntry)) {
-      page.innerHTML = '<div class="card stack"><h2 class="h-section">Mulai dari Cek Belanja</h2><p>Konfirmasi barang dan harga untuk melihat dampaknya pada anggaran profil ini.</p><a class="btn primary" href="cek.html">Cek belanja</a></div>';
+      page.innerHTML = `<div class="card stack"><h2 class="h-section">${reflectionText("Mulai dari Cek Belanja", "Start with a purchase check")}</h2>
+        <p>${reflectionText("Konfirmasi barang dan harga untuk melihat dampaknya pada anggaran profil ini.", "Confirm an item and its price to see how it affects this budget.")}</p>
+        <a class="btn primary" href="cek.html">${reflectionText("Cek belanja", "Check a purchase")}</a></div>`;
       return;
     }
     loadingResult = true;
@@ -338,7 +368,7 @@
       }
       draw();
     } catch (error) {
-      showError(page, error, load);
+      showError(page, { status: error.status, message: localizedError(error) }, load);
     } finally {
       loadingResult = false;
     }
@@ -352,9 +382,10 @@
   }
 
   function undoMessage(decision) {
-    if (decision.action === "wait") return `Ditunda ${decision.days} hari`;
-    if (decision.action === "skip") return `${money(result.price)} tidak jadi keluar`;
-    return "Dicatat sebagai dibeli";
+    if (decision.action === "wait") return reflectionText(`Ditunda ${count(decision.days, "hari", "day", "days")}`,
+      `Paused for ${count(decision.days, "hari", "day", "days")}`);
+    if (decision.action === "skip") return reflectionText(`${money(result.price)} tidak jadi keluar`, `${money(result.price)} not spent`);
+    return reflectionText("Dicatat sebagai dibeli", "Marked as bought");
   }
 
   /* Decisions are held for a few seconds so a mis-tap can be undone, then saved. */
@@ -370,7 +401,7 @@
       }
     } catch (error) {
       setSaving(false);
-      toast(error.message);
+      toast(localizedError(error));
       return;
     }
     if (localMode()) {
@@ -378,11 +409,11 @@
     }
     const timer = setTimeout(() => commit(), UNDO_MS);
     pending = { decision, next, timer };
-    toast(undoMessage(decision), { label: "Urungkan", duration: UNDO_MS, run: () => {
+    toast(undoMessage(decision), { label: reflectionText("Urungkan", "Undo"), duration: UNDO_MS, run: () => {
       clearTimeout(timer);
       pending = null;
       setSaving(false);
-      toast("Keputusan dibatalkan.");
+      toast(reflectionText("Keputusan dibatalkan.", "Decision undone."));
     } });
   }
 
@@ -410,7 +441,7 @@
         }
       } catch { /* The saved check ID stays in the URL for retry after reconnecting. */ }
       setSaving(false);
-      toast(error.message);
+      toast(localizedError(error));
     }
   }
 
@@ -472,7 +503,7 @@
       sheet("notify-sheet");
     } catch (error) {
       setSaving(false);
-      waitStatus.textContent = error.message;
+      waitStatus.textContent = localizedError(error);
       waitDate.focus();
     } finally { waitDate.disabled = false; }
   });
@@ -505,14 +536,15 @@
         await api.setLocalWaitReminder(current.id, current.until);
         returnAfterWait();
       } catch {
-        document.getElementById("wait-reminder-detail").textContent = "Rencana tersimpan, tapi pengingat tidak tersimpan. Coba lagi atau pilih Nanti saja.";
+        document.getElementById("wait-reminder-detail").textContent = reflectionText("Rencana tersimpan, tapi pengingat tidak tersimpan. Coba lagi atau pilih Nanti saja.",
+          "Your plan was saved, but the reminder wasn't. Try again or select Not now.");
       } finally { reminderBusy = false; }
       return;
     }
     if (mode !== "writable" || waitDays === null) return;
     const permission = await Antive.askNotifications();
     Object.assign(settings, { notifyAsked: true, notifyPaused: permission === "granted" }); saveSettings();
-    if (permission !== "granted") toast("Pengingat tetap muncul di Beranda saat waktunya habis.");
+    if (permission !== "granted") toast(reflectionText("Pengingat tetap muncul di Beranda saat waktunya habis.", "The reminder will still appear on Home when it’s time to review the plan."));
     decide({ action: "wait", days: waitDays }, "ditunda.html");
   };
   document.getElementById("notify-no").onclick = () => {
