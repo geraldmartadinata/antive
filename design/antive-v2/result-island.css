@@ -1,4 +1,4 @@
-/* A single glass surface; the purchase flow has no competing bottom navigation. */
+/* One action island for decisions; the app tabs remain a separate navigation layer. */
 :root body.ledger-result {
   --result-island-inset: calc(.625rem + env(safe-area-inset-bottom, 0px));
   --result-island-clearance: calc(5.625rem + env(safe-area-inset-bottom, 0px));
@@ -129,4 +129,52 @@ html.text-large body.ledger-result .result-island { zoom: 1; }
   0% { transform: scaleX(0); opacity: 1; }
   26%, 48% { transform: scaleX(1); opacity: 1; }
   72%, 100% { transform: scaleX(1); opacity: 0; }
+}
+
+/* The mobile tabs stay nearest the bottom edge; lift only this screen's decision controls. */
+@media (width < 1024px) {
+  html:has(body.ledger-result[data-flow-tabs]) {
+    --result-tabs-floor: calc(.625rem + env(safe-area-inset-bottom, 0px));
+    --result-tabs-top: calc(var(--result-tabs-floor) + var(--tabbar-h));
+    --result-actions-floor: calc(var(--result-tabs-top) + .5rem);
+    --result-mobile-clearance: calc(var(--result-actions-floor) + 5.125rem);
+    --result-mobile-gutter: max(.625rem, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+    scroll-padding-block-end: calc(var(--result-tabs-top) + 1rem);
+  }
+  html:has(body.ledger-result[data-flow-tabs] .result-island:not([hidden])) {
+    scroll-padding-block-end: var(--result-mobile-clearance);
+  }
+  html.text-large:has(body.ledger-result[data-flow-tabs] .result-island:not([hidden])) {
+    scroll-padding-block-end: calc(var(--result-mobile-clearance) * 1.125);
+  }
+  :root body.ledger-result[data-flow-tabs] .app .tabbar {
+    inset-block-end: var(--result-tabs-floor);
+    inline-size: calc(100% - 2 * var(--result-mobile-gutter));
+    zoom: 1; /* The surrounding app already scales in large-text mode. */
+  }
+  :root body.ledger-result[data-flow-tabs] .action-bar.result-island {
+    position: fixed;
+    inset-inline-start: 50%;
+    inset-block-end: var(--result-actions-floor);
+    max-inline-size: calc(100% - 2 * var(--result-mobile-gutter));
+    transform: translateX(-50%);
+    margin-block-end: 0;
+  }
+  :root body.ledger-result[data-workspace][data-flow-tabs] main.page {
+    padding-block-end: var(--result-mobile-clearance);
+  }
+  :root body.ledger-result[data-workspace][data-flow-tabs] main.page:has(+ .result-island[hidden]) {
+    padding-block-end: calc(var(--result-tabs-top) + 1rem);
+  }
+  :root body.ledger-result[data-workspace][data-flow-tabs] main.page:has(> .result-loading) {
+    min-block-size: calc(100vh - var(--result-loading-header) - var(--result-tabs-top));
+    min-block-size: calc(100dvh - var(--result-loading-header) - var(--result-tabs-top));
+    padding-block: 1rem;
+  }
+  :root body.ledger-result[data-flow-tabs] .toast {
+    inset-block-end: var(--result-mobile-clearance);
+  }
+  :root body.ledger-result[data-flow-tabs].sheet-open :is(.result-island, .tabbar) {
+    visibility: hidden;
+  }
 }

@@ -605,8 +605,10 @@
     const nav = document.createElement("nav");
     nav.className = "tabbar";
     nav.setAttribute("aria-label", "Menu utama");
+    const editCurrentDraft = active === "cek" && document.body.classList.contains("ledger-result") &&
+      !new URLSearchParams(location.search).has("check") && Boolean(draft());
     nav.innerHTML = '<span class="lens" aria-hidden="true"></span>' + tabs.map(([id, label]) => `
-      <a class="tab" href="${id}.html" ${id === active ? 'aria-current="page"' : ""}>
+      <a class="tab" href="${id === "cek" && editCurrentDraft ? "cek.html?edit=1" : id + ".html"}" ${id === active ? 'aria-current="page"' : ""}>
         <span class="pill">${navigationIcon(id, id === active)}</span>${label}
       </a>`).join("");
     document.querySelector(".app").append(nav);
@@ -857,6 +859,6 @@
   }).catch(() => {});
   // Installable app shell (works on localhost and HTTPS).
   if ("serviceWorker" in navigator && window.isSecureContext) {
-    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js?v=19", { updateViaCache: "none" }).catch(() => {}));
+    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js?v=20", { updateViaCache: "none" }).catch(() => {}));
   }
 })();

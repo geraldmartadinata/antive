@@ -46,7 +46,7 @@ self.addEventListener("activate", (event) => {
 });
 
 const isShell = (url) => url.origin === self.location.origin &&
-  /\.(html|css|js|png|webmanifest)$|\/$/.test(url.pathname);
+  /\.(html|css|js|png|webp|webmanifest)$|\/$/.test(url.pathname);
 
 self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
