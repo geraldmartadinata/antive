@@ -1,5 +1,5 @@
 (() => {
-  const { api, state, settings, saveSettings, applySettings, icon, toast, closeSheet } = Antive;
+  const { api, state, settings, saveSettings, applySettings, icon, toast, sheet, closeSheet, notify, askNotifications, lock, keypad } = Antive;
   const page = document.getElementById("page");
 
   const toggle = (key, symbol, title, sub) => `
@@ -23,13 +23,12 @@
         ${toggle("notifyPaused", "hourglass_top", "Waktu tunda selesai", "Saat rencana beli siap diputuskan")}
         ${toggle("notifyBills", "receipt_long", "Tagihan dan setoran", "Sehari sebelum jatuh tempo")}
         ${toggle("notifyIncome", "payments", "Periode baru", "Saat pemasukan masuk dan ruang belanja direset")}
-        ${toggle("notifyWeekly", "insights", "Ringkasan mingguan", "Uang yang tertahan dan pola belanjamu")}
-        <div class="setting stacked" id="time-row"><span class="leading">${icon("schedule")}</span>
-          <span class="grow"><span class="title" id="l-time">Jam pengingat</span><span class="sub">Kecuali pengingat waktu tunda, yang datang tepat waktu</span></span>
-          <select class="input" id="reminderTime" aria-labelledby="l-time">
-            ${["07:00", "12:00", "19:00", "21:00"].map((time) => `<option ${settings.reminderTime === time ? "selected" : ""}>${time}</option>`).join("")}
-          </select></div>
+        ${toggle("notifyWeekly", "insights", "Ringkasan mingguan", "Setiap Senin: uang yang tertahan")}
+        <div class="setting" id="permission-row"><span class="leading">${icon("notifications")}</span>
+          <span class="grow"><span class="title">Izin notifikasi</span><span class="sub" id="permission-text"></span></span>
+          <button class="btn secondary" type="button" id="permission-action" style="min-height:40px"></button></div>
       </div>
+      <p class="hint" style="margin:.5rem .25rem 0">Pengingat dicek setiap kali Antive dibuka dan dikirim sekali saja.</p>
     </section>
 
     <section class="col-6" aria-labelledby="h-check">
@@ -55,14 +54,14 @@
     <section class="col-6" aria-labelledby="h-security">
       <div class="section-head"><h2 class="h-section" id="h-security">Keamanan</h2></div>
       <div class="card flush">
-        ${toggle("appLock", "lock", "Kunci aplikasi", "Minta PIN atau sidik jari setiap membuka Antive")}
+        ${toggle("appLock", "lock", "Kunci aplikasi", "Minta PIN 4 angka saat membuka Antive dan setelah 5 menit di latar belakang")}
       </div>
     </section>
 
     <section class="col-6" aria-labelledby="h-data">
       <div class="section-head"><h2 class="h-section" id="h-data">Data dan privasi</h2></div>
       <div class="card flush">
-        ${link("shield_person", "Data yang disimpan Antive", "Angka anggaran, cek belanja, keputusan, dan pengeluaran profil ini")}
+        ${link("shield_person", "Data yang disimpan Antive", "Apa yang disimpan, di mana, dan cara menghapusnya", 'href="privasi.html"')}
         ${link("download", "Unduh data saya", "Keputusan dan pengeluaran (CSV)", 'href="#" id="export"')}
         ${link("restart_alt", "Ulangi dari awal", "Pilih profil contoh lagi di perangkat ini", 'href="#" id="restart"')}
         <button class="setting danger" type="button" data-sheet="delete-sheet"><span class="leading">${icon("delete_forever")}</span>
@@ -73,28 +72,91 @@
     <section class="col-6" aria-labelledby="h-about">
       <div class="section-head"><h2 class="h-section" id="h-about">Tentang</h2></div>
       <div class="card flush">
-        ${link("help", "Bantuan dan FAQ", "Cara Antive menghitung ruang belanja")}
-        ${link("menu_book", "Sumber referensi", "OJK dan penelitian yang dipakai untuk pertanyaan refleksi")}
-        ${link("policy", "Kebijakan privasi", "")}
+        ${link("help", "Bantuan dan FAQ", "Cara Antive menghitung ruang belanja", 'href="bantuan.html"')}
+        ${link("menu_book", "Sumber referensi", "OJK, Bank Indonesia, dan penelitian di balik pertanyaan refleksi", 'href="sumber.html"')}
+        ${link("policy", "Kebijakan privasi", "", 'href="privasi.html"')}
         <div class="setting"><span class="leading">${icon("info")}</span>
           <span class="grow"><span class="title">Versi</span><span class="sub">Antive demo · profil fiktif</span></span></div>
       </div>
       <p class="hint" style="text-align:center;margin-top:1rem">Antive membantu berpikir sebelum belanja, bukan nasihat keuangan.</p>
     </section>`;
 
-  const timeRow = document.getElementById("time-row");
-  const syncReminders = () => timeRow.setAttribute("aria-disabled", String(!(settings.notifyBills || settings.notifyIncome || settings.notifyWeekly)));
+  const permissionText = document.getElementById("permission-text");
+  const permissionAction = document.getElementById("permission-action");
+  function syncReminders() {
+    const supported = "Notification" in window && window.isSecureContext;
+    const status = supported ? Notification.permission : "unsupported";
+    permissionText.textContent = {
+      granted: "Diizinkan. Kirim notifikasi uji untuk melihatnya.",
+      denied: "Diblokir di browser. Buka pengaturan situs di browser untuk mengizinkan.",
+      default: "Belum diizinkan. Tanpa izin, pengingat hanya muncul di Beranda.",
+      unsupported: "Butuh localhost atau HTTPS. Di alamat ini, pengingat hanya muncul di Beranda.",
+    }[status];
+    permissionAction.hidden = status === "denied" || status === "unsupported";
+    permissionAction.textContent = status === "granted" ? "Kirim uji" : "Izinkan";
+  }
+  permissionAction.onclick = async () => {
+    if ("Notification" in window && Notification.permission === "granted") {
+      const sent = await notify("Antive", "Notifikasi berfungsi. Pengingat akan muncul seperti ini.", "antive-test");
+      toast(sent ? "Notifikasi uji dikirim." : "Notifikasi tidak bisa ditampilkan di browser ini.");
+    } else {
+      await askNotifications();
+    }
+    syncReminders();
+  };
+
+  // PIN setup and removal
+  const pinSheet = document.getElementById("pin-sheet");
+  const pinTitle = document.getElementById("pin-title");
+  const pinHint = document.getElementById("pin-hint");
+  const pinDots = pinSheet.querySelectorAll(".pin-dots span");
+  let pinMode = "set", firstPin = "", pinEntry = "";
+  const drawDots = () => pinDots.forEach((dot, index) => dot.classList.toggle("on", index < pinEntry.length));
+  function openPin(mode) {
+    pinMode = mode; firstPin = ""; pinEntry = ""; drawDots();
+    pinTitle.textContent = mode === "set" ? "Buat PIN 4 angka" : "Masukkan PIN saat ini";
+    pinHint.textContent = mode === "set" ? "PIN ini diminta setiap kali Antive dibuka." : "Untuk mematikan kunci aplikasi.";
+    sheet("pin-sheet");
+  }
+  async function pinComplete() {
+    if (pinMode === "set" && !firstPin) {
+      firstPin = pinEntry; pinEntry = ""; drawDots();
+      pinTitle.textContent = "Ulangi PIN"; pinHint.textContent = "Ketik PIN yang sama sekali lagi.";
+      return;
+    }
+    if (pinMode === "set") {
+      if (pinEntry !== firstPin) { firstPin = ""; pinEntry = ""; drawDots(); pinTitle.textContent = "Buat PIN 4 angka"; pinHint.textContent = "PIN tidak sama. Mulai lagi."; return; }
+      await lock.set(pinEntry);
+      settings.appLock = true; saveSettings();
+      closeSheet(); toast("Kunci aplikasi aktif.");
+    } else {
+      if (!await lock.verify(pinEntry)) { pinEntry = ""; drawDots(); pinHint.textContent = "PIN salah. Coba lagi."; return; }
+      lock.clear(); settings.appLock = false; saveSettings();
+      closeSheet(); toast("Kunci aplikasi dimatikan.");
+    }
+    page.querySelector('[data-key="appLock"]').checked = settings.appLock;
+  }
+  pinSheet.querySelector(".pin-pad").append(keypad(
+    (digit) => { if (pinEntry.length < 4) { pinEntry += digit; drawDots(); if (pinEntry.length === 4) pinComplete(); } },
+    () => { pinEntry = pinEntry.slice(0, -1); drawDots(); }));
+  pinSheet.addEventListener("keydown", (event) => {
+    if (/^[0-9]$/.test(event.key) && pinEntry.length < 4) { pinEntry += event.key; drawDots(); if (pinEntry.length === 4) pinComplete(); }
+    if (event.key === "Backspace") { pinEntry = pinEntry.slice(0, -1); drawDots(); }
+  });
 
   page.addEventListener("change", (event) => {
-    const input = event.target.closest("[data-key]");
-    if (input) {
-      settings[input.dataset.key] = input.checked;
-      saveSettings(); applySettings(); syncReminders();
-      if (input.dataset.key === "appLock" && input.checked) toast("Di aplikasi asli, kamu akan diminta membuat PIN.");
+    const input = event.target.closest(".switch[data-key]");
+    if (!input) return;
+    const key = input.dataset.key;
+    if (key === "appLock") {
+      input.checked = settings.appLock; // changes only after the PIN step succeeds
+      openPin(settings.appLock ? "remove" : "set");
+      return;
     }
-    if (event.target.id === "reminderTime") {
-      settings.reminderTime = event.target.value; saveSettings();
-      toast(`Pengingat jam ${settings.reminderTime}.`);
+    settings[key] = input.checked;
+    saveSettings(); applySettings();
+    if (key.startsWith("notify") && input.checked && "Notification" in window && Notification.permission === "default") {
+      askNotifications().then(syncReminders);
     }
   });
   page.addEventListener("click", async (event) => {

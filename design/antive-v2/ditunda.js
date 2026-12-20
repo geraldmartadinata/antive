@@ -1,5 +1,5 @@
 (() => {
-  const { api, state, day, rupiah, escape, icon, resultLink, loading, showError } = Antive;
+  const { api, state, day, rupiah, escape, icon, whenLabel, resultLink, loading, showError } = Antive;
   const page = document.getElementById("page");
 
   async function render() {
@@ -16,7 +16,7 @@
               <span class="amount">${check.price === null ? "Harga belum diisi" : rupiah(check.price)}</span></div>
             <div class="between">
               ${isReady ? `<span class="badge amber">${icon("notifications_active")} Waktunya memutuskan</span>`
-                        : `<span class="badge">${icon("hourglass_top")} Sampai ${day(check.decision.until)}</span>`}
+                        : `<span class="badge">${icon("hourglass_top")} ${day(check.decision.until)} · ${whenLabel(profile.budget.today, check.decision.until)}</span>`}
               <a class="btn ${isReady ? "primary" : "secondary"}" style="min-height:40px" href="${escape(resultLink(check.id))}">Cek ulang</a>
             </div>
           </li>`;

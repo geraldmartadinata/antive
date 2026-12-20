@@ -1,0 +1,16 @@
+{
+  "name": "Antive",
+  "short_name": "Antive",
+  "description": "Cek dampak belanja ke tagihan dan tabungan sebelum membayar.",
+  "lang": "id",
+  "start_url": "index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4ede4",
+  "theme_color": "#f4ede4",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

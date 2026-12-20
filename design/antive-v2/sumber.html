@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4ede4">
+<title>Sumber referensi · Antive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Antive">
+<link rel="stylesheet" href="antive.css">
+<style>
+  .doc { display: flex; flex-direction: column; gap: 1rem; max-width: 720px; }
+  .doc h2 { margin-top: .5rem; }
+  .doc p, .doc li { line-height: 24px; }
+  .doc details { border-top: 1px solid var(--hairline); }
+  .doc details:first-of-type { border-top: 0; }
+  .doc summary { cursor: pointer; list-style: none; min-height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; font-weight: 600; padding: .5rem 0; }
+  .doc summary::-webkit-details-marker { display: none; }
+  .doc summary::after { content: "expand_more"; font-family: "Material Symbols Outlined"; font-size: 22px; color: var(--text-muted); transition: transform .2s; }
+  .doc details[open] summary::after { transform: rotate(180deg); }
+  .doc details p { margin: 0 0 1rem; color: var(--text-muted); }
+  .ref { display: flex; flex-direction: column; gap: .25rem; padding: 1rem 1.25rem; border-top: 1px solid var(--hairline); }
+  .ref:first-child { border-top: 0; }
+  .ref a { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+</style>
+</head>
+<body data-title="Sumber referensi" data-back="pengaturan-aplikasi.html">
+<div class="app">
+<main class="page doc">
+
+<p class="muted" style="margin:0">Pertanyaan refleksi di halaman hasil diambil dari sumber berikut. Setiap sumber dipakai sebagai dasar pertanyaan, bukan bukti bahwa Antive efektif.</p>
+<section class="card flush">
+  <div class="ref"><a href="https://doi.org/10.1086/599764" target="_blank" rel="noopener">Frederick dkk. (2009), Opportunity Cost Neglect</a>
+    <span class="small muted">Journal of Consumer Research 36(4). Mengingat pilihan lain yang tergeser dapat memengaruhi keputusan membeli.</span></div>
+  <div class="ref"><a href="https://doi.org/10.1017/bpp.2022.11" target="_blank" rel="noopener">Sin dkk., Dark patterns in online shopping</a>
+    <span class="small muted">Behavioural Public Policy. Refleksi dan jeda diuji dalam simulasi belanja dengan tekanan promosi; hasilnya bergantung pada bentuk tekanannya.</span></div>
+  <div class="ref"><a href="https://doi.org/10.1145/3290605.3300472" target="_blank" rel="noopener">Moser, Schoenebeck & Resnick (2019), Impulse Buying: Design Practices and Consumer Needs</a>
+    <span class="small muted">CHI 2019. Sebagian peserta menyebut refleksi, batas belanja, dan penundaan sebagai cara mengendalikan pembelian spontan.</span></div>
+  <div class="ref"><a href="https://www.ojk.go.id/id/Publikasi/E-Magazine/Documents/Majalah%20Edukasi%20Konsumen%20Triwulan%20IV%202023.pdf#page=17" target="_blank" rel="noopener">OJK, Edukasi Konsumen Triwulan IV 2023</a>
+    <span class="small muted">Memeriksa besaran cicilan, aturan keterlambatan, serta hak dan kewajiban sebelum memakai paylater.</span></div>
+  <div class="ref"><a href="https://sikapiuangmu.ojk.go.id/FrontEnd/images/FileDownload/25_Buku_Perencanaan_Keuangan.pdf#page=18" target="_blank" rel="noopener">OJK, Perencanaan Keuangan Keluarga</a>
+    <span class="small muted">Dasar pembagian anggaran, kebutuhan pokok, dan tabungan.</span></div>
+  <div class="ref"><a href="https://www.ojk.go.id/id/berita-dan-kegiatan/publikasi/Documents/Pages/Pedoman-Standar-Ringkasan-Informasi-Produk-dan-Layanan-Sektor-Jasa-Keuangan/Ringkasan%20Informasi%20Produk%20dan%20Layanan%20Sektor%20Jasa%20Keuangan%202019.pdf#page=177" target="_blank" rel="noopener">OJK, Pedoman Ringkasan Informasi Produk dan Layanan (2019)</a>
+    <span class="small muted">Rincian yang perlu dibaca sebelum mengambil pembiayaan, termasuk kendaraan.</span></div>
+  <div class="ref"><a href="https://ojk.go.id/id/berita-dan-kegiatan/siaran-pers/Pages/OJK-Menghormati-Putusan-Mahkamah-Agung-dan-Terus-Perkuat-Pengaturan-dan-Pengawasan-Fintech-P2P-Lending.aspx" target="_blank" rel="noopener">OJK, Pengaturan dan Pengawasan Fintech P2P Lending (2024)</a>
+    <span class="small muted">Konteks risiko pinjaman daring.</span></div>
+  <div class="ref"><a href="https://www.bi.go.id/id/fungsi-utama/sistem-pembayaran/ritel/kanal-layanan/qris/default.aspx" target="_blank" rel="noopener">Bank Indonesia, QRIS</a>
+    <span class="small muted">Standar pembayaran kode QR di Indonesia.</span></div>
+</section>
+<p class="hint">Daftar ini sama dengan sumber di antive/ai/rag/evidence.json.</p>
+</main>
+</div>
+<script src="shell.js"></script>
+</body>
+</html>

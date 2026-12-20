@@ -15,6 +15,20 @@ Open [Antive on localhost](http://127.0.0.1:8000/). Start with a fictional profi
 
 The default database is `data/antive.sqlite3`. For an isolated demo on PowerShell, set `$env:ANTIVE_DB = ':memory:'` before launching. The browser retains the selected demo profile and the short-lived purchase draft. SQLite holds purchase decisions and recorded expenses.
 
+## Use it on a phone
+
+From the repository root on Windows:
+
+```powershell
+.\run-phone.ps1
+```
+
+It prints two addresses: `http://localhost:8000` for the laptop and `http://<laptop-ip>:8000` for phones on the same Wi-Fi. Allow Python through the firewall on private networks if Windows asks.
+
+Over plain Wi-Fi (http), the app works fully as a website. Browsers only allow **installing to the home screen** and **system notifications** on `localhost` or HTTPS. To get those on a phone, put the app behind HTTPS, for example a tunnel such as `cloudflared tunnel --url http://localhost:8000`, or host it. On the laptop itself, both work at `http://localhost:8000`.
+
+The app is installable (`manifest.webmanifest`, icons in `icons/`). `sw.js` caches only the app shell, network first, so updates appear at once and the screens still open offline. API calls are never cached.
+
 ## Look
 
 The visual layer lives in `antive.css` (tokens at the top, "Studio layer" and responsive rules further down) and follows three references:
@@ -45,6 +59,14 @@ The display selector on Beranda still works: **Ponsel** forces the phone layout 
 | Reminder permission asked once, after the first **Tunda dulu** | Hasil | Permission priming |
 | Filter chips with counts, empty state with **Tampilkan semua** | Riwayat | Scannable history |
 | Save enabled only after a change, guard on leaving, warnings for odd values | Pengaturan keuangan | Error prevention |
+
+**Navigation** uses a clear-glass style: the phone tab bar floats as a frosted capsule, and a glass lens glides to the hovered or focused item with a light spring (`glassLens` in `shell.js`). The desktop sidebar uses the same lens. Motion is reduced when the system asks for it.
+
+**Reminders** use browser notifications: plans whose pause has ended, bills due tomorrow, a new pay period, and a Monday summary. They are checked whenever Antive opens and each is sent once (`antive-v2-notified`); background push would need a push server. Without permission, Beranda still shows plans that are ready.
+
+**App lock** asks for a 4-digit PIN on open and after 5 minutes in the background. Only a salted SHA-256 hash is stored (FNV fallback on plain http). It keeps casual eyes out on a shared device; it is not encryption. "Lupa PIN?" removes the lock and signs this device out of the profile.
+
+**Content pages:** `bantuan.html` (FAQ), `sumber.html` (the references in `antive/ai/rag/evidence.json`), `privasi.html` (what is stored where).
 
 **Pengaturan aplikasi** (from Profil) holds notification, purchase-check, display and security preferences in the browser (`antive-v2-settings`). It can download the profile's decisions and expenses as CSV and reset the profile through `POST /profiles/{id}/reset`.
 

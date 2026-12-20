@@ -38,11 +38,163 @@
   /* App preferences (Pengaturan aplikasi). Kept in this browser; the backend stores money data only. */
   const settingsKey = "antive-v2-settings";
   const settingDefaults = {
-    notifyAsked: false, notifyPaused: false, notifyBills: true, notifyIncome: true, notifyWeekly: false, reminderTime: "19:00",
+    notifyAsked: false, notifyPaused: true, notifyBills: true, notifyIncome: true, notifyWeekly: false, reminderTime: "19:00",
     defaultWait: "3", showQuestion: true, showIncomeDays: true, textSize: "normal", hideAmounts: false, appLock: false,
   };
   const settings = { ...settingDefaults, ...(read("localStorage", settingsKey) || {}) };
   const saveSettings = () => write("localStorage", settingsKey, settings);
+  /* ---------- Reminders (browser notifications) ----------
+     Checked whenever Antive opens; each reminder is sent once. Background push needs a push server. */
+  const iconPath = "icons/icon-192.png";
+  async function notify(title, body, tag) {
+    if (!("Notification" in window) || Notification.permission !== "granted") return false;
+    try {
+      const registration = await navigator.serviceWorker?.getRegistration();
+      if (registration) { await registration.showNotification(title, { body, tag, icon: iconPath, badge: iconPath }); return true; }
+    } catch { /* fall back to a page notification */ }
+    try { new Notification(title, { body, tag, icon: iconPath }); return true; } catch { return false; }
+  }
+  async function askNotifications() {
+    if (!("Notification" in window)) return "unsupported";
+    if (!window.isSecureContext) return "insecure";
+    if (Notification.permission === "default") return Notification.requestPermission();
+    return Notification.permission;
+  }
+  async function checkReminders() {
+    if (!state.profile || !("Notification" in window) || Notification.permission !== "granted") return;
+    if (!(settings.notifyPaused || settings.notifyBills || settings.notifyIncome || settings.notifyWeekly)) return;
+    try {
+      const [profile, checks] = await Promise.all([api.profile(), api.checks()]);
+      const { budget, summary } = profile;
+      const sentKey = "antive-v2-notified";
+      const sent = read("localStorage", sentKey) || {};
+      const once = async (key, title, body) => { if (!sent[key] && await notify(title, body, key)) sent[key] = budget.today; };
+      if (settings.notifyPaused) {
+        for (const check of checks.filter((row) => row.decision?.action === "wait" && row.decision.until <= budget.today)) {
+          await once(`paused-${check.id}-${check.decision.until}`, `Waktunya memutuskan: ${check.item}`, "Jeda sudah selesai. Cek ulang dengan anggaran terbaru.");
+        }
+      }
+      if (settings.notifyBills) {
+        for (const row of budget.due_before_income.filter((row) => daysBetween(budget.today, row.due) === 1)) {
+          await once(`bill-${row.id}-${row.due}`, `Besok: ${row.name}`, `${rupiah(row.amount)} jatuh tempo besok.`);
+        }
+      }
+      if (settings.notifyIncome && budget.period_start === budget.today) {
+        await once(`income-${budget.today}`, "Periode baru dimulai", `Ruang belanjamu sekarang ${rupiah(budget.room)}.`);
+      }
+      if (settings.notifyWeekly && new Date(budget.today + "T00:00:00Z").getUTCDay() === 1) {
+        await once(`weekly-${budget.today}`, "Ringkasan minggu ini", `${rupiah(summary.money_kept)} tidak jadi dibelanjakan dari ${summary.skipped} rencana.`);
+      }
+      write("localStorage", sentKey, sent);
+    } catch { /* reminders never block the page */ }
+  }
+
+  /* ---------- App lock (PIN) ----------
+     Stores a salted hash only. It keeps casual eyes out on a shared device; it is not encryption. */
+  const lockKey = "antive-v2-lock";
+  const unlockedKey = "antive-v2-unlocked";
+  async function hashPin(pin, salt) {
+    const text = salt + ":" + pin;
+    if (window.crypto?.subtle) {
+      const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+      return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+    }
+    let hash = 0x811c9dc5; // FNV-1a fallback for non-secure contexts (plain http on a phone)
+    for (let index = 0; index < text.length; index++) { hash ^= text.charCodeAt(index); hash = Math.imul(hash, 0x01000193) >>> 0; }
+    return "fnv-" + hash.toString(16);
+  }
+  const lock = {
+    has: () => Boolean(read("localStorage", lockKey)?.hash),
+    async set(pin) {
+      const salt = Math.random().toString(36).slice(2) + Date.now().toString(36);
+      write("localStorage", lockKey, { salt, hash: await hashPin(pin, salt) });
+      write("sessionStorage", unlockedKey, true);
+    },
+    async verify(pin) {
+      const saved = read("localStorage", lockKey);
+      return Boolean(saved) && await hashPin(pin, saved.salt) === saved.hash;
+    },
+    clear() { try { localStorage.removeItem(lockKey); } catch { /* storage blocked */ } },
+  };
+
+  function keypad(onDigit, onDelete) {
+    const node = document.createElement("div");
+    node.className = "keypad";
+    node.innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9, "", 0, "del"].map((key) => key === ""
+      ? "<span></span>"
+      : `<button type="button" data-key="${key}" aria-label="${key === "del" ? "Hapus" : key}">${key === "del" ? icon("backspace") : key}</button>`).join("");
+    node.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-key]");
+      if (!button) return;
+      if (button.dataset.key === "del") onDelete(); else onDigit(button.dataset.key);
+    });
+    return node;
+  }
+
+  function showLock() {
+    if (document.querySelector(".lockscreen")) return;
+    const app = document.querySelector(".app");
+    app?.setAttribute("inert", "");
+    const screen = document.createElement("div");
+    screen.className = "lockscreen";
+    screen.setAttribute("role", "dialog");
+    screen.setAttribute("aria-modal", "true");
+    screen.setAttribute("aria-labelledby", "lock-title");
+    screen.innerHTML = `${wordmark}
+      <h1 class="serif" id="lock-title">Masukkan PIN</h1>
+      <div class="pin-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <p class="lock-status" role="status" aria-live="polite"></p>`;
+    let entry = "";
+    const dots = () => screen.querySelectorAll(".pin-dots span").forEach((dot, index) => dot.classList.toggle("on", index < entry.length));
+    const status = screen.querySelector(".lock-status");
+    const tryPin = async () => {
+      if (await lock.verify(entry)) {
+        write("sessionStorage", unlockedKey, true);
+        screen.remove();
+        app?.removeAttribute("inert");
+        document.removeEventListener("keydown", keys);
+        return;
+      }
+      entry = ""; dots();
+      status.textContent = "PIN salah. Coba lagi.";
+      screen.classList.remove("shake"); void screen.offsetWidth; screen.classList.add("shake");
+    };
+    const digit = (value) => { if (entry.length < 4) { entry += value; dots(); status.textContent = ""; if (entry.length === 4) tryPin(); } };
+    const erase = () => { entry = entry.slice(0, -1); dots(); };
+    screen.append(keypad(digit, erase));
+    const forgot = document.createElement("button");
+    forgot.type = "button";
+    forgot.className = "btn ghost";
+    forgot.textContent = "Lupa PIN?";
+    forgot.onclick = () => {
+      if (!forgot.dataset.armed) {
+        forgot.dataset.armed = "true";
+        forgot.textContent = "Ketuk lagi untuk menghapus kunci dan keluar";
+        status.textContent = "Profil di perangkat ini akan dilepas. Data di server tetap ada.";
+        return;
+      }
+      lock.clear(); settings.appLock = false; saveSettings();
+      try { localStorage.removeItem(storageKey); } catch { /* storage blocked */ }
+      location.href = "onboarding.html";
+    };
+    screen.append(forgot);
+    const keys = (event) => {
+      if (/^[0-9]$/.test(event.key)) digit(event.key);
+      if (event.key === "Backspace") erase();
+    };
+    document.addEventListener("keydown", keys);
+    document.body.append(screen);
+    screen.querySelector(".keypad button")?.focus();
+  }
+  let hiddenAt = 0;
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) { hiddenAt = Date.now(); return; }
+    if (settings.appLock && lock.has() && hiddenAt && Date.now() - hiddenAt > 5 * 60 * 1000) {
+      try { sessionStorage.removeItem(unlockedKey); } catch { /* storage blocked */ }
+      showLock();
+    }
+  });
+
   function applySettings() {
     document.documentElement.classList.toggle("text-large", settings.textSize === "large");
     document.body.classList.toggle("hide-amounts", Boolean(settings.hideAmounts));
@@ -56,6 +208,13 @@
     day: "numeric", month: "short", year: "numeric", timeZone: "UTC",
   }).format(new Date(value + 'T00:00:00Z')) : "Belum ditentukan";
   const daysBetween = (start, end) => Math.round((Date.parse(end) - Date.parse(start)) / 86400000);
+  const whenLabel = (today, date) => {
+    const days = daysBetween(today, date);
+    if (days < 0) return "lewat " + -days + " hari";
+    if (days === 0) return "hari ini";
+    if (days === 1) return "besok";
+    return days + " hari lagi";
+  };
 
   class ApiError extends Error {
     constructor(status) {
@@ -175,11 +334,45 @@
     const nav = document.createElement("nav");
     nav.className = "tabbar";
     nav.setAttribute("aria-label", "Menu utama");
-    nav.innerHTML = tabs.map(([id, label, symbol]) => `
+    nav.innerHTML = '<span class="lens" aria-hidden="true"></span>' + tabs.map(([id, label, symbol]) => `
       <a class="tab" href="${id}.html" ${id === active ? 'aria-current="page"' : ""}>
         <span class="pill">${icon(symbol, id === active ? "filled" : "")}</span>${label}
       </a>`).join("");
     document.querySelector(".app").append(nav);
+    glassLens(nav, ".tab");
+  }
+
+  /* Clear-glass lens: glides to the hovered or focused item with a spring, rests on the current page. */
+  function glassLens(container, selector) {
+    const lens = container.querySelector(".lens");
+    const items = [...container.querySelectorAll(selector)];
+    const home = () => items.find((item) => item.getAttribute("aria-current") === "page");
+    const place = (item, instant) => {
+      if (!item) { lens.style.opacity = "0"; return; }
+      const box = container.getBoundingClientRect();
+      const rect = item.getBoundingClientRect();
+      if (instant) lens.classList.add("instant");
+      lens.style.opacity = "1";
+      lens.style.width = rect.width + "px";
+      lens.style.height = rect.height + "px";
+      lens.style.transform = `translate(${rect.left - box.left - container.clientLeft}px, ${rect.top - box.top - container.clientTop}px)`;
+      container.classList.toggle("lens-away", item !== home());
+      if (instant) requestAnimationFrame(() => requestAnimationFrame(() => lens.classList.remove("instant")));
+    };
+    for (const item of items) {
+      item.addEventListener("pointerenter", () => place(item));
+      item.addEventListener("focus", () => place(item));
+      item.addEventListener("pointerdown", () => { place(item); lens.classList.add("pressed"); });
+    }
+    const release = () => lens.classList.remove("pressed");
+    container.addEventListener("pointerup", release);
+    container.addEventListener("pointercancel", release);
+    container.addEventListener("pointerleave", () => { release(); place(home()); });
+    container.addEventListener("focusout", (event) => { if (!container.contains(event.relatedTarget)) place(home()); });
+    const settle = () => place(home(), true);
+    window.addEventListener("resize", settle);
+    if (document.fonts?.ready) document.fonts.ready.then(settle);
+    settle();
   }
 
   /* Desktop sidebar: the same destinations as the tab bar, plus Profil. CSS shows it from 1024px. */
@@ -192,7 +385,7 @@
     aside.innerHTML = `
       <a class="rail-brand" href="beranda.html">${wordmark}</a>
       <p class="eyebrow rail-label">Ruang utama</p>
-      <nav aria-label="Menu utama (desktop)">
+      <nav aria-label="Menu utama (desktop)"><span class="lens" aria-hidden="true"></span>
         ${tabs.map(([id, label, symbol], index) => `
           <a class="rail-item" href="${id}.html" ${id === active ? 'aria-current="page"' : ""}>
             ${icon(symbol, id === active ? "filled" : "")}<span>${label}</span><span class="rail-index">0${index + 1}</span></a>`).join("")}
@@ -203,6 +396,7 @@
       </a>`;
     document.querySelector(".app").prepend(aside);
     document.body.classList.add("has-rail");
+    glassLens(aside.querySelector("nav"), ".rail-item");
   }
 
   /* A toast can carry one action, used for "Urungkan" (undo). */
@@ -290,7 +484,8 @@
 
   window.Antive = {
     api, state, templates, selectProfile, saveDraft, draft, resultLink, rupiah, numeric, escape, icon,
-    day, daysBetween, toast, loading, showError, sheet, closeSheet, settings, saveSettings, applySettings,
+    day, daysBetween, whenLabel, toast, loading, showError, sheet, closeSheet, settings, saveSettings, applySettings,
+    notify, askNotifications, lock, keypad,
   };
 
   document.documentElement.dataset.layout = state.layout;
@@ -306,5 +501,12 @@
     header();
     tabbar();
     rail();
+    if (settings.appLock && lock.has() && !read("sessionStorage", unlockedKey)) showLock();
+    setTimeout(checkReminders, 1500);
+  }
+
+  // Installable app shell (works on localhost and HTTPS).
+  if ("serviceWorker" in navigator && window.isSecureContext) {
+    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
   }
 })();
