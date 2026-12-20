@@ -387,8 +387,9 @@
   say(next,step===1 ? copy("Baca rencana","Read plan") : copy("Lihat dampaknya","See impact"));
 
   document.querySelector(".app").addEventListener("click",event=>{
-    const link=event.target.closest(".workspace-back, .workspace-rail a[href], .rail a[href], [data-close-flow]");
+    const link=event.target.closest(".workspace-back, .workspace-rail a[href], .rail a[href], .tabbar a[href], [data-close-flow]");
     if(!link||event.button>0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey) return;
+    if(link.matches('.tabbar [aria-current="page"]')) {event.preventDefault();return;}
     if(step===2&&link.matches(".workspace-back")) {event.preventDefault();$("back").click();return;}
     if(step===2||$("text").value.trim()) {
       event.preventDefault();

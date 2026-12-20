@@ -5,10 +5,6 @@ body[data-workspace] .workspace-back {
   font-weight:650; color:var(--primary); white-space:nowrap;
 }
 body[data-workspace] .workspace-back:hover { background:var(--primary-soft); }
-@media(max-width:1023px) {
-  body[data-workspace] .topbar { justify-content:space-between; padding:env(safe-area-inset-top,0px) .5rem 0; }
-  body[data-workspace] .topbar h1 { text-align:end; padding-right:.75rem; overflow-wrap:anywhere; font-size:.9375rem; line-height:1.25; }
-}
 @media(min-width:1024px) {
   :root:not([data-layout="phone"]) body[data-workspace].flow .topbar {
     padding-inline:clamp(1.5rem,4vw,3rem); height:64px;
