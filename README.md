@@ -1,77 +1,65 @@
-# Antive ML and RAG
+# Antive
 
-This handoff gives the Antive team the Indonesian intent classifier, research benchmarks, and purchase guidance. The web app calls these Python functions from its own backend. The budget engine supplies amounts, dates, and signals about the confirmed purchase.
+Antive membantu kamu **cek dampak belanja sebelum memutuskan**. Saldo yang cukup hari ini belum tentu berarti uangnya bebas dipakai: masih ada tagihan, setoran tabungan, dan kebutuhan sampai pemasukan berikutnya. Antive membandingkan pilihan itu; keputusan tetap di tangan kamu.
 
-The web app lives in [`design/antive-v2`](design/antive-v2/README.md). Start the server (below), then open http://localhost:8000.
+**[Coba Antive di browser](https://antive.vercel.app/)** · [Jalankan lokal](#jalankan-lokal) · [Dokumentasi AI dan evaluasi](docs/evaluasi-ai-antive.md)
 
-## Run the backend
+## Cara mencoba
 
-The FastAPI service in [`backend/`](backend/README.md) wires the budget engine, parser, intent classifier and guidance into HTTP endpoints for the frontend.
+1. **Mulai dari profil contoh.** Pilih uang saku mingguan (**Mahasiswa**) atau gaji bulanan (**Pekerja**). Nama panggilan opsional. Profil contoh baru mulai dari **22 Desember 2026** agar skenario bisa dicoba ulang. Ini jam simulasi, bukan tanggal hari ini. Pada versi lokal, profil yang sudah tersimpan tidak otomatis diubah.
+2. **Lihat Beranda.** Periksa ruang belanja, tanggal pemasukan berikutnya, tagihan, dan setoran yang perlu disisihkan. Di **Profil → Pengaturan keuangan**, ubah angka contoh untuk mencoba anggaran lain.
+3. **Buka Cek.** Coba ketik “Mau beli sepatu Rp275 ribu, bayar tunai”, atau isi formulir manual. Periksa barang, harga, dan apakah uangnya sudah keluar. Untuk cicilan, konfirmasi pembayaran per bulan, tenor, jatuh tempo pertama, dan biaya awal. Jika belum diketahui, jangan isi Rp0.
+4. **Bandingkan Hasil.** Lihat dampak bayar tunai sekarang, menunggu pemasukan berikutnya, dan mencicil bila rinciannya lengkap. Periksa selisih anggaran dan tagihan atau target tabungan yang terdampak. Kartu refleksi menyertakan rujukan; kartu itu tidak menentukan apakah kamu boleh membeli.
+5. **Putuskan atau beri jeda.** Simpan pilihan beli, tunda, atau tidak jadi. Buka kembali rencana di **Ditunda** dan cek keputusan atau pengeluaran yang dicatat di **Riwayat**. Antive tidak membeli barang, mengakses rekening, atau memindahkan uang.
 
-~~~sh
-python -m pip install -r backend/requirements.txt
-uvicorn backend.main:app --reload
-~~~
+Gunakan angka fiktif di demo: jangan masukkan PIN, OTP, nomor rekening, atau kredensial. Bahasa antarmuka Indonesia/Inggris dan tema terang/gelap bisa diubah di **Pengaturan aplikasi**.
 
-## Vercel preview
+## Demo publik dan instalasi lokal
 
-Set **Root Directory** to the repository root (not `design/antive-v2`). Use the
-FastAPI preset and its default build/output settings. Vercel discovers `app.py`;
-it serves the existing screens at `/` and the API on the same origin. Smoke-test
-`GET /health` and `POST /profiles/mahasiswa/checks/evaluate` with fictional data.
+| | [Demo Vercel](https://antive.vercel.app/) | Lokal |
+| --- | --- | --- |
+| Profil | Dua profil fiktif dari server. | Profil dibuat dari template dan dapat diubah. Profil baru dan reset kembali ke skenario awal. |
+| Penyimpanan | Nama panggilan, preferensi, edit anggaran, jurnal keputusan, dan pengeluaran yang dicatat tersimpan di browser itu saja. Tidak sinkron antardevice; menghapus data situs menghapus catatan. Server menolak penulisan ke profil/ledger demo. | FastAPI menyimpan profil, anggaran, cek, keputusan, dan pengeluaran di SQLite (`data/antive.sqlite3` secara default). |
+| Perhitungan | Anggaran yang diedit dihitung di browser. Cek dari profil contoh tanpa edit bisa memakai API stateless. Pembaca teks juga memakai API; demo bukan aplikasi yang sepenuhnya offline. | Mesin Python menghitung anggaran dan menerapkan keputusan yang dikonfirmasi pada catatan lokal. |
+| Penggunaan | Simulasi, bukan rekening atau pembukuan bersama. | Untuk pengembangan dan pengujian di localhost, bukan layanan multiuser siap produksi. |
 
-This is a **read-only demo**, not a personal finance database. It seeds only
-the two example profiles in memory and rejects profile/ledger edits with 403.
-Onboarding selects the matching seed directly; the optional nickname and selection
-stay in this browser's site storage, not on the server. Each template has its own
-local display name. Clearing site data removes these choices. The dashboard and
-stateless purchase checks use the selected example's real budget calculation;
-the public demo does not save purchases, expenses, decisions or budgets.
-`GET /health` identifies the deployment as `profile_mode: browser_demo`
-(`writable` on the local app).
-Use `antive.ai.local:app` locally for the writable flow. Model artifacts ignored
-by Git are not supplied by the deployment configuration; missing models retain
-the existing manual fallback or unavailable response. No LLM API key is needed.
+## Cara kerja
 
-## Open it on a phone
+- **Antarmuka:** HTML, CSS, dan JavaScript di [`design/antive-v2/`](design/antive-v2/README.md). [`shell.js`](design/antive-v2/shell.js) memilih alur demo atau lokal; [`local-budget.js`](design/antive-v2/local-budget.js) menghitung skenario anggaran yang diubah di browser.
+- **API dan anggaran:** [FastAPI](backend/README.md) melayani halaman dan API pada origin yang sama. [`antive/budget.py`](antive/budget.py) menghitung rupiah dan jadwal secara deterministik. Ruang belanja dibatasi oleh sisa batas fleksibel dan saldo setelah menyisihkan tagihan atau setoran sebelum pemasukan berikutnya. Nilainya bukan prediksi ML atau skor impulsivitas.
+- **Pembacaan teks:** [Parser](antive/parser.py) dan [adaptor AI](antive/ai/drafts.py) menyiapkan draf yang bisa dikoreksi. Tanpa bobot V4, jalur bahasa Indonesia tetap bisa menyarankan isian berdasarkan aturan, tetapi meminta konfirmasi maksud. Jalur Inggris memakai aturan tersendiri untuk kalimat yang didukung. Draf tidak mencatat transaksi.
+- **Retrieval dan panduan:** [Korpus terkurasi](antive/ai/rag/evidence.json) dan [retrieval lokal](antive/ai/rag/antive_guidance.py) tersedia dalam repo. Aplikasi menggunakan kartu/templat bersitasi, bukan jawaban generatif dalam alur standar. Peluncur Vercel dan lokal tidak membutuhkan API key atau layanan LLM pihak ketiga.
 
-On Windows, run `.\run-phone.ps1` from the repository root and open the printed address on a phone on the same Wi-Fi. See [the screens README](design/antive-v2/README.md#use-it-on-a-phone) for installing to the home screen and notifications.
+### Status model
 
-## Integrate with the backend
+Implementasi dan eksperimen adalah hal yang berbeda. **Bobot intent V4, latar SHAP, dan model risiko portabel tidak ikut clone Git biasa.** V4 dan SHAP linear membutuhkan artefak yang sesuai; SHAP menjelaskan kontribusi terhadap skor model intent, bukan motif seseorang atau kemampuan membayar. XGBoost + TreeSHAP adalah eksperimen dengan skenario fiktif dan tidak memberi skor risiko personal di aplikasi. Benchmark survei PayLater adalah studi terpisah dengan target per responden, bukan label impulsivitas transaksi. Untuk metode, hasil uji, dan keterbatasan, lihat [evaluasi AI](docs/evaluasi-ai-antive.md) dan [dokumen pelatihan (Word)](docs/Antive_Dokumentasi_Pelatihan_dan_Evaluasi.docx).
 
-Use Python 3.12 or newer. The runtime modules use the standard library. Include the `antive` package directory in the backend's Python import path.
+## Jalankan lokal
 
-~~~python
-from antive.guidance import PurchaseSignals
-from antive.intent import predict_intent
-from antive.rag import RagSettings, purchase_guidance
+Gunakan **Python 3.13**, sesuai [versi proyek](.python-version). Jalankan dari root repo. Contoh PowerShell:
 
-intent = predict_intent("Mau beli sepatu flash sale 275rb")
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r backend/requirements.txt
+.\.venv\Scripts\python.exe -m uvicorn antive.ai.local:app --host 127.0.0.1 --port 8000
+```
 
-# Set these flags from the confirmed offer and your budget calculation.
-signals = PurchaseSignals(pressure=True)
-guide = purchase_guidance(signals, RagSettings.from_environment())
-~~~
+Di macOS/Linux gunakan `.venv/bin/python` sebagai ganti `.\.venv\Scripts\python.exe`. Buka [aplikasi](http://127.0.0.1:8000/) atau [dokumen API interaktif](http://127.0.0.1:8000/docs). Untuk pengujian tanpa menyimpan ke disk, jalankan `$env:ANTIVE_DB = ':memory:'` di PowerShell sebelum memulai server. Hentikan server dengan **Ctrl+C**. Untuk mencoba lewat Wi-Fi yang sama, lihat [panduan ponsel](design/antive-v2/README.md#use-it-on-a-phone) dan [`run-phone.ps1`](run-phone.ps1).
 
-The intent is one of `purchase`, `expense`, or `clarify`. The user can confirm or correct the action in the app. The existing Indonesian parser is also available as a utility.
+### Uji dari root repo
 
-Return the budget comparison first. Call purchase guidance separately to return the question or template, its mode, and the cited source ID, title, and URL. The model receives the relevant source and a few boolean flags. Configure `ANTIVE_RAG_ENDPOINT` with the base URL before `/v1`, `ANTIVE_RAG_MODEL` with the model name, and `ANTIVE_RAG_API_KEY` on the server if the provider requires one. The cited template covers unset configuration, provider errors, and responses that fail validation.
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
 
-## Train and evaluate
+Tes parity perhitungan browser membutuhkan Node.js; tes model beku dilewati bila artefaknya belum tersedia. Untuk pengujian onboarding di Chromium, lihat petunjuk di [`tests/browser_onboarding.py`](tests/browser_onboarding.py). Jika hanya ingin meniru mode publik di lokal, gunakan target Uvicorn `app:app` alih-alih `antive.ai.local:app`. `GET /health` menunjukkan `profile_mode: browser_demo` untuk target publik atau `writable` untuk target lokal.
 
-~~~sh
-python -m pip install -r research/requirements-ml.txt
-python -m research.train_intent
-python -m unittest discover -s tests -v
-python -m research.evaluate_guidance --output research/guidance-rerun.json
-~~~
+### Deploy preview Vercel
 
-Training creates the ignored `antive/intent-model.json` weights file. Supply it with the runtime when you deploy the classifier. The parser handles intent when the weights are unavailable. The [750 authored examples](research/intent-examples.csv) include 500 training, 100 validation, and 150 held-out cases. Macro F1 on the held-out cases was **0.696** for the classifier and **0.391** for the existing parser. These cases use fictional products, prices, and held-out wording patterns. [Intent scorecard](research/intent-results.json)
+Pilih preset **FastAPI** dan **Root Directory** di root repo, bukan `design/antive-v2`. Entrypoint-nya [`app.py`](app.py). Setelah deploy, periksa `GET /health`, mulai salah satu profil contoh, dan jalankan satu cek belanja fiktif. Jangan menggunakan SQLite lokal untuk penyimpanan pengguna di Vercel.
 
-To include model responses in the RAG evaluation, pass `--endpoint http://127.0.0.1:8092 --model antive-local` to the evaluator while a local model server is running. The recorded run retrieved the expected source in **40 of 40** purchase cases. Qwen2.5 0.5B generated 28 questions that passed automated checks, and the template handled the other 12 cases. The [recorded run](research/guidance-results.json) includes both responses for review. The [original comparison](research/rag.md) describes the earlier four cases.
+## Baca lebih lanjut
 
-The [survey benchmark](research/xgboost/survey-results.json) uses 810 public Indonesian pay-later survey responses and predicts the mean of four self-reported impulse-buying items. On the held-out set, ridge scored 0.529 mean absolute error and XGBoost scored 0.545. Download the original version 4 CSV and run the survey benchmark. [Dataset and questionnaire](https://data.mendeley.com/datasets/wkjdmrmrg4/4)
-
-~~~sh
-python -m research.xgboost.train_survey --csv data/paylater-v4.csv
-~~~
+- [Kebutuhan produk](docs/PRD.md) dan [proposal pengembangan](docs/proposal-pengembangan-antive.md). Proposal memuat rencana, bukan daftar fitur yang otomatis sudah rilis.
+- [Panduan backend/API](backend/README.md), [panduan antarmuka dan aset model](design/antive-v2/README.md#local-ai-artifacts), serta [protokol pilot](research/pilot.md).
+- [Evaluasi AI](docs/evaluasi-ai-antive.md), [data intent historis](research/intent-examples.csv), [skrip latih intent historis](research/train_intent.py), [evaluasi panduan](research/guidance-results.json), dan [benchmark survei PayLater](research/xgboost/survey-results.json). Skrip historis itu tidak menghasilkan bobot V4.

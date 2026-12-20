@@ -71,7 +71,7 @@ class PublicBilingualTests(TestCase):
     def test_installments_require_future_first_date_and_do_not_assume_missing_fees(self):
         text = "I want to buy a phone for Rp4m, pay over 6 months, Rp700k per month, first payment "
         tomorrow = self.parse(text + "tomorrow")
-        self.assertEqual(tomorrow["installment"], {"months": 6, "payment": 700000, "first_due": "2027-01-12", "upfront": None})
+        self.assertEqual(tomorrow["installment"], {"months": 6, "payment": 700000, "first_due": "2026-12-23", "upfront": None})
         self.assertIsNone(self.parse(text + "today")["installment"]["first_due"])
         self.assertFalse(self.parse("I want to buy shoes for Rp500k, not because of a flash sale")["pressure"])
 

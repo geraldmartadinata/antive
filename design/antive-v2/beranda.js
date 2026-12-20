@@ -101,7 +101,7 @@
           </div>
           <p class="hint" style="margin:0">${inbox.length
             ? t(`${inbox.length} pengingat untuk ${day(budget.today)}.`, `${inbox.length} ${inbox.length === 1 ? "reminder" : "reminders"} for ${day(budget.today)}.`)
-            : t("Tidak ada pengingat aktif pada tanggal simulasi.", "No active reminders for the demo date.")}</p>
+            : t("Tidak ada pengingat aktif hari ini.", "No active reminders today.")}</p>
         </section>` : ""}
 
         <div class="panel-grid">

@@ -1,10 +1,15 @@
 """Editable fictional starting profiles. The values match research/pilot.md."""
 
-from datetime import date
+from datetime import date, timedelta
 
 from .budget import Budget, Expense, Goal, Income, Obligation
 
-START = date(2027, 1, 11)
+START = date(2026, 12, 22)
+
+
+def _sample_day(offset: int) -> date:
+    """Date relative to the first day of a freshly seeded simulation."""
+    return START + timedelta(days=offset)
 
 
 def young_worker() -> Budget:
@@ -12,13 +17,13 @@ def young_worker() -> Budget:
         today=START,
         balance=1_700_000,
         flex_limit=950_000,
-        income=Income("Gaji", 2_700_000, date(2027, 1, 15), "monthly"),
+        income=Income("Gaji", 2_700_000, _sample_day(4), "monthly"),
         obligations=[
-            Obligation("kos", "Uang kos", 800_000, date(2027, 1, 14), "monthly", "bill"),
-            Obligation("dana-darurat", "Setoran dana darurat", 300_000, date(2027, 1, 14), "monthly", "saving"),
+            Obligation("kos", "Uang kos", 800_000, _sample_day(3), "monthly", "bill"),
+            Obligation("dana-darurat", "Setoran dana darurat", 300_000, _sample_day(3), "monthly", "saving"),
         ],
         goal=Goal("Dana darurat", 1_800_000, 3_000_000),
-        expenses=[Expense("awal", date(2027, 1, 10), "Belanja fleksibel tercatat", 250_000, "flexible")],
+        expenses=[Expense("awal", _sample_day(-1), "Belanja fleksibel tercatat", 250_000, "flexible")],
     )
 
 
@@ -27,13 +32,13 @@ def student() -> Budget:
         today=START,
         balance=410_000,
         flex_limit=300_000,
-        income=Income("Uang saku", 350_000, date(2027, 1, 15), "weekly"),
+        income=Income("Uang saku", 350_000, _sample_day(4), "weekly"),
         obligations=[
-            Obligation("praktikum", "Iuran praktikum", 125_000, date(2027, 1, 13), "once", "bill"),
-            Obligation("dana-darurat", "Setoran dana darurat", 40_000, date(2027, 1, 14), "weekly", "saving"),
+            Obligation("praktikum", "Iuran praktikum", 125_000, _sample_day(2), "once", "bill"),
+            Obligation("dana-darurat", "Setoran dana darurat", 40_000, _sample_day(3), "weekly", "saving"),
         ],
         goal=Goal("Dana darurat", 160_000, 400_000),
-        expenses=[Expense("awal", date(2027, 1, 10), "Belanja fleksibel tercatat", 40_000, "flexible")],
+        expenses=[Expense("awal", _sample_day(-1), "Belanja fleksibel tercatat", 40_000, "flexible")],
     )
 
 

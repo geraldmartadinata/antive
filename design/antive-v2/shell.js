@@ -301,7 +301,8 @@
   const storageError = () => new Error("Browser tidak bisa menyimpan profil. Izinkan penyimpanan situs lalu coba lagi.");
   const budgetFields = new Set(["flex_limit", "obligations", "goal"]);
   const budgetKey = id => "antive-v2-budget:" + id;
-  const seedKey = id => "antive-v2-seed:" + id;
+  // Invalidate only old cached sample profiles, never a user budget or journal.
+  const seedKey = id => "antive-v2-seed-v2:" + id;
   const seedCache = new Map();
   function budgetEngine() {
     const engine = window.AntiveLocalBudget;
@@ -859,6 +860,6 @@
   }).catch(() => {});
   // Installable app shell (works on localhost and HTTPS).
   if ("serviceWorker" in navigator && window.isSecureContext) {
-    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js?v=20", { updateViaCache: "none" }).catch(() => {}));
+    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js?v=21", { updateViaCache: "none" }).catch(() => {}));
   }
 })();

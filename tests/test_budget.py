@@ -1,17 +1,18 @@
 import unittest
-from datetime import date
+from datetime import date, timedelta
 
 from antive.budget import Expense, Installment, add_months, advance, compare, spending_room
-from antive.profiles import student, young_worker
+from antive.profiles import START, student, young_worker
 
-JAN = lambda day: date(2027, 1, day)
+NEXT_PAYDAY = START + timedelta(days=4)
+PILOT_FIRST_INSTALLMENT = START + timedelta(days=14)
 
 
 def round_two(budget):
-    """Pilot round 2: move to 15 January and record a new Rp25.000 flexible expense."""
-    budget, _ = advance(budget, JAN(15))
+    """Pilot round 2: move to the next payday and record a new Rp25.000 flexible expense."""
+    budget, _ = advance(budget, NEXT_PAYDAY)
     budget.balance -= 25_000
-    budget.expenses.append(Expense("baru", JAN(15), "Pengeluaran baru", 25_000))
+    budget.expenses.append(Expense("baru", NEXT_PAYDAY, "Pengeluaran baru", 25_000))
     return budget
 
 
@@ -44,13 +45,13 @@ class PilotAnswerKeyTests(unittest.TestCase):
 
     def test_waiting_for_payday_keeps_bills_paid(self):
         later = compare(young_worker(), 1_500_000)["options"][1]
-        self.assertEqual(later["pay_on"], JAN(15))
+        self.assertEqual(later["pay_on"], NEXT_PAYDAY)
         self.assertEqual(later["room"], 950_000)
         self.assertEqual(later["purchase_gap"], 550_000)
         self.assertEqual(later["bill_gap"], 0)
 
     def test_pilot_installment(self):
-        terms = Installment(payment=300_000, months=6, first_due=JAN(25), upfront=0)
+        terms = Installment(payment=300_000, months=6, first_due=PILOT_FIRST_INSTALLMENT, upfront=0)
         plan = compare(young_worker(), 1_500_000, terms)["options"][2]
         self.assertEqual(plan["status"], "ready")
         self.assertEqual(plan["total"], 1_800_000)
@@ -59,7 +60,7 @@ class PilotAnswerKeyTests(unittest.TestCase):
         self.assertTrue(plan["fits"])
 
     def test_student_installment_uses_whole_weekly_limit(self):
-        terms = Installment(payment=300_000, months=6, first_due=JAN(25), upfront=0)
+        terms = Installment(payment=300_000, months=6, first_due=PILOT_FIRST_INSTALLMENT, upfront=0)
         plan = compare(student(), 1_500_000, terms)["options"][2]
         self.assertEqual({payment["share_of_period_limit"] for payment in plan["payments"]}, {1.0})
 
@@ -83,13 +84,13 @@ class EngineTests(unittest.TestCase):
         self.assertEqual(add_months(date(2027, 2, 28), 1, anchor_day=31), date(2027, 3, 31))
 
     def test_once_bill_is_removed_after_payment(self):
-        budget, log = advance(student(), JAN(15))
+        budget, log = advance(student(), NEXT_PAYDAY)
         self.assertNotIn("praktikum", [item.id for item in budget.obligations])
         self.assertEqual([row["name"] for row in log][:1], ["Iuran praktikum"])
 
     def test_cannot_move_back(self):
         with self.assertRaises(ValueError):
-            advance(young_worker(), JAN(1))
+            advance(young_worker(), START - timedelta(days=1))
 
 
 if __name__ == "__main__":

@@ -59,7 +59,9 @@
       const rows = collect(profile, checks, preferences, on);
       status.textContent = rows.length
         ? t(`${rows.length} pengingat pada ${day(on)}.`, `${rows.length} ${rows.length === 1 ? "reminder" : "reminders"} for ${day(on)}.`)
-        : t(`Tidak ada pengingat aktif pada ${day(on)}.`, `No active reminders for ${day(on)}.`);
+        : on === profile.budget.today
+          ? t("Tidak ada pengingat aktif hari ini.", "No active reminders today.")
+          : t(`Tidak ada pengingat aktif pada ${day(on)}.`, `No active reminders for ${day(on)}.`);
       for (const row of rows) {
         let title, detail, url, link;
         if (row.key === "notifyPaused") {

@@ -1,3 +1,4 @@
+from datetime import timedelta
 import unittest
 from unittest.mock import patch
 from uuid import uuid4
@@ -8,8 +9,12 @@ try:
 except ImportError:  # backend requirements not installed
     TestClient = None
 
+from antive.profiles import START
+
+
+NEXT_INCOME = (START + timedelta(days=4)).isoformat()
 HP = {"item": "HP bekas", "price": 1_500_000, "bucket": "flexible"}
-PLAN = {"payment": 300_000, "months": 6, "first_due": "2027-01-25", "upfront": 0}
+PLAN = {"payment": 300_000, "months": 6, "first_due": (START + timedelta(days=14)).isoformat(), "upfront": 0}
 
 
 @unittest.skipIf(TestClient is None, "Install backend/requirements.txt to run API tests")
@@ -33,10 +38,10 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(self.client.post(path, json={**body, "price": 250_000}).status_code, 409)
         url = f"{path}/{first['id']}"
         self.client.post(url + "/decision", json={"action": "wait", "days": 4})
-        self.assertEqual(self.client.get(url).json()["decision"]["until"], "2027-01-15")
-        self.client.post("/profiles/pekerja/advance", json={"to": "2027-01-15"})
+        self.assertEqual(self.client.get(url).json()["decision"]["until"], NEXT_INCOME)
+        self.client.post("/profiles/pekerja/advance", json={"to": NEXT_INCOME})
         reopened = self.client.get(url).json()
-        self.assertEqual((reopened["comparison"]["today"], reopened["price"]), ("2027-01-15", 275_000))
+        self.assertEqual((reopened["comparison"]["today"], reopened["price"]), (NEXT_INCOME, 275_000))
         self.assertEqual(len(self.client.get(path).json()), 1)
 
     def test_retrying_expense_leaves_balance_consistent(self):
@@ -64,12 +69,12 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(guide["source"]["id"], "installment_terms")
 
         c.post(f"/profiles/pekerja/checks/{check['id']}/decision", json={"action": "wait", "days": 4})
-        c.post("/profiles/pekerja/advance", json={"to": "2027-01-15"})
+        c.post("/profiles/pekerja/advance", json={"to": NEXT_INCOME})
         c.post("/profiles/pekerja/expenses", json={"item": "Makan", "amount": 25_000})
 
         reopened = c.get(f"/profiles/pekerja/checks/{check['id']}").json()
         self.assertEqual(reopened["comparison"]["room"], 925_000)
-        self.assertEqual(reopened["decision"]["until"], "2027-01-15")
+        self.assertEqual(reopened["decision"]["until"], NEXT_INCOME)
         profile = c.get("/profiles/pekerja").json()
         self.assertEqual(profile["budget"]["balance"], 3_275_000)
         self.assertEqual(profile["budget"]["goal"]["saved"], 2_100_000)
@@ -77,7 +82,7 @@ class ApiTests(unittest.TestCase):
     def test_student_round_two(self):
         c = self.client
         self.assertEqual(c.get("/profiles/mahasiswa/budget").json()["room"], 245_000)
-        c.post("/profiles/mahasiswa/advance", json={"to": "2027-01-15"})
+        c.post("/profiles/mahasiswa/advance", json={"to": NEXT_INCOME})
         budget = c.post("/profiles/mahasiswa/expenses", json={"item": "Fotokopi", "amount": 25_000}).json()["budget"]
         self.assertEqual((budget["balance"], budget["room"]), (570_000, 275_000))
 
