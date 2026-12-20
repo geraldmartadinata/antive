@@ -416,12 +416,22 @@
     if (!write("localStorage", journalPrefix() + entry.id, entry)) throw storageError();
     return entry;
   }
-  // Introduce only the validated schema into a new journal row. Subsequent updates
-  // can retain it even on routes that don't load the optional reflection module.
-  function withLocalReflection(result, reflection) {
-    const { socratic_context: _ignored, ...row } = result;
-    if (reflection?.version === 3 && window.AntiveSocratic?.analyze?.(reflection)?.status === "ready") {
-      row.socratic_context = selectFields(reflection, ["version", "planned", "urge", "pressure", "compared", "considerTomorrow"]);
+  function cleanLocalSocratic(reflection) {
+    if (reflection?.version !== 3 || window.AntiveSocratic?.analyze?.(reflection)?.status !== "ready") return null;
+    return selectFields(reflection, ["version", "planned", "urge", "pressure", "compared", "considerTomorrow"]);
+  }
+  function cleanLocalContextFollowup(value, socratic) {
+    return socratic ? (window.AntiveContextFollowups?.clean?.(value) || null) : null;
+  }
+  // Introduce validated answers only into browser journal rows. Later updates
+  // retain them even on routes that don't load the optional reflection modules.
+  function withLocalReflection(result, reflection, contextFollowup) {
+    const { socratic_context: _ignoredReflection, context_followup: _ignoredFollowup, ...row } = result;
+    const socratic = cleanLocalSocratic(reflection);
+    if (socratic) {
+      row.socratic_context = socratic;
+      const followup = cleanLocalContextFollowup(contextFollowup, socratic);
+      if (followup) row.context_followup = followup;
     }
     return row;
   }
@@ -492,23 +502,27 @@
       return {...row, ...await evaluatePurchase(row), id:row.id, created_on:row.created_on, recorded_at:row.recorded_at, decision:row.decision};
     },
     evaluate: evaluatePurchase,
-    saveCheck: async (draft, requestId, reflection) => {
-      if (await profileMode() !== "browser_demo") return request(profilePath() + "/checks", "POST", {...purchasePayload(draft), request_id:requestId});
-      const existing = read("localStorage", journalPrefix() + requestId);
+    saveCheck: async (draft, requestId, reflection, contextFollowup) => {
+      const profile = state.profile, mode = await profileMode();
+      if (profile !== state.profile) throw new ApiError(409);
+      if (mode !== "browser_demo") return request(profilePath() + "/checks", "POST", {...purchasePayload(draft), request_id:requestId});
+      const existing = read("localStorage", journalPrefix(profile) + requestId);
       if (existing) return existing;
       const result = await api.evaluate(draft);
-      return storeEntry({...withLocalReflection(result, reflection), id:requestId, created_on:result.comparison.today,
+      if (profile !== state.profile) throw new ApiError(409);
+      return storeEntry({...withLocalReflection(result, reflection, contextFollowup), id:requestId, created_on:result.comparison.today,
         recorded_at:new Date().toISOString(), decision:null});
     },
-    saveLocalWait: async (id, result, until, reflection) => {
-      if (await profileMode() !== "browser_demo") throw new ApiError(409);
+    saveLocalWait: async (id, result, until, reflection, contextFollowup) => {
+      const profile = state.profile;
+      if (await profileMode() !== "browser_demo" || profile !== state.profile) throw new ApiError(409);
       if (typeof id !== "string" || !id || !result?.comparison?.today) throw new ApiError(422);
       const current = read("localStorage", journalPrefix() + id);
       if (current?.decision && current.decision.action !== "wait") throw new ApiError(409);
       const on = (current || result).comparison.today;
       if (!dateAfter(on, until)) throw new ApiError(422);
       if (current?.decision?.until === until) return current;
-      const entry = current || {...withLocalReflection(result, reflection), id, created_on:on, recorded_at:new Date().toISOString()};
+      const entry = current || {...withLocalReflection(result, reflection, contextFollowup), id, created_on:on, recorded_at:new Date().toISOString()};
       return storeEntry({...entry, decision:{action:"wait", on, until, reminder:false}});
     },
     setLocalWaitReminder: async (id, until) => {
@@ -590,9 +604,15 @@
   }
 
   function saveDraft(purchase, displayDetails = null) {
+    const details = displayDetails && {...displayDetails};
+    if (details && Object.hasOwn(details, "context_followup")) {
+      const followup = cleanLocalContextFollowup(details.context_followup, cleanLocalSocratic(details.socratic_context));
+      delete details.context_followup;
+      if (followup) details.context_followup = followup;
+    }
     const savedDraft = write("sessionStorage", draftKey, {
       profile: state.profile, purchase, requestId: crypto.randomUUID(),
-      ...(displayDetails ? { displayDetails } : {}),
+      ...(details ? { displayDetails: details } : {}),
     });
     if (!savedDraft) throw new Error("Browser tidak bisa menyimpan isian untuk halaman Hasil.");
   }
@@ -902,6 +922,6 @@
   }).catch(() => {});
   // Installable app shell (works on localhost and HTTPS).
   if ("serviceWorker" in navigator && window.isSecureContext) {
-    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js?v=23", { updateViaCache: "none" }).catch(() => {}));
+    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js?v=24", { updateViaCache: "none" }).catch(() => {}));
   }
 })();
