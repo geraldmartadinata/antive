@@ -4,15 +4,13 @@ from http.client import HTTPException as ProviderError
 import logging
 from pathlib import Path
 from typing import Annotated
-from unicodedata import normalize
 
 from fastapi import APIRouter, HTTPException
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, ConfigDict, StrictBool, StringConstraints
 
-from ..parser import preview
 from ..rag import RagSettings, request_question, valid_question
-from . import extract, risk
+from . import drafts, risk
 from .explain.antive_shap import model
 from .explain.contrast import explain_contrast
 from .rag import antive_guidance as guide
@@ -20,7 +18,7 @@ from .rag.antive_guidance import PurchaseSignals
 
 router = APIRouter(prefix="/api/ai")
 logger = logging.getLogger(__name__)
-MODEL_ERRORS = (OSError, ValueError, ArithmeticError, KeyError, TypeError, IndexError)
+MODEL_ERRORS = drafts.MODEL_ERRORS
 
 
 def _explanation(text: str) -> dict | None:
@@ -35,37 +33,11 @@ def _explanation(text: str) -> dict | None:
     }
 
 
-def _installment(slots: dict, original: dict | None, today: date) -> dict | None:
-    if not (original or slots.get("method") == "installment" or slots.get("installment_idr")):
-        return None
-    upfront = original.get("upfront") if original else None
-    # The web form combines the down payment and fees. A missing fee is not zero.
-    if upfront is None and "dp_idr" in slots and "fees_oneoff_idr" in slots:
-        total = slots["dp_idr"] + slots["fees_oneoff_idr"]
-        if total <= 10**12:
-            upfront = total
-    due = slots.get("first_due_date")
-    months = slots.get("term_months")
-    return {
-        "payment": slots.get("installment_idr") or None,
-        "months": months if months and months <= 60 else None,
-        "first_due": due if due and due > today.isoformat() else None,
-        "upfront": upfront,
-    }
-
-
 def _parse(text: str) -> dict | None:
-    text = " ".join(normalize("NFKC", text).split())
-    if not 0 < len(text) <= 500:
-        raise HTTPException(422, "Tulis satu kalimat hingga 500 karakter.")
-    if extract.SENSITIVE_INPUT.search(text):
-        raise HTTPException(422, "Tulis barang dan harga saja. Hapus PIN, OTP, atau nomor rekening.")
     try:
-        model()  # Verify the frozen weights and extractor before suggesting an action.
-        return extract.parse(text)
-    except MODEL_ERRORS:
-        logger.warning("Intent model unavailable. Using manual entry.")
-        return None
+        return drafts.checked_parse(text, model)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
 
 
 def predict_intent(text: str) -> str:
@@ -74,36 +46,7 @@ def predict_intent(text: str) -> str:
 
 
 def analyze(text: str, today: date) -> dict:
-    parsed = _parse(text)
-
-    draft = preview(text, today)
-    if not parsed or parsed["intent_reason"] == "model_tidak_tersedia":
-        return {**draft, "intent": "clarify", "model": None, "shap": None,
-                "question": "Model belum tersedia. Periksa isian secara manual.",
-                "requires_confirmation": True, "transaction_written": False}
-
-    slots = {name: field["value"] for name, field in parsed["slots"].items() if field["status"] == "known"}
-    label = parsed["intent"]
-    reason = parsed["intent_reason"]
-    uncertain = reason in {"transaksi_perlu_konfirmasi", "lebih_dari_satu_kejadian",
-                           "pascabeli_perlu_konfirmasi", "waktu_atau_status"}
-    item = slots.get("item") or draft["item"]
-    price = slots.get("price_idr") or None
-    terms = _installment(slots, draft["installment"], today)
-    if uncertain:
-        item, price, terms = "", None, None
-    question = None
-    if label == "clarify":
-        question = ("Pastikan siapa yang membayar dan apakah uangnya sudah keluar."
-                    if uncertain else "Ini baru rencana atau sudah kamu bayar?")
-    return {
-        **draft, "intent": label,
-        "item": (item[:1].upper() + item[1:])[:100], "price": price,
-        "installment": terms, "question": question, "reason": reason,
-        "model": "V4", "shap": _explanation(text),
-        "confirm_price": "konfirmasi_harga_setelah_diskon" in parsed["notes"],
-        "requires_confirmation": True, "transaction_written": False,
-    }
+    return drafts.analyze(text, today, parse_fn=_parse, explain_fn=_explanation)
 
 
 def purchase_guidance(signals: PurchaseSignals, settings: RagSettings | None = None) -> dict:

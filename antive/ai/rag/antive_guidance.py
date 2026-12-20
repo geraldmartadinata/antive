@@ -954,30 +954,49 @@ def semantic_answer(text: str) -> dict:
 
 
 def template_for(signals: PurchaseSignals) -> dict:
-    """Legacy-compatible structured context; do not pass raw user-provided flags."""
+    """Select an editorial reflection from known budget and offer flags."""
     keys = tuple(PurchaseSignals.__dataclass_fields__)
     if not all(type(getattr(signals, key, None)) is bool for key in keys):
         raise ValueError("semua sinyal harus boolean")
-    urgent = signals.urgent
-    if urgent:
-        context, topic = "urgent", "alternatives"
-    elif signals.has_installment or signals.missing_installment:
-        context, topic = "installment", "installment_terms"
+    if signals.missing_installment:
+        context, refs = "installment", ("installment_terms", "budgeting")
+        msg = ("Cek nominal angsuran, jumlah pembayaran, jatuh tempo pertama, dan total biaya awal "
+               "sebelum membandingkan. Biaya yang belum disebut bukan berarti nol.")
+    elif signals.urgent:
+        context, refs = "urgent", ("budgeting", "alternatives")
+        msg = ("Kalau kebutuhannya mendesak, ada pilihan yang tetap memenuhi kebutuhan ini "
+               "dan menyisakan dana untuk pengeluaran wajib?")
+    elif signals.has_installment:
+        context, refs = "installment", ("installment_terms", "budgeting")
+        msg = ("Setelah uang muka, angsuran, dan biaya wajib dijumlahkan, berapa selisihnya dari harga tunai? "
+               "Cek apakah biaya admin sudah termasuk agar tidak dihitung dua kali.")
+    elif signals.bill_gap:
+        context, refs = "over_budget", ("budgeting", "alternatives")
+        msg = ("Kalau bayar tunai sekarang, apakah pos untuk tagihan yang akan jatuh tempo masih cukup?"
+               if not signals.pressure else
+               "Kalau promonya lewat, apakah pembelian ini masih jadi prioritas dibanding tagihan berikutnya?")
+    elif signals.goal_gap:
+        context, refs = "over_budget", ("budgeting", "alternatives")
+        msg = ("Kalau bayar tunai sekarang, apakah setoran ke tujuan tabungan masih bisa berjalan? "
+               "Bandingkan dengan membeli nanti atau memilih yang lebih murah.")
+    elif signals.purchase_gap:
+        context, refs = "over_budget", ("budgeting", "alternatives")
+        msg = ("Kalau dibayar tunai hari ini, apa yang perlu dikurangi? "
+               "Adakah pilihan yang tetap memenuhi kebutuhan dengan biaya lebih rendah?")
     elif signals.pressure:
-        context, topic = "pressure", "pressure"
-    elif signals.purchase_gap or signals.bill_gap or signals.goal_gap:
-        context, topic = "over_budget", "alternatives"
+        context, refs = "pressure", ("pressure", "reflection")
+        msg = "Kalau promonya hilang atau teman tidak ikut membeli, apa barang ini masih kamu pilih?"
     else:
-        context, topic = "reflection", "reflection"
-    msg = GUIDANCE[topic]
-    if urgent:
-        msg = "Kalau kebutuhannya mendesak, opsi pengganti apa yang masih menyisakan biaya untuk kebutuhan lain?"
-    elif signals.missing_installment:
-        msg = "Sebelum membandingkan, lengkapi jadwal, nilai cicilan dan biaya penawarannya."
+        context, refs = "reflection", ("reflection",)
+        msg = GUIDANCE["reflection"]
+    topic = refs[0]
     card = SOURCES[topic]
-    return {"text":msg, "context":context,
-            "sources":_output(topic)["citations"],
-            "source":{"id":topic, "title":card["title"], "url":card["url"]}}
+    return {
+        "text": msg, "context": context,
+        "sources": [dict(id=ref, **SOURCES[ref]) for ref in refs],
+        "source": {"id": topic, "title": card["title"], "url": card["url"]},
+        "source_scope": "Rujukan edukasi untuk pertanyaan refleksi, bukan kutipan langsung atau penilaian kemampuan bayar.",
+    }
 
 
 def guidance_for_evaluation(result: dict) -> dict:
