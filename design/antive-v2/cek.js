@@ -12,6 +12,8 @@
   const dialogOptions = $("socratic-options");
   const dialogNext = $("socratic-next");
   const socratic = window.AntiveSocratic;
+  const followupRules = window.AntiveContextFollowups;
+  const dialogInstruction = $("socratic-instruction");
   const agreement = [
     ["Sangat tidak setuju", "Strongly disagree"],
     ["Tidak setuju", "Disagree"],
@@ -32,7 +34,38 @@
     considerTomorrow: ["Kalau penawaran ini masih sama besok, saya tetap akan mempertimbangkan barang ini.",
       "If this offer stayed the same tomorrow, I would still consider this item."],
   };
-  let reflection = null;
+  const contextItems = {
+    cash_gap: {
+      prompt: ["Apakah kamu punya rencana menutup kekurangannya tanpa mengganggu tagihan atau kebutuhan pokok?",
+        "Do you have a plan to cover the shortfall without affecting bills or essentials?"],
+      yes: ["Ada rencana", "I have a plan"], no: ["Belum ada rencana", "I don’t have a plan yet"],
+    },
+    financing_detail: {
+      prompt: ["Sudah mengecek total tagihan, tanggal pembayaran, dan apakah kebutuhan pokok tetap aman?",
+        "Have you checked the total cost, payment dates and whether you can still cover essentials?"],
+      yes: ["Sudah saya cek", "I’ve checked"], no: ["Belum saya cek", "I haven’t checked yet"],
+    },
+    replacement: {
+      prompt: ["Apakah perangkat yang dipakai sekarang masih bisa menjalankan fungsi utama yang kamu butuhkan?",
+        "Can your current device still do the main things you need it for?"],
+      phone: ["Apakah ponsel yang dipakai sekarang masih bisa menjalankan fungsi utama yang kamu butuhkan?",
+        "Can your current phone still do the main things you need it for?"],
+      yes: ["Masih bisa", "It still can"],
+      no: ["Tidak bisa atau belum punya", "It can’t, or I don’t have one"],
+    },
+    no_promo: {
+      prompt: ["Tanpa promo atau tren itu, apakah kamu masih akan mempertimbangkan barang ini?",
+        "Without that promotion or trend, would you still consider this item?"],
+      yes: ["Masih saya pertimbangkan", "I’d still consider it"],
+      no: ["Tidak akan saya pertimbangkan", "I wouldn’t consider it"],
+    },
+    near_term_use: {
+      prompt: ["Apakah kamu sudah tahu kapan dan untuk apa barang ini pertama kali akan dipakai?",
+        "Do you know when and what you’ll first use this item for?"],
+      yes: ["Sudah tahu", "I know when and how"], no: ["Belum tahu", "I don’t know yet"],
+    },
+  };
+  let reflection = null, followup = null, reflectionBudget = null, profileLoad = 0;
 
   function answerValue() {
     if (!reflection) return null;
@@ -40,30 +73,49 @@
     return typeof raw==="string" && /^[0-5]$/.test(raw) ? Number(raw) : null;
   }
 
+  function confirmedPurchase() {
+    const basePayment=pay==="plan" ? amount("payment") : null;
+    const monthlyFee=pay==="plan"&&$("monthly-fee").value.trim() ? amount("monthly-fee") : null;
+    return {basePayment,monthlyFee,payload:{
+      item:$("item").value.trim(),price:amount("price"),pressure:$("promo").checked,urgent:$("urgent").checked,
+      installment:pay==="plan" ? {payment:basePayment+(monthlyFee??0),months:termValue(),first_due:$("first").value,upfront:amount("upfront")} : null,
+    }};
+  }
+
+  function planFollowups(context) {
+    const budget=reflectionBudget && reflectionBudget.profileId===state.profile ? reflectionBudget.budget : null;
+    // Public has one generic instalment option; the follow-up only checks its schedule and outlay.
+    const paymentMethod=pay==="plan" ? "credit" : pay;
+    return followupRules.plan({budget,purchase:confirmedPurchase().payload,paymentMethod,context});
+  }
+
   function pendingAnswer() {
     const answer=answerValue(), phase=reflection && socratic.nextQuestion(reflection);
     if (answer===null || !phase) return null;
     const context={...reflection,[phase]:answer};
     const state=socratic.analyze(context);
-    return state.status==="invalid" ? null : {context,state};
+    if (state.status==="invalid") return null;
+    return {context,state,questions:state.status==="ready" ? planFollowups(context) : []};
+  }
+
+  function followupAnswer() {
+    const raw=dialogOptions.querySelector("input:checked")?.value;
+    return raw==="yes" ? true : raw==="no" ? false : null;
   }
 
   function updateDialogAction() {
-    const answered=pendingAnswer();
-    dialogNext.disabled=!answered;
-    dialogNext.textContent = answered?.state.status==="ready"
+    const answered=followup ? null : pendingAnswer();
+    const complete=followup
+      ? followupAnswer()!==null && followup.index===followup.questions.length-1
+      : answered?.state.status==="ready" && answered.questions.length===0;
+    dialogNext.disabled=followup ? followupAnswer()===null : !answered;
+    dialogNext.textContent = complete
       ? copy("Lihat dampaknya", "See impact") : copy("Lanjut", "Continue");
   }
 
-  function drawQuestion() {
-    const phase = socratic.nextQuestion(reflection);
-    if (!phase) return;
-    const [id, en] = statements[phase];
-    const index = socratic.order.indexOf(phase) + 1;
-    $("socratic-step").textContent = copy("Refleksi belanja · Pertanyaan ", "Purchase reflection · Question ") + index;
-    dialogQuestion.textContent = copy(id, en);
+  function drawOptions(options) {
     dialogOptions.replaceChildren();
-    for (const [value, [optionID, optionEN]] of agreement.entries()) {
+    for (const [value, [optionID, optionEN]] of options) {
       const label = document.createElement("label");
       const input = document.createElement("input");
       input.type = "radio";
@@ -79,14 +131,39 @@
     if (dialog.open) dialogQuestion.focus({preventScroll:true});
   }
 
+  function drawQuestion() {
+    const phase = socratic.nextQuestion(reflection);
+    if (!phase) return;
+    const [id, en] = statements[phase];
+    const index = socratic.order.indexOf(phase) + 1;
+    $("socratic-step").textContent = copy("Refleksi belanja · Pertanyaan ", "Purchase reflection · Question ") + index;
+    dialogQuestion.textContent = copy(id, en);
+    dialogInstruction.textContent=copy("Pilih seberapa setuju kamu.", "Choose how much you agree.");
+    drawOptions(agreement.entries());
+  }
+
+  function drawFollowup() {
+    const {kind}=followup.questions[followup.index];
+    const prompt=contextItems[kind];
+    const item=$("item").value;
+    const isPhone=/\b(?:iphone(?=\b|\d)|(?:smartphone|handphone|phone|ponsel|hp|telepon genggam)\b)/i.test(item) && !/\b(?:laptop|macbook|chromebook|tablet|ipad)\b/i.test(item);
+    const question=prompt.phone && isPhone ? prompt.phone : prompt.prompt;
+    $("socratic-step").textContent=copy("Pertanyaan tambahan ", "Follow-up question ")+
+      (followup.index+1)+copy(" dari ", " of ")+followup.questions.length;
+    dialogQuestion.textContent=copy(...question);
+    dialogInstruction.textContent=copy("Pilih jawaban yang paling sesuai.", "Choose the answer that fits best.");
+    drawOptions([["yes",prompt.yes],["no",prompt.no]]);
+  }
+
   function openReflection() {
     if (dialog.open || step !== 2) return;
-    if (!socratic || typeof dialog.showModal !== "function") {
+    if (!socratic || !followupRules || typeof dialog.showModal !== "function") {
       toast(copy("Dialog refleksi tidak tersedia. Buka Antive di browser yang lebih baru.",
         "The reflection dialog is unavailable. Open Antive in a newer browser."));
       return;
     }
     reflection = socratic.create();
+    followup = null;
     drawQuestion();
     dialog.showModal();
     dialogQuestion.focus({preventScroll:true});
@@ -347,15 +424,22 @@
   }
 
   async function loadProfile() {
+    const request=++profileLoad, profileId=state.profile;
+    const current=()=>request===profileLoad && profileId===state.profile;
     try {
       const profile=await api.profile();
-      today=profile.budget.today;
+      const budget=profile.budget;
+      if (!current()) return;
+      today=budget.today;
+      reflectionBudget={profileId,budget:{room:budget.room,today,next_income:{on:budget.next_income?.on}}};
       const tomorrow = new Date(Date.parse(today) + 86400000).toISOString().slice(0,10);
       $("first").min=tomorrow;
       say($("date-hint"),copy("Pilih tanggal mulai ","Choose a date from ")+day(tomorrow)+".");
       $("profile-error").hidden=true;
       check();
     } catch {
+      if (!current()) return;
+      reflectionBudget=null;
       $("profile-error").hidden=false;
     }
   }
@@ -490,18 +574,16 @@
   }
 
   function finishReflection() {
-    const context=reflection;
-    if (!context || socratic.analyze(context).status!=="ready") return;
+    const context = reflection;
+    if (!context || socratic.analyze(context).status !== "ready") return;
     check();
-    if (next.disabled || step!==2) { dialog.close(); return; }
-    const basePayment=pay==="plan" ? amount("payment") : null;
-    const monthlyFee=pay==="plan"&&$("monthly-fee").value.trim() ? amount("monthly-fee") : null;
-    const payload={
-      item:$("item").value.trim(),price:amount("price"),pressure:$("promo").checked,urgent:$("urgent").checked,
-      installment:pay==="plan" ? {payment:basePayment+(monthlyFee??0),months:termValue(),first_due:$("first").value,upfront:amount("upfront")} : null,
-    };
+    if (next.disabled || step !== 2) { dialog.close(); return; }
+    const extra=followup ? followupRules.clean(followup.value) : null;
+    if (followup && (!extra || followup.index!==followup.questions.length)) return;
+    const {basePayment,monthlyFee,payload}=confirmedPurchase();
     try {
-      saveDraft(payload,{basePayment,monthlyFee,fxQuote:draftQuote,socratic_context:context});
+      saveDraft(payload,{basePayment,monthlyFee,fxQuote:draftQuote,socratic_context:context,
+        ...(extra ? {context_followup:extra} : {})});
       dialog.close();
       location.href="hasil.html";
     } catch(error) {
@@ -511,23 +593,34 @@
   }
 
   $("socratic-close").setAttribute("aria-label",copy("Tutup refleksi","Close reflection"));
-  $("socratic-instruction").textContent=copy("Pilih seberapa setuju kamu.", "Choose how much you agree.");
   $("socratic-close").onclick=()=>dialog.close();
   dialog.addEventListener("cancel",event=>{event.preventDefault(); dialog.close();});
   dialog.addEventListener("close",()=>{
     if (dialog.open) return;
     reflection=null;
+    followup=null;
     next.focus({preventScroll:true});
   });
   dialogOptions.addEventListener("change",updateDialogAction);
   dialogForm.addEventListener("submit",event=>{
     event.preventDefault();
     if (!dialog.open || !reflection) return;
+    if (followup) {
+      const answer=followupAnswer(), question=followup.questions[followup.index];
+      if (answer===null || !question) return;
+      followup.value[question.field]={kind:question.kind,answer};
+      followup.index++;
+      if (followup.index===followup.questions.length) { finishReflection(); return; }
+      drawFollowup();
+      return;
+    }
     const answered=pendingAnswer();
     if (!answered) return;
     reflection=answered.context;
-    if (answered.state.status==="ready") { finishReflection(); return; }
-    drawQuestion();
+    if (answered.state.status!=="ready") { drawQuestion(); return; }
+    if (answered.questions.length===0) { finishReflection(); return; }
+    followup={questions:answered.questions,index:0,value:{version:followupRules.version,budget:null,purchase:null}};
+    drawFollowup();
   });
 
   next.onclick=async()=>{

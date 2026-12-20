@@ -175,13 +175,17 @@
     return gaps.sort((a,b) => a.on.localeCompare(b.on))[0];
   }
 
+  function immediateCashGap(comparison) {
+    const cash = comparison.options.find(o => o.kind === "cash_now" && !notReady(o));
+    const gap = cash?.payments?.[0]?.gap;
+    return Number.isSafeInteger(gap) && gap > 0 ? gap : null;
+  }
+
   // This reads actual projected gaps, never the reflection, the receipt
   // suggestions, or a gap from an unchosen financing offer.
   function budgetWarning(comparison, selected, installment) {
     const t = reflectionText;
-    const cash = comparison.options.find(o => o.kind === "cash_now" && !notReady(o));
-    const immediate = cash?.payments?.[0]?.gap;
-    const cashGap = Number.isSafeInteger(immediate) && immediate > 0 ? immediate : null;
+    const cashGap = immediateCashGap(comparison);
     const finance = installment && selected?.kind === "installment" && !notReady(selected)
       ? firstShortfall(selected) : null;
     if (!cashGap && !finance) return "";
@@ -324,12 +328,101 @@
     </section>`;
   }
 
+  function checkedFollowup(value, assessment) {
+    if (assessment?.context?.version !== 3) return null;
+    return window.AntiveContextFollowups?.clean(value) || null;
+  }
+
+  function draftFollowup() {
+    const details = draftEntry?.displayDetails;
+    return checkedFollowup(details?.context_followup, readySocratic(details?.socratic_context));
+  }
+
+  function currentContextFollowup(followup, comparison, selected, installment, historical) {
+    if (!followup?.budget) return followup;
+    // A saved answer describes the original check. Never show it as advice
+    // for a cash gap that no longer exists or an unrelated financing path.
+    const budget = followup.budget;
+    const applicable = budget.kind === "cash_gap" ? immediateCashGap(comparison) !== null
+      : budget.kind === "financing_detail" && installment && selected?.kind === "installment" &&
+        (selected.status === "incomplete" || (selected.status === "ready" && (!historical || firstShortfall(selected))));
+    if (applicable) return followup;
+    return followup.purchase ? {...followup,budget:null} : null;
+  }
+
+  function contextFollowupCard(followup, assessment, historical = false) {
+    if (!followup) return "";
+    const t = reflectionText;
+    const context = assessment.context;
+    const budget = followup.budget;
+    const purchase = followup.purchase;
+    const budgetNote = budget?.kind === "cash_gap" ? (budget.answer ?
+      [t("Cek kembali rencana menutup kekurangan", "Check your plan for the shortfall"),
+        t("Kamu sudah punya rencana. Cek nominal dan sumber dananya tanpa mengambil jatah tagihan atau kebutuhan pokok. Sumber dana yang belum tercatat tidak masuk hitungan anggaran.",
+          "You have a plan. Check the amount and where the money would come from without using funds for bills or essentials. Funds not recorded in the budget aren’t included in the calculation.")] :
+      [t("Temukan cara menutup selisihnya dulu", "Work out how to cover the shortfall first"),
+        t("Kamu belum punya rencana menutup selisih. Bandingkan pilihan yang lebih murah atau tunggu sampai dana tersedia.",
+          "You don’t have a plan to cover the difference yet. Compare a lower-cost option or wait until the money is available.")]) :
+      budget?.kind === "financing_detail" ? (budget.answer ?
+        [t("Cocokkan penawaran dengan hitungan", "Check the offer against the calculation"),
+          t("Kamu sudah mengecek penawaran. Pastikan total pembayaran dan tanggal di sini sama dengan penawaran; jawabanmu tidak mengisi rincian yang masih kosong.",
+            "You’ve reviewed the offer. Make sure the total and dates here match it; this answer doesn’t fill in any missing terms.")] :
+        [t("Periksa tagihan sebelum lanjut", "Check what you’d owe before continuing"),
+          t("Cek total pembayaran, biaya awal, dan tanggal jatuh tempo. Bandingkan nominal tiap tanggal dengan dana setelah kebutuhan pokok.",
+            "Check the total, upfront cost, and due dates. Compare what’s due each time with what’s left after essentials.")]) : null;
+    const drivenByPromo = purchase?.kind === "no_promo" && !purchase.answer;
+    const replacementCanWait = purchase?.kind === "replacement" && purchase.answer && context.urge >= 4;
+    const noFirstUse = purchase?.kind === "near_term_use" && !purchase.answer;
+    const review = drivenByPromo || replacementCanWait || noFirstUse;
+    const purchaseNote = purchase?.kind === "no_promo" ? (purchase.answer ?
+      [t("Barang ini masih dipertimbangkan tanpa promo", "You’d still consider it without the promotion"),
+        t("Bandingkan harga normal dan pilihan yang setara. Itu bisa membantu memisahkan manfaat barang dari penawarannya.",
+          "Compare the usual price and equivalent options. That helps separate the item’s value from the deal.")] :
+      [t("Promo atau tren tampaknya ikut menentukan", "The promotion or trend seems to matter"),
+        t("Tanpa penawaran itu, kamu tidak akan mempertimbangkannya. Coba pakai harga normal sebagai pembanding atau lihat lagi setelah promonya lewat.",
+          "You wouldn’t consider it without the offer. Try comparing at the usual price or revisit it after the promotion ends.")]) :
+      purchase?.kind === "replacement" ? (purchase.answer ?
+        [t("Bandingkan opsi pengganti dulu", "Compare replacement options first"),
+          replacementCanWait ? t("Dorongan beli terasa kuat, tapi perangkat sekarang masih memenuhi kebutuhan utama. Coba beri jeda dan bandingkan manfaat upgrade yang benar-benar kamu butuhkan.",
+            "The urge is strong, but your current device still meets your main needs. Consider a pause and compare which upgrade benefits you actually need.") :
+            t("Perangkat sekarang masih memenuhi kebutuhan utama. Bandingkan manfaat baru dengan biaya menggantinya.",
+              "Your current device still meets your main needs. Compare the added benefits with the cost of replacing it.")] :
+        [t("Cari opsi yang memenuhi kebutuhan utama", "Compare options that meet your main needs"),
+          t("Kalau belum punya perangkat yang sesuai, bandingkan opsi yang menutup kebutuhan itu, termasuk perbaikan jika memungkinkan.",
+            "If you don’t have a device that meets the need, compare options that do, including repair if practical.")]) :
+      purchase?.kind === "near_term_use" ? (purchase.answer ?
+        [t("Kamu sudah tahu kapan barang akan dipakai", "You know when you’ll first use it"),
+          t("Bandingkan pilihan yang bisa memenuhi kebutuhan itu pada waktu yang sama.",
+            "Compare options that could meet that need at the same time.")] :
+        [t("Tentukan pemakaian pertama sebelum membeli", "Work out when you’d first use it"),
+          t("Kalau belum jelas kapan atau untuk apa barang dipakai, simpan rencananya dan tinjau saat kebutuhannya lebih jelas.",
+            "If you’re not sure when or how you’ll use it, save the plan and revisit it when the need is clearer.")]) : null;
+    const row = (which, label, guidance, shouldReview) => guidance ? `<div class="context-followup-row" data-context-${which}>
+      <p class="hint">${label}${shouldReview ? ` · <span data-followup-recheck>${t("Layak ditinjau lagi", "Worth a second look")}</span>` : ""}</p>
+      <h3>${guidance[0]}</h3><p>${guidance[1]}</p>
+    </div>` : "";
+    return `<section class="card stack context-followup-summary" data-context-followup aria-labelledby="context-followup-title" data-no-i18n>
+      <h2 class="h-section" id="context-followup-title">${t("Pertimbangan dari jawaban lanjutan", "What your follow-up answers suggest")}</h2>
+      ${row("budget", t("Rencana pembayaran", "Payment plan"), budgetNote, false)}
+      ${row("purchase", t("Alasan pembelian", "Reason for buying"), purchaseNote, review)}
+      ${historical && purchaseNote ? `<p class="hint" data-original-reflection>${t(
+        "Alasan pembelian ini berasal dari jawaban saat cek awal.",
+        "This reason for buying comes from your original check.")}</p>` : ""}
+      <p class="hint">${t("Jawaban ini tidak menambah poin impulsif atau mengubah hitungan anggaran.",
+        "These answers don’t add impulse points or change the budget calculation.")}</p>
+    </section>`;
+  }
+
   function draw() {
     const { item, price, comparison, decision } = result;
     const final = decision && decision.action !== "wait";
     const installment = decision?.action === "buy_cash" ? false : Boolean(result.installment);
     const selected = comparison.options.find(o => o.kind === (installment ? "installment" : "cash_now"));
-    const reflection = readySocratic(checkId ? result.socratic_context : draftEntry?.displayDetails?.socratic_context);
+    const historical = Boolean(checkId);
+    const details = historical ? result : draftEntry?.displayDetails;
+    const reflection = readySocratic(details?.socratic_context);
+    const context = historical && !localMode() ? null : checkedFollowup(details?.context_followup, reflection);
+    const followup = currentContextFollowup(context, comparison, selected, installment, historical);
     if (checkId) {
       const back = document.querySelector("[data-back-link]");
       if (back) back.href = decision?.action === "wait" ? "ditunda.html" : "riwayat.html";
@@ -360,6 +453,7 @@
         ${final ? `<a class="btn secondary" href="riwayat.html">${reflectionText("Lihat riwayat", "View history")}</a>` : ""}
       </section>
       ${reflection ? socraticCard(reflection) : ""}
+      ${contextFollowupCard(followup, reflection, historical)}
       ${final ? "" : `<div class="${reflection || !settings.showQuestion ? "stack" : "panel-grid"}">
         <section aria-labelledby="options-title">
           <div class="section-head"><h2 id="options-title" class="h-section">${reflectionText("Dampak ke anggaran", "Impact on your budget")}</h2></div>
@@ -513,7 +607,7 @@
     setSaving(true);
     try {
       if (!checkId) {
-        const saved = await api.saveCheck(draftEntry.purchase, draftEntry.requestId, draftSocratic());
+        const saved = await api.saveCheck(draftEntry.purchase, draftEntry.requestId, draftSocratic(), draftFollowup());
         checkId = saved.id;
         history.replaceState(null, "", resultLink(checkId));
       }
@@ -607,7 +701,8 @@
     setSaving(true);
     waitDate.disabled = true;
     try {
-      const saved = await api.saveLocalWait(checkId || draftEntry.requestId, result, until, checkId ? null : draftSocratic());
+      const saved = await api.saveLocalWait(checkId || draftEntry.requestId, result, until,
+        checkId ? null : draftSocratic(), checkId ? null : draftFollowup());
       checkId = saved.id;
       result = saved;
       history.replaceState(null, "", resultLink(checkId));
