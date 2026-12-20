@@ -22,7 +22,8 @@
       page.innerHTML = `<section class="card hstack" style="gap:1rem">
           <span class="avatar" style="width:56px;height:56px">${icon("person")}</span>
           <span style="flex:1;min-width:0"><span class="serif" style="display:block;font-size:22px;line-height:28px">${escape(profile.name)}</span>
-            <span class="small muted">Profil contoh · ${day(budget.today)}</span></span>
+            <span class="small muted">${templates[profile.template] || "Profil contoh"} · ${day(budget.today)}</span></span>
+          <button class="icon-btn" type="button" id="rename" aria-label="Ubah nama">${icon("edit")}</button>
         </section>
         <section class="stack col-6" aria-labelledby="money"><h2 class="h-section" id="money">Keuangan</h2>
           <ul class="list card flush">${rows.map(([id, symbol, label, value]) => link("pengaturan.html#" + id, symbol, label, value)).join("")}</ul>
@@ -36,6 +37,12 @@
             ${link("pengaturan.html#tanggal-demo", "event_upcoming", "Majukan tanggal demo", "Hitung pemasukan dan tagihan berikutnya")}
           </ul>
         </section>`;
+      document.getElementById("rename").onclick = () => {
+        const input = document.getElementById("name-input");
+        input.value = profile.name;
+        Antive.sheet("name-sheet");
+        setTimeout(() => input.select(), 60);
+      };
       const switcher = document.getElementById("switch");
       switcher.onclick = async () => {
         switcher.disabled = true;
@@ -51,4 +58,18 @@
   }
 
   render();
+  document.getElementById("name-form").onsubmit = async (event) => {
+    event.preventDefault();
+    const name = document.getElementById("name-input").value.trim();
+    if (!name) return;
+    const button = event.submitter;
+    button.disabled = true;
+    try {
+      await api.updateProfile({ name });
+      Antive.closeSheet();
+      toast("Nama disimpan.");
+      await render();
+    } catch (error) { toast(error.message); }
+    button.disabled = false;
+  };
 })();

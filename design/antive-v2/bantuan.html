@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4ede4">
+<title>Bantuan · Antive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Antive">
+<link rel="stylesheet" href="antive.css">
+<style>
+  .doc { display: flex; flex-direction: column; gap: 1rem; max-width: 720px; }
+  .doc h2 { margin-top: .5rem; }
+  .doc p, .doc li { line-height: 24px; }
+  .doc details { border-top: 1px solid var(--hairline); }
+  .doc details:first-of-type { border-top: 0; }
+  .doc summary { cursor: pointer; list-style: none; min-height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; font-weight: 600; padding: .5rem 0; }
+  .doc summary::-webkit-details-marker { display: none; }
+  .doc summary::after { content: "expand_more"; font-family: "Material Symbols Outlined"; font-size: 22px; color: var(--text-muted); transition: transform .2s; }
+  .doc details[open] summary::after { transform: rotate(180deg); }
+  .doc details p { margin: 0 0 1rem; color: var(--text-muted); }
+  .ref { display: flex; flex-direction: column; gap: .25rem; padding: 1rem 1.25rem; border-top: 1px solid var(--hairline); }
+  .ref:first-child { border-top: 0; }
+  .ref a { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+</style>
+</head>
+<body data-title="Bantuan" data-back="pengaturan-aplikasi.html">
+<div class="app">
+<main class="page doc">
+
+<p class="muted" style="margin:0">Jawaban singkat untuk pertanyaan yang paling sering muncul.</p>
+<section class="card" style="padding:.25rem 1.25rem">
+  <details open><summary>Dari mana angka "Aman dibelanjakan"?</summary>
+    <p>Antive mengambil angka yang lebih kecil dari dua hal: sisa batas belanja periode ini, dan saldo setelah tagihan serta setoran yang jatuh tempo sebelum pemasukan berikutnya. Dengan begitu, tagihan tetap terbayar walaupun kamu belanja sampai batasnya. Ketuk "Kenapa segini?" di Beranda untuk melihat kedua angkanya.</p></details>
+  <details><summary>Apa bedanya tiga cara bayar di hasil cek?</summary>
+    <p>"Bayar sekarang" memakai ruang belanja hari ini. "Bayar saat pemasukan masuk" menunggu periode berikutnya. "Cicilan" membagi pembayaran sesuai rincian yang kamu isi. Setiap kartu menulis satu kalimat terpenting di atas, misalnya tagihan yang jadi kurang, lalu rinciannya di bawah.</p></details>
+  <details><summary>Apa yang terjadi kalau aku memilih "Tunda dulu"?</summary>
+    <p>Rencana masuk ke tab Ditunda sampai tanggal yang kamu pilih. Saat waktunya habis, Antive mengingatkan dan menghitung ulang dengan anggaran terbaru, karena saldo dan tagihanmu mungkin sudah berubah.</p></details>
+  <details><summary>Aku salah ketuk. Bisa dibatalkan?</summary>
+    <p>Bisa. Setelah memilih beli, tunda, atau batal, ketuk "Urungkan" dalam 6 detik. Setelah itu keputusan tersimpan.</p></details>
+  <details><summary>Kenapa ada pertanyaan refleksi?</summary>
+    <p>Pertanyaan itu mengajak berhenti sejenak sebelum membayar, misalnya memikirkan pengeluaran lain yang tergeser. Setiap pertanyaan punya sumber; daftarnya ada di halaman Sumber referensi. Pertanyaan bisa dimatikan di Pengaturan aplikasi.</p></details>
+  <details><summary>Pengingat tidak muncul.</summary>
+    <p>Izinkan notifikasi di Pengaturan aplikasi. Pengingat dicek setiap kali Antive dibuka. Notifikasi browser hanya bisa di localhost atau HTTPS; di alamat lain, pengingat tetap tampil di Beranda.</p></details>
+  <details><summary>Apakah Antive memberi nasihat keuangan?</summary>
+    <p>Tidak. Antive membantu melihat dampak pembelian pada anggaran yang kamu isi sendiri, lalu keputusan tetap di tanganmu.</p></details>
+</section>
+</main>
+</div>
+<script src="shell.js"></script>
+</body>
+</html>

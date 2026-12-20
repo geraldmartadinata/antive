@@ -53,6 +53,18 @@
     return points;
   }
 
+  // One plain sentence on top of each option: the thing that matters most.
+  function verdict(option) {
+    if (notReady(option)) return "Lengkapi rincian dulu untuk melihat dampaknya";
+    if (option.fits) return option.kind === "installment" && option.extra_cost > 0
+      ? `Muat di anggaran, tapi total lebih mahal ${rupiah(option.extra_cost)}` : "Muat di anggaranmu";
+    const bills = option.bill_gaps.reduce((sum, gap) => sum + gap.short, 0);
+    if (bills) return `Tagihan jadi kurang ${rupiah(bills)}`;
+    if (option.purchase_gap) return `Lebih ${rupiah(option.purchase_gap)} dari ruang belanja`;
+    const goals = option.goal_gaps.reduce((sum, gap) => sum + gap.short, 0);
+    return `Setoran tabungan kurang ${rupiah(goals)}`;
+  }
+
   function optionCard(option) {
     const stateLabel = notReady(option) ? "Perlu rincian" : option.fits ? "Muat" : "Belum muat";
     const tone = notReady(option) ? "amber" : option.fits ? "sage" : "rose";
@@ -61,6 +73,7 @@
       <div class="between"><div><h3 class="h-section">${labels[option.kind]}</h3>
       ${option.pay_on ? `<span class="small muted">${day(option.pay_on)}</span>` : ""}</div>
       <span class="badge ${tone}">${stateLabel}</span></div>
+      <p class="verdict ${tone}">${icon(notReady(option) ? "edit_note" : option.fits ? "check_circle" : "error", "filled")}<span>${escape(verdict(option))}</span></p>
       <ul>${contributions(option).map(([style, text]) => `<li>${icon(signs[style], style)}<span>${escape(text)}</span></li>`).join("")}</ul>
     </article>`;
   }
@@ -233,8 +246,10 @@
 
   // Ask about reminders once, right after the first "Tunda dulu" (permission priming).
   let waitDays = null;
-  document.getElementById("notify-yes").onclick = () => {
-    Object.assign(settings, { notifyAsked: true, notifyPaused: true }); saveSettings();
+  document.getElementById("notify-yes").onclick = async () => {
+    const permission = await Antive.askNotifications();
+    Object.assign(settings, { notifyAsked: true, notifyPaused: permission === "granted" }); saveSettings();
+    if (permission !== "granted") toast("Pengingat tetap muncul di Beranda saat waktunya habis.");
     decide({ action: "wait", days: waitDays }, "ditunda.html");
   };
   document.getElementById("notify-no").onclick = () => {

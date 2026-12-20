@@ -13,6 +13,10 @@ python -m pip install -r backend/requirements.txt
 uvicorn backend.main:app --reload
 ~~~
 
+## Open it on a phone
+
+On Windows, run `.\run-phone.ps1` from the repository root and open the printed address on a phone on the same Wi-Fi. See [the screens README](design/antive-v2/README.md#use-it-on-a-phone) for installing to the home screen and notifications.
+
 ## Integrate with the backend
 
 Use Python 3.12 or newer. The runtime modules use the standard library. Include the `antive` package directory in the backend's Python import path.

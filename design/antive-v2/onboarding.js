@@ -1,5 +1,5 @@
 (() => {
-  const { selectProfile } = Antive;
+  const { selectProfile, api } = Antive;
   const first = document.getElementById("step-1");
   const second = document.getElementById("step-2");
   const finish = document.getElementById("finish");
@@ -27,6 +27,8 @@
     status.textContent = "Menyiapkan profil…";
     try {
       await selectProfile(chosen);
+      const nickname = document.getElementById("nickname").value.trim();
+      if (nickname) await api.updateProfile({ name: nickname });
       location.href = "beranda.html";
     } catch (error) {
       status.textContent = error.message;
