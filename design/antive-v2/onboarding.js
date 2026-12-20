@@ -28,7 +28,11 @@
     try {
       await selectProfile(chosen);
       const nickname = document.getElementById("nickname").value.trim();
-      if (nickname) await api.updateProfile({ name: nickname });
+      if (nickname) {
+        await api.updateProfile({ name: nickname });
+        Antive.state.nickname = nickname;
+        Antive.saveState();
+      }
       location.href = "beranda.html";
     } catch (error) {
       status.textContent = error.message;

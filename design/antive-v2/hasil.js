@@ -92,7 +92,7 @@
         <p class="eyebrow">Rencana beli</p>
         <div class="between result-heading"><h2 class="h-section">${escape(item)}</h2>
           <span class="amount">${money(price)}</span></div>
-        ${settings.showIncomeDays && comparison.price_in_income_days ? `<div class="hstack"><span class="badge">${icon("schedule")} Setara ${comparison.price_in_income_days.toLocaleString("id-ID")} hari pemasukan</span></div>` : ""}
+        ${settings.showIncomeDays && comparison.price_in_income_days ? `<div class="hstack"><span class="badge">${icon("schedule")} Setara ${comparison.price_in_income_days.toLocaleString(Antive.locale)} hari pemasukan</span></div>` : ""}
         <div class="well between"><span>Ruang belanja hari ini</span><span class="amount">${rupiah(comparison.room)}</span></div>
         ${decision ? `<p class="small" style="margin:0">${decisions[decision.action]} · ${day(decision.until || decision.on)}</p>` : ""}
         ${final ? '<a class="btn secondary" href="riwayat.html">Lihat riwayat</a>' : ""}

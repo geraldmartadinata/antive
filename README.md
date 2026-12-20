@@ -2,7 +2,7 @@
 
 This handoff gives the Antive team the Indonesian intent classifier, research benchmarks, and purchase guidance. The web app calls these Python functions from its own backend. The budget engine supplies amounts, dates, and signals about the confirmed purchase.
 
-See the [web screens and design reference](design/think-twice/README.md).
+The web app lives in [`design/antive-v2`](design/antive-v2/README.md). Start the server (below), then open http://localhost:8000.
 
 ## Run the backend
 

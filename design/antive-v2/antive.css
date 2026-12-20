@@ -1,4 +1,4 @@
-/* Antive v2 mockups — tokens from design/think-twice/design-system/DESIGN.md ("Mindful Ledger").
+/* Antive v2 — studio palette: cream paper, peach, blush, dusty blue, slate ("Mindful Ledger").
    One stylesheet for every screen so components look and behave the same everywhere. */
 
 :root {
@@ -652,3 +652,126 @@ main.page { padding-bottom: calc(var(--tabbar-h) + 3rem + env(safe-area-inset-bo
 }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* ---------- English helper ---------- */
+:root:not([lang="en"]) .en-only { display: none; }
+
+/* ---------- Dark theme ----------
+   Night version of the studio palette: ink-blue paper, warm cream text, the same peach and seal-red accents.
+   Set by prefs.js as <html data-theme="dark"> (Tema: Gelap, or Ikuti perangkat when the device is dark). */
+:root[data-theme="dark"] {
+  --canvas: #161b21;
+  --card: #1e252d;
+  --well: #252d36;
+  --hairline: #2e3741;
+  --hairline-strong: #414c58;
+  --text: #ece4d9;
+  --text-muted: #a9b1b9;      /* 7.6:1 on canvas */
+  --primary: #a9c5dc;         /* light slate-blue: buttons get dark text */
+  --primary-deep: #c4d8e8;
+  --primary-soft: #26384a;
+  --on-primary: #13202b;
+  --peach: #d9a48b;
+  --peach-deep: #c98a6e;
+  --blush: #4a3537;
+  --sky: #557590;
+  --sky-deep: #8fb0cb;
+  --stamp: #d06b52;
+  --ochre: #e0a061;
+  --amber: #f0b36a;
+  --amber-wash: #3a2c1a;
+  --sage: #8ccab6;
+  --sage-wash: #1c302a;
+  --rose: #f2a091;
+  --rose-wash: #3c2422;
+  --shadow-1: 0 2px 8px -2px rgba(0, 0, 0, 0.4);
+  --shadow-2: 0 14px 36px -6px rgba(0, 0, 0, 0.55), 0 2px 6px 0 rgba(0, 0, 0, 0.3);
+  color-scheme: dark;
+}
+:root[data-theme="dark"] body { background: var(--canvas); }
+@media (min-width: 560px) { :root[data-theme="dark"] body { background: #11151a; } }
+:root[data-theme="dark"] .topbar { background: rgba(22, 27, 33, 0.86); }
+:root[data-theme="dark"] .icon-btn:hover,
+:root[data-theme="dark"] .btn.ghost:hover,
+:root[data-theme="dark"] .rail-profile:hover { background: rgba(255, 255, 255, 0.06); }
+:root[data-theme="dark"] a.row:hover,
+:root[data-theme="dark"] a.setting:hover,
+:root[data-theme="dark"] button.setting:hover { background: rgba(255, 255, 255, 0.035); }
+
+/* Things drawn on the light primary colour get dark text. */
+:root[data-theme="dark"] .btn.primary,
+:root[data-theme="dark"] .chip[aria-pressed="true"],
+:root[data-theme="dark"] .steps .step.done b,
+:root[data-theme="dark"] .steps .step.current b,
+:root[data-theme="dark"] .tab .badge-dot { color: var(--on-primary); }
+:root[data-theme="dark"] .btn.primary { box-shadow: 0 2px 0 #6f8aa1; }
+:root[data-theme="dark"] .btn.accent { color: #1d1408; }
+:root[data-theme="dark"] .avatar { background: var(--sky); color: #f4ede4; }
+:root[data-theme="dark"] .toast { background: #2a333d; color: var(--text); box-shadow: 0 0 0 1px var(--hairline-strong), var(--shadow-2); }
+
+/* Surfaces that were plain white. */
+:root[data-theme="dark"] .input,
+:root[data-theme="dark"] .option,
+:root[data-theme="dark"] .choice { background: #1a2027; }
+:root[data-theme="dark"] .sheet { background: var(--card); }
+:root[data-theme="dark"] .segmented button[aria-pressed="true"] { background: var(--hairline-strong); color: var(--text); }
+:root[data-theme="dark"] .btn.secondary:hover { background: var(--well); }
+:root[data-theme="dark"] .input:focus { box-shadow: 0 0 0 3px rgba(169, 197, 220, 0.22); }
+:root[data-theme="dark"] .input.missing { background: #2b2418; }
+:root[data-theme="dark"] .switch::after { background: #f4ede4; }
+:root[data-theme="dark"] .scrim { background: rgba(0, 0, 0, 0.55); }
+:root[data-theme="dark"] .skeleton { background: linear-gradient(90deg, var(--well) 25%, #2f3842 50%, var(--well) 75%); background-size: 200% 100%; }
+:root[data-theme="dark"] .pick .choice[aria-pressed="true"] { background-color: #1f2a34; }
+:root[data-theme="dark"] .option.best { background-color: #1b2925; }
+
+/* Studio layer: airbrushed hero, meters, cards. */
+:root[data-theme="dark"] .card.hero,
+:root[data-theme="dark"] .decision-hero {
+  border-color: #3a3431; box-shadow: 0 4px 0 -2px #0e1216, var(--shadow-1);
+  background-color: #29231f;
+  background-image: var(--grain), linear-gradient(125deg, #2e2622 0%, #2a2427 55%, #222a32 100%);
+}
+:root[data-theme="dark"] .card.hero::before, :root[data-theme="dark"] .decision-hero::before { opacity: .45; }
+:root[data-theme="dark"] .card.hero::after, :root[data-theme="dark"] .decision-hero::after { opacity: .4; }
+:root[data-theme="dark"] .card.hero.ink,
+:root[data-theme="dark"] .decision-hero.ink { background-image: var(--grain), linear-gradient(135deg, #2f4457, #233445); border-color: #2f4457; color: #f4ede4; }
+:root[data-theme="dark"] .decision-hero .well { background-color: rgba(22, 27, 33, 0.55); border-color: #3a3431; }
+:root[data-theme="dark"] .decision-hero.ink .stamp.round { box-shadow: inset 0 0 0 3px #2f4457, inset 0 0 0 4px #f7c9b6 !important; }
+:root[data-theme="dark"] .leader { background: #6b7076; }
+:root[data-theme="dark"] .btn.peach { color: #2a1b14; border-color: #b9836b; box-shadow: 0 2px 0 #9e6f5a; }
+:root[data-theme="dark"] .btn.peach:hover { background: #e3b39c; }
+:root[data-theme="dark"] .peach-card { border-color: #b9836b; }
+:root[data-theme="dark"] .peach-card .blush { background: radial-gradient(circle, #f0c8b2 0, #c98a6e 55%, transparent 72%); }
+:root[data-theme="dark"] .peach-card .btn.primary { background: #26384a; color: #f4ede4; box-shadow: 0 2px 0 #101a23; }
+:root[data-theme="dark"] .ready-card { border-color: #5a4a30 !important; background-color: #2a241a !important; }
+:root[data-theme="dark"] .meter,
+:root[data-theme="dark"] .meter.ochre,
+:root[data-theme="dark"] .card progress { background: #2c353f; box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35); }
+:root[data-theme="dark"] .card progress::-webkit-progress-bar { background: #2c353f; }
+
+/* Clear-glass navigation at night. */
+:root[data-theme="dark"] .tabbar {
+  background: rgba(30, 37, 45, 0.58);
+  border: 1px solid rgba(255, 255, 255, 0.08); border-top-color: rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 12px 32px -10px rgba(0, 0, 0, 0.65);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root[data-theme="dark"] .tabbar { background: rgba(30, 37, 45, 0.97); }
+}
+:root[data-theme="dark"] .lens {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.05));
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.2), 0 6px 16px -6px rgba(0, 0, 0, 0.6);
+}
+:root[data-theme="dark"] .lens::after { background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0)); }
+:root[data-theme="dark"] .keypad button { border-color: rgba(255, 255, 255, 0.12); background: rgba(255, 255, 255, 0.06); box-shadow: 0 4px 12px -6px rgba(0, 0, 0, 0.6); }
+:root[data-theme="dark"] .keypad button:hover { background: rgba(255, 255, 255, 0.12); }
+
+/* The wordmark is a light PNG: invert it and let its dark box melt into the page. */
+:root[data-theme="dark"] .wordmark { mix-blend-mode: lighten; }
+:root[data-theme="dark"] .wordmark img { filter: invert(1) hue-rotate(180deg); }
+:root[data-theme="dark"] .poem .tide { background: rgba(236, 228, 217, 0.4); }
+:root[data-theme="dark"] #confirm-delete { color: #2a1210 !important; }
+:root[data-theme="dark"] .action-bar { background: rgba(22, 27, 33, 0.94); border-top-color: var(--hairline); }
+:root[data-theme="dark"] .rail { background-color: #12171c; }
+:root[data-theme="dark"] .rail-count { color: #1d1408; }

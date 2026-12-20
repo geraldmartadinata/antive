@@ -181,7 +181,7 @@
   check();
 
   // Leaving mid-check loses typed input, so confirm first (error prevention).
-  document.querySelector('.topbar a[aria-label^="Tutup"]')?.addEventListener("click", (event) => {
+  document.querySelector('.topbar a[data-close-flow]')?.addEventListener("click", (event) => {
     if (step === 2 || byId("text").value.trim()) {
       event.preventDefault();
       Antive.sheet("discard-sheet");

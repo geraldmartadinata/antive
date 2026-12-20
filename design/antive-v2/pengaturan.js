@@ -180,7 +180,7 @@
 
       refresh();
       // Leaving with unsaved changes asks first.
-      const back = document.querySelector(".topbar a[aria-label='Kembali']");
+      const back = document.querySelector(".topbar a[data-back-link]");
       if (back && !back.dataset.guarded) {
         back.dataset.guarded = "true";
         back.addEventListener("click", (event) => {
