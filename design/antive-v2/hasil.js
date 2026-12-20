@@ -175,6 +175,32 @@
     return gaps.sort((a,b) => a.on.localeCompare(b.on))[0];
   }
 
+  // This reads actual projected gaps, never the reflection, the receipt
+  // suggestions, or a gap from an unchosen financing offer.
+  function budgetWarning(comparison, selected, installment) {
+    const t = reflectionText;
+    const cash = comparison.options.find(o => o.kind === "cash_now" && !notReady(o));
+    const immediate = cash?.payments?.[0]?.gap;
+    const cashGap = Number.isSafeInteger(immediate) && immediate > 0 ? immediate : null;
+    const finance = installment && selected?.kind === "installment" && !notReady(selected)
+      ? firstShortfall(selected) : null;
+    if (!cashGap && !finance) return "";
+    const impact = finance?.kind === "bill" ? t("kekurangan untuk tagihan", "bill shortfall")
+      : finance?.kind === "goal" ? t("kekurangan untuk setoran tabungan", "savings deposit shortfall")
+      : t("kekurangan ruang belanja", "spending room shortfall");
+    return `<aside class="card stack result-budget-warning" data-budget-warning aria-labelledby="budget-warning-title" data-no-i18n>
+      <h2 class="h-section" id="budget-warning-title">${t("Ada kekurangan di anggaran", "The budget shows a shortfall")}</h2>
+      <ul>
+        ${cashGap ? `<li data-cash-gap><strong>${t("Jika bayar tunai sekarang", "If paying in cash now")}:</strong>
+          ${t("ruang belanja kurang", "spending room is short by")} <span class="amount">${rupiah(cashGap)}</span>.</li>` : ""}
+        ${finance ? `<li data-financing-gap><strong>${t("Jika bayar dengan cicilan", "If paying in instalments")}:</strong> ${impact}
+          <span class="amount">${rupiah(finance.amount)}</span> ${t("pada", "on")} ${day(finance.on)}.</li>` : ""}
+      </ul>
+      <p class="hint">${t("Ini hasil dari angka dan jadwal pembayaran, bukan dari jawaban refleksi. Tiap cara bayar dihitung sendiri.",
+        "These figures come from the amounts and payment dates, not your reflection answers. Each payment option is calculated separately.")}</p>
+    </aside>`;
+  }
+
   function leadSummary(option, installment) {
     const t = reflectionText;
     const p = option?.payments?.[0];
@@ -209,11 +235,101 @@
     </div>`;
   }
 
+  function readySocratic(context) {
+    const scorer = window.AntiveSocratic;
+    const output = scorer?.analyze(context);
+    if (output?.status !== "ready") return null;
+    return {context, low:output.min, high:output.max, band:output.band, maximum:scorer.maximum};
+  }
+
+  function draftSocratic() {
+    return readySocratic(draftEntry?.displayDetails?.socratic_context)?.context || null;
+  }
+
+  // A rating of 1 on a protective statement has risk strength 4; the
+  // neutral/mixed ratings and null optional answers are never shown as risks.
+  function strongestLikertReasons(context) {
+    const t = reflectionText;
+    const items = [
+      ["planned", true, 2, t("Pembelian ini belum kamu rencanakan sebelumnya.", "You hadn’t planned this purchase beforehand.")],
+      ["urge", false, 3, t("Dorongan untuk beli sekarang terasa kuat.", "The urge to buy right now feels strong.")],
+      ["pressure", false, 1, t("Promo atau tren membuatmu ingin membeli lebih cepat.", "A promotion or trend is making you want to buy sooner.")],
+      ["compared", true, 1, t("Kamu belum banyak membandingkan pilihan lain.", "You haven’t done much to compare other options.")],
+      ["considerTomorrow", true, 1, t("Menurut jawabanmu, kecil kemungkinan kamu masih mempertimbangkannya besok jika penawarannya sama.", "You said you would be unlikely to still consider it tomorrow even if the offer stayed the same.")],
+    ];
+    return items.flatMap(([key, inverse, weight, text]) => {
+      const value = context[key];
+      if (!Number.isInteger(value) || value < 0 || value > 5) return [];
+      const signal = inverse ? 5 - value : value;
+      return signal >= 4 ? [{text, score:signal * weight}] : [];
+    }).sort((a,b) => b.score - a.score).map(row => row.text);
+  }
+
+  function protectiveLikertContext(context) {
+    const t = reflectionText;
+    return [
+      [context.planned >= 4, t("Pembelian sudah direncanakan sebelumnya.", "You had planned the purchase beforehand.")],
+      [context.urge !== null && context.urge <= 1, t("Dorongan membeli sekarang tidak terasa kuat.", "The urge to buy right now wasn’t strong.")],
+      [context.pressure !== null && context.pressure <= 1, t("Promo atau tren tidak banyak mempercepat keputusanmu.", "A promotion or trend wasn’t pushing you to buy much sooner.")],
+      [context.compared >= 4, t("Kamu sudah membandingkan pilihan lain.", "You had compared other options.")],
+      [context.considerTomorrow >= 4, t("Kamu masih akan mempertimbangkannya besok jika penawarannya sama.", "You would still consider it tomorrow if the offer stayed the same.")],
+    ].flatMap(([confirmed, text]) => confirmed ? [text] : []);
+  }
+
+  // The index summarizes only answers collected on this card. It is not a
+  // calibrated probability, diagnosis, model score or permission to buy.
+  function socraticCard(answer) {
+    const {context, low, high, band, maximum} = answer;
+    const t = reflectionText;
+    const title = band === "pause" ? t("Beri dirimu waktu sebelum memutuskan", "Give yourself time before deciding")
+      : band === "reflect" ? t("Coba cek apa yang mendorongmu", "Check what’s driving the purchase")
+      : t("Cek kebutuhan dan anggaranmu", "Check your needs and budget");
+    const prompt = band === "pause"
+      ? t("Kalau keputusan ini bisa menunggu, apakah besok barang ini masih akan jadi prioritas?",
+        "If this can wait, would the item still be a priority tomorrow?")
+      : band === "reflect"
+        ? t("Apa yang akan berubah kalau kamu tidak membeli hari ini?", "What would change if you didn’t buy it today?")
+        : t("Kapan barang ini akan dipakai, dan kebutuhan apa yang dipenuhi?", "When will you use it, and what need would it meet?");
+    const reasons = strongestLikertReasons(context);
+    const protective = protectiveLikertContext(context);
+    const lower = Math.round(low * 100 / maximum), upper = Math.round(high * 100 / maximum);
+    const number = lower === upper ? `${lower}%` : `${lower}–${upper}%`;
+    const level = band === "pause" ? t("Tinggi", "High") : band === "reflect" ? t("Sedang", "Moderate") : t("Rendah", "Low");
+    return `<section class="card stack impulse-decision" data-impulse-reflection aria-labelledby="impulse-title" data-no-i18n>
+      <p class="eyebrow">${t("Refleksi sebelum membeli", "Purchase reflection")}</p>
+      <h2 class="h-section" id="impulse-title" tabindex="-1">${title}</h2>
+      <div class="signal-index">
+        <p class="signal-index-values"><span>${t("Indeks sinyal impulsif", "Impulse signal index")}: <span data-impulse-band>${level}</span></span><strong>${number}</strong></p>
+        <div class="signal-index-track" aria-hidden="true" style="--signal-min:${lower}%;--signal-max:${upper}%">
+          <span></span><span></span>
+        </div>
+        <p class="small muted">${high !== low
+          ? t("Ditampilkan sebagai rentang karena beberapa pertanyaan lanjutan tidak diperlukan untuk menentukan kategori ini.",
+            "Shown as a range because some follow-up questions weren’t needed to determine this category.")
+          : t("Dihitung dari jawaban yang kamu pilih.", "Calculated from the answers you gave.")}
+          ${t("Ini indeks refleksi, bukan peluang kamu akan membeli.", "It’s a reflection index, not the probability that you’ll buy.")}
+          ${t("Skor rendah bukan tanda anggaran cukup atau saran untuk membeli.", "A low score doesn’t mean the purchase fits your budget or that you should buy.")}
+</p>
+      </div>
+      ${settings.showQuestion ? `<p class="question">${prompt}</p>` : ""}
+      ${reasons.length ? `<div data-impulse-reasons>
+        <p><strong>${t("Sinyal kuat dari jawabanmu", "Strong signals from your answers")}</strong></p>
+        <ul>${reasons.map(reason => `<li>${escape(reason)}</li>`).join("")}</ul>
+      </div>` : `<p class="hint">${t("Tidak ada sinyal kuat pada jawaban yang kamu isi.", "None of the answers you gave indicated a strong signal.")}</p>`}
+      ${protective.length ? `<details class="result-details" data-impulse-protective>
+        <summary>${t("Konteks lain dari jawabanmu", "Other context from your answers")}</summary>
+        <ul>${protective.map(reason => `<li>${escape(reason)}</li>`).join("")}</ul>
+      </details>` : ""}
+      ${settings.showQuestion ? `<a class="journal-link" href="sumber.html#cari-panduan">${t("Cari panduan dan rujukan", "Find guidance and references")}</a>` : ""}
+    </section>`;
+  }
+
   function draw() {
     const { item, price, comparison, decision } = result;
     const final = decision && decision.action !== "wait";
     const installment = decision?.action === "buy_cash" ? false : Boolean(result.installment);
     const selected = comparison.options.find(o => o.kind === (installment ? "installment" : "cash_now"));
+    const reflection = readySocratic(checkId ? result.socratic_context : draftEntry?.displayDetails?.socratic_context);
     if (checkId) {
       const back = document.querySelector("[data-back-link]");
       if (back) back.href = decision?.action === "wait" ? "ditunda.html" : "riwayat.html";
@@ -225,6 +341,7 @@
         <li data-done><span aria-hidden="true">2</span><span>${reflectionText("Pastikan", "Confirm")}</span></li>
         <li aria-current="step"><span aria-hidden="true">3</span><span>${reflectionText("Hasil", "Result")}</span></li>
       </ol>
+      ${budgetWarning(comparison, selected, installment)}
       <section class="card decision-hero stack ledger-receipt" aria-label="${reflectionText("Rincian rencana beli", "Purchase plan details")}">
         <p class="ledger-receipt-label">${reflectionText("Rencana beli", "Purchase plan")}</p>
         <div class="between result-heading"><h2 class="h-section" data-no-i18n>${escape(item)}</h2>
@@ -242,12 +359,13 @@
         ${decision ? `<p class="small" style="margin:0">${decisions[decision.action]} · ${day(decision.until || decision.on)}</p>` : ""}
         ${final ? `<a class="btn secondary" href="riwayat.html">${reflectionText("Lihat riwayat", "View history")}</a>` : ""}
       </section>
-      ${final ? "" : `<div class="panel-grid">
+      ${reflection ? socraticCard(reflection) : ""}
+      ${final ? "" : `<div class="${reflection || !settings.showQuestion ? "stack" : "panel-grid"}">
         <section aria-labelledby="options-title">
           <div class="section-head"><h2 id="options-title" class="h-section">${reflectionText("Dampak ke anggaran", "Impact on your budget")}</h2></div>
           <div class="stack">${comparison.options.map(optionCard).join("")}</div>
         </section>
-        ${settings.showQuestion ? `<section class="card guidance-card" aria-labelledby="ask-title">
+        ${settings.showQuestion && !reflection ? `<section class="card guidance-card" aria-labelledby="ask-title">
           <p class="eyebrow" id="ask-title">${reflectionText("Coba tanya dirimu", "Ask yourself")}</p>
           <div id="guidance-text" aria-live="polite" aria-busy="true"><p class="sr-only">${reflectionText("Memuat panduan…", "Loading guidance…")}</p>
             <div class="skeleton" style="height:18px;margin:.75rem 0 .5rem"></div><div class="skeleton" style="height:18px;width:85%;margin-bottom:.5rem"></div>
@@ -298,7 +416,7 @@
           <span><strong>${labels[option.kind]}</strong><br><span class="small">${rupiah(option.total)} · ${option.fits ? reflectionText("Muat di anggaran", "Fits your budget") : reflectionText("Belum muat di anggaran", "Does not fit your budget")}</span></span>
         </button>`).join("");
     actions.querySelector('[data-sheet="buy-sheet"]').disabled = !canRecordPurchase();
-    if (settings.showQuestion) drawGuidance(result.signals, ++revision);
+    if (settings.showQuestion && !reflection) drawGuidance(result.signals, ++revision);
   }
 
   async function drawGuidance(signals, requestedRevision) {
@@ -395,7 +513,7 @@
     setSaving(true);
     try {
       if (!checkId) {
-        const saved = await api.saveCheck(draftEntry.purchase, draftEntry.requestId);
+        const saved = await api.saveCheck(draftEntry.purchase, draftEntry.requestId, draftSocratic());
         checkId = saved.id;
         history.replaceState(null, "", resultLink(checkId));
       }
@@ -489,7 +607,7 @@
     setSaving(true);
     waitDate.disabled = true;
     try {
-      const saved = await api.saveLocalWait(checkId || draftEntry.requestId, result, until);
+      const saved = await api.saveLocalWait(checkId || draftEntry.requestId, result, until, checkId ? null : draftSocratic());
       checkId = saved.id;
       result = saved;
       history.replaceState(null, "", resultLink(checkId));

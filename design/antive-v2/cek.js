@@ -5,6 +5,92 @@
   const copy = (id,en) => window.AntivePrefs?.lang === "en" ? en : id;
   const next = $("next"), notice = $("parse-notice"), status = $("check-status");
   const payButtons = [...document.querySelectorAll("[data-pay]")];
+  const dialog = $("socratic-dialog");
+  const dialogForm = $("socratic-form");
+  const dialogQuestion = $("socratic-question");
+  const dialogOptions = $("socratic-options");
+  const dialogNext = $("socratic-next");
+  const socratic = window.AntiveSocratic;
+  const agreement = [
+    ["Sangat tidak setuju", "Strongly disagree"],
+    ["Tidak setuju", "Disagree"],
+    ["Agak tidak setuju", "Somewhat disagree"],
+    ["Agak setuju", "Somewhat agree"],
+    ["Setuju", "Agree"],
+    ["Sangat setuju", "Strongly agree"],
+  ];
+  const statements = {
+    planned: ["Saya sudah merencanakan pembelian ini sebelum hari ini.",
+      "I had planned this purchase before today."],
+    urge: ["Dorongan saya untuk membeli barang ini sekarang terasa kuat.",
+      "I feel a strong urge to buy this item now."],
+    pressure: ["Promo atau tren membuat saya ingin membeli barang ini lebih cepat.",
+      "A promotion or trend makes me want to buy this item sooner."],
+    compared: ["Saya sudah membandingkan barang ini dengan pilihan lain.",
+      "I have compared this item with other options."],
+    considerTomorrow: ["Kalau penawaran ini masih sama besok, saya tetap akan mempertimbangkan barang ini.",
+      "If this offer stayed the same tomorrow, I would still consider this item."],
+  };
+  let reflection = null;
+
+  function answerValue() {
+    if (!reflection) return null;
+    const raw = dialogOptions.querySelector("input:checked")?.value;
+    return typeof raw==="string" && /^[0-5]$/.test(raw) ? Number(raw) : null;
+  }
+
+  function pendingAnswer() {
+    const answer=answerValue(), phase=reflection && socratic.nextQuestion(reflection);
+    if (answer===null || !phase) return null;
+    const context={...reflection,[phase]:answer};
+    const state=socratic.analyze(context);
+    return state.status==="invalid" ? null : {context,state};
+  }
+
+  function updateDialogAction() {
+    const answered=pendingAnswer();
+    dialogNext.disabled=!answered;
+    dialogNext.textContent = answered?.state.status==="ready"
+      ? copy("Lihat dampaknya", "See impact") : copy("Lanjut", "Continue");
+  }
+
+  function drawQuestion() {
+    const phase = socratic.nextQuestion(reflection);
+    if (!phase) return;
+    const [id, en] = statements[phase];
+    const index = socratic.order.indexOf(phase) + 1;
+    $("socratic-step").textContent = copy("Refleksi belanja · Pertanyaan ", "Purchase reflection · Question ") + index;
+    dialogQuestion.textContent = copy(id, en);
+    dialogOptions.replaceChildren();
+    for (const [value, [optionID, optionEN]] of agreement.entries()) {
+      const label = document.createElement("label");
+      const input = document.createElement("input");
+      input.type = "radio";
+      input.name = "socratic-answer";
+      input.value = String(value);
+      input.required = true;
+      const text = document.createElement("span");
+      text.textContent = copy(optionID, optionEN);
+      label.append(input, text);
+      dialogOptions.append(label);
+    }
+    updateDialogAction();
+    if (dialog.open) dialogQuestion.focus({preventScroll:true});
+  }
+
+  function openReflection() {
+    if (dialog.open || step !== 2) return;
+    if (!socratic || typeof dialog.showModal !== "function") {
+      toast(copy("Dialog refleksi tidak tersedia. Buka Antive di browser yang lebih baru.",
+        "The reflection dialog is unavailable. Open Antive in a newer browser."));
+      return;
+    }
+    reflection = socratic.create();
+    drawQuestion();
+    dialog.showModal();
+    dialogQuestion.focus({preventScroll:true});
+  }
+
   const formatted = value => Number.isSafeInteger(value) ? numeric(value) : "";
   const maxIDR=1e12;
   const valid = (value,min) => Number.isSafeInteger(value) && value>=min && value<=maxIDR;
@@ -364,18 +450,53 @@
     }
   }
 
-  next.onclick=async()=>{
-    if(next.disabled) return;
-    if(step===1){ await readText();return; }
+  function finishReflection() {
+    const context=reflection;
+    if (!context || socratic.analyze(context).status!=="ready") return;
+    check();
+    if (next.disabled || step!==2) { dialog.close(); return; }
     const basePayment=pay==="plan" ? amount("payment") : null;
     const monthlyFee=pay==="plan"&&$("monthly-fee").value.trim() ? amount("monthly-fee") : null;
     const payload={
       item:$("item").value.trim(),price:amount("price"),pressure:$("promo").checked,urgent:$("urgent").checked,
       installment:pay==="plan" ? {payment:basePayment+(monthlyFee??0),months:termValue(),first_due:$("first").value,upfront:amount("upfront")} : null,
     };
-    try{ saveDraft(payload,{basePayment,monthlyFee,fxQuote:draftQuote}); location.href="hasil.html"; }
-    catch(error){toast(error.message);}
+    try {
+      saveDraft(payload,{basePayment,monthlyFee,fxQuote:draftQuote,socratic_context:context});
+      dialog.close();
+      location.href="hasil.html";
+    } catch(error) {
+      dialog.close();
+      toast(error.message);
+    }
+  }
+
+  $("socratic-close").setAttribute("aria-label",copy("Tutup refleksi","Close reflection"));
+  $("socratic-instruction").textContent=copy("Pilih seberapa setuju kamu.", "Choose how much you agree.");
+  $("socratic-close").onclick=()=>dialog.close();
+  dialog.addEventListener("cancel",event=>{event.preventDefault(); dialog.close();});
+  dialog.addEventListener("close",()=>{
+    if (dialog.open) return;
+    reflection=null;
+    next.focus({preventScroll:true});
+  });
+  dialogOptions.addEventListener("change",updateDialogAction);
+  dialogForm.addEventListener("submit",event=>{
+    event.preventDefault();
+    if (!dialog.open || !reflection) return;
+    const answered=pendingAnswer();
+    if (!answered) return;
+    reflection=answered.context;
+    if (answered.state.status==="ready") { finishReflection(); return; }
+    drawQuestion();
+  });
+
+  next.onclick=async()=>{
+    if(next.disabled) return;
+    if(step===1){ await readText();return; }
+    openReflection();
   };
+
 
   const previous=draft();
   if(new URLSearchParams(location.search).get("edit")==="1"&&previous){
