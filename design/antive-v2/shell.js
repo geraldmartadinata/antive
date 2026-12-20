@@ -626,11 +626,13 @@
       if (!item) { lens.style.opacity = "0"; container.classList.remove("lens-away"); return; }
       const box = container.getBoundingClientRect();
       const rect = item.getBoundingClientRect();
+      // The desktop app uses CSS zoom for larger text; rects already include it.
+      const scale = selector === ".rail-item" ? (parseFloat(getComputedStyle(container.closest(".app")).zoom) || 1) : 1;
       if (instant) lens.classList.add("instant");
       lens.style.opacity = "1";
-      lens.style.width = rect.width + "px";
-      lens.style.height = rect.height + "px";
-      lens.style.transform = `translate(${rect.left - box.left - container.clientLeft}px, ${rect.top - box.top - container.clientTop}px)`;
+      lens.style.width = rect.width / scale + "px";
+      lens.style.height = rect.height / scale + "px";
+      lens.style.transform = `translate(${(rect.left - box.left) / scale - container.clientLeft}px, ${(rect.top - box.top) / scale - container.clientTop}px)`;
       container.classList.toggle("lens-away", item !== home());
       if (instant) requestAnimationFrame(() => requestAnimationFrame(() => lens.classList.remove("instant")));
     };
@@ -690,9 +692,28 @@
     };
     update(read("localStorage",key)===true);
     const align=glassLens(aside.querySelector("nav"),".rail-item");
+    const app = aside.parentElement;
+    const canMove = matchMedia("(min-width: 1024px) and (prefers-reduced-motion: no-preference)");
+    const motionClass = "workspace-rail-moving";
+    let finishTimer;
+    const finish = () => {
+      clearTimeout(finishTimer);
+      document.body.classList.remove(motionClass);
+      requestAnimationFrame(align);
+    };
+    app.addEventListener("transitionend", (event) => {
+      if (event.target === app && event.propertyName === "grid-template-columns") finish();
+    });
+    canMove.addEventListener?.("change", (event) => { if (!event.matches) finish(); });
     button.addEventListener("click",()=>{
       const compact=button.getAttribute("aria-expanded")==="true";
-      update(compact);write("localStorage",key,compact);requestAnimationFrame(align);
+      const animate = canMove.matches && document.documentElement.dataset.layout !== "phone";
+      clearTimeout(finishTimer);
+      document.body.classList.toggle(motionClass, animate);
+      update(compact);
+      write("localStorage",key,compact);
+      requestAnimationFrame(align);
+      if (animate) finishTimer = setTimeout(finish, 320);
     });
   }
 
@@ -860,6 +881,6 @@
   }).catch(() => {});
   // Installable app shell (works on localhost and HTTPS).
   if ("serviceWorker" in navigator && window.isSecureContext) {
-    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js?v=21", { updateViaCache: "none" }).catch(() => {}));
+    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js?v=22", { updateViaCache: "none" }).catch(() => {}));
   }
 })();
