@@ -28,6 +28,10 @@
   if (lang !== "en") return;
 
   const EXACT = {
+"Di demo ini, pilihan profil dan nama panggilan hanya tersimpan di browser ini. Anggaran memakai angka contoh dan tidak bisa diubah.": "In this demo, your profile choice and nickname stay in this browser. The sample budgets cannot be changed.",
+"Demo ini hanya untuk mencoba perhitungan. Perubahan keuangan tidak disimpan.": "This demo lets you try the calculations. Changes to financial data are not saved.",
+"Browser tidak bisa menyimpan profil. Izinkan penyimpanan situs lalu coba lagi.": "Your browser could not save this profile. Allow site storage and try again.",
+"Mode profil tidak tersedia. Coba lagi.": "Profile mode is unavailable. Try again.",
 "Antive": "Antive",
 "Beranda": "Home",
 "Cek": "Check",

@@ -1,5 +1,9 @@
 (() => {
-  const { selectProfile, api } = Antive;
+  const { selectProfile, profileMode, setNickname } = Antive;
+  profileMode().then((mode) => {
+    if (mode === "browser_demo") document.getElementById("profile-intro").textContent =
+      "Di demo ini, pilihan profil dan nama panggilan hanya tersimpan di browser ini. Anggaran memakai angka contoh dan tidak bisa diubah.";
+  }).catch(() => {}); // The submit handler retries and shows any connection error.
   const first = document.getElementById("step-1");
   const second = document.getElementById("step-2");
   const finish = document.getElementById("finish");
@@ -28,11 +32,7 @@
     try {
       await selectProfile(chosen);
       const nickname = document.getElementById("nickname").value.trim();
-      if (nickname) {
-        await api.updateProfile({ name: nickname });
-        Antive.state.nickname = nickname;
-        Antive.saveState();
-      }
+      if (nickname) await setNickname(nickname);
       location.href = "beranda.html";
     } catch (error) {
       status.textContent = error.message;

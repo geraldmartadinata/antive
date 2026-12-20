@@ -222,7 +222,8 @@ def create_app(db_path: str | None = None, rag_settings: RagSettings | None | Li
 
     @app.get("/health")
     def health():
-        return {"ok": True, "generation": "configured" if settings else "template_only"}
+        return {"ok": True, "generation": "configured" if settings else "template_only",
+                "profile_mode": getattr(app.state, "profile_mode", "writable")}
 
     # Profiles
     @app.get("/profiles")

@@ -65,9 +65,7 @@
     const button = event.submitter;
     button.disabled = true;
     try {
-      await api.updateProfile({ name });
-      Antive.state.nickname = name;
-      Antive.saveState();
+      await Antive.setNickname(name);
       Antive.closeSheet();
       toast("Nama disimpan.");
       await render();
