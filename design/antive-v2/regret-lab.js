@@ -15,7 +15,7 @@
     identity:{cat:"tumbler",a:["function","both","mostly_look"],n:[[72,23,5],[8,29,63],[30,48,22]],r:"use",after:"existing_alternative"},
     need:{a:["essential","planned_use","discretionary"],n:[[48,45,7],[5,20,75],[19,48,33]],r:"use"},
     planning:{a:["prior_plan","new_today","changed_plan"],n:[[72,9,19],[12,72,16],[35,38,27]],r:"planning"},
-    urge:{a:["quiet","some","strong"],n:[[55,36,9],[8,31,61],[28,49,23]],r:"pressure"},
+    urge:{a:["quiet","some","strong"],n:[[55,36,9],[8,31,61],[28,49,23]],r:"urge"},
     promo_persists:{a:["same_choice","consider_other","no_longer"],n:[[76,19,5],[14,35,51],[36,46,18]],r:"pressure",group:"external",promo:true},
     deadline:{a:["documented","uncertain","none"],n:[[26,8,66],[15,64,21],[23,34,43]],r:"deadline",promo:true},
     alternatives:{a:["compared","one_seen","none"],n:[[70,24,6],[19,29,52],[36,41,23]],r:"alternatives"},
@@ -155,12 +155,12 @@
     essential:["Untuk kebutuhan penting yang belum terpenuhi","An important unmet need"],
     planned_use:["Untuk pemakaian yang sudah direncanakan","A use I have planned"],
     discretionary:["Untuk kesenangan atau preferensi pribadi","Enjoyment or personal preference"],
-    prior_plan:["Sudah masuk rencana sebelum hari ini","It was in my plans before today"],
-    new_today:["Baru terpikir hari ini","I only considered it today"],
-    changed_plan:["Sudah punya rencana lain, lalu berubah","I changed an earlier plan"],
-    quiet:["Dorongannya tidak terasa kuat","The urge isn’t strong"],
-    some:["Dorongannya cukup terasa","I feel some urge to buy"],
-    strong:["Rasanya ingin memutuskan sekarang","I feel the urge to decide now"],
+    prior_plan:["Sudah saya rencanakan sebelum hari ini","I’d already planned to buy it before today"],
+    new_today:["Baru kepikiran hari ini","I only thought of buying it today"],
+    changed_plan:["Awalnya mau beli yang lain, lalu berubah pikiran","I was planning to buy something else, then changed my mind"],
+    quiet:["Tidak terlalu ingin","Not especially"],
+    some:["Cukup ingin","Somewhat"],
+    strong:["Sangat ingin","Very much"],
     documented:["Ada dan saya sudah cek syarat atau tanggalnya","Yes, I’ve checked the terms or date"],
     uncertain:["Ada klaim batas waktu, belum saya cek","There’s a deadline claim I haven’t checked"],
     compared:["Sudah membandingkan fungsi dan biaya","I compared function and cost"],
@@ -176,7 +176,8 @@
     device:["Memeriksa kondisi atau fungsi perangkat tanpa menyimpulkan bahwa penggantian wajib.","Checks the device’s current condition or function without assuming replacement is necessary."],
     use:["Memilah kegunaan nyata, pilihan yang sudah ada, dan preferensi.","Separates specific uses, existing options and preferences."],
     pressure:["Memeriksa apakah dorongan berubah jika tekanan berkurang.","Checks whether the decision changes when pressure is reduced."],
-    planning:["Memeriksa kapan rencana membeli mulai terbentuk.","Checks when the purchase plan first formed."],
+    planning:["Memeriksa apakah pembelian sudah direncanakan, baru terpikir, atau berawal dari perubahan rencana.","Checks whether the purchase was planned, just considered, or a change of plans."],
+    urge:["Menanyakan seberapa ingin kamu beli sekarang.","Asks how much you want to buy right now."],
     deadline:["Memisahkan batas waktu yang kamu cek dari klaim yang belum pasti.","Separates a deadline you checked from an unverified claim."],
     alternatives:["Memeriksa apakah fungsi dan biaya opsi lain sudah dibandingkan.","Checks whether you compared the function and cost of alternatives."],
     budget:["Memeriksa kesiapan pembayaran, terpisah dari alasan dan dorongan membeli.","Checks payment readiness separately from reasons and urges."],
@@ -207,8 +208,8 @@
         ? q("Kalau fungsinya setara dengan tumbler merek lain, apa yang membuat pilihan ini lebih cocok buatmu?", "If another tumbler worked just as well, what makes this choice a better fit for you?")
         : q("Untuk "+item+", mana yang paling kamu cari: fungsi, tampilan, atau keduanya?", "For "+item+", what matters most to you: function, appearance or both?");
       case "need": return q("Kebutuhan seperti apa yang ingin kamu penuhi dengan "+item+"?", "What kind of need are you hoping to meet with "+item+"?");
-      case "planning": return q("Kapan "+item+" mulai masuk rencanamu?", "When did you first start planning for "+item+"?");
-      case "urge": return q("Kalau belum memutuskan hari ini, bagaimana rasanya soal "+item+"?", "How would you feel about waiting before deciding on "+item+"?");
+      case "planning": return q("Mana yang paling menggambarkan rencanamu untuk beli "+item+"?", "Which best describes your plans for buying "+(state.category==="generic" ? "this item" : item)+"?");
+      case "urge": return q("Seberapa ingin kamu beli "+item+" sekarang?", "How much do you want to buy "+(state.category==="generic" ? "this item" : item)+" right now?");
       case "promo_persists": return q("Kalau promo tidak berlaku, apakah "+item+" masih jadi pilihanmu?", "Without a promotion, would you still choose "+item+"?");
       case "deadline": return q("Untuk keputusan tentang "+item+", adakah batas promo yang waktu berakhir atau syaratnya sudah kamu cek?", "For "+item+", is there a promotion deadline whose terms or ending time you’ve checked?");
       case "alternatives": return q("Seberapa jauh kamu sudah membandingkan "+item+" dengan pilihan yang memenuhi kebutuhan yang sama?", "How far have you compared "+item+" with options that meet the same need?");

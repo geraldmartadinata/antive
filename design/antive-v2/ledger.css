@@ -118,3 +118,43 @@
 @media(prefers-reduced-motion:reduce) {
   .ledger-track *,.ledger-cta {transition:none;}
 }
+
+/* Notebook strokes shared by result loading and receipt loading. */
+.result-loading-ledger {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: .4rem;
+  inline-size: 3.7rem;
+  block-size: 2.75rem;
+  flex: 0 0 auto;
+  border-inline-start: 1px solid var(--hairline-strong);
+  padding-inline-start: .5rem;
+}
+.result-loading-ledger > span {
+  --ink: var(--primary);
+  --delay: 0ms;
+  position: relative;
+  inline-size: 72%;
+  block-size: .1875rem;
+  border-radius: 999px;
+  background: var(--hairline-strong);
+}
+.result-loading-ledger > span:nth-child(2) { --delay: 125ms; --ink: var(--ledger-rule); inline-size: 96%; }
+.result-loading-ledger > span:nth-child(3) { --delay: 250ms; inline-size: 60%; }
+.result-loading-ledger > span::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--ink);
+  transform-origin: left center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .result-loading-ledger > span::after { animation: result-ledger-stroke 1.4s var(--delay) infinite backwards; }
+}
+@keyframes result-ledger-stroke {
+  0% { transform: scaleX(0); opacity: 1; }
+  26%, 48% { transform: scaleX(1); opacity: 1; }
+  72%, 100% { transform: scaleX(1); opacity: 0; }
+}

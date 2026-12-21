@@ -246,28 +246,6 @@
     return end.toISOString().slice(0, 10);
   }
 
-  function savingPlanCard(comparison) {
-    const plan = comparison.saving_plan;
-    if (!plan) return "";
-    if (plan.status === "unreached") return `<section class="card stack">
-      <h2 class="h-section">${tr("Dana tunai belum cukup","Cash savings fall short")}</h2>
-      <p>${tr("Harga belum tercapai dengan anggaran ini hingga ", "This budget falls short of the price through ")}${day(plan.checked_until)}.</p>
-    </section>`;
-    const date = day(plan.on);
-    const cadence = plan.cadence === "monthly" ? tr("bulan","month") : tr("minggu","week");
-    const basis = tr(`Dana setelah tagihan, setoran, dan anggaran rutin ${rupiah(comparison.flex_limit)} per ${cadence}.`,
-      `Funds after bills, savings deposits, and ${rupiah(comparison.flex_limit)} per ${cadence} for regular spending.`);
-    return `<section class="card stack" data-saving-plan="${plan.on}">
-      <h2 class="h-section">${tr("Dana diperkirakan cukup ","Funds are projected to cover the price on ")}${date}</h2>
-      <p>${tr(`Tunggu ${count(plan.days,"hari","day","days")} sampai dana tersedia mencapai ${rupiah(plan.available)}.`,
-        `Wait ${count(plan.days,"hari","day","days")} for available funds to reach ${rupiah(plan.available)}.`)}</p>
-      <p class="hint">${basis} ${comparison.buffer
-        ? tr(`Cadangan saldo ${rupiah(comparison.buffer)} sudah disisihkan.`, `This sets aside your ${rupiah(comparison.buffer)} cash reserve.`)
-        : ""}</p>
-      <button type="button" class="btn secondary" data-sheet="wait-sheet">${tr("Bersedia menunggu? Pilih tanggal cek ulang","Willing to wait? Choose a review date")}</button>
-    </section>`;
-  }
-
   function optionCard(option, paymentMethod) {
     const softened = option.fits && impulseNow && impulseNow.band !== "light";
     const tone = notReady(option) ? "amber" : option.fits ? (softened ? "amber" : "sage") : "rose";
@@ -478,8 +456,8 @@
         t("Kamu sudah punya rencana. Cek nominal dan sumber dananya tanpa mengambil jatah tagihan atau kebutuhan pokok. Sumber dana yang belum tercatat tidak masuk hitungan anggaran.",
           "You have a plan. Check the amount and where the money would come from without using funds for bills or essentials. Funds not recorded in the budget aren’t included in the calculation.")] :
       [t("Temukan cara menutup selisihnya dulu", "Work out how to cover the shortfall first"),
-        t("Kamu belum punya rencana menutup selisih. Bandingkan pilihan yang lebih murah atau tunggu sampai dana tersedia.",
-          "You don’t have a plan to cover the difference yet. Compare a lower-cost option or wait until the money is available.")]) :
+        t("Kamu belum punya rencana menutup selisih. Bandingkan pilihan yang lebih murah atau cek lagi anggaranmu sebelum memutuskan.",
+          "You don’t have a plan to cover the difference yet. Compare a lower-cost option or recheck your budget before deciding.")]) :
       budget?.kind === "financing_detail" ? (budget.answer ?
         [t("Cocokkan penawaran dengan hitungan", "Check the offer against the calculation"),
           t("Kamu sudah mengecek penawaran. Pastikan total pembayaran dan tanggal di sini sama dengan penawaran; jawabanmu tidak mengisi rincian yang masih kosong.",
@@ -608,15 +586,18 @@
     if (!trace) return "";
     const t = reflectionText;
     const index = window.AntiveRegretLab.impulseIndex?.(trace.dto);
+    const urgeOnly = trace.dto.version === 2;
     return `<section class="card stack impulse-decision" aria-labelledby="regret-impulse-title" data-no-i18n>
       <h2 class="h-section" id="regret-impulse-title">${t("Indeks sinyal impulsif", "Impulse signal index")}</h2>
-      ${index == null ? `<p class="hint">${t("Indeks memerlukan jawaban tentang rencana dan dorongan membeli.",
-        "The index needs answers about your plans and urge to buy.")}</p>` : `
+      ${index == null ? `<p class="hint">${urgeOnly
+        ? t("Indeks perlu jawaban tentang seberapa ingin kamu beli sekarang.", "The index needs your answer about how much you want to buy now.")
+        : t("Indeks memerlukan jawaban tentang rencana dan dorongan membeli.", "The index needs answers about your plans and urge to buy.")}</p>` : `
         <div class="signal-index">
           <p class="signal-index-values"><strong>${index}%</strong></p>
           <div class="signal-index-track" aria-hidden="true" style="--signal-min:${index}%"><span></span></div>
-          <p class="small muted">${t("Persentase ini merangkum jawabanmu tentang kapan kamu mulai merencanakan pembelian dan seberapa kuat dorongan untuk membeli sekarang.",
-            "This index summarizes when you first planned the purchase and how strongly you feel the urge to buy now.")}</p>
+          <p class="small muted">${urgeOnly
+            ? t("Indeks ini merangkum seberapa ingin kamu beli sekarang. Ini bukan prediksi.", "This index reflects how much you want to buy now. It isn’t a prediction.")
+            : t("Indeks ini merangkum kapan kamu mulai merencanakan pembelian dan seberapa ingin kamu beli sekarang.", "This index reflects when you first planned the purchase and how much you want to buy now.")}</p>
         </div>`}
     </section>`;
   }
@@ -627,7 +608,7 @@
     const category = t(...regretCategories[trace.dto.category]);
     return `<section class="card stack regret-lab-result" data-regret-lab-result aria-labelledby="regret-result-title" data-no-i18n>
       <h2 class="h-section" id="regret-result-title">Regret Lab</h2>
-      <p class="regret-trace-caption"><strong>${t("Kategori", "Category")}:</strong> ${category} · ${t("Simulasi riset", "Research simulation")}</p>
+      <p class="regret-trace-caption"><strong>${t("Kategori", "Category")}:</strong> ${category}</p>
       <p class="hint">${t("Pertanyaan mengikuti kategori barang dan jawaban yang sudah diisi. Hasilnya bukan prediksi apakah kamu akan menyesal.",
         "Questions adapt to the item category and the answers you gave. This does not predict whether you’ll regret your purchase.")}</p>
       <p data-regret-takeaway><strong>${t("Langkah yang bisa dicoba", "One step to try")}:</strong> ${regretTakeaway(trace.dto.answers)}</p>
@@ -722,7 +703,6 @@
         <li aria-current="step"><span aria-hidden="true">3</span><span>${reflectionText("Hasil", "Result")}</span></li>
       </ol>
       ${budgetWarning(comparison, selected, installment)}
-      ${final ? "" : savingPlanCard(comparison)}
       <section class="card decision-hero stack ledger-receipt" aria-label="${reflectionText("Rincian rencana beli", "Purchase plan details")}">
         <p class="ledger-receipt-label">${reflectionText("Rencana beli", "Purchase plan")}</p>
         <div class="between result-heading"><h2 class="h-section" data-no-i18n>${escape(item)}</h2>
@@ -772,23 +752,18 @@
 
     const date = comparison.today;
     const income = comparison.options.find((option) => option.kind === "next_income");
-    const payDay = income?.pay_on ? daysBetween(date, income.pay_on) : 0;
-    const waits = [[1, reflectionText("Besok", "Tomorrow")], [3, reflectionText("Tiga hari", "Three days")]];
-    if (income?.fits && payDay > 0 && payDay <= 30) {
+    const payDay = Antive.dateAfter(date, income?.pay_on) && (localMode() || income.pay_on <= waitLimit(date))
+      ? daysBetween(date, income.pay_on) : 0;
+    const waits = [[1, reflectionText("1 hari", "1 day")], [3, reflectionText("3 hari", "3 days")]];
+    if (payDay > 0) {
       const existing = waits.find((option) => option[0] === payDay);
       if (existing) existing[1] += reflectionText(" · saat pemasukan masuk", " · on payday");
       else waits.push([payDay, reflectionText("Saat pemasukan masuk", "On payday")]);
     }
-    const planned = comparison.saving_plan?.status === "projected" ? comparison.saving_plan.days : null;
-    if (planned !== null) {
-      const existing = waits.find(([days]) => days === planned);
-      if (existing) existing[1] = tr("Saat dana cukup","When funds cover the price");
-      else waits.unshift([planned, tr("Saat dana cukup","When funds cover the price")]);
-    }
-    const preference = settings.defaultWait === "payday" && income?.fits ? payDay : Number(settings.defaultWait);
-    const preferred = planned ?? (waits.some(([days]) => days === preference) ? preference : 3);
+    const preference = settings.defaultWait === "payday" ? payDay : Number(settings.defaultWait);
+    const preferred = waits.some(([days]) => days === preference) ? preference : 3;
     if (localMode()) {
-      const initial = result.decision?.until || plusDays(date, preferred);
+      const initial = decision?.action === "wait" && Antive.dateAfter(date, decision.until) ? decision.until : plusDays(date, preferred);
       waitForm.hidden = false;
       waitDate.min = plusDays(date, 1);
       waitDate.max = "9999-12-31";
@@ -808,7 +783,7 @@
       waitDate.max = waitLimit(date);
       waitDate.value = "";
       waitOptions.innerHTML = waits.map(([days, label]) =>
-        `<button type="button" class="choice${days === preferred ? " preferred" : ""}" data-days="${days}">${icon("hourglass_top")}${escape(label)}${[planned,payDay].includes(days) ? ` · ${day(plusDays(date, days))}` : ""}</button>`).join("") +
+        `<button type="button" class="choice${days === preferred ? " preferred" : ""}" data-days="${days}">${icon("hourglass_top")}${escape(label)}${days === payDay ? ` · ${day(plusDays(date, days))}` : ""}</button>`).join("") +
         `<button type="button" class="choice" data-custom-wait>${icon("calendar_month")}${reflectionText("Pilih tanggal sendiri","Choose a date")}</button>`;
     }
     buyOptions.innerHTML = comparison.options.filter((option) => option.kind !== "next_income" && !notReady(option))
