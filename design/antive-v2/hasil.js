@@ -67,6 +67,81 @@
   const localMode = () => mode === "browser_demo" && Antive.runtime()?.capabilities?.local_journal === true;
   const canSave = () => mode === "writable" || localMode();
 
+  /* ---------- Refocus on impulse buying: mood, pause by default, valid reason to buy early ---------- */
+  const { impulse } = Antive;
+  const tr = reflectionText;
+  const moodKey = () => "antive-v2-mood:" + state.profile + ":" + (checkId || draftEntry?.requestId || "");
+  let mood = null;
+  let pendingReason = null;
+  let socraticNow = null;
+  let impulseNow = null;
+  // One impulse signal from whichever reflection the Cek page used: the agreement questions or Regret Lab.
+  function impulseFrom(socratic, regret) {
+    if (socratic) return { band: socratic.band, planned: socratic.context?.planned };
+    if (!regret) return null;
+    const percent = window.AntiveRegretLab?.impulseIndex?.(regret.dto);
+    const plan = regret.dto?.answers?.planning;
+    const planned = { prior_plan: 5, changed_plan: 2, new_today: 0 }[plan];
+    if (percent == null && planned === undefined) return null;
+    return { band: percent == null ? undefined : percent <= 30 ? "light" : percent <= 60 ? "reflect" : "pause", planned };
+  }
+  const MOODS = [
+    ["calm", tr("Tenang", "Calm"), "sentiment_calm"], ["happy", tr("Senang", "Excited"), "sentiment_very_satisfied"],
+    ["bored", tr("Bosan", "Bored"), "sentiment_neutral"], ["stressed", tr("Stres atau sedih", "Stressed or sad"), "sentiment_dissatisfied"],
+    ["tired", tr("Capek", "Tired"), "bedtime"], ["rushed", tr("Buru-buru", "Rushed"), "bolt"],
+  ];
+  function loadMood() {
+    try { mood = sessionStorage.getItem(moodKey()); } catch { mood = null; }
+    if (!impulse.moods.includes(mood)) mood = result?.decision?.reflection?.mood || null;
+  }
+  // What is saved with a decision: the Cek reflection's band and "planned" score, plus the mood.
+  function currentReflection() {
+    const r = { mood };
+    if (impulseNow) { r.band = impulseNow.band; r.planned = impulseNow.planned; }
+    return impulse.clean(r);
+  }
+  function moodCard() {
+    const note = mood && mood !== "calm"
+      ? tr("Perasaan seperti bosan, stres, senang berlebihan, atau buru-buru sering mendorong belanja spontan. Bukan salah, cukup disadari.",
+        "Feelings like boredom, stress, excitement or rush often drive spontaneous buying. It's not wrong, just worth noticing.")
+      : mood === "calm" ? tr("Bagus. Keputusan yang tenang biasanya lebih awet.", "Good. Calm decisions tend to hold up.") : "";
+    return `<section class="card stack mood-card" aria-labelledby="mood-title" id="mood-card">
+      <p class="eyebrow" id="mood-title" style="margin:0">${tr("Cek perasaan", "Mood check")}</p>
+      <h2 class="h-section" style="margin:0">${tr("Lagi merasa apa sekarang?", "How are you feeling right now?")}</h2>
+      <div class="chips" role="group" aria-labelledby="mood-title">${MOODS.map(([value, text, symbol]) =>
+        `<button type="button" class="chip" data-mood="${value}" aria-pressed="${mood === value}">${icon(symbol)} ${escape(text)}</button>`).join("")}</div>
+      <p class="small muted mood-note" id="mood-note">${escape(note)}</p>
+    </section>`;
+  }
+  function stillWantCard() {
+    const band = result.decision?.reflection?.band || impulseNow?.band;
+    const level = band === "pause" ? tr("tinggi", "high") : band === "reflect" ? tr("sedang", "moderate") : band === "light" ? tr("rendah", "low") : null;
+    return `<section class="card stack still-card" aria-labelledby="still-title">
+      <p class="eyebrow" style="margin:0">${tr("Jeda selesai", "Pause over")} · ${day(result.decision.until)}</p>
+      <h2 class="h-section" id="still-title" style="margin:0;font-size:22px">${tr("Masih mau barang ini?", "Do you still want this?")}</h2>
+      <p class="muted" style="margin:0">${level
+        ? tr(`Saat kamu menunda, sinyal impulsifnya ${level}. Bagaimana rasanya sekarang?`, `When you paused, the impulse signal was ${level}. How does it feel now?`)
+        : tr("Kamu sudah menunggu. Putuskan dengan tenang.", "You've waited. Decide calmly.")}</p>
+      <div class="actions">
+        <button type="button" class="btn primary" id="still-yes">${tr("Masih mau, beli", "Still want it, buy")}</button>
+        <button type="button" class="btn secondary" id="still-no">${tr("Sudah nggak mau", "Don't want it anymore")}</button>
+        <button type="button" class="btn ghost" id="still-wait">${tr("Tunda lagi", "Wait longer")}</button>
+      </div>
+    </section>`;
+  }
+  page.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-mood]");
+    if (!button) return;
+    mood = button.dataset.mood;
+    try { sessionStorage.setItem(moodKey(), mood); } catch { /* storage unavailable */ }
+    for (const chip of page.querySelectorAll("[data-mood]")) chip.setAttribute("aria-pressed", String(chip === button));
+    const note = document.getElementById("mood-note");
+    if (note) note.textContent = mood !== "calm"
+      ? tr("Perasaan seperti bosan, stres, senang berlebihan, atau buru-buru sering mendorong belanja spontan. Bukan salah, cukup disadari.",
+        "Feelings like boredom, stress, excitement or rush often drive spontaneous buying. It's not wrong, just worth noticing.")
+      : tr("Bagus. Keputusan yang tenang biasanya lebih awet.", "Good. Calm decisions tend to hold up.");
+  });
+
   const labels = {
     cash_now: reflectionText("Bayar sekarang", "Pay now"),
     next_income: reflectionText("Bayar saat pemasukan masuk", "Pay when income arrives"),
@@ -142,6 +217,8 @@
   // One plain sentence on top of each option: the thing that matters most.
   function verdict(option) {
     if (notReady(option)) return reflectionText("Lengkapi rincian dulu untuk melihat dampaknya", "Complete the payment details to see the impact");
+    if (option.fits && impulseNow && impulseNow.band !== "light") return reflectionText("Muat di anggaran, tapi sinyal impulsifnya belum rendah. Muat bukan berarti harus dibeli.",
+      "Fits your budget, but the impulse signal isn't low. Fitting doesn't mean you have to buy it.");
     if (option.fits) return option.kind === "installment" && option.extra_cost > 0
       ? reflectionText(`Muat di anggaran, tapi total lebih mahal ${rupiah(option.extra_cost)}`,
         `Fits your budget, but costs ${rupiah(option.extra_cost)} more than paying cash`)
@@ -162,13 +239,14 @@
   }
 
   function optionCard(option, paymentMethod) {
-    const tone = notReady(option) ? "amber" : option.fits ? "sage" : "rose";
+    const softened = option.fits && impulseNow && impulseNow.band !== "light";
+    const tone = notReady(option) ? "amber" : option.fits ? (softened ? "amber" : "sage") : "rose";
     const signs = { rose: "error", amber: "info", sage: "check_circle", muted: "receipt_long" };
     return `<article class="option ${option.fits ? "best" : ""}">
       <div class="between"><div><h3 class="h-section">${optionLabel(option, paymentMethod)}</h3>
       ${option.pay_on ? `<span class="small muted">${day(option.pay_on)}</span>` : ""}</div>
       </div>
-      <p class="verdict ${tone}">${icon(notReady(option) ? "edit_note" : option.fits ? "check_circle" : "error", "filled")}<span>${escape(verdict(option))}</span></p>
+      <p class="verdict ${tone}">${icon(notReady(option) ? "edit_note" : option.fits ? (softened ? "info" : "check_circle") : "error", "filled")}<span>${escape(verdict(option))}</span></p>
       <ul>${contributions(option).map(([style, text]) => `<li>${icon(signs[style], style)}<span data-no-i18n>${escape(text)}</span></li>`).join("")}</ul>
     </article>`;
   }
@@ -323,7 +401,7 @@
           ${t("Skor rendah bukan tanda anggaran cukup atau saran untuk membeli.", "A low score doesn’t mean the purchase fits your budget or that you should buy.")}
 </p>
       </div>
-      ${settings.showQuestion ? `<p class="question">${prompt}</p>` : ""}
+      ${true ? `<p class="question">${prompt}</p>` : ""}
       ${reasons.length ? `<div data-impulse-reasons>
         <p><strong>${t("Sinyal kuat dari jawabanmu", "Strong signals from your answers")}</strong></p>
         <ul>${reasons.map(reason => `<li>${escape(reason)}</li>`).join("")}</ul>
@@ -332,7 +410,7 @@
         <summary>${t("Konteks lain dari jawabanmu", "Other context from your answers")}</summary>
         <ul>${protective.map(reason => `<li>${escape(reason)}</li>`).join("")}</ul>
       </details>` : ""}
-      ${settings.showQuestion ? `<a class="journal-link" href="sumber.html#cari-panduan">${t("Cari panduan dan rujukan", "Find guidance and references")}</a>` : ""}
+      ${true ? `<a class="journal-link" href="sumber.html#cari-panduan">${t("Cari panduan dan rujukan", "Find guidance and references")}</a>` : ""}
     </section>`;
   }
 
@@ -596,6 +674,9 @@
     const paymentMethod = details?.paymentMethod;
     const regret = !historical ? regretTrace(details?.regret_lab) : null;
     const reflection = regret ? null : readySocratic(details?.socratic_context);
+    socraticNow = reflection;
+    impulseNow = impulseFrom(reflection, regret);
+    const waitedOut = impulse.waitedOut(decision, comparison.today);
     const context = historical && !localMode() ? null : checkedFollowup(details?.context_followup, reflection);
     const followup = currentContextFollowup(context, comparison, selected, installment, historical);
     if (checkId) {
@@ -624,19 +705,23 @@
             : reflectionText("Perhitungan berjalan di server Antive. Keputusan tersimpan di browser ini; saldo dan tagihan contoh tidak berubah.",
               "Antive’s server calculates the result. Decisions stay in this browser; sample balances and bills do not change."))
           : reflectionText("Demo ini hanya untuk perhitungan. Keputusan tidak disimpan.", "This demo is for calculations only. Decisions are not saved.")}</p>` : ""}
-        ${decision ? `<p class="small" style="margin:0">${decisions[decision.action]} · ${day(decision.until || decision.on)}</p>` : ""}
+        ${decision ? `<p class="small" style="margin:0">${decision.action === "wait" && !waitedOut
+          ? tr("Ditunda sampai ", "Paused until ") + day(decision.until) + " · " + Antive.whenLabel(comparison.today, decision.until)
+          : decisions[decision.action] + " · " + day(decision.until || decision.on)}${decision.after_wait && final ? " · " + tr("setelah jeda", "after a pause") : ""}</p>` : ""}
         ${final ? `<a class="btn secondary" href="riwayat.html">${reflectionText("Lihat riwayat", "View history")}</a>` : ""}
       </section>
       ${reflection ? socraticCard(reflection) : ""}
       ${contextFollowupCard(followup, reflection, historical)}
       ${regretImpulseCard(regret)}
       ${regretTraceCard(regret)}
-      ${final ? "" : `<div class="${reflection || regret || !settings.showQuestion ? "stack" : "panel-grid"}">
+      ${final ? "" : waitedOut ? stillWantCard() : moodCard()}
+      ${final ? "" : `<div class="${reflection || regret || !true ? "stack" : "panel-grid"}">
         <section aria-labelledby="options-title">
           <div class="section-head"><h2 id="options-title" class="h-section">${reflectionText("Dampak ke anggaran", "Impact on your budget")}</h2></div>
+          <p class="small muted" style="margin:-.25rem 0 .75rem">${tr("Informasi pendukung. Muat di anggaran bukan alasan untuk membeli.", "Supporting information. Fitting the budget isn't a reason to buy.")}</p>
           <div class="stack">${comparison.options.map(option => optionCard(option, paymentMethod)).join("")}</div>
         </section>
-        ${settings.showQuestion && !reflection ? `<section class="card guidance-card" aria-labelledby="ask-title">
+        ${true && !reflection ? `<section class="card guidance-card" aria-labelledby="ask-title">
           <p class="eyebrow" id="ask-title">${reflectionText("Coba tanya dirimu", "Ask yourself")}</p>
           <div id="guidance-text" aria-live="polite" aria-busy="true"><p class="sr-only">${reflectionText("Memuat panduan…", "Loading guidance…")}</p>
             <div class="skeleton" style="height:18px;margin:.75rem 0 .5rem"></div><div class="skeleton" style="height:18px;width:85%;margin-bottom:.5rem"></div>
@@ -644,8 +729,14 @@
         </section>` : ""}
       </div>`}`;
     activateRegretTrace(regret);
-    actions.hidden = Boolean(final) || !canSave();
+    actions.hidden = Boolean(final) || waitedOut || !canSave();
     if (final) return;
+    if (waitedOut) {
+      document.getElementById("still-yes").onclick = () => { pendingReason = null; openBuy(); };
+      document.getElementById("still-no").onclick = () => decide({ action: "skip" }, "riwayat.html");
+      document.getElementById("still-wait").onclick = () => sheet("wait-sheet");
+      for (const control of document.querySelectorAll(".still-card button")) control.disabled = !canSave();
+    }
 
     const date = comparison.today;
     const income = comparison.options.find((option) => option.kind === "next_income");
@@ -687,8 +778,12 @@
           ${icon(option.kind === "installment" ? "calendar_month" : "payments")}
           <span><strong>${optionLabel(option, paymentMethod)}</strong><br><span class="small">${rupiah(option.total)} · ${option.fits ? reflectionText("Muat di anggaran", "Fits your budget") : reflectionText("Belum muat di anggaran", "Does not fit your budget")}</span></span>
         </button>`).join("");
-    actions.querySelector('[data-sheet="buy-sheet"]').disabled = !canRecordPurchase();
-    if (settings.showQuestion && !reflection) drawGuidance(result.signals, ++revision);
+    document.getElementById("buy-anyway").disabled = !canRecordPurchase();
+    const waitLabel = count(preferred, "hari", "day", "days");
+    document.getElementById("wait-open").textContent = (decision?.action === "wait" ? tr("Ubah jeda", "Change pause") : tr("Tunda dulu", "Wait first")) + " · " + waitLabel;
+    document.getElementById("skip").textContent = tr("Nggak jadi beli", "Don't buy it");
+    document.getElementById("buy-anyway").textContent = tr("Tetap beli sekarang", "Buy now anyway");
+    if (true && !reflection) drawGuidance(result.signals, ++revision);
   }
 
   async function drawGuidance(signals, requestedRevision) {
@@ -756,6 +851,7 @@
         document.querySelector("#wait-sheet p").textContent = reflectionText("Pilih tanggal untuk meninjau ulang. Tanggal ini mengikuti simulasi, bukan kalender perangkatmu.",
           "Choose a date to review this plan. It follows the simulation calendar, not your device.");
       }
+      loadMood();
       draw();
     } catch (error) {
       showError(page, { status: error.status, message: localizedError(error) }, load);
@@ -768,7 +864,7 @@
     saving = value;
     const controls = [...document.querySelectorAll(".action-bar button, .sheet button")];
     for (const control of controls) control.disabled = value;
-    if (!value && result) actions.querySelector('[data-sheet="buy-sheet"]').disabled = !canRecordPurchase();
+    if (!value && result) document.getElementById("buy-anyway").disabled = !canRecordPurchase();
   }
 
   function undoMessage(decision) {
@@ -781,6 +877,8 @@
   /* Decisions are held for a few seconds so a mis-tap can be undone, then saved. */
   async function decide(decision, next) {
     if (saving || !result || !canSave()) return;
+    const thought = currentReflection();
+    if (thought) decision = { ...decision, reflection: thought };
     closeSheet();
     setSaving(true);
     try {
@@ -881,7 +979,7 @@
     waitDate.disabled = true;
     try {
       const saved = await api.saveLocalWait(checkId || draftEntry.requestId, result, until,
-        checkId ? null : draftSocratic(), checkId ? null : draftFollowup());
+        checkId ? null : draftSocratic(), checkId ? null : draftFollowup(), currentReflection());
       checkId = saved.id;
       result = saved;
       history.replaceState(null, "", resultLink(checkId));
@@ -966,9 +1064,85 @@
   });
   buyOptions.addEventListener("click", (event) => {
     const choice = event.target.closest("[data-buy]");
-    if (choice) decide({ action: choice.dataset.buy }, "riwayat.html");
+    if (choice) decide({ action: choice.dataset.buy, ...(pendingReason ? { reason: pendingReason } : {}) }, "riwayat.html");
   });
   document.getElementById("skip").onclick = () => decide({ action: "skip" }, "riwayat.html");
+  /* ---------- Buy anyway: only with a real-need reason ---------- */
+  const REASONS = [
+    ["broken", tr("Mengganti barang yang rusak atau hilang", "Replacing something broken or lost")],
+    ["promo_ending", tr("Promonya sebentar lagi habis", "The promo ends soon")],
+    ["needed_soon", tr("Dibutuhkan untuk kuliah atau kerja dalam waktu dekat", "Needed for school or work soon")],
+    ["just_want", tr("Lagi pengen aja", "I just want it")],
+    ["planned", tr("Sudah direncanakan dan ditabung sebelum lihat penawaran ini", "Planned and saved for before seeing this offer")],
+    ["others_have", tr("Teman atau influencer punya", "Friends or influencers have it")],
+    ["health", tr("Untuk kesehatan atau keselamatan", "For health or safety")],
+    ["mood", tr("Biar mood membaik", "To feel better")],
+  ];
+  const reasonOptions = document.getElementById("reason-options");
+  const reasonNote = document.getElementById("reason-note");
+  const reasonNoteGroup = document.getElementById("reason-note-group");
+  const reasonStatus = document.getElementById("reason-status");
+  const reasonNext = document.getElementById("reason-next");
+  let reasonCode = null;
+  if (englishUI) {
+    document.getElementById("reason-title").textContent = "Why do you need to buy it now?";
+    document.getElementById("reason-lede").textContent = "Antive pauses every want first. Buying now is only for real needs.";
+    document.querySelector('label[for="reason-note"]').textContent = "Briefly describe the need";
+    reasonNote.placeholder = "Example: my old phone broke and I need one for work";
+    reasonNext.textContent = "Continue to payment";
+    document.getElementById("reason-wait").textContent = "Just wait";
+  }
+  reasonOptions.setAttribute("role", "radiogroup");
+  reasonOptions.setAttribute("aria-label", tr("Alasan membeli sekarang", "Reason to buy now"));
+  reasonOptions.innerHTML = REASONS.map(([code, label]) =>
+    `<button type="button" class="choice" role="radio" aria-checked="false" data-reason="${code}">${escape(label)}</button>`).join("");
+
+  function checkReason() {
+    const reason = reasonCode ? { code: reasonCode, note: reasonNote.value } : null;
+    const problem = impulse.reasonError(reason, currentReflection());
+    const impulsive = impulse.impulsive.includes(reasonCode);
+    const shortNote = reasonCode && !impulsive && reasonNote.value.trim().length < 15;
+    reasonNoteGroup.hidden = !reasonCode || impulsive;
+    reasonStatus.classList.toggle("warn", Boolean(problem && reasonCode && !shortNote));
+    reasonStatus.textContent = !reasonCode ? ""
+      : !problem ? tr("Alasan diterima. Pilih cara bayar berikutnya.", "Reason accepted. Choose how to pay next.")
+        : shortNote ? tr("Tulis minimal satu kalimat tentang kebutuhannya.", "Write at least one sentence about the need.") : problem;
+    reasonNext.disabled = Boolean(problem);
+    return problem ? null : reason;
+  }
+  reasonOptions.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-reason]");
+    if (!button) return;
+    reasonCode = button.dataset.reason;
+    for (const option of reasonOptions.querySelectorAll("[data-reason]")) option.setAttribute("aria-checked", String(option === button));
+    checkReason();
+    if (!reasonNoteGroup.hidden) reasonNote.focus();
+  });
+  reasonNote.addEventListener("input", checkReason);
+  document.getElementById("reason-form").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const reason = checkReason();
+    if (!reason) return;
+    pendingReason = { code: reason.code, note: reason.note.trim() };
+    openBuy();
+  });
+  document.getElementById("reason-wait").onclick = () => sheet("wait-sheet");
+  function openBuy() {
+    if (!canRecordPurchase()) { toast(tr("Lengkapi harga atau rincian cicilan dulu.", "Complete the price or instalment details first.")); return; }
+    sheet("buy-sheet");
+  }
+  document.getElementById("buy-anyway").onclick = () => {
+    if (!mood) {
+      toast(tr("Pilih perasaanmu dulu, ya.", "Pick how you're feeling first."));
+      document.getElementById("mood-card")?.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    reasonCode = null; pendingReason = null; reasonNote.value = "";
+    for (const option of reasonOptions.querySelectorAll("[data-reason]")) option.setAttribute("aria-checked", "false");
+    checkReason();
+    sheet("reason-sheet");
+  };
+
   window.addEventListener("pageshow", (event) => { if (event.persisted) load(); });
   load();
 })();

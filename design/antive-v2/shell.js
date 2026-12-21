@@ -89,7 +89,7 @@
       const once = async (key, title, body) => { if (!sent[key] && await notify(title, body, key)) sent[key] = budget.today; };
       if (settings.notifyPaused) {
         for (const check of checks.filter((row) => row.decision?.action === "wait" && row.decision.until <= budget.today)) {
-          await once(`paused-${check.id}-${check.decision.until}`, `Waktunya memutuskan: ${check.item}`, "Jeda sudah selesai. Cek ulang dengan anggaran terbaru.");
+          await once(`paused-${check.id}-${check.decision.until}`, `Masih mau ${check.item}?`, "Jedanya sudah selesai. Buka Antive untuk memutuskan dengan tenang.");
         }
       }
       if (settings.notifyBills) {
@@ -388,6 +388,8 @@
       money_kept:skipped.reduce((sum,r) => sum + (r.price || 0), 0),
       bought:rows.filter(r => r.decision?.action?.startsWith("buy")).length,
       open:rows.filter(r => !r.decision || r.decision.action === "wait").length,
+      let_go:skipped.filter(r => r.decision?.after_wait).length,
+      bought_after_wait:rows.filter(r => r.decision?.action?.startsWith("buy") && r.decision?.after_wait).length,
     }};
   }
   async function setNickname(name) {
@@ -488,6 +490,39 @@
     try { sessionStorage.removeItem(waitReturnKey); } catch { /* local storage unavailable */ }
     return notice?.profile === state.profile ? notice.id : null;
   };
+  /* Impulse rules: mirror of antive/impulse.py. Every want is paused by default; buying before
+     the pause ends needs a real-need reason. Impulse reasons are explained but never unlock buying. */
+  const impulse = (() => {
+    const valid = ["broken", "needed_soon", "health", "planned"];
+    const impulsive = ["promo_ending", "just_want", "others_have", "mood"];
+    const moods = ["calm", "happy", "bored", "stressed", "tired", "rushed"];
+    const en = () => locale === "en-US";
+    function reasonError(reason, reflection) {
+      if (!reason?.code) return en() ? "Choose a reason first. Purchases are paused unless there's a real need." : "Pilih alasan dulu. Belanja ditunda kecuali ada kebutuhan nyata.";
+      if (impulsive.includes(reason.code)) return en()
+        ? "That's a sign of a passing want. Wait first; if you still want it afterwards, you can buy it."
+        : "Alasan ini tanda keinginan sesaat. Tunda dulu; kalau setelahnya masih mau, kamu bisa membelinya.";
+      if (!valid.includes(reason.code)) return en() ? "Unknown reason." : "Alasan tidak dikenal.";
+      const note = String(reason.note || "").split(/\s+/).filter(Boolean).join(" ");
+      const words = note.split(" ").filter((word) => /\p{L}/u.test(word));
+      if (note.length < 15 || words.length < 3 || new Set(note.replace(/ /g, "").toLowerCase()).size < 4)
+        return en() ? "Briefly explain the need in at least one sentence." : "Jelaskan singkat kebutuhannya, minimal satu kalimat.";
+      if (reason.code === "planned" && Number.isInteger(reflection?.planned) && reflection.planned <= 1) return en()
+        ? "You answered that you hadn't planned this purchase. Choose another reason or wait first."
+        : "Tadi kamu menjawab belum merencanakan pembelian ini. Pilih alasan lain atau tunda dulu.";
+      return null;
+    }
+    const clean = (r) => {
+      if (!r || typeof r !== "object") return null;
+      const out = {};
+      if (moods.includes(r.mood)) out.mood = r.mood;
+      if (["light", "reflect", "pause"].includes(r.band)) out.band = r.band;
+      if (Number.isInteger(r.planned) && r.planned >= 0 && r.planned <= 5) out.planned = r.planned;
+      return Object.keys(out).length ? out : null;
+    };
+    const waitedOut = (decision, today) => decision?.action === "wait" && typeof decision.until === "string" && decision.until <= today;
+    return { reasonError, clean, waitedOut, valid, impulsive, moods };
+  })();
   const profilePath = () => "/profiles/" + encodeURIComponent(state.profile);
   const api = {
     profile: readProfile,
@@ -513,7 +548,7 @@
       return storeEntry({...withLocalReflection(result, reflection, contextFollowup), id:requestId, created_on:result.comparison.today,
         recorded_at:new Date().toISOString(), decision:null});
     },
-    saveLocalWait: async (id, result, until, reflection, contextFollowup) => {
+    saveLocalWait: async (id, result, until, reflection, contextFollowup, thought) => {
       const profile = state.profile;
       if (await profileMode() !== "browser_demo" || profile !== state.profile) throw new ApiError(409);
       if (typeof id !== "string" || !id || !result?.comparison?.today) throw new ApiError(422);
@@ -523,7 +558,9 @@
       if (!dateAfter(on, until)) throw new ApiError(422);
       if (current?.decision?.until === until) return current;
       const entry = current || {...withLocalReflection(result, reflection, contextFollowup), id, created_on:on, recorded_at:new Date().toISOString()};
-      return storeEntry({...entry, decision:{action:"wait", on, until, reminder:false}});
+      const kept = impulse.clean(thought) || current?.decision?.reflection;
+      return storeEntry({...entry, decision:{action:"wait", on, until, reminder:false,
+        ...(kept ? {reflection:kept} : {}), ...(current?.decision ? {after_wait:true} : {})}});
     },
     setLocalWaitReminder: async (id, until) => {
       if (await profileMode() !== "browser_demo") throw new ApiError(409);
@@ -543,6 +580,14 @@
       }
       if (!["wait","buy_cash","buy_installment","skip"].includes(choice.action)) throw new ApiError(422);
       const decision = {action:choice.action, on};
+      const prior = entry.decision, kept = impulse.clean(choice.reflection) || prior?.reflection;
+      if (choice.action.startsWith("buy") && !impulse.waitedOut(prior, on)) {
+        const problem = impulse.reasonError(choice.reason, kept);
+        if (problem) throw Object.assign(new ApiError(422), {message:problem});
+        decision.reason = {code:choice.reason.code, note:String(choice.reason.note).split(/\s+/).filter(Boolean).join(" ")};
+      }
+      if (kept) decision.reflection = kept;
+      if (prior) decision.after_wait = true;
       if (choice.action === "wait") {
         if (!Number.isInteger(choice.days) || choice.days < 1 || choice.days > 30) throw new ApiError(422);
         decision.until = new Date(Date.parse(on) + choice.days * 86400000).toISOString().slice(0,10);
@@ -883,7 +928,7 @@
   window.Antive = {
     api, state, saveState: save, templates, selectProfile, profileMode, setNickname, restartOnboarding, saveDraft, draft, resultLink, rupiah, numeric, escape, icon,
     day, daysBetween, whenLabel, toast, loading, showError, sheet, closeSheet, settings, saveSettings, applySettings,
-    notify, askNotifications, lock, keypad, locale, dateAfter, showWaitReturn, popWaitReturn, runtime: () => runtimeInfo,
+    notify, askNotifications, lock, keypad, locale, dateAfter, showWaitReturn, popWaitReturn, runtime: () => runtimeInfo, impulse,
   };
 
   state.layout = "auto"; // the layout follows the screen width

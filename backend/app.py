@@ -22,6 +22,7 @@ from fastapi.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field, model_validator
 
+from antive.impulse import ReasonError, check_reason, clean_reflection
 from antive.budget import Expense, Goal, Income, Installment, Obligation, add_months, advance, compare, spending_room
 from antive.ai.web import PurchaseSignals, analyze as preview, purchase_guidance
 from antive.profiles import TEMPLATES
@@ -59,9 +60,22 @@ class CheckIn(PurchaseIn):
     request_id: UUID | None = None
 
 
+class ReflectionIn(BaseModel):
+    mood: Literal["calm", "happy", "bored", "stressed", "tired", "rushed"] | None = None
+    band: Literal["light", "reflect", "pause"] | None = Field(default=None, description="Impulse signal band from the Cek reflection")
+    planned: int | None = Field(default=None, ge=0, le=5, description="Agreement with 'I planned this purchase'")
+
+
+class ReasonIn(BaseModel):
+    code: str = Field(min_length=1, max_length=40)
+    note: str = Field(default="", max_length=200)
+
+
 class DecisionIn(BaseModel):
     action: Literal["buy_cash", "buy_installment", "wait", "skip"]
     days: int = Field(default=1, ge=1, le=30, description="Cooling-off length for 'wait'")
+    reflection: ReflectionIn | None = None
+    reason: ReasonIn | None = Field(default=None, description="Required to buy before a pause has ended")
 
 
 class ExpenseIn(BaseModel):
@@ -178,12 +192,16 @@ def summary(profile: dict) -> dict:
     checks = profile["checks"]
     decided = [check for check in checks if check.get("decision")]
     skipped = [check for check in decided if check["decision"]["action"] == "skip"]
+    let_go = [check for check in skipped if check["decision"].get("after_wait")]
     return {
         "checks": len(checks),
         "open": len(checks) - len(decided) + sum(1 for check in decided if check["decision"]["action"] == "wait"),
         "skipped": len(skipped),
         "bought": sum(1 for check in decided if check["decision"]["action"].startswith("buy")),
         "money_kept": sum(check.get("price") or 0 for check in skipped),
+        "let_go": len(let_go),
+        "bought_after_wait": sum(1 for check in decided
+                                 if check["decision"]["action"].startswith("buy") and check["decision"].get("after_wait")),
     }
 
 
@@ -368,6 +386,21 @@ def create_app(db_path: str | None = None, rag_settings: RagSettings | None | Li
             if previous and previous["action"] != "wait":
                 raise HTTPException(409, "This check already has a final decision")
             decision = {"action": body.action, "on": budget.today.isoformat()}
+            waited = bool(previous)  # only a wait can precede another decision
+            waited_out = waited and previous.get("until", "") <= budget.today.isoformat()
+            reflection = clean_reflection(body.reflection.model_dump(exclude_none=True) if body.reflection else None) \
+                or (previous or {}).get("reflection")
+            if body.action.startswith("buy") and not waited_out:
+                reason = body.reason.model_dump() if body.reason else None
+                try:
+                    check_reason(reason, reflection)
+                except ReasonError as error:
+                    raise HTTPException(422, str(error)) from None
+                decision["reason"] = {"code": reason["code"], "note": " ".join(reason["note"].split())}
+            if reflection:
+                decision["reflection"] = reflection
+            if waited:
+                decision["after_wait"] = True
 
             if body.action == "buy_cash":
                 if check.get("price") is None:

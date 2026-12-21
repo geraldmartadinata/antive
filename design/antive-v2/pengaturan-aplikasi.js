@@ -20,7 +20,7 @@
     <section class="col-6" aria-labelledby="h-notif">
       <div class="section-head"><h2 class="h-section" id="h-notif">Notifikasi</h2></div>
       <div class="card flush">
-        ${toggle("notifyPaused", "hourglass_top", "Waktu tunda selesai", "Saat rencana beli siap diputuskan")}
+        ${toggle("notifyPaused", "hourglass_top", "Jeda selesai", "Tanya “Masih mau?” saat jeda keinginan selesai")}
         ${toggle("notifyBills", "receipt_long", "Tagihan dan setoran", "Sehari sebelum jatuh tempo")}
         ${toggle("notifyIncome", "payments", "Periode baru", "Saat pemasukan masuk dan ruang belanja direset")}
         ${toggle("notifyWeekly", "insights", "Ringkasan mingguan", "Setiap Senin: uang yang tertahan")}
@@ -35,7 +35,6 @@
       <div class="section-head"><h2 class="h-section" id="h-check">Cek belanja</h2></div>
       <div class="card flush">
         ${segment("defaultWait", "timer", "Lama tunda bawaan", 'Pilihan yang disorot saat kamu memilih Tunda dulu. "Pemasukan" berarti sampai pemasukan berikutnya.', [["1", "1 hari"], ["3", "3 hari"], ["payday", "Pemasukan"]])}
-        ${toggle("showQuestion", "psychology_alt", "Pertanyaan refleksi", "Satu pertanyaan bersumber di halaman hasil")}
         ${toggle("showIncomeDays", "calendar_today", "Harga dalam hari pemasukan", 'Contoh: "Setara 17 hari pemasukan"')}
       </div>
     </section>

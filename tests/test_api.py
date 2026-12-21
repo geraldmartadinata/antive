@@ -17,6 +17,10 @@ HP = {"item": "HP bekas", "price": 1_500_000, "bucket": "flexible"}
 PLAN = {"payment": 300_000, "months": 6, "first_due": (START + timedelta(days=14)).isoformat(), "upfront": 0}
 
 
+# Buying before a pause ends needs a real-need reason.
+NEED = {"reason": {"code": "broken", "note": "HP lama rusak dan tidak bisa dipakai kerja"}}
+
+
 @unittest.skipIf(TestClient is None, "Install backend/requirements.txt to run API tests")
 class ApiTests(unittest.TestCase):
     def setUp(self):
@@ -110,15 +114,55 @@ class ApiTests(unittest.TestCase):
     def test_buy_installment_adds_payments_as_bills(self):
         c = self.client
         check = c.post("/profiles/pekerja/checks", json={**HP, "installment": PLAN}).json()
-        c.post(f"/profiles/pekerja/checks/{check['id']}/decision", json={"action": "buy_installment"})
+        c.post(f"/profiles/pekerja/checks/{check['id']}/decision", json={"action": "buy_installment", **NEED})
         bills = c.get("/profiles/pekerja").json()["settings"]["obligations"]
         self.assertEqual(sum(row["name"].startswith("Cicilan HP bekas") for row in bills), 6)
 
     def test_buy_cash_logs_expense(self):
         c = self.client
         check = c.post("/profiles/pekerja/checks", json={"item": "Buku", "price": 120_000}).json()
-        budget = c.post(f"/profiles/pekerja/checks/{check['id']}/decision", json={"action": "buy_cash"}).json()["budget"]
+        budget = c.post(f"/profiles/pekerja/checks/{check['id']}/decision", json={"action": "buy_cash", **NEED}).json()["budget"]
         self.assertEqual(budget["room"], 480_000)
+
+    def test_buy_needs_a_valid_reason_before_the_pause(self):
+        c = self.client
+        url = "/profiles/pekerja/checks/{}/decision"
+        check = c.post("/profiles/pekerja/checks", json={"item": "Sepatu", "price": 275_000}).json()
+        self.assertEqual(c.post(url.format(check["id"]), json={"action": "buy_cash"}).status_code, 422)
+        impulse = c.post(url.format(check["id"]), json={"action": "buy_cash",
+                         "reason": {"code": "promo_ending", "note": "promonya habis malam ini juga"}})
+        self.assertEqual(impulse.status_code, 422)
+        self.assertIn("keinginan sesaat", impulse.json()["detail"])
+        vague = c.post(url.format(check["id"]), json={"action": "buy_cash", "reason": {"code": "broken", "note": "aaaaaaaaaaaaaaaa"}})
+        self.assertEqual(vague.status_code, 422)
+        planned_note = {"code": "planned", "note": "Sudah menabung untuk sepatu ini sejak bulan lalu"}
+        mismatch = c.post(url.format(check["id"]), json={"action": "buy_cash", "reflection": {"planned": 0}, "reason": planned_note})
+        self.assertEqual(mismatch.status_code, 422)
+        ok = c.post(url.format(check["id"]), json={"action": "buy_cash", "reflection": {"planned": 4, "band": "light", "mood": "calm"},
+                    "reason": planned_note})
+        self.assertEqual(ok.status_code, 200)
+        decision = ok.json()["check"]["decision"]
+        self.assertEqual(decision["reason"]["code"], "planned")
+        self.assertEqual(decision["reflection"], {"planned": 4, "band": "light", "mood": "calm"})
+
+    def test_after_the_pause_buying_needs_no_reason_and_letting_go_is_counted(self):
+        c = self.client
+        url = "/profiles/pekerja/checks/{}/decision"
+        keep = c.post("/profiles/pekerja/checks", json={"item": "Headphone", "price": 650_000}).json()
+        drop = c.post("/profiles/pekerja/checks", json={"item": "Sepatu", "price": 275_000}).json()
+        for check in (keep, drop):
+            c.post(url.format(check["id"]), json={"action": "wait", "days": 1, "reflection": {"band": "pause", "mood": "bored"}})
+        early = c.post("/profiles/pekerja/checks", json={"item": "Jaket", "price": 300_000}).json()
+        c.post(url.format(early["id"]), json={"action": "wait", "days": 3})
+        self.assertEqual(c.post(url.format(early["id"]), json={"action": "buy_cash"}).status_code, 422)
+        c.post("/profiles/pekerja/advance", json={"to": "2027-01-12"})
+        bought = c.post(url.format(keep["id"]), json={"action": "buy_cash"}).json()
+        self.assertTrue(bought["check"]["decision"]["after_wait"])
+        self.assertEqual(bought["check"]["decision"]["reflection"]["mood"], "bored")
+        summary = c.post(url.format(drop["id"]), json={"action": "skip"}).json()["summary"]
+        self.assertEqual(summary["let_go"], 1)
+        self.assertEqual(summary["bought_after_wait"], 1)
+        self.assertEqual(summary["money_kept"], 275_000)
 
     def test_rejects_bad_input(self):
         c = self.client
