@@ -153,11 +153,19 @@
     return reflectionText(`Setoran tabungan kurang ${rupiah(goals)}`, `${rupiah(goals)} short for savings deposits`);
   }
 
-  function optionCard(option) {
+  function optionLabel(option, paymentMethod) {
+    if (option.kind === "installment") {
+      if (paymentMethod === "paylater") return reflectionText("Bayar dengan PayLater", "Pay with PayLater");
+      if (paymentMethod === "credit") return reflectionText("Bayar dengan kredit", "Pay with credit");
+    }
+    return labels[option.kind];
+  }
+
+  function optionCard(option, paymentMethod) {
     const tone = notReady(option) ? "amber" : option.fits ? "sage" : "rose";
     const signs = { rose: "error", amber: "info", sage: "check_circle", muted: "receipt_long" };
     return `<article class="option ${option.fits ? "best" : ""}">
-      <div class="between"><div><h3 class="h-section">${labels[option.kind]}</h3>
+      <div class="between"><div><h3 class="h-section">${optionLabel(option, paymentMethod)}</h3>
       ${option.pay_on ? `<span class="small muted">${day(option.pay_on)}</span>` : ""}</div>
       </div>
       <p class="verdict ${tone}">${icon(notReady(option) ? "edit_note" : option.fits ? "check_circle" : "error", "filled")}<span>${escape(verdict(option))}</span></p>
@@ -413,6 +421,171 @@
     </section>`;
   }
 
+  const regretCategories = Object.freeze({
+    phone:["Ponsel", "Phone"], shoe:["Sepatu", "Shoes"], tumbler:["Tumbler", "Tumbler"],
+    generic:["Pembelian umum", "General purchase"],
+  });
+  const regretPurposes = Object.freeze({
+    device_condition:["Kondisi perangkat sekarang", "Condition of your current device"],
+    productivity:["Manfaat untuk tugas penting", "Usefulness for important tasks"],
+    planning:["Kapan pembelian direncanakan", "When the purchase was planned"],
+    first_use:["Rencana pemakaian pertama", "First planned use"],
+    trend_survives:["Pilihan tanpa tren", "Choice without the trend"],
+    existing_alternative:["Barang pengganti yang sudah dimiliki", "Existing alternatives you own"],
+    identity:["Fungsi dan gaya", "Function and style"],
+    need:["Kebutuhan yang ingin dipenuhi", "What need this meets"],
+    urge:["Dorongan membeli", "Urge to buy"],
+    promo_persists:["Pilihan tanpa promo", "Choice without the promotion"],
+    deadline:["Batas waktu yang bisa dicek", "How definite the deadline is"],
+    alternatives:["Pilihan lain yang sudah dibandingkan", "Alternatives compared"],
+    funding:["Rencana menutup kekurangan", "Plan to cover a shortfall"],
+    payment:["Kesiapan rincian pembayaran", "Readiness of payment details"],
+  });
+  const regretFactors = Object.freeze({
+    planned:["Perencanaan", "Planning"], urge:["Dorongan membeli", "Urge to buy"],
+    promoActive:["Pengaruh promo atau tren", "Promotion or trend influence"],
+    deadlineContext:["Kejelasan batas waktu", "How definite the deadline is"],
+    compared:["Perbandingan pilihan", "Comparison of alternatives"],
+    need:["Kebutuhan yang dikonfirmasi", "Confirmed need"],
+    headroom:["Ruang belanja (tidak dikirim ke model)", "Spending room (not sent to the model)"],
+  });
+
+  function regretTrace(value) {
+    const lab = window.AntiveRegretLab;
+    if (!lab?.clean || !lab?.trace) return null;
+    try {
+      const dto = lab.clean(value);
+      if (!dto || !Object.hasOwn(regretCategories, dto.category)) return null;
+      const steps = lab.trace(dto, englishUI ? "en" : "id");
+      if (!Array.isArray(steps) || steps.length !== dto.trace.length ||
+          steps.some(step => !step || !Object.hasOwn(regretPurposes, step.purpose) ||
+            typeof step.reason !== "string" || !step.reason.trim() || step.reason.length > 500)) return null;
+      return {dto, steps};
+    } catch {
+      // Research modules never block the core purchase check.
+      return null;
+    }
+  }
+
+  // These are suggestions tied to answers, not scores from the research model.
+  function regretTakeaway(answers) {
+    const t = reflectionText;
+    if (["not_ready","check_again"].includes(answers.funding)) return t(
+      "Sebelum mengandalkan dana lain, cek jumlah dan sumbernya tanpa mengambil jatah tagihan atau kebutuhan pokok.",
+      "Before relying on other funds, check the amount and its source without drawing from bills or essentials.");
+    if (["partly","not_yet"].includes(answers.payment)) return t(
+      "Cocokkan total pembayaran, biaya tambahan, dan tanggal bayar pertama dengan penawaran sebelum memutuskan.",
+      "Check the full cost, extra fees and first payment date against the offer before deciding.");
+    if (answers.deadline === "uncertain") return t(
+      "Cek tanggal dan syarat promo terlebih dulu. Klaim batas waktu belum tentu mengharuskan keputusan hari ini.",
+      "Check the promotion’s terms and date first. A deadline claim doesn’t automatically mean you need to decide today.");
+    if (answers.device_condition === "works" || answers.existing_alternative === "adequate") return t(
+      "Bandingkan satu fungsi baru yang kamu butuhkan dengan barang yang sudah bisa dipakai sekarang.",
+      "Compare one new function you need with what you can already use.");
+    if (answers.trend_survives === "no_longer" || answers.promo_persists === "no_longer") return t(
+      "Coba bandingkan harga normal dan barang setara tanpa tren atau promo sebelum memilih.",
+      "Compare the usual price and an equivalent item without the trend or promotion before deciding.");
+    if (answers.first_use === "scheduled" || answers.need === "planned_use") return t(
+      "Cocokkan pilihan dengan pemakaian yang kamu rencanakan, lalu bandingkan satu opsi yang memenuhi fungsi yang sama.",
+      "Check the item against your planned use, then compare one option that meets the same need.");
+    if (answers.first_use === "none_yet") return t(
+      "Sebutkan satu kegiatan yang bisa memakai barang ini. Kalau belum jelas, kamu bisa simpan rencananya dulu.",
+      "Think of one activity you’d use this for. If none comes to mind, you can save the plan for later.");
+    return t("Tentukan satu kebutuhan utama, lalu bandingkan harga dan kegunaan dengan satu pilihan setara.",
+      "Name one main need, then compare the price and usefulness with one equivalent option.");
+  }
+
+  function regretImpulseCard(trace) {
+    if (!trace) return "";
+    const t = reflectionText;
+    const index = window.AntiveRegretLab.impulseIndex?.(trace.dto);
+    return `<section class="card stack impulse-decision" aria-labelledby="regret-impulse-title" data-no-i18n>
+      <h2 class="h-section" id="regret-impulse-title">${t("Indeks sinyal impulsif", "Impulse signal index")}</h2>
+      ${index == null ? `<p class="hint">${t("Indeks memerlukan jawaban tentang rencana dan dorongan membeli.",
+        "The index needs answers about your plans and urge to buy.")}</p>` : `
+        <div class="signal-index">
+          <p class="signal-index-values"><strong>${index}%</strong></p>
+          <div class="signal-index-track" aria-hidden="true" style="--signal-min:${index}%"><span></span></div>
+          <p class="small muted">${t("Persentase ini merangkum jawabanmu tentang kapan kamu mulai merencanakan pembelian dan seberapa kuat dorongan untuk membeli sekarang.",
+            "This index summarizes when you first planned the purchase and how strongly you feel the urge to buy now.")}</p>
+        </div>`}
+    </section>`;
+  }
+
+  function regretTraceCard(trace) {
+    if (!trace) return "";
+    const t = reflectionText;
+    const category = t(...regretCategories[trace.dto.category]);
+    return `<section class="card stack regret-lab-result" data-regret-lab-result aria-labelledby="regret-result-title" data-no-i18n>
+      <h2 class="h-section" id="regret-result-title">Regret Lab</h2>
+      <p class="regret-trace-caption"><strong>${t("Kategori", "Category")}:</strong> ${category} · ${t("Simulasi riset", "Research simulation")}</p>
+      <p class="hint">${t("Pertanyaan mengikuti kategori barang dan jawaban yang sudah diisi. Hasilnya bukan prediksi apakah kamu akan menyesal.",
+        "Questions adapt to the item category and the answers you gave. This does not predict whether you’ll regret your purchase.")}</p>
+      <p data-regret-takeaway><strong>${t("Langkah yang bisa dicoba", "One step to try")}:</strong> ${regretTakeaway(trace.dto.answers)}</p>
+      <details class="regret-math-trace" data-regret-math-trace>
+        <summary>${t("Math Trace: kenapa pertanyaan ini dipilih?", "Math Trace: why these questions?")}</summary>
+        <div class="stack">
+          <p class="hint">${t("Pertanyaan yang relevan dengan kategori atau pembayaran diprioritaskan. Di antara pilihan yang tersedia, Antive membandingkan tambahan informasi yang diharapkan dari skenario fiktif.",
+            "Category or payment questions come first when relevant. Among eligible questions, Antive compares expected information gain from fictional scenarios.")}</p>
+          <ol data-regret-questions>
+            ${trace.steps.map(({purpose,reason}) => `<li data-regret-question="${purpose}"><strong>${t(...regretPurposes[purpose])}</strong><p>${escape(reason)}</p></li>`).join("")}
+          </ol>
+          <div class="regret-model-trace stack" data-regret-model-trace aria-live="polite"></div>
+        </div>
+      </details>
+    </section>`;
+  }
+
+  function regretModelTrace(dto) {
+    const t = reflectionText;
+    const unavailable = `<p class="hint" data-regret-model-unavailable>${t(
+      "Jejak model eksperimen belum tersedia untuk jawaban ini. Perhitungan anggaran tetap bisa digunakan.",
+      "An experimental model trace isn’t available for these answers. You can still use the budget calculation.")}</p>`;
+    try {
+      const features = window.AntiveRegretLab?.features?.(dto, null);
+      const assessed = features && window.AntiveRegretModel?.assess?.(features);
+      if (assessed?.status === "insufficient") return `<p class="hint" data-regret-model-unavailable>${t(
+        "Belum cukup jawaban yang langsung dipakai model eksperimen. Kamu tetap bisa melihat alasan pertanyaannya dan memakai perhitungan anggaran.",
+        "Too few of these answers map directly to the experimental model. The reasons for the questions and the budget calculation are still available.")}</p>`;
+      if (assessed?.status !== "research" || !Number.isFinite(assessed.margin) ||
+          !Number.isFinite(assessed.base) || !Array.isArray(assessed.contributions) ||
+          !assessed.contributions.length || assessed.contributions.length > Object.keys(regretFactors).length) return unavailable;
+      const seen = new Set();
+      for (const row of assessed.contributions) {
+        if (!row || !Object.hasOwn(regretFactors, row.feature) || seen.has(row.feature) || !Number.isFinite(row.value)) return unavailable;
+        seen.add(row.feature);
+      }
+      const sum = assessed.contributions.reduce((total,row) => total+row.value,assessed.base);
+      if (Math.abs(sum-assessed.margin)>1e-7*Math.max(1,Math.abs(assessed.margin))) return unavailable;
+      const value = n => n.toLocaleString(Antive.locale,{maximumFractionDigits:3});
+      return `<h3>${t("Faktor model eksperimen", "Experimental model factors")}</h3>
+        <p class="hint">${t("Model dipelajari dari data fiktif. Kontribusi menambah atau mengurangi nilai internal model, bukan persentase, sebab-akibat, atau saran membeli.",
+          "This model learned from fictional data. Contributions add to or subtract from an internal model value, not a probability, a cause, or purchase advice.")}</p>
+        <dl class="regret-model-numbers">
+          <div><dt>${t("Nilai dasar model", "Model baseline")}</dt><dd>${value(assessed.base)}</dd></div>
+          ${assessed.contributions.map(({feature,value:weight}) => `<div data-regret-factor="${feature}"><dt>${t(...regretFactors[feature])}
+            ${features[feature] == null ? ` <small>${t("tidak diisi", "not provided")}</small>` : ""}</dt><dd>${weight>0?"+":""}${value(weight)}</dd></div>`).join("")}
+          <div class="regret-model-total"><dt>${t("Jumlah nilai internal", "Internal model value")}</dt><dd>${value(assessed.margin)}</dd></div>
+        </dl>
+        <p class="hint">${t("Nilai dibulatkan untuk ditampilkan. Model ini tidak mengubah hitungan anggaran.",
+          "Values are rounded for display. This model does not change the budget calculation.")}</p>`;
+    } catch {
+      return unavailable;
+    }
+  }
+
+  function activateRegretTrace(trace) {
+    if (!trace) return;
+    const panel = page.querySelector("[data-regret-math-trace]");
+    const host = panel?.querySelector("[data-regret-model-trace]");
+    if (!host) return;
+    const render = () => {
+      if (panel.open && !host.childElementCount) host.innerHTML = regretModelTrace(trace.dto);
+    };
+    panel.addEventListener("toggle", render);
+    render();
+  }
+
   function draw() {
     const { item, price, comparison, decision } = result;
     const final = decision && decision.action !== "wait";
@@ -420,7 +593,9 @@
     const selected = comparison.options.find(o => o.kind === (installment ? "installment" : "cash_now"));
     const historical = Boolean(checkId);
     const details = historical ? result : draftEntry?.displayDetails;
-    const reflection = readySocratic(details?.socratic_context);
+    const paymentMethod = details?.paymentMethod;
+    const regret = !historical ? regretTrace(details?.regret_lab) : null;
+    const reflection = regret ? null : readySocratic(details?.socratic_context);
     const context = historical && !localMode() ? null : checkedFollowup(details?.context_followup, reflection);
     const followup = currentContextFollowup(context, comparison, selected, installment, historical);
     if (checkId) {
@@ -454,10 +629,12 @@
       </section>
       ${reflection ? socraticCard(reflection) : ""}
       ${contextFollowupCard(followup, reflection, historical)}
-      ${final ? "" : `<div class="${reflection || !settings.showQuestion ? "stack" : "panel-grid"}">
+      ${regretImpulseCard(regret)}
+      ${regretTraceCard(regret)}
+      ${final ? "" : `<div class="${reflection || regret || !settings.showQuestion ? "stack" : "panel-grid"}">
         <section aria-labelledby="options-title">
           <div class="section-head"><h2 id="options-title" class="h-section">${reflectionText("Dampak ke anggaran", "Impact on your budget")}</h2></div>
-          <div class="stack">${comparison.options.map(optionCard).join("")}</div>
+          <div class="stack">${comparison.options.map(option => optionCard(option, paymentMethod)).join("")}</div>
         </section>
         ${settings.showQuestion && !reflection ? `<section class="card guidance-card" aria-labelledby="ask-title">
           <p class="eyebrow" id="ask-title">${reflectionText("Coba tanya dirimu", "Ask yourself")}</p>
@@ -466,6 +643,7 @@
             <div class="skeleton" style="height:18px;width:60%;margin-bottom:1rem"></div><div class="skeleton" style="height:12px;width:55%"></div></div>
         </section>` : ""}
       </div>`}`;
+    activateRegretTrace(regret);
     actions.hidden = Boolean(final) || !canSave();
     if (final) return;
 
@@ -507,7 +685,7 @@
       .map((option) => `
         <button type="button" class="choice" data-buy="${option.kind === "installment" ? "buy_installment" : "buy_cash"}">
           ${icon(option.kind === "installment" ? "calendar_month" : "payments")}
-          <span><strong>${labels[option.kind]}</strong><br><span class="small">${rupiah(option.total)} · ${option.fits ? reflectionText("Muat di anggaran", "Fits your budget") : reflectionText("Belum muat di anggaran", "Does not fit your budget")}</span></span>
+          <span><strong>${optionLabel(option, paymentMethod)}</strong><br><span class="small">${rupiah(option.total)} · ${option.fits ? reflectionText("Muat di anggaran", "Fits your budget") : reflectionText("Belum muat di anggaran", "Does not fit your budget")}</span></span>
         </button>`).join("");
     actions.querySelector('[data-sheet="buy-sheet"]').disabled = !canRecordPurchase();
     if (settings.showQuestion && !reflection) drawGuidance(result.signals, ++revision);
@@ -662,6 +840,7 @@
   window.addEventListener("pagehide", () => {
     if (mode !== "writable" || !pending || !checkId) return;
     clearTimeout(pending.timer);
+    // The preview always uses the configured transport, even on page exit.
     fetch("/profiles/" + encodeURIComponent(state.profile) + "/checks/" + encodeURIComponent(checkId) + "/decision", {
       method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(pending.decision), keepalive: true,
     });
