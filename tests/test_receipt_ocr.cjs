@@ -24,9 +24,32 @@ test("uses a verified checkout total rather than financing or subtotal", () => {
 });
 
 test("offers conflicting invoice amounts without filling a draft", () => {
-  const result = reviewImage(lines("Total Pesanan Rp2.580.000", "Total Pembayaran Rp2.499.000"));
+  const result = reviewImage(lines("Subtotal Produk Rp2.400.000", "Total Pesanan Rp2.580.000",
+    "Total Pembayaran Rp2.499.000"));
   assert.equal(result.auto, null);
   assert.deepEqual(result.options.map(x => x.amount).sort(), [2499000, 2580000]);
+});
+
+test("shows the order total alone when the reader also sees unpaired adjustments and prices", () => {
+  const result = reviewImage(lines(
+    "Rp750.000 Rp650.000",
+    "Subtotal Produk Rp650.000",
+    "Rp6.500",
+    "-Rp195.000",
+    "Biaya Layanan Rp2.000",
+    "Total Pesanan Rp457.000",
+  ));
+  assert.equal(result.auto, null);
+  assert.deepEqual(result.options.map(({kind, amount}) => [kind, amount]), [["total", 457000]]);
+});
+
+test("prefers the server's labeled total even if the same amount initially looked like an item price", () => {
+  const result = reviewImage({
+    lines: lines("Harga Rp457.000", "Subtotal Produk Rp650.000", "Rp6.500"),
+    draft: {price:457000},
+  });
+  assert.equal(result.auto, null);
+  assert.deepEqual(result.options.map(({kind, amount}) => [kind, amount]), [["total", 457000]]);
 });
 
 test("suggests an explicit rupiah total if OCR missed one grouping dot", () => {
