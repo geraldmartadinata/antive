@@ -50,6 +50,7 @@ test("prefers the server's labeled total even if the same amount initially looke
   });
   assert.equal(result.auto, null);
   assert.deepEqual(result.options.map(({kind, amount}) => [kind, amount]), [["total", 457000]]);
+  assert.equal(result.options[0].bbox, undefined);
 });
 
 test("suggests an explicit rupiah total if OCR missed one grouping dot", () => {
