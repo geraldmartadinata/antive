@@ -430,7 +430,9 @@
     const candidates=new Map();
     const add=entry=>{
       const prior=candidates.get(entry.amount);
-      if(!prior || entry.kind==="total" && prior.kind!=="total")candidates.set(entry.amount,entry);
+      if(!prior || entry.kind==="total" && (prior.kind!=="total" || !prior.bbox && entry.bbox)) {
+        candidates.set(entry.amount,entry);
+      }
     };
     if(receipt.auto)add(receipt.auto);
     receipt.candidates.forEach(add);
@@ -488,7 +490,7 @@
     const draftTotal=data?.draft?.price;
     if(isAmount(draftTotal) && !foreign && !conflict) {
       if(auto?.amount!==draftTotal)auto=null;
-      add({kind:"total",amount:draftTotal,bbox:candidates.get(draftTotal)?.bbox});
+      add({kind:"total",amount:draftTotal});
     }
     const choices=[...myr,...candidates.values()];
     const totals=choices.filter(entry=>entry.kind==="total");
@@ -520,7 +522,7 @@
       found:"Pilih nominal rupiah yang sesuai, lalu periksa nama dan harga di draf.",
       multiple:"Beberapa barang terbaca. Pilih total keranjang atau gunakan harga yang sesuai lalu isi nama barang.",
       useAmount:"Pakai nominal", useBasket:"Pakai total keranjang", basket:"Keranjang belanja",
-      snapshot:"Lihat bagian yang dibaca", checking:"Total bayar terbaca. Angka diisi di draf, bukan dicatat sebagai pembelian.",
+      snapshot:"Bagian gambar yang dibaca",
       total:"Total pembayaran", subtotal:"Subtotal barang", price:"Harga tertera",
     },
     en:{title:"Antive Receipt Reader", formats:"Receipts, invoices, checkout, or promotions", lede:"Preview your photo before sending it to Antive Engine.",
@@ -540,7 +542,7 @@
       found:"Select the amount in rupiah, then review the item and price in your draft.",
       multiple:"Several items were found. Use the basket total, or select a price and enter the item name.",
       useAmount:"Use amount", useBasket:"Use basket total", basket:"Shopping basket",
-      snapshot:"Show the area that was read", checking:"Checkout total read. It fills your draft without recording a purchase.",
+      snapshot:"Area read from the image",
       total:"Payment total", subtotal:"Items subtotal", price:"Listed price",
     },
   };
@@ -841,21 +843,16 @@
     pick.onclick=()=>input.click();
 
     function show(outcome,canvas,job,item=null) {
-      if(outcome.auto) {
-        announce(c.checking);
-        const chosen=outcome.auto;
-        closeScan({amount_idr:chosen.amount,kind:"total",auto:true,
-          verified_final:true,source:"receipt_ocr",attempt:job.attempt,...(item?{item}:{})});
-        return;
-      }
-      if(!outcome.options.length) {
+      const options=outcome.auto
+        ? outcome.options.filter(entry=>entry.kind==="total"&&entry.amount===outcome.auto.amount)
+        : outcome.options;
+      if(!options.length) {
         announce(outcome.conflict?c.conflict:outcome.foreign?c.foreign:outcome.currencyUnknown?c.unknownCurrency:c.empty);
         return;
       }
-      image=canvas;
-      announce(outcome.options.some(entry=>entry.currency==="MYR")?c.myrFound:outcome.multiple?c.multiple:c.found);
+      announce(options.some(entry=>entry.currency==="MYR")?c.myrFound:outcome.multiple?c.multiple:c.found);
       section.hidden=false;
-      for(const entry of outcome.options) {
+      for(const entry of options) {
         const row=make("li","",{className:"ocr-choice"});
         const basket=outcome.multiple&&entry.kind==="total";
         const isMyr=entry.currency==="MYR";
@@ -871,18 +868,27 @@
         row.append(make("strong",c[entry.kind]),make("span",amountLabel),use);
         choices.append(row);
       }
-      const evidence=outcome.options.find(entry=>entry.bbox);
-      if(!evidence?.bbox) return;
-      const b=evidence.bbox;
-      const pc=(v,max)=>Math.min(100,Math.max(0,100*v/max));
-      const highlight=make("div","",{className:"ocr-box"});
-      Object.assign(highlight.style,{
-        left:pc(b.x0,image.width)+"%",top:pc(b.y0,image.height)+"%",
-        width:Math.max(0,pc(b.x1,image.width)-pc(b.x0,image.width))+"%",
-        height:Math.max(0,pc(b.y1,image.height)-pc(b.y0,image.height))+"%",
-      });
-      markup.append(image,highlight);
-      view.hidden=false;
+      // With one choice, keep the printed row beside the confirmation button.
+      const evidence=options.find(entry=>entry.bbox);
+      if(evidence?.bbox) {
+        const b=evidence.bbox;
+        const padding=Math.max(b.y1-b.y0,canvas.width*.065);
+        const top=options.length===1?Math.max(0,Math.floor(b.y0-padding)):0;
+        const bottom=options.length===1?Math.min(canvas.height,Math.ceil(b.y1+padding)):canvas.height;
+        image=make("canvas","",{width:canvas.width,height:bottom-top});
+        image.getContext("2d").drawImage(canvas,0,top,image.width,image.height,0,0,image.width,image.height);
+        const pc=(v,max)=>Math.min(100,Math.max(0,100*v/max));
+        const highlight=make("div","",{className:"ocr-box"});
+        Object.assign(highlight.style,{
+          left:pc(b.x0,image.width)+"%",top:pc(b.y0-top,image.height)+"%",
+          width:Math.max(0,pc(b.x1,image.width)-pc(b.x0,image.width))+"%",
+          height:Math.max(0,pc(b.y1-top,image.height)-pc(b.y0-top,image.height))+"%",
+        });
+        markup.append(image,highlight);
+        view.hidden=false;
+        view.open=options.length===1;
+      }
+      choices.querySelector("button").focus();
     }
 
     async function scan(imageFile) {
@@ -892,7 +898,7 @@
       const job={serial,attempt:++attempts,controller:new AbortController()};
       active=job;
       const current=()=>panel.open && active===job && serial===job.serial;
-      let canvas,watchdog,shown=false;
+      let canvas,watchdog;
       pick.disabled=true;
       demoButtons.forEach(button=>{button.disabled=true;});
       panel.setAttribute("aria-busy","true");
@@ -911,12 +917,12 @@
         };
         const timeLimit=new Promise((_,reject)=>{watchdog=setTimeout(()=>reject(new Error("timeout")),60000);});
         const outcome=await Promise.race([work(),timeLimit]);
-        if(current()&&outcome){show(outcome.outcome,canvas,job,outcome.item);shown=image===canvas;}
+        if(current()&&outcome)show(outcome.outcome,canvas,job,outcome.item);
       } catch(error) {
         if(current())announce(error?.message==="file"?c.file:error?.message==="pixels"?c.big:c.fail);
       } finally {
         if(watchdog)clearTimeout(watchdog);
-        if(!shown&&canvas){canvas.width=0;canvas.height=0;}
+        if(canvas){canvas.width=0;canvas.height=0;}
         if(current()){
           job.controller.abort();
           active=null;

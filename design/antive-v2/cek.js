@@ -270,9 +270,13 @@
       "#confirm-title":"Check the purchase details",
       "#confirm .check-intro p":"We’ll use the amounts and payment method you confirm to calculate the impact.",
       "#pay-label":"Payment method",
-      '[data-pay="cash"]':"Cash",
-      '[data-pay="credit"]':"Credit",
-      '[data-pay="installment"]':"Instalments",
+      '[data-pay="cash"] .check-method-name':"Cash",
+      '[data-pay="credit"] .check-method-name':"Credit",
+      '[data-pay="installment"] .check-method-name':"Instalments",
+      '[data-pay="cash"] small':"Pay in full now",
+      '[data-pay="paylater"] small':"1–12 month term",
+      '[data-pay="credit"] small':"Pay one statement",
+      '[data-pay="installment"] small':"Monthly payments",
       "#plan legend":"Instalment details",
       "#credit-single-hint":"Pay one statement in full by the date from your card issuer.",
       "label[for=cash-buffer]":"Additional cash reserve",
@@ -574,10 +578,8 @@
   receiptDock.addEventListener("antive:receipt-draft",event=>{
     const r=event.detail;
     if (!r || r.source!=="receipt_ocr" || r.attempt!==receiptAttempt || r.attempt<=receiptAccepted) return;
-    const verifiedTotal=r.kind==="total" && r.auto===true && r.verified_final===true;
-    const confirmed=r.user_confirmed===true && ["total","subtotal","price"].includes(r.kind);
-    if (!verifiedTotal && !confirmed) return;
-    const quote=confirmed?receiptMyrQuote(r.myr_sen):null;
+    if (r.user_confirmed!==true || !["total","subtotal","price"].includes(r.kind)) return;
+    const quote=receiptMyrQuote(r.myr_sen);
     if(!quote&&(!valid(r.amount_idr,1)||r.amount_idr>1e9))return;
     receiptAccepted=r.attempt;
     if (dialog.open) return;

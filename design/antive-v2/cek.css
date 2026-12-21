@@ -60,8 +60,46 @@ body.check-workspace main#check-main {
 .check-examples { display:grid; gap:.5rem; }
 #examples { display:flex; flex-wrap:wrap; gap:.5rem; }
 #check-main #examples button { min-height:44px; max-inline-size:100%; font-size:.8125rem; background-image:none; border-color:var(--check-outline); white-space:normal; text-align:start; }
-.check-workspace .check-method { width:min(100%,28rem); grid-auto-flow:row; grid-template-columns:repeat(2,minmax(0,1fr)); }
-.check-workspace .check-method button { min-height:44px; }
+.check-workspace .pay-field { container-type:inline-size; }
+.check-method {
+  --method-gap:.5rem;
+  position:relative; isolation:isolate; display:grid; gap:var(--method-gap);
+  overflow:clip; overflow-clip-margin:4px;
+  grid-template-columns:repeat(2,minmax(0,1fr)); grid-auto-rows:1fr;
+}
+.check-method button {
+  display:grid; align-content:center; gap:.1875rem; position:relative; z-index:1;
+  min-block-size:4rem; min-inline-size:0; padding:.625rem .75rem;
+  appearance:none; background:transparent; border:1px solid var(--check-outline);
+  border-radius:var(--r-sm); text-align:start; line-height:1.25; cursor:pointer;
+}
+.check-method button:hover { background:color-mix(in srgb,var(--primary-soft) 36%,transparent); }
+.check-method button[aria-pressed="true"] { border-color:var(--primary); background:transparent; }
+.check-method button:focus-visible { outline:2px solid var(--primary); outline-offset:2px; }
+.check-method-name { font-weight:750; }
+.check-method small { color:var(--text-muted); font-size:.75rem; }
+.check-workspace .check-method .check-method-indicator {
+  grid-area:1 / 1 / 2 / 2; inset:0; border-radius:var(--r-sm);
+  background:var(--primary-soft); border:0; box-shadow:none; backdrop-filter:none;
+  transform:translate(calc(var(--method-x,0) * (100% + var(--method-gap))),calc(var(--method-y,0) * (100% + var(--method-gap))));
+}
+.check-workspace .check-method .check-method-indicator::after { content:none; }
+.check-method:has([aria-pressed="true"]) .check-method-indicator { opacity:1; }
+.check-method:has(:is([data-pay="paylater"],[data-pay="installment"])[aria-pressed="true"]) { --method-x:1; }
+.check-method:has(:is([data-pay="credit"],[data-pay="installment"])[aria-pressed="true"]) { --method-y:1; }
+@media (min-width:1024px) {
+  @container (min-width:34rem) {
+    :root:not([data-layout="phone"]) .check-method { grid-template-columns:repeat(4,minmax(0,1fr)); --method-y:0; }
+    :root:not([data-layout="phone"]) .check-method:has([data-pay="credit"][aria-pressed="true"]) { --method-x:2; }
+    :root:not([data-layout="phone"]) .check-method:has([data-pay="installment"][aria-pressed="true"]) { --method-x:3; }
+  }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .check-workspace :is(.check-method button,.check-controls .btn,.check-examples button) {
+    transition:scale .16s ease, background-color .18s ease, border-color .18s ease;
+  }
+  .check-workspace :is(.check-method button,.check-controls .btn,.check-examples button):active:not(:disabled) { scale:.97; }
+}
 .check-plan {
   border:0; border-block-start:1px solid var(--hairline-strong);
   min-inline-size:0; margin:0; padding:.875rem 0 0;

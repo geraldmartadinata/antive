@@ -31,6 +31,10 @@
 .antive-ocr .ocr-preview-toggle{display:grid;place-items:center;padding:0;border-color:var(--primary)}
 .antive-ocr :is(.ocr-demo,.ocr-preview-toggle,.ocr-close):hover:not(:disabled){background:var(--ocr-inset)}
 .antive-ocr :is(.ocr-demo,.ocr-preview-toggle,.ocr-close):active:not(:disabled){background:var(--hairline)}
+@media(prefers-reduced-motion:no-preference){
+ .antive-ocr button{transition:scale .16s ease,background-color .18s ease}
+ .antive-ocr button:active:not(:disabled){scale:.97}
+}
 .antive-ocr .ocr-dialog{
  width:min(28rem,calc(100vw - 1.5rem));max-width:none;max-height:calc(100vh - 1.5rem);
  max-height:calc(100dvh - 1.5rem);margin:auto;padding:0;border:0;overflow:auto;
