@@ -19,7 +19,7 @@ The default database is `data/antive.sqlite3`, which keeps profiles between rest
 
 **Cek → Pemindai Struk Antive** shows a local preview. **Setuju dan unggah foto** sends the image to Antive Engine, which runs RapidOCR with PP-OCRv6 on the server. The scanner accepts JPG, PNG, and WebP up to 12 MB and reduces the upload to at most 4 MB. The server reads the image in memory. The confirmation form keeps the item field open when the receipt does not identify the product. [RapidOCR models](https://rapidai.github.io/RapidOCRDocs/main/en/model_list/) · [Vercel request limits](https://vercel.com/docs/functions/limitations#request-body-size)
 
-The public demo uses two fictional receipt previews. The local launcher can show redacted user-provided files as **Sampel 1** and **Sampel 2** from `data/ocr-samples/sampel-1.jpg` and `data/ocr-samples/sampel-2.jpg`. That directory is ignored by Git.
+The demo shows two original screenshots supplied with identifying details obscured. **Sampel 1** shows the Afnan order and **Sampel 2** shows the checkout total. The local launcher can override these images using `data/ocr-samples/sampel-1.jpg` and `data/ocr-samples/sampel-2.jpg`.
 
 ## Methods and waiting for funds
 
