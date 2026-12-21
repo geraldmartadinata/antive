@@ -2,7 +2,7 @@
   "use strict";
   // Authored counts for a synthetic reflection exercise, not observations or
   // a calibrated prediction. Rows represent practical / pressure / mixed patterns.
-  const VERSION=1, MIN=2, ROUTED_MAX=5, MIN_GAIN=.065;
+  const VERSION=2, MIN=2, ROUTED_MAX=5, MIN_GAIN=.065;
   const impulseQuestions=["planning","urge"];
   const MAX=ROUTED_MAX+impulseQuestions.length;
   const cats=["phone","shoe","tumbler","generic"];
@@ -158,8 +158,8 @@
     prior_plan:["Sudah masuk rencana sebelum hari ini","It was in my plans before today"],
     new_today:["Baru terpikir hari ini","I only considered it today"],
     changed_plan:["Sudah punya rencana lain, lalu berubah","I changed an earlier plan"],
-    quiet:["Bisa menunggu tanpa masalah","I can wait without a problem"],
-    some:["Ingin cepat, masih bisa menunggu","I’d like it soon, but I can wait"],
+    quiet:["Dorongannya tidak terasa kuat","The urge isn’t strong"],
+    some:["Dorongannya cukup terasa","I feel some urge to buy"],
     strong:["Rasanya ingin memutuskan sekarang","I feel the urge to decide now"],
     documented:["Ada dan saya sudah cek syarat atau tanggalnya","Yes, I’ve checked the terms or date"],
     uncertain:["Ada klaim batas waktu, belum saya cek","There’s a deadline claim I haven’t checked"],
@@ -231,7 +231,7 @@
     return {...state,answers:{...state.answers,[purpose]:value},trace:[...state.trace,purpose]};
   }
   function clean(value) {
-    if(!exact(value,["version","category","answers","trace"]) || value.version!==VERSION ||
+    if(!exact(value,["version","category","answers","trace"]) || ![1,VERSION].includes(value.version) ||
       !cats.includes(value.category) || !obj(value.answers) || !Array.isArray(value.trace) ||
       value.trace.length<MIN || value.trace.length>MAX ||
       Reflect.ownKeys(value.answers).length!==value.trace.length ||
@@ -245,7 +245,7 @@
         id==="need"&&owns(a,"first_use") || id==="first_use"&&owns(a,"need")) return null;
       a[id]=response;
     }
-    return {version:VERSION,category:value.category,answers:a,trace:[...value.trace]};
+    return {version:value.version,category:value.category,answers:a,trace:[...value.trace]};
   }
   function finish(state) {
     if(!state || best(state)) return null;
@@ -257,10 +257,12 @@
   }
 
   function impulseIndex(value) {
-    const answers=clean(value)?.answers;
-    const planning=({prior_plan:0,changed_plan:1,new_today:2})[answers?.planning];
-    const urge=({quiet:0,some:1.5,strong:3})[answers?.urge];
-    return planning===undefined || urge===undefined ? null : Math.round((planning+urge)*20);
+    const valid=clean(value);
+    const urge=({quiet:0,some:50,strong:100})[valid?.answers.urge];
+    if (urge===undefined) return null;
+    if (valid.version===VERSION) return urge;
+    const planning=({prior_plan:0,changed_plan:1,new_today:2})[valid.answers.planning];
+    return planning===undefined?null:Math.round(planning*20+urge*.6);
   }
   function features(value,headroom=null) {
     const valid=clean(value);

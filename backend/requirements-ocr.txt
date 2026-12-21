@@ -1,0 +1,4 @@
+# PP-OCRv6 models ship inside the RapidOCR wheel.
+rapidocr==3.10.1
+onnxruntime>=1.23,<2
+pillow>=12,<13

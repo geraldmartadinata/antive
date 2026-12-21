@@ -469,6 +469,8 @@
 "Data yang disimpan Antive": "Data Antive stores",
 "Yang disimpan di server Antive": "Stored on the Antive server",
 "Yang disimpan di perangkat ini": "Stored on this device",
+"Foto nota": "Receipt photos",
+"Setelah kamu setuju untuk mengunggah foto, Antive membacanya di memori server. Jurnal menyimpan rincian pembelian yang kamu konfirmasi.": "After you agree to upload a photo, Antive reads it in server memory. Your journal stores the purchase details you confirm.",
 "Yang tidak pernah diminta": "Never asked for",
 "Cek belanja: nama barang, harga, rincian cicilan, dan keputusanmu.": "Purchase checks: item name, price, installment details and your decision.",
 "Pengeluaran yang kamu catat, serta nama panggilan jika diisi.": "Expenses you log, and your nickname if you gave one.",

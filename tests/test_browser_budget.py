@@ -30,14 +30,15 @@ class BrowserBudgetParity(unittest.TestCase):
                 overrides = {"flex_limit": limit, "goal": asdict(budget.goal)}
                 if limit == 0:
                     overrides["obligations"] = []
-                for terms in (
-                    None,
-                    {"payment": 50_000, "months": 2, "upfront": 25_000,
-                     "first_due": seed.today.isoformat()},
-                    {"payment": 50_000, "months": 60, "upfront": 25_000,
-                     "first_due": "2027-01-31"},
+                for method, terms in (
+                    ("cash", None),
+                    (None, {"payment": 50_000, "months": 2, "upfront": 25_000, "first_due": seed.today.isoformat()}),
+                    ("paylater", {"payment": 50_000, "months": 12, "upfront": 25_000, "first_due": "2027-01-31"}),
+                    ("credit", {"payment": 180_000, "first_due": "2027-01-31"}),
+                    ("installment", {"payment": 50_000, "months": 60, "upfront": 25_000, "first_due": "2027-01-31"}),
                 ):
-                    purchase = PurchaseIn(item="Test", price=150_000, installment=terms).model_dump(mode="json")
+                    purchase = PurchaseIn(item="Test", price=150_000, installment=terms,
+                                          payment_method=method, cash_buffer=125_000).model_dump(mode="json")
                     fixtures.append({
                         "seed": baseline, "overrides": overrides, "purchase": purchase,
                         "profile": {**baseline, "settings": asdict(budget), "budget": spending_room(budget)},

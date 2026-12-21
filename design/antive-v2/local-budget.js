@@ -7,7 +7,7 @@
   const scopes = ["flex_limit", "obligations", "goal"];
   const obligationKeys = ["id", "name", "amount", "due", "every", "kind", "anchor_day"];
   const goalKeys = ["name", "saved", "target"];
-  const purchaseKeys = ["item", "price", "bucket", "urgent", "pressure", "installment", "text"];
+  const purchaseKeys = ["item", "price", "bucket", "urgent", "pressure", "installment", "text", "payment_method", "cash_buffer"];
   const termKeys = ["payment", "months", "first_due", "upfront"];
   const fail = (message = "Periksa lagi isian anggaran.") => { throw new Error(message); };
   const plain = value => value !== null && typeof value === "object" && !Array.isArray(value) &&
@@ -181,7 +181,7 @@
     return Number(quotient + (twice > divisor || (twice === divisor && (quotient & 1n)) ? 1n : 0n)) / 10 ** digits;
   }
 
-  function project(budget, unsortedSpends) {
+  function project(budget, unsortedSpends, buffer, reserveRoutine = false) {
     const spends = unsortedSpends.slice().sort((a,b) => order(a[0],b[0]) || a[1]-b[1]);
     if (!spends.length || spends[0][0] < budget.today) fail("Tanggal pembayaran tidak valid.");
     const {income, today, goal} = budget, start = plusDays(today, 1);
@@ -194,11 +194,17 @@
     let balance = budget.balance, flex_spent = flexSpent(budget), nextIncome = income.next_on;
     let goalSaved = goal?.saved ?? 0;
     const payments = [], bill_gaps = [], goal_gaps = [];
+    const reserves = (i) => sum(events.slice(i)
+      .filter(([on, kind]) => on < nextIncome && kind === 1).map(([, , amount]) => amount));
+    const routineAllowance = (i) => reserveRoutine
+      ? Math.max(0, Math.min(budget.flex_limit - flex_spent, balance - reserves(i))) : 0;
+    let routine = routineAllowance(0);
     for (const [index, [day, kind, amount, row]] of events.entries()) {
       if (kind === 0) {
-        balance = exact(balance + amount);
+        balance = exact(balance + amount - routine);
         flex_spent = 0;
         nextIncome = step(day, income.every, 1, income.anchor_day);
+        routine = routineAllowance(index + 1);
       } else if (kind === 1) {
         const paid = Math.min(amount, Math.max(balance, 0));
         balance = exact(balance - amount);
@@ -206,11 +212,8 @@
         if (paid < amount) (row.kind === "saving" ? goal_gaps : bill_gaps)
           .push({name:row.name, due:day, amount, short:amount - paid});
       } else {
-        let reserved = 0;
-        for (let i = index + 1; i < events.length && events[i][0] < nextIncome; i++) {
-          if (events[i][1] === 1) reserved = exact(reserved + events[i][2]);
-        }
-        const room = Math.max(0, Math.min(budget.flex_limit - flex_spent, exact(balance - reserved)));
+        const available = exact(balance - reserves(index + 1) - buffer - routine);
+        const room = Math.max(0, reserveRoutine ? available : Math.min(budget.flex_limit - flex_spent, available));
         payments.push({on:day, amount, room, gap:Math.max(0, amount - room),
           share_of_period_limit:budget.flex_limit ? roundPositive(amount / budget.flex_limit, 3) : null});
         balance = exact(balance - amount);
@@ -224,27 +227,62 @@
       checked_until:plusDays(end, -1), fits:purchase_gap === 0 && bill_gap === 0 && goal_gap === 0};
   }
 
-  function compare(budget, price, installment) {
+  function cashSavingPlan(budget, price, buffer) {
+    const horizon = plusMonths(budget.today, 60);
+    let projected = budget, periods = 0;
+    while (projected.income.next_on <= horizon) {
+      const { income, today, balance } = projected, payday = income.next_on;
+      const current = spendingRoom(projected);
+      const routine = Math.max(0, Math.min(current.flex_left, current.free_balance));
+      const bills = sum(obligationsBetween(projected, plusDays(today, 1), plusDays(payday, 1)).map(row => row.amount));
+      projected = { ...projected, today:payday, balance:exact(balance - routine + income.amount - bills),
+        income:{...income, next_on:step(payday, income.every, 1, income.anchor_day)} };
+      periods++;
+      const room = spendingRoom(projected);
+      const available = exact(room.free_balance - room.flex_left - buffer);
+      if (available >= price) {
+        return {status:"projected", on:payday, days:(Date.parse(payday) - Date.parse(budget.today)) / DAY,
+          periods, cadence:income.every, available};
+      }
+    }
+    return {status:"unreached", checked_until:horizon};
+  }
+
+  function compare(budget, price, installment, method, buffer) {
     const {today, income, flex_limit} = budget;
-    const options = [["cash_now", today], ["next_income", income.next_on]].map(([kind, pay_on]) =>
-      price === null ? {kind, status:"incomplete", missing:["price"]}
-        : {kind, status:"ready", pay_on, ...project(budget, [[pay_on, price]])});
-    if (installment !== null) {
-      const missing = termKeys.filter(key => installment[key] === null);
-      if (!missing.length && installment.first_due <= today) missing.push("first_due");
-      if (missing.length) options.push({kind:"installment", status:"incomplete", missing});
+    method ??= installment ? "installment" : "cash";
+    const room = spendingRoom(budget), options = [];
+    let saving_plan = null;
+    for (const [kind, pay_on] of [["cash_now", today], ["next_income", income.next_on]]) {
+      if (price === null) {
+        options.push({kind, status:"incomplete", missing:["price"]});
+        continue;
+      }
+      const fromSurplus = kind === "cash_now" && room.free_balance - room.flex_left - buffer >= price;
+      const scenario = fromSurplus ? {...budget, flex_limit:Math.max(flex_limit, room.flex_spent + price)}
+        : saving_plan?.on === pay_on ? {...budget, flex_limit:Math.max(flex_limit, price)} : budget;
+      const outcome = project(scenario, [[pay_on, price]], buffer);
+      options.push({kind, status:"ready", pay_on, ...outcome});
+      if (kind === "cash_now" && !outcome.fits) saving_plan = cashSavingPlan(budget, price, buffer);
+    }
+    if (method !== "cash") {
+      const terms = installment ? {...installment} : Object.fromEntries(termKeys.map(key => [key, null]));
+      if (method === "credit") Object.assign(terms, {months:1, upfront:0});
+      const missing = termKeys.filter(key => terms[key] === null);
+      if (terms.first_due !== null && terms.first_due <= today) missing.push("first_due");
+      if (missing.length) options.push({kind:"installment", method, status:"incomplete", missing});
       else {
-        const schedule = installment.upfront ? [[today, installment.upfront]] : [];
-        for (let month = 0; month < installment.months; month++) {
-          schedule.push([plusMonths(installment.first_due, month), installment.payment]);
+        const schedule = terms.upfront ? [[today, terms.upfront]] : [];
+        for (let month = 0; month < terms.months; month++) {
+          schedule.push([plusMonths(terms.first_due, month), terms.payment]);
         }
-        const result = project(budget, schedule);
-        options.push({kind:"installment", status:"ready", pay_on:schedule[0][0], terms:installment,
+        const result = project(budget, schedule, buffer, true);
+        options.push({kind:"installment", method, status:"ready", pay_on:schedule[0][0], terms,
           extra_cost:price === null ? null : exact(result.total - price), ...result});
       }
     }
     const paydayPeriod = (Date.parse(step(income.next_on, income.every, 1, income.anchor_day)) - Date.parse(income.next_on)) / DAY;
-    return {today, room:spendingRoom(budget).room, flex_limit, price,
+    return {today, room:Math.max(0, Math.min(room.flex_left, room.free_balance - buffer)), flex_limit, price, buffer, saving_plan,
       price_in_income_days:price === null || !income.amount ? null : roundPositive(price / (income.amount / paydayPeriod), 1),
       options};
   }
@@ -260,15 +298,21 @@
       return value;
     };
     let installment = null;
+    const method = purchase.payment_method == null ? null
+      : categories(purchase.payment_method, ["cash", "paylater", "credit", "installment"]);
     if (purchase.installment != null) {
       const p = record(purchase.installment, termKeys);
       installment = {payment:optionalInt(p.payment, 1, MAX_AMOUNT), months:optionalInt(p.months, 1, 60),
         first_due:p.first_due == null ? null : dateBound(p.first_due, budget.today, true),
         upfront:optionalInt(p.upfront, 0, MAX_AMOUNT)};
+      if (method === "cash" || method === "paylater" && installment.months > 12 ||
+          method === "credit" && (![1, null].includes(installment.months) || ![0, null].includes(installment.upfront)) ||
+          method === "installment" && installment.months === 1) fail();
     }
     return {item:text(purchase.item, 100, false), price:optionalInt(value(purchase.price), 0, MAX_AMOUNT),
       bucket:categories(purchase.bucket ?? "flexible", ["essential", "flexible"]),
-      urgent:optionalBool(purchase.urgent), pressure:optionalBool(purchase.pressure), installment, text:optionalText(purchase.text)};
+      urgent:optionalBool(purchase.urgent), pressure:optionalBool(purchase.pressure),
+      payment_method:method, cash_buffer:integer(purchase.cash_buffer ?? 0), installment, text:optionalText(purchase.text)};
   }
   function profile(seedProfile, overrides = {}) {
     seed(seedProfile);
@@ -280,7 +324,7 @@
     seed(profileWithSettings);
     const budget = modelSettings(profileWithSettings.settings);
     const clean = confirmed(budget, purchase);
-    const comparison = compare(budget, clean.price, clean.installment);
+    const comparison = compare(budget, clean.price, clean.installment, clean.payment_method, clean.cash_buffer);
     const cash = comparison.options[0], plan = comparison.options.find(option => option.kind === "installment");
     return {...clean, comparison, signals:{
       urgent:clean.urgent, pressure:clean.pressure, has_installment:!!plan,

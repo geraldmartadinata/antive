@@ -27,6 +27,9 @@ from typing import Iterator, Literal
 Every = Literal["monthly", "weekly", "once"]
 Kind = Literal["bill", "saving"]
 Bucket = Literal["flexible", "essential"]
+PaymentMethod = Literal["cash", "paylater", "credit", "installment"]
+WAIT_PROJECTION_MONTHS = 60
+MAX_WAIT_DAYS = 5 * 366
 
 INCOME, OBLIGATION, SPEND = 0, 1, 2
 
@@ -186,7 +189,9 @@ def spending_room(budget: Budget) -> dict:
     }
 
 
-def project(budget: Budget, spends: list[tuple[date, int]]) -> dict:
+def project(
+    budget: Budget, spends: list[tuple[date, int]], *, buffer: int = 0, reserve_routine: bool = False,
+) -> dict:
     """Simulate the budget forward with extra flexible spends.
 
     Runs until the income after the last spend, so every bill and deposit that
@@ -211,11 +216,23 @@ def project(budget: Budget, spends: list[tuple[date, int]]) -> dict:
     goal_saved = budget.goal.saved if budget.goal else 0
     payments, bill_gaps, goal_gaps = [], [], []
 
+    def reserved_before_income(upcoming) -> int:
+        return sum(
+            amount for day, kind, amount, _ in upcoming if kind == OBLIGATION and day < next_income
+        )
+
+    def routine_allowance(upcoming) -> int:
+        if not reserve_routine:
+            return 0
+        return max(0, min(budget.flex_limit - flex_spent, balance - reserved_before_income(upcoming)))
+
+    routine = routine_allowance(events)
     for index, (day, kind, amount, row) in enumerate(events):
         if kind == INCOME:
-            balance += amount
+            balance += amount - routine
             flex_spent = 0
             next_income = budget.income.after(day)
+            routine = routine_allowance(events[index + 1:])
         elif kind == OBLIGATION:
             paid = min(amount, max(balance, 0))
             balance -= amount
@@ -225,11 +242,9 @@ def project(budget: Budget, spends: list[tuple[date, int]]) -> dict:
                 gap = {"name": row["name"], "due": day, "amount": amount, "short": amount - paid}
                 (goal_gaps if row["kind"] == "saving" else bill_gaps).append(gap)
         else:
-            reserved = sum(
-                other_amount for other_day, other_kind, other_amount, _ in events[index + 1:]
-                if other_kind == OBLIGATION and other_day < next_income
-            )
-            room = max(0, min(budget.flex_limit - flex_spent, balance - reserved))
+            reserved = reserved_before_income(events[index + 1:])
+            available = balance - reserved - buffer - routine
+            room = max(0, available if reserve_routine else min(budget.flex_limit - flex_spent, available))
             payments.append({
                 "on": day, "amount": amount, "room": room, "gap": max(0, amount - room),
                 "share_of_period_limit": round(amount / budget.flex_limit, 3) if budget.flex_limit else None,
@@ -255,50 +270,94 @@ def project(budget: Budget, spends: list[tuple[date, int]]) -> dict:
     }
 
 
-def compare(budget: Budget, price: int | None, installment: Installment | None = None) -> dict:
-    """Compare paying cash today, at the next income date, and in installments."""
+def cash_saving_plan(budget: Budget, price: int, buffer: int) -> dict:
+    """Reserve planned spending through each payday before allocating cash to the purchase."""
+    horizon = add_months(budget.today, WAIT_PROJECTION_MONTHS)
+    projected = budget
+    periods = 0
+    while projected.income.next_on <= horizon:
+        room = spending_room(projected)
+        routine = max(0, min(room["flex_left"], room["free_balance"]))
+        projected, _ = advance(replace(projected, balance=projected.balance - routine), projected.income.next_on)
+        periods += 1
+        room = spending_room(projected)
+        available = room["free_balance"] - room["flex_left"] - buffer
+        if available >= price:
+            return {
+                "status": "projected", "on": projected.today, "days": (projected.today - budget.today).days,
+                "periods": periods, "cadence": budget.income.every, "available": available,
+            }
+    return {"status": "unreached", "checked_until": horizon}
+
+
+def compare(
+    budget: Budget, price: int | None, installment: Installment | None = None, *,
+    method: PaymentMethod | None = None, buffer: int = 0,
+) -> dict:
+    """Compare cash timing and the confirmed financing offer, when supplied."""
+    method = method or ("installment" if installment is not None else "cash")
+    room = spending_room(budget)
+    cash_budget = budget
+    if price is not None and room["free_balance"] - room["flex_left"] - buffer >= price:
+        # Accumulated cash can fund a one-off purchase while the current allowance stays reserved.
+        cash_budget = replace(budget, flex_limit=max(budget.flex_limit, room["flex_spent"] + price))
+    saving_plan = None
     options = []
     for kind, day in (("cash_now", budget.today), ("next_income", budget.income.next_on)):
         if price is None:
             options.append({"kind": kind, "status": "incomplete", "missing": ["price"]})
         else:
-            options.append({"kind": kind, "status": "ready", "pay_on": day, **project(budget, [(day, price)])})
+            scenario = cash_budget if kind == "cash_now" else budget
+            if saving_plan and saving_plan.get("on") == day:
+                scenario = replace(budget, flex_limit=max(budget.flex_limit, price))
+            options.append({
+                "kind": kind, "status": "ready", "pay_on": day,
+                **project(scenario, [(day, price)], buffer=buffer),
+            })
+            if kind == "cash_now" and not options[0]["fits"]:
+                saving_plan = cash_saving_plan(budget, price, buffer)
 
-    if installment is not None:
-        missing = installment.missing()
-        if not missing and installment.first_due <= budget.today:
-            missing = ["first_due"]
+    if method != "cash":
+        terms = installment or Installment(None, None, None, None)
+        if method == "credit":
+            terms = replace(terms, months=1, upfront=0)
+        missing = terms.missing()
+        if terms.first_due is not None and terms.first_due <= budget.today:
+            missing.append("first_due")
+        if terms.months is not None and not 1 <= terms.months <= (12 if method == "paylater" else 60):
+            missing.append("months")
         if missing:
-            options.append({"kind": "installment", "status": "incomplete", "missing": missing})
+            options.append({"kind": "installment", "method": method, "status": "incomplete", "missing": missing})
         else:
-            schedule = [(budget.today, installment.upfront)] if installment.upfront else []
+            schedule = [(budget.today, terms.upfront)] if terms.upfront else []
             schedule += [
-                (add_months(installment.first_due, month), installment.payment)
-                for month in range(installment.months)
+                (add_months(terms.first_due, month), terms.payment)
+                for month in range(terms.months)
             ]
-            result = project(budget, schedule)
+            result = project(budget, schedule, buffer=buffer, reserve_routine=True)
             options.append({
                 "kind": "installment",
+                "method": method,
                 "status": "ready",
                 "pay_on": schedule[0][0],
                 "terms": {
-                    "payment": installment.payment, "months": installment.months,
-                    "first_due": installment.first_due, "upfront": installment.upfront,
+                    "payment": terms.payment, "months": terms.months,
+                    "first_due": terms.first_due, "upfront": terms.upfront,
                 },
                 "extra_cost": None if price is None else result["total"] - price,
                 **result,
             })
 
-    room = spending_room(budget)
-    reference = price if price is not None else None
     return {
         "today": budget.today,
-        "room": room["room"],
+        "room": max(0, min(room["flex_left"], room["free_balance"] - buffer)),
         "flex_limit": budget.flex_limit,
         "price": price,
+        "buffer": buffer,
+        "saving_plan": saving_plan,
         "price_in_income_days": (
-            None if reference is None or not budget.income.amount
-            else round(reference / (budget.income.amount / budget.income.period_days()), 1)
+            None if price is None or not budget.income.amount
+            else round(price / (budget.income.amount / budget.income.period_days()), 1)
         ),
         "options": options,
     }

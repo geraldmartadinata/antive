@@ -60,7 +60,7 @@ body.check-workspace main#check-main {
 .check-examples { display:grid; gap:.5rem; }
 #examples { display:flex; flex-wrap:wrap; gap:.5rem; }
 #check-main #examples button { min-height:44px; max-inline-size:100%; font-size:.8125rem; background-image:none; border-color:var(--check-outline); white-space:normal; text-align:start; }
-.check-workspace .check-method { width:min(100%,28rem); }
+.check-workspace .check-method { width:min(100%,28rem); grid-auto-flow:row; grid-template-columns:repeat(2,minmax(0,1fr)); }
 .check-workspace .check-method button { min-height:44px; }
 .check-plan {
   border:0; border-block-start:1px solid var(--hairline-strong);

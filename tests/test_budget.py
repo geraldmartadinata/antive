@@ -1,7 +1,7 @@
 import unittest
 from datetime import date, timedelta
 
-from antive.budget import Expense, Installment, add_months, advance, compare, spending_room
+from antive.budget import Budget, Expense, Income, Installment, Obligation, add_months, advance, compare, spending_room
 from antive.profiles import START, student, young_worker
 
 NEXT_PAYDAY = START + timedelta(days=4)
@@ -91,6 +91,24 @@ class EngineTests(unittest.TestCase):
     def test_cannot_move_back(self):
         with self.assertRaises(ValueError):
             advance(young_worker(), START - timedelta(days=1))
+
+
+    def test_saving_projection_waits_until_salary_covers_price_and_reserve(self):
+        budget = Budget(date(2027, 1, 11), 0, 1_000_000, Income("Gaji", 7_500_000, date(2027, 1, 25)), [
+            Obligation("rutin", "Kebutuhan rutin", 3_000_000, date(2027, 2, 1), "monthly"),
+        ])
+        for buffer, periods, expected in ((0, 9, date(2027, 9, 25)), (2_000_000, 10, date(2027, 10, 25))):
+            with self.subTest(buffer=buffer):
+                saving = compare(budget, 30_000_000, buffer=buffer)["saving_plan"]
+                self.assertEqual((saving["on"], saving["periods"]), (expected, periods))
+                self.assertGreaterEqual(saving["available"], 30_000_000)
+
+    def test_saving_funded_on_the_first_payday_matches_the_cash_option(self):
+        payday = date(2027, 1, 25)
+        budget = Budget(date(2027, 1, 11), 0, 2_000_000, Income("Gaji", 10_000_000, payday))
+        result = compare(budget, 6_000_000)
+        self.assertEqual(result["saving_plan"]["on"], payday)
+        self.assertTrue(result["options"][1]["fits"])
 
 
 if __name__ == "__main__":

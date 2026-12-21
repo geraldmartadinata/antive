@@ -179,5 +179,22 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(c.post("/profiles/pekerja/reset").json()["budget"]["room"], 600_000)
 
 
+    def test_payment_method_limits_and_full_credit_statement(self):
+        path = "/profiles/pekerja/checks/evaluate"
+        offer = {"item": "Ponsel fiktif", "price": 1_500_000}
+        terms = {"payment": 155_000, "first_due": "2027-02-25", "upfront": 0}
+        for method, months in (("paylater", 13), ("credit", 2), ("installment", 1)):
+            with self.subTest(method=method):
+                response = self.client.post(path, json={**offer, "payment_method": method,
+                                                          "installment": {**terms, "months": months}})
+                self.assertEqual(response.status_code, 422)
+        response = self.client.post(path, json={**offer, "payment_method": "credit", "installment": terms})
+        self.assertEqual(response.status_code, 200, response.text)
+        credit = response.json()["comparison"]["options"][2]
+        self.assertEqual(credit["method"], "credit")
+        self.assertEqual(len(credit["payments"]), 1)
+        self.assertEqual(credit["total"], terms["payment"])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,10 +1,13 @@
 (() => {
   "use strict";
-  // v3 uses agreement scores, never legacy v1/v2 answers or budget data.
-  const version=3, maximum=40, agreementMax=5;
-  const dimensions=[
+  const version=4, maximum=40, agreementMax=5;
+  const legacy=[
     ["planned",2,true], ["urge",3,false], ["pressure",1,false],
     ["compared",1,true], ["considerTomorrow",1,true],
+  ];
+  const dimensions=[
+    ["planned",0,false], ["urge",6,false], ["pressure",2,false],
+    ["compared",0,false], ["considerTomorrow",0,false],
   ];
   const order=Object.freeze(dimensions.map(([key])=>key));
   const create=()=>({version,planned:null,urge:null,pressure:null,compared:null,considerTomorrow:null});
@@ -14,10 +17,10 @@
   function analyze(context) {
     if (!context || typeof context!=="object" || Array.isArray(context) ||
         Reflect.ownKeys(context).length!==order.length+1 || !Object.hasOwn(context,"version") ||
-        context.version!==version || order.some(key=>!Object.hasOwn(context,key))) return invalid();
+        ![3,version].includes(context.version) || order.some(key=>!Object.hasOwn(context,key))) return invalid();
 
     let min=0, max=maximum, answered=0, next=null;
-    for (const [key,weight,invert] of dimensions) {
+    for (const [key,weight,invert] of context.version===3?legacy:dimensions) {
       const value=context[key];
       if (value===null) { next ??= key; continue; }
       if (!Number.isInteger(value) || value<0 || value>agreementMax || next!==null ||

@@ -15,6 +15,23 @@ Open [Antive on localhost](http://127.0.0.1:8000/). Start with a fictional profi
 
 The default database is `data/antive.sqlite3`, which keeps profiles between restarts. For a throwaway demo on PowerShell, set `$env:ANTIVE_DB = ':memory:'` before launching; profiles then disappear when the server stops, and the app recreates the sample profile on the next visit. The browser retains the selected demo profile and the short-lived purchase draft. SQLite holds purchase decisions and recorded expenses.
 
+## Photo receipts
+
+**Cek → Pemindai Struk Antive** shows a local preview. **Setuju dan unggah foto** sends the image to Antive Engine, which runs RapidOCR with PP-OCRv6 on the server. The scanner accepts JPG, PNG, and WebP up to 12 MB and reduces the upload to at most 4 MB. The server reads the image in memory. The confirmation form keeps the item field open when the receipt does not identify the product. [RapidOCR models](https://rapidai.github.io/RapidOCRDocs/main/en/model_list/) · [Vercel request limits](https://vercel.com/docs/functions/limitations#request-body-size)
+
+The public demo uses two fictional receipt previews. The local launcher can show redacted user-provided files as **Sampel 1** and **Sampel 2** from `data/ocr-samples/sampel-1.jpg` and `data/ocr-samples/sampel-2.jpg`. That directory is ignored by Git.
+
+## Methods and waiting for funds
+
+- **Tunai** uses the confirmed price as one payment.
+- **PayLater** accepts 1 to 12 monthly payments in Antive, with any confirmed upfront cost. [Paylater BCA](https://www.bca.co.id/id/individu/layanan/e-banking/mybca/paylater-bca)
+- **Kartu kredit** uses one full statement amount and the issuer’s due date. [BCA credit card terms](https://www.bca.co.id/id/Syarat-dan-Ketentuan/Kartu-Kredit)
+- **Cicilan** uses 2 to 60 monthly payments plus any confirmed upfront cost.
+
+When cash falls short, Antive projects the date when accumulated pay can cover the price after bills, scheduled deposits, routine spending, and the chosen cash reserve. The projection checks up to five years. At Rp7.5 million income and Rp4 million monthly spending, a Rp30 million purchase from a zero balance needs nine paydays when the extra reserve is zero.
+
+The reflection index uses the reported urge to buy and pressure to act. Earlier planning remains context for the discussion. A saved pause uses the proposed funding date or the date the user chooses. [Morozova and Vlaev (2024)](https://journals.sagepub.com/doi/10.1177/14707853241229671)
+
 ## Use it on a phone
 
 From the repository root on Windows:

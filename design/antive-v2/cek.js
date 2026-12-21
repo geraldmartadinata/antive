@@ -5,7 +5,7 @@
   const copy = (id,en) => window.AntivePrefs?.lang === "en" ? en : id;
   const next = $("next"), notice = $("parse-notice"), status = $("check-status");
   const payButtons = [...document.querySelectorAll("[data-pay]")];
-  const financed = method => method === "paylater" || method === "credit";
+  const financed = method => ["paylater","credit","installment"].includes(method);
   let priceEdited=false;
   const dialog = $("socratic-dialog");
   const dialogForm = $("socratic-form");
@@ -78,11 +78,13 @@
 
   function confirmedPurchase() {
     const hasInstallment = financed(pay);
+    const credit = pay === "credit";
     const basePayment=hasInstallment ? amount("payment") : null;
-    const monthlyFee=hasInstallment&&$("monthly-fee").value.trim() ? amount("monthly-fee") : null;
+    const monthlyFee=hasInstallment&&!credit&&$("monthly-fee").value.trim() ? amount("monthly-fee") : null;
     return {basePayment,monthlyFee,payload:{
       item:$("item").value.trim(),price:amount("price"),pressure:$("promo").checked,urgent:$("urgent").checked,
-      installment:hasInstallment ? {payment:basePayment+(monthlyFee??0),months:termValue(),first_due:$("first").value,upfront:amount("upfront")} : null,
+      payment_method:pay,cash_buffer:amount("cash-buffer")??0,
+      installment:hasInstallment ? {payment:basePayment+(monthlyFee??0),months:credit?1:termValue(),first_due:$("first").value,upfront:credit?0:amount("upfront")} : null,
     }};
   }
 
@@ -270,8 +272,11 @@
       "#pay-label":"Payment method",
       '[data-pay="cash"]':"Cash",
       '[data-pay="credit"]':"Credit",
+      '[data-pay="installment"]':"Instalments",
       "#plan legend":"Instalment details",
-      "#credit-single-hint":"For one credit card statement, enter the amount due, a term of 1 month, and the due date.",
+      "#credit-single-hint":"Pay one statement in full by the date from your card issuer.",
+      "label[for=cash-buffer]":"Additional cash reserve",
+      "#buffer-hint":"Optional. Enter the balance you want to keep for unexpected expenses.",
       "label[for=payment]":"Monthly payment",
       "label[for=months]":"Term (months)",
       "label[for=first]":"First payment date",
@@ -325,23 +330,28 @@
     if(!itemReady) missing.push(copy("barang","item"));
     if(!priceReady) missing.push(copy("harga tunai","cash price"));
     if(!pay) missing.push(copy("cara bayar","payment method"));
+    if($("cash-buffer").value.trim()&&!valid(amount("cash-buffer"),0)) missing.push(copy("cadangan saldo","cash reserve"));
     if(financed(pay)) {
-      const payment=amount("payment"), fee=amount("monthly-fee"), hasFee=Boolean($("monthly-fee").value.trim());
+      const credit = pay==="credit";
+      const payment=amount("payment"), fee=credit?null:amount("monthly-fee"), hasFee=!credit&&Boolean($("monthly-fee").value.trim());
       const validPayment=valid(payment,1), validFee=!hasFee||valid(fee,0);
       const tooMuch=validPayment&&validFee&&payment+(fee??0)>maxIDR;
       moneyError("payment",amountError("payment",1));
       moneyError("upfront",amountError("upfront",0));
       moneyError("monthly-fee",tooMuch ? copy("Total cicilan dan biaya tambahan melebihi Rp1 triliun.","The instalment and extra fees together exceed Rp1 trillion.") : amountError("monthly-fee",0));
-      if(!validPayment) missing.push(copy("cicilan per bulan","monthly payment"));
+      if(!validPayment) missing.push(credit?copy("jumlah tagihan penuh","full statement amount"):copy("cicilan per bulan","monthly payment"));
       const summary=$("fee-summary"), hasTotal=hasFee&&validPayment&&validFee&&!tooMuch;
       summary.hidden=!hasTotal;
       say(summary,hasTotal ? copy("Total per bulan: ","Monthly total: ")+rupiah(payment+fee) : "");
       if(!validFee||tooMuch) missing.push(copy("biaya tambahan per bulan","extra monthly fees"));
       const term=termValue();
-      if(!Number.isInteger(term)||term<1||term>60) missing.push(copy("tenor 1–60 bulan","term of 1–60 months"));
+      if(!credit) {
+        const min=pay==="paylater"?1:2, max=pay==="paylater"?12:60;
+        if(!Number.isInteger(term)||term<min||term>max) missing.push(copy("tenor","term")+" "+min+"–"+max);
+      }
       const date=$("first").value;
       if(!date||today&&date<=today) missing.push(copy("tanggal bayar pertama","first payment date"));
-      if(!valid(amount("upfront"),0)) missing.push(copy("biaya awal (isi 0 jika tidak ada)","upfront cost (enter 0 if none)"));
+      if(!credit&&!valid(amount("upfront"),0)) missing.push(copy("biaya awal (isi 0 jika tidak ada)","upfront cost (enter 0 if none)"));
     }
     const ctx=[$("promo").checked?copy("Promo","Promotion"):"",$("urgent").checked?copy("Mendesak","Urgent"):""].filter(Boolean);
     say($("context-active"),ctx.length ? ctx.join(" · ") : copy("Opsional","Optional"));
@@ -352,9 +362,16 @@
 
   function selectMethod(value) {
     pay=value;
+    const credit=pay==="credit";
     payButtons.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.pay===pay)));
     $("plan").hidden=!financed(pay);
-    $("credit-single-hint").hidden=pay!=="credit";
+    $("credit-single-hint").hidden=!credit;
+    for(const id of ["months-field","upfront-field","fee-field"]) $(id).hidden=credit;
+    $("months").placeholder=pay==="paylater"?"1–12":"2–60";
+    document.querySelector("label[for=payment]").textContent=credit
+      ? copy("Jumlah tagihan penuh","Full statement amount") : copy("Cicilan per bulan","Monthly payment");
+    document.querySelector("label[for=first]").textContent=credit
+      ? copy("Jatuh tempo tagihan","Statement due date") : copy("Tanggal bayar pertama","First payment date");
     check();
   }
 
@@ -466,6 +483,7 @@
     $("item").value=purchase.item||"";
     renderQuote(purchase.fx_quote || displayDetails?.fxQuote);
     $("price").value=formatted(fromText&&draftQuote ? null : purchase.price);
+    $("cash-buffer").value=formatted(purchase.cash_buffer);
     $("promo").checked=Boolean(purchase.pressure);
     $("urgent").checked=Boolean(purchase.urgent);
     $("check-context").open=false;
@@ -490,7 +508,7 @@
     }
     $("upfront-cues").hidden=!cues.length;
     say($("upfront-cues"),cues.length ? cues.join(" · ")+copy(". Cek total biaya awal sebelum mengisi.",". Check the total upfront cost before entering it.") : "");
-    const previousMethod=displayDetails?.paymentMethod;
+    const previousMethod=displayDetails?.paymentMethod??(!fromText?purchase.payment_method:null);
     const method=plan && financed(previousMethod) ? previousMethod
       : !plan && purchase.payment_method==="cash" ? "cash" : null;
     selectMethod(method);
@@ -520,7 +538,7 @@
 
   $("retry-profile").onclick=loadProfile;
   $("text").addEventListener("input",()=>{if(!reading) setNotice();check();});
-  for(const id of ["item","price","payment","upfront","monthly-fee","months","first","promo","urgent"]) {
+  for(const id of ["item","price","payment","upfront","monthly-fee","months","first","promo","urgent","cash-buffer"]) {
     $(id).addEventListener("input",check);
   }
   $("fx-apply").onclick=()=>{
@@ -530,14 +548,19 @@
     $("price").focus();
     check();
   };
-  payButtons.forEach(b=>b.addEventListener("click",()=>selectMethod(b.dataset.pay)));
+  payButtons.forEach(b=>b.addEventListener("click",()=>{
+    if (pay && (pay==="credit")!==(b.dataset.pay==="credit")) {
+      for (const id of ["payment","months","first","upfront","monthly-fee"]) $(id).value="";
+    }
+    selectMethod(b.dataset.pay);
+  }));
   document.querySelectorAll("#examples button").forEach(b=>b.addEventListener("click",()=>{
     cancelRead();
     $("text").value=english() && b.dataset.exampleEn ? b.dataset.exampleEn : b.dataset.example;
     setNotice(); check(); $("text").focus();
   }));
 
-  // OCR only transfers a verified local final total into the unsaved review form.
+  // The OCR result fills an unsaved review form.
   const receiptDock=$("receipt-dock"), receiptStatus=$("receipt-draft-status");
   let receiptAttempt=0, receiptAccepted=0, priceAtScan="";
   receiptDock.addEventListener("antive:receipt-start",event=>{
@@ -723,7 +746,7 @@
 
   const previous=draft();
   if(new URLSearchParams(location.search).get("edit")==="1"&&previous){
-    fill({...previous.purchase,payment_method:previous.purchase.installment?"installment":"cash"},false,previous.displayDetails);
+    fill({...previous.purchase,payment_method:previous.purchase.payment_method??(previous.purchase.installment?"installment":"cash")},false,previous.displayDetails);
     priceEdited=Boolean($("price").value.trim());
     show(2);
   }

@@ -20,7 +20,7 @@ app.include_router(ai_router)
 # POST also carries stateless calculations. Allow only those handlers, not ledger
 # edits: SQLite memory is per function instance, not per visitor or durable.
 _STATELESS = {
-    "/guidance", "/api/ai/search", "/api/ai/intent-shap", "/api/ai/scenario",
+    "/guidance", "/api/ai/search", "/api/ai/intent-shap", "/api/ai/scenario", "/api/ocr/parse",
 }
 _PROFILE_CALCULATION = re.compile(r"/profiles/(mahasiswa|pekerja)/(parse|checks/evaluate)")
 

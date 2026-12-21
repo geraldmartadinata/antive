@@ -83,3 +83,4 @@
 @media(prefers-reduced-motion:reduce){.antive-ocr .ocr-dialog,.antive-ocr .ocr-dialog::backdrop{animation:none!important}}
 
 .antive-ocr{margin-block:.3rem .65rem}
+.ocr-sample-card .ocr-action { min-height:44px; width:100%; }

@@ -3,6 +3,7 @@
 
   const LIMIT = 1000000000;
   const MAX_BYTES = 12 * 1024 * 1024;
+  const MAX_UPLOAD_BYTES = 4 * 1024 * 1024;
   const MAX_PIXELS = 18 * 1024 * 1024;
   const MAX_SIDE = 2400;
   const MIN_LINE_CONFIDENCE = 72;
@@ -114,6 +115,14 @@
   }
 
   function linesFrom(data) {
+    if (Array.isArray(data?.lines)) {
+      return data.lines.slice(0, 110).flatMap((line, block) => {
+        const text = clean(line.text), bbox = box(line.bbox), confidence = line.confidence;
+        if (!text || !bbox || !finite(confidence)) return [];
+        return [{text, bbox, confidence, block, paragraph:0, words:text.split(" ").slice(0,18)
+          .map(word=>({text:word,confidence}))}];
+      });
+    }
     const blocks = Array.isArray(data?.blocks) ? data.blocks : [];
     const lines = blocks.flatMap((b,block) => (b.paragraphs || []).flatMap((p,paragraph) => (p.lines || []).map(l => ({
       text:l.text, confidence:l.confidence, bbox:box(l.bbox), block, paragraph, words:Array.isArray(l.words)?l.words.slice(0,18):null
@@ -478,48 +487,24 @@
       item:!multiple&&names.size===1?[...names][0]:null};
   }
 
-  async function confirmItemOnCanvas(data,canvas,worker,current) {
-    const bounds={width:canvas.width,height:canvas.height};
-    const found=titleEvidence(data,bounds);
-    if(!found)return null;
-    if(found.strong)return found.name;
-    // Re-read only the small local title crop. No market lookup, brand guessing,
-    // image upload, right-column address fields, or other document rows.
-    let zoom;
-    try {
-      const b=found.bbox;
-      const padx=Math.max(7,Math.round((b.y1-b.y0)*.38));
-      const pady=Math.max(5,Math.round((b.y1-b.y0)*.22));
-      const x=Math.max(0,Math.floor(b.x0-padx)),y=Math.max(0,Math.floor(b.y0-pady));
-      const w=Math.min(bounds.width-x,Math.ceil(b.x1+padx)-x);
-      const h=Math.min(bounds.height-y,Math.ceil(b.y1+pady)-y);
-      if(w<16||h<12||!current())return null;
-      zoom=document.createElement("canvas");
-      zoom.width=Math.round(w*Math.min(2,1500/w));
-      zoom.height=Math.round(h*zoom.width/w);
-      const context=zoom.getContext("2d",{alpha:false});
-      if(!context)return null;
-      context.fillStyle="white";
-      context.fillRect(0,0,zoom.width,zoom.height);
-      context.drawImage(canvas,x,y,w,h,0,0,zoom.width,zoom.height);
-      const sample=await new Promise(resolve=>zoom.toBlob(resolve,"image/png"));
-      if(!sample||!current())return null;
-      await worker.setParameters({tessedit_pageseg_mode:"7",user_defined_dpi:"200"});
-      if(!current())return null;
-      const second=await worker.recognize(sample,{},{text:true,blocks:true});
-      if(!current())return null;
-      return extractItemName(data,bounds,second.data);
-    } catch {
-      return null;
-    } finally {
-      if(zoom){zoom.width=0;zoom.height=0;}
+  function serverReview(report) {
+    const outcome = reviewImage(report);
+    const price = report.draft?.price;
+    if (isAmount(price) && !outcome.foreign && !outcome.conflict) {
+      if (outcome.auto?.amount !== price) outcome.auto = null;
+      if (!outcome.options.some(option => option.amount === price && option.kind === "total")) {
+        outcome.options.unshift({kind:"total", amount:price});
+      }
     }
+    return {outcome, item:outcome.multiple ? null : report.draft?.item || outcome.item};
   }
 
   const COPY = {
-    id:{title:"Pemindai Struk Antive", formats:"Struk, invoice, checkout, atau promo", lede:"Antive membaca barang dan nominal di perangkat ini.",
-      engine:"Mesin OCR: Tesseract.js • Aturan struk: Antive",pick:"Pilih gambar", scanSample:"Pindai contoh", previewShow:"Lihat gambar", previewLoading:"Membuka gambar…", previewFail:"Gambar contoh belum bisa dibuka.", filehint:"PNG, JPG, atau WebP · Maks. 12 MB",
-      close:"Tutup pemindai", closeImage:"Tutup gambar", setup:"Menyiapkan pembaca gambar…", work:"Membaca checkout di perangkat ini…",
+    id:{title:"Pemindai Struk Antive", formats:"Struk, invoice, checkout, atau promo", lede:"Pratinjau foto sebelum mengirimkannya ke Antive Engine.",
+      engine:"Antive Engine",pick:"Pilih gambar", previewTitle:"Pratinjau foto nota", previewLoading:"Membuka gambar…", previewFail:"Gambar belum bisa dibuka.", filehint:"PNG, JPG, atau WebP · Maks. 12 MB",
+      consent:"Jika kamu setuju, Antive akan mengirim foto ini ke server untuk membaca nama barang dan nominalnya.",
+      approve:"Setuju dan unggah foto",
+      close:"Tutup pemindai", closeImage:"Tutup gambar", setup:"Menyiapkan foto…", work:"Antive Engine sedang membaca foto di server…",
       file:"Gunakan file PNG, JPG, atau WebP yang valid, maksimal 12 MB.",
       big:"Gambar terlalu besar. Coba potong ke ringkasan pembayaran.",
       fail:"Gambar belum bisa dibaca. Tutup pemindai untuk mengisi harga secara manual.",
@@ -535,9 +520,11 @@
       snapshot:"Lihat bagian yang dibaca", checking:"Total bayar terbaca. Angka diisi di draf, bukan dicatat sebagai pembelian.",
       total:"Total pembayaran", subtotal:"Subtotal barang", price:"Harga tertera",
     },
-    en:{title:"Antive Receipt Reader", formats:"Receipts, invoices, checkout, or promotions", lede:"Antive reads the items and prices on this device.",
-      engine:"OCR engine: Tesseract.js • Receipt rules: Antive",pick:"Choose image", scanSample:"Scan sample", previewShow:"View image", previewLoading:"Opening image…", previewFail:"The sample image couldn’t be opened.", filehint:"PNG, JPG, or WebP · Up to 12 MB",
-      close:"Close scanner", closeImage:"Close image", setup:"Getting the image reader ready…", work:"Reading the checkout on this device…",
+    en:{title:"Antive Receipt Reader", formats:"Receipts, invoices, checkout, or promotions", lede:"Preview your photo before sending it to Antive Engine.",
+      engine:"Antive Engine",pick:"Choose image", previewTitle:"Receipt photo preview", previewLoading:"Opening image…", previewFail:"The image couldn’t be opened.", filehint:"PNG, JPG, or WebP · Up to 12 MB",
+      consent:"If you agree, Antive will send this photo to its server to read the item name and amount.",
+      approve:"Agree and upload photo",
+      close:"Close scanner", closeImage:"Close image", setup:"Preparing photo…", work:"Antive Engine is reading the photo on the server…",
       file:"Choose a valid PNG, JPG, or WebP up to 12 MB.",
       big:"The image is too large. Try cropping to the checkout summary.",
       fail:"The image couldn’t be read. Close the scanner to enter the price manually.",
@@ -555,30 +542,22 @@
     },
   };
 
-  const samples = [{
-    file:"checkout-sample.png",
-    label:{id:"checkout fiktif",en:"fictional checkout"},
-  }];
+  const samples = [1, 2];
 
-  let library;
   const source = typeof document === "undefined" ? null : document.currentScript?.src;
   const assets = source ? new URL("ocr/", source) : null;
   const money = n => "Rp" + Number(n).toLocaleString("id-ID");
 
-  function getLibrary() {
-    if (!assets || assets.origin !== root.location.origin) return Promise.reject(new Error("origin"));
-    if (root.Tesseract?.createWorker) return Promise.resolve(root.Tesseract);
-    if (library) return library;
-    library = new Promise((resolve, reject) => {
-      const tag = document.createElement("script");
-      tag.src = new URL("tesseract.min.js", assets).href;
-      tag.async = true;
-      tag.referrerPolicy = "no-referrer";
-      tag.onload = () => root.Tesseract?.createWorker ? resolve(root.Tesseract) : reject(new Error("library"));
-      tag.onerror = () => reject(new Error("library"));
-      document.head.append(tag);
-    }).catch(error => { library = null; throw error; });
-    return library;
+  async function uploadImage(canvas, signal) {
+    let blob = await new Promise(resolve=>canvas.toBlob(resolve,"image/jpeg",.9));
+    if (blob?.size > MAX_UPLOAD_BYTES) blob = await new Promise(resolve=>canvas.toBlob(resolve,"image/jpeg",.72));
+    if (!blob || blob.size > MAX_UPLOAD_BYTES) throw new Error("pixels");
+    const response = await fetch("/api/ocr/parse", {
+      method:"POST", body:blob, headers:{"X-Antive-OCR-Consent":"1"},
+      credentials:"same-origin", mode:"same-origin", redirect:"error", cache:"no-store", signal,
+    });
+    if (!response.ok) throw new Error(response.status === 413 ? "pixels" : "engine");
+    return response.json();
   }
 
   async function validRaster(file) {
@@ -707,24 +686,19 @@
     previewClose.setAttribute("aria-label",c.closeImage);
     const previewStatus=make("p","",{className:"ocr-status"});
     previewStatus.setAttribute("role","status");
-    previewCard.append(previewClose,previewStatus);
+    const consent=make("p",c.consent,{className:"ocr-lede",hidden:true});
+    const approve=make("button",c.approve,{type:"button",className:"ocr-action",hidden:true});
+    previewCard.append(previewClose,previewStatus,consent,approve);
     preview.append(previewCard);
-    const demoButtons=samples.flatMap(sample=>{
+    const demoButtons=samples.map(number=>{
       const row=make("div","",{className:"ocr-sample-row"});
-      const label=sample.label[lang];
-      const use=make("button",c.scanSample+" "+label,{type:"button",className:"ocr-demo"});
-      const peek=make("button","",{type:"button",className:"ocr-preview-toggle",title:c.previewShow});
-      peek.setAttribute("aria-label",c.previewShow+" "+label);
-      peek.setAttribute("aria-haspopup","dialog");
-      peek.setAttribute("aria-controls",preview.id);
-      const icon=make("span","image",{className:"icon"});
-      icon.setAttribute("aria-hidden","true");
-      peek.append(icon);
-      use.onclick=()=>void scan(signal=>loadDemo(sample,signal));
-      peek.onclick=()=>void openPreview(sample,peek);
-      row.append(use,peek);
+      const label=(lang==="en"?"Sample ":"Sampel ")+number;
+      const use=make("button",label,{type:"button",className:"ocr-demo"});
+      use.setAttribute("aria-haspopup","dialog");
+      use.onclick=()=>void openPreview(label,use,signal=>loadDemo(number,signal));
+      row.append(use);
       sampleList.append(row);
-      return [use,peek];
+      return use;
     });
     const hint=make("p",c.filehint,{className:"ocr-meta"});
     const attribution=make("p",c.engine,{className:"ocr-engine"});
@@ -743,12 +717,6 @@
     panel.append(card);
     dock.append(trigger,panel,preview);
     const announce=msg=>{status.textContent=msg||"";};
-    function finish(job) {
-      if(job?.worker && !job.closed) {
-        job.closed=true;
-        job.worker.terminate().catch(()=>{});
-      }
-    }
     function clearPreview() {
       const job=previewJob;
       previewJob=null;
@@ -756,41 +724,54 @@
       const canvas=previewCard.querySelector("canvas");
       if(canvas){canvas.width=0;canvas.height=0;canvas.remove();}
       previewStatus.textContent="";
+      consent.hidden=true;
+      approve.hidden=true;
       return job;
     }
-    async function loadDemo(sample,signal) {
+    async function loadDemo(number,signal) {
       if(!assets || assets.origin!==root.location.origin)throw new Error("origin");
-      const response=await fetch(new URL("demo/"+sample.file,assets),{method:"GET",credentials:"same-origin",
-        mode:"same-origin",redirect:"error",referrerPolicy:"no-referrer",signal});
+      const options={credentials:"same-origin",mode:"same-origin",redirect:"error",signal};
+      const local=await fetch("/api/ocr/samples/"+number,options);
+      const response=local.ok?local:await fetch(new URL("demo/sampel-"+number+".png",assets),options);
       if(!response.ok)throw new Error("demo");
       const blob=await response.blob();
       if(!await validRaster(blob))throw new Error("file");
       return blob;
     }
-    async function openPreview(sample,opener) {
+    async function openPreview(label,opener,load) {
       if(!panel.open || closeTimer!==null || active || preview.open)return;
       const job={controller:new AbortController(),opener};
       previewJob=job;
-      preview.setAttribute("aria-label",sample.label[lang]);
+      preview.setAttribute("aria-label",label);
       previewStatus.textContent=c.previewLoading;
       preview.showModal();
       previewClose.focus();
       let canvas=null;
       try {
-        const blob=await loadDemo(sample,job.controller.signal);
+        const blob=await load(job.controller.signal);
+        if(!await validRaster(blob))throw new Error("file");
         if(!preview.open || previewJob!==job)return;
         canvas=await screenshotCanvas(blob);
         if(!preview.open || previewJob!==job)return;
         canvas.setAttribute("role","img");
-        canvas.setAttribute("aria-label",sample.label[lang]);
+        canvas.setAttribute("aria-label",label);
         previewStatus.textContent="";
-        previewCard.append(canvas);
+        previewCard.insertBefore(canvas,consent);
+        job.blob=blob;
+        consent.hidden=false;
+        approve.hidden=false;
       } catch {
         if(preview.open && previewJob===job)previewStatus.textContent=c.previewFail;
       } finally {
         if(canvas && !canvas.isConnected){canvas.width=0;canvas.height=0;}
       }
     }
+    approve.onclick=()=>{
+      const blob=previewJob?.blob;
+      if(!blob||!preview.open)return;
+      preview.close();
+      void scan(blob);
+    };
     previewClose.onclick=()=>preview.close();
     preview.addEventListener("click",event=>{if(event.target===preview)preview.close();});
     preview.addEventListener("close",()=>{
@@ -799,7 +780,6 @@
     function stopWork() {
       serial++;
       active?.controller.abort();
-      finish(active);
       active=null;
       panel.removeAttribute("aria-busy");
     }
@@ -902,11 +882,11 @@
       view.hidden=false;
     }
 
-    async function scan(sourceFile) {
+    async function scan(imageFile) {
       if(!panel.open || closeTimer!==null) return;
       stopWork();
       clearView();
-      const job={serial,attempt:++attempts,controller:new AbortController(),worker:null,closed:false};
+      const job={serial,attempt:++attempts,controller:new AbortController()};
       active=job;
       const current=()=>panel.open && active===job && serial===job.serial;
       let canvas,watchdog,shown=false;
@@ -918,51 +898,13 @@
         detail:{source:"receipt_ocr",attempt:job.attempt}}));
       try {
         const work=async()=>{
-          const imageFile=typeof sourceFile==="function"?await sourceFile(job.controller.signal):sourceFile;
-          if(!current()) return null;
           if(!await validRaster(imageFile)) throw new Error("file");
           if(!current())return null;
           canvas=trimSearchFrame(await screenshotCanvas(imageFile));
           if(!current()) return null;
-          const tesseract=await getLibrary();
-          if(!current()) return null;
-          job.worker=await tesseract.createWorker("ind",1,{
-            workerPath:new URL("worker.min.js",assets).href,
-            corePath:new URL("core/tesseract-core-lstm.wasm.js",assets).href,
-            langPath:new URL("lang/",assets).href,
-            workerBlobURL:false,cacheMethod:"none",gzip:true,
-            logger:m=>{if(current()&&m.status==="recognizing text")announce(c.work);},
-          });
-          if(!current()){finish(job);return null;}
-          await job.worker.setParameters({tessedit_pageseg_mode:"6",user_defined_dpi:"150"});
-          if(!current())return null;
-          const blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error("raster")),"image/png"));
-          if(!current())return null;
-          let {data}=await job.worker.recognize(blob,{},{text:true,blocks:true});
-          if(!current())return null;
-          let outcome=reviewImage(data);
-          if(!outcome.options.length&&!outcome.conflict&&(!outcome.foreign||outcome.hasMyr)){
-            await job.worker.setParameters({tessedit_pageseg_mode:"11"});
-            if(!current())return null;
-            const alternate=(await job.worker.recognize(blob,{},{text:true,blocks:true})).data;
-            if(!current())return null;
-            const contextual=reviewImage(data,alternate);
-            if(contextual.options.some(entry=>entry.currency==="MYR")){
-              outcome=contextual;
-            }else{
-              data=alternate;
-              outcome=reviewImage(data);
-            }
-          }
-          let item=outcome.item;
-          if(outcome.auto){
-            let nameTimer;
-            try{
-              const cap=new Promise(resolve=>{nameTimer=setTimeout(()=>resolve(null),4500);});
-              item=await Promise.race([confirmItemOnCanvas(data,canvas,job.worker,current),cap]);
-            }finally{clearTimeout(nameTimer);}
-          }
-          return {outcome,item};
+          announce(c.work);
+          const report=await uploadImage(canvas,job.controller.signal);
+          return current()?serverReview(report):null;
         };
         const timeLimit=new Promise((_,reject)=>{watchdog=setTimeout(()=>reject(new Error("timeout")),60000);});
         const outcome=await Promise.race([work(),timeLimit]);
@@ -972,7 +914,6 @@
       } finally {
         if(watchdog)clearTimeout(watchdog);
         if(!shown&&canvas){canvas.width=0;canvas.height=0;}
-        finish(job);
         if(current()){
           job.controller.abort();
           active=null;
@@ -985,7 +926,8 @@
 
     input.onchange=()=>{
       const imageFile=input.files?.[0];
-      if(imageFile) void scan(imageFile);
+      input.value="";
+      if(imageFile) void openPreview(c.previewTitle,pick,()=>imageFile);
     };
     root.addEventListener("pagehide",()=>{
       queued=null;

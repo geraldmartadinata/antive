@@ -346,7 +346,7 @@
     write("sessionStorage", seedKey(id), seed);
     return profile;
   }
-  const purchaseFields = ["item", "price", "installment", "bucket", "pressure", "urgent", "text"];
+  const purchaseFields = ["item", "price", "installment", "bucket", "pressure", "urgent", "text", "payment_method", "cash_buffer"];
   const selectFields = (value, fields) => Object.fromEntries(fields
     .filter((key) => Object.hasOwn(value, key)).map((key) => [key, value[key]]));
   function purchasePayload(purchase) {
@@ -419,7 +419,7 @@
     return entry;
   }
   function cleanLocalSocratic(reflection) {
-    if (reflection?.version !== 3 || window.AntiveSocratic?.analyze?.(reflection)?.status !== "ready") return null;
+    if (window.AntiveSocratic?.analyze?.(reflection)?.status !== "ready") return null;
     return selectFields(reflection, ["version", "planned", "urge", "pressure", "compared", "considerTomorrow"]);
   }
   function cleanLocalContextFollowup(value, socratic) {
