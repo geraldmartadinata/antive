@@ -5,6 +5,7 @@
   const copy = (id,en) => window.AntivePrefs?.lang === "en" ? en : id;
   const next = $("next"), notice = $("parse-notice"), status = $("check-status");
   const payButtons = [...document.querySelectorAll("[data-pay]")];
+  const financed = method => method === "paylater" || method === "credit";
   let priceEdited=false;
   const dialog = $("socratic-dialog");
   const dialogForm = $("socratic-form");
@@ -12,6 +13,8 @@
   const dialogOptions = $("socratic-options");
   const dialogNext = $("socratic-next");
   const socratic = window.AntiveSocratic;
+  const regretLab = window.AntiveRegretLab;
+  let regret = null;
   const followupRules = window.AntiveContextFollowups;
   const dialogInstruction = $("socratic-instruction");
   const agreement = [
@@ -74,19 +77,18 @@
   }
 
   function confirmedPurchase() {
-    const basePayment=pay==="plan" ? amount("payment") : null;
-    const monthlyFee=pay==="plan"&&$("monthly-fee").value.trim() ? amount("monthly-fee") : null;
+    const hasInstallment = financed(pay);
+    const basePayment=hasInstallment ? amount("payment") : null;
+    const monthlyFee=hasInstallment&&$("monthly-fee").value.trim() ? amount("monthly-fee") : null;
     return {basePayment,monthlyFee,payload:{
       item:$("item").value.trim(),price:amount("price"),pressure:$("promo").checked,urgent:$("urgent").checked,
-      installment:pay==="plan" ? {payment:basePayment+(monthlyFee??0),months:termValue(),first_due:$("first").value,upfront:amount("upfront")} : null,
+      installment:hasInstallment ? {payment:basePayment+(monthlyFee??0),months:termValue(),first_due:$("first").value,upfront:amount("upfront")} : null,
     }};
   }
 
   function planFollowups(context) {
     const budget=reflectionBudget && reflectionBudget.profileId===state.profile ? reflectionBudget.budget : null;
-    // Public has one generic instalment option; the follow-up only checks its schedule and outlay.
-    const paymentMethod=pay==="plan" ? "credit" : pay;
-    return followupRules.plan({budget,purchase:confirmedPurchase().payload,paymentMethod,context});
+    return followupRules.plan({budget,purchase:confirmedPurchase().payload,paymentMethod:pay,context});
   }
 
   function pendingAnswer() {
@@ -103,7 +105,20 @@
     return raw==="yes" ? true : raw==="no" ? false : null;
   }
 
+  function regretAnswer() {
+    const question=regretLab.next(regret,english() ? "en" : "id");
+    const value=dialogOptions.querySelector("input:checked")?.value;
+    return question && regretLab.answer(regret,question.purpose,value);
+  }
+
   function updateDialogAction() {
+    if (regret) {
+      const answered=regretAnswer();
+      dialogNext.disabled=!answered;
+      dialogNext.textContent=answered && regretLab.finish(answered)
+        ? copy("Lihat dampaknya", "See impact") : copy("Lanjut", "Continue");
+      return;
+    }
     const answered=followup ? null : pendingAnswer();
     const complete=followup
       ? followupAnswer()!==null && followup.index===followup.questions.length-1
@@ -155,16 +170,58 @@
     drawOptions([["yes",prompt.yes],["no",prompt.no]]);
   }
 
+  function drawRegretQuestion() {
+    const current=regretLab.next(regret,english() ? "en" : "id");
+    if (!current) return;
+    $("socratic-step").textContent=copy("Regret Lab · Pertanyaan ", "Regret Lab · Question ")+(regret.trace.length+1);
+    dialogQuestion.textContent=current.question;
+    dialogInstruction.textContent=copy("Pilihan pertanyaan memakai data simulasi, bukan prediksi perilaku.",
+      "Question selection uses synthetic examples, not a prediction of your behavior.");
+    drawOptions(current.choices.map(({id,label})=>[id,[label,label]]));
+  }
+
+  function currentShortfall(purchase) {
+    const budget=reflectionBudget && reflectionBudget.profileId===state.profile ? reflectionBudget.budget : null;
+    if (!valid(budget?.room,0)) return false;
+    const plan=purchase.installment;
+    let dueNow=purchase.price;
+    if (plan) {
+      if (!valid(plan.upfront,0)) return false;
+      dueNow=plan.upfront;
+      const date=value=>typeof value==="string" && /^\d{4}-\d{2}-\d{2}$/.test(value) &&
+        Number.isFinite(Date.parse(value)) && new Date(Date.parse(value)).toISOString().slice(0,10)===value;
+      const payday=budget.next_income?.on;
+      if ([budget.today,payday,plan.first_due].every(date) && payday>budget.today &&
+          plan.first_due>=budget.today && plan.first_due<payday && valid(plan.payment,1)) dueNow+=plan.payment;
+    }
+    return Number.isSafeInteger(dueNow) && dueNow-budget.room>=Math.max(50000,Math.ceil(budget.room/2));
+  }
+
   function openReflection() {
     if (dialog.open || step !== 2) return;
-    if (!socratic || !followupRules || typeof dialog.showModal !== "function") {
+    if (typeof dialog.showModal !== "function" || (!regretLab && (!socratic || !followupRules))) {
       toast(copy("Dialog refleksi tidak tersedia. Buka Antive di browser yang lebih baru.",
         "The reflection dialog is unavailable. Open Antive in a newer browser."));
       return;
     }
-    reflection = socratic.create();
-    followup = null;
-    drawQuestion();
+    reflection = followup = regret = null;
+    if (regretLab) {
+      try {
+        const purchase=confirmedPurchase().payload;
+        const session=regretLab.start({item:purchase.item,financing:financed(pay),
+          promoCue:purchase.pressure,knownCurrentShortfall:currentShortfall(purchase)});
+        if (regretLab.next(session)) regret=session;
+      } catch { /* The established reflection remains usable if the lab is unavailable. */ }
+    }
+    dialog.toggleAttribute("data-regret-lab",Boolean(regret));
+    if (regret) drawRegretQuestion();
+    else if (socratic && followupRules) {
+      reflection=socratic.create();
+      drawQuestion();
+    } else {
+      toast(copy("Refleksi belum tersedia. Coba muat ulang halaman.", "Reflection isn’t available. Try reloading the page."));
+      return;
+    }
     dialog.showModal();
     dialogQuestion.focus({preventScroll:true});
   }
@@ -207,10 +264,14 @@
       "#examples-title":"Use an example",
       "#examples button:first-child":"Shoes Rp500,000, cash",
       "#examples button:nth-child(2)":"Phone Rp4m, instalments",
+      "#regret-demo-tumbler":"Tumbler Rp550,000, cash",
       "#confirm-title":"Check the purchase details",
       "#confirm .check-intro p":"We’ll use the amounts and payment method you confirm to calculate the impact.",
       "#pay-label":"Payment method",
+      '[data-pay="cash"]':"Cash",
+      '[data-pay="credit"]':"Credit",
       "#plan legend":"Instalment details",
+      "#credit-single-hint":"For one credit card statement, enter the amount due, a term of 1 month, and the due date.",
       "label[for=payment]":"Monthly payment",
       "label[for=months]":"Term (months)",
       "label[for=first]":"First payment date",
@@ -264,7 +325,7 @@
     if(!itemReady) missing.push(copy("barang","item"));
     if(!priceReady) missing.push(copy("harga tunai","cash price"));
     if(!pay) missing.push(copy("cara bayar","payment method"));
-    if(pay==="plan") {
+    if(financed(pay)) {
       const payment=amount("payment"), fee=amount("monthly-fee"), hasFee=Boolean($("monthly-fee").value.trim());
       const validPayment=valid(payment,1), validFee=!hasFee||valid(fee,0);
       const tooMuch=validPayment&&validFee&&payment+(fee??0)>maxIDR;
@@ -292,7 +353,8 @@
   function selectMethod(value) {
     pay=value;
     payButtons.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.pay===pay)));
-    $("plan").hidden=pay!=="plan";
+    $("plan").hidden=!financed(pay);
+    $("credit-single-hint").hidden=pay!=="credit";
     check();
   }
 
@@ -364,11 +426,20 @@
     let url=null;
     try {
       const ref=new URL(raw.source_url);
-      if (ref.protocol==="https:" && ["www.ecb.europa.eu","data.ecb.europa.eu","ecb.europa.eu"].includes(ref.hostname) &&
+      if (ref.protocol==="https:" && ["www.ecb.europa.eu","data.ecb.europa.eu","ecb.europa.eu","www.bi.go.id"].includes(ref.hostname) &&
           !ref.username&&!ref.password&&!ref.port) url=ref.href;
     } catch {}
     const source=typeof raw.source==="string" ? raw.source.trim().slice(0,100) : "";
     return {currency:raw.currency,amount,idr:price,rate_idr:rate,as_of:asOf,source,source_url:url,stale:raw.stale===true};
+  }
+
+  function receiptMyrQuote(sen) {
+    if(!Number.isSafeInteger(sen)||sen<1||sen>1e9)return null;
+    const rateHundredths=442593;
+    return quoteData({currency:"MYR",amount:sen/100,idr:Math.round(sen*rateHundredths/10000),
+      rate_idr:rateHundredths/100,as_of:"2026-12-18",
+      source:copy("Kurs jual Bank Indonesia","Bank Indonesia sell rate"),
+      source_url:"https://www.bi.go.id/id/statistik/informasi-kurs/transaksi-bi/default.aspx"});
   }
 
   function renderQuote(raw) {
@@ -383,7 +454,8 @@
     say($("fx-detail"), "1 "+currency+" ≈ Rp"+digits(rate)+" · "+day(asOf)+(source ? " · "+source : ""));
     say($("fx-advice"),stale
       ? copy("Ini kurs referensi lama, bukan kurs terkini. Isi harga rupiah dari penawaran yang sebenarnya.","This older reference rate is not current. Enter the rupiah price from the actual offer.")
-      : copy("Ini estimasi dari kurs referensi, bukan kurs real-time dan belum termasuk biaya konversi. Pakai estimasi atau isi harga rupiah sendiri.","This estimate uses a reference rate, not a live rate, and excludes conversion fees. Use the estimate or enter your own rupiah price."));
+      : copy("Estimasi memakai kurs pada tanggal di atas. Biaya konversi belum dihitung. Kamu bisa memakai estimasi ini atau memasukkan harga rupiah sendiri.",
+        "The estimate uses the dated reference rate above and excludes conversion fees. Use it or enter your own rupiah amount."));
     $("fx-apply").hidden=stale;
     if(url) link.href=url;
   }
@@ -418,7 +490,9 @@
     }
     $("upfront-cues").hidden=!cues.length;
     say($("upfront-cues"),cues.length ? cues.join(" · ")+copy(". Cek total biaya awal sebelum mengisi.",". Check the total upfront cost before entering it.") : "");
-    const method=plan||purchase.payment_method==="installment"?"plan":purchase.payment_method==="cash"?"cash":null;
+    const previousMethod=displayDetails?.paymentMethod;
+    const method=plan && financed(previousMethod) ? previousMethod
+      : !plan && purchase.payment_method==="cash" ? "cash" : null;
     selectMethod(method);
     explain(fromText ? purchase : null);
   }
@@ -476,25 +550,32 @@
   });
   receiptDock.addEventListener("antive:receipt-draft",event=>{
     const r=event.detail;
-    if (!r || r.source!=="receipt_ocr" || r.attempt!==receiptAttempt || r.attempt<=receiptAccepted ||
-        !valid(r.amount_idr,1) || r.amount_idr>1e9 || r.kind!=="total" || r.auto!==true || r.verified_final!==true) return;
+    if (!r || r.source!=="receipt_ocr" || r.attempt!==receiptAttempt || r.attempt<=receiptAccepted) return;
+    const verifiedTotal=r.kind==="total" && r.auto===true && r.verified_final===true;
+    const confirmed=r.user_confirmed===true && ["total","subtotal","price"].includes(r.kind);
+    if (!verifiedTotal && !confirmed) return;
+    const quote=confirmed?receiptMyrQuote(r.myr_sen):null;
+    if(!quote&&(!valid(r.amount_idr,1)||r.amount_idr>1e9))return;
     receiptAccepted=r.attempt;
+    if (dialog.open) return;
     cancelRead();
     const preservePrice=step===2 && $("price").value.trim() && (priceEdited || $("price").value!==priceAtScan);
     if (step===1) fill();
     const name=typeof r.item==="string" ? r.item.trim() : "";
-    if (/^[\p{L}\p{N}][\p{L}\p{N}\s'’()\-+]{1,71}$/u.test(name)&&!$("item").value.trim()) $("item").value=name;
-    if (!preservePrice) {
-      $("price").value=formatted(r.amount_idr);
-      renderQuote(null);
-    }
+    const safeName=name.replace(/(?<=\d)\.(?=\d)/g,"");
+    if (name.length<=72 && /^[\p{L}\p{N}][\p{L}\p{N}\s'’()\-+]{1,71}$/u.test(safeName) && !$("item").value.trim()) $("item").value=name;
+    if (!preservePrice) $("price").value=quote?"":formatted(r.amount_idr);
+    if(quote||!preservePrice)renderQuote(quote);
     setNotice();
     show(2);
-    say(receiptStatus,preservePrice
+    const receiptMessage=preservePrice
       ? copy("Harga yang kamu ubah tetap dipakai. Periksa nama dan cara bayar.","Your edited price was kept. Review the item and payment method.")
-      : copy("Total dari screenshot terisi di draf. Periksa nama, harga, dan cara bayar sebelum lanjut.","The screenshot total is in your draft. Review or edit the item, price and payment method before continuing."));
+      : quote
+        ? copy("Periksa estimasi ringgit ke rupiah sebelum mengisi harga tunai.","Check the ringgit-to-rupiah estimate before filling the cash price.")
+        : copy("Nominal dari gambar masuk ke draf. Periksa nama, harga, dan cara bayar sebelum lanjut.","The amount from the image is in your draft. Review the item, price and payment method before continuing.");
+    say(receiptStatus,receiptMessage);
     receiptStatus.hidden=false;
-    ($("item").value.trim() ? $("price") : $("item")).focus();
+    (quote ? $("fx-apply") : $("item").value.trim() ? $("price") : $("item")).focus();
   });
   $("price").addEventListener("input",()=>{priceEdited=true;receiptStatus.hidden=true;});
 
@@ -540,7 +621,7 @@
       if(!current()) return;
       const quote=quoteData(purchase.fx_quote);
       // A legacy response may not declare FX support. Never treat a foreign quote as raw rupiah.
-      const foreignText=/(?:[$€£¥￥]\s*\d|\b(?:usd|gbp|eur|jpy|cny|rmb|aud|sgd|cad|myr|hkd|sar|aed|krw|thb|inr)\b\s*\d|\d[\d.,]*\s*(?:usd|gbp|eur|jpy|cny|rmb|aud|sgd|cad|myr|hkd|sar|aed|krw|thb|inr|dollars?|euros?|pounds?|yen|yuan)\b)/iu.test(text);
+      const foreignText=/(?:[$€£¥￥]\s*\d|\b(?:usd|gbp|eur|jpy|cny|rmb|aud|sgd|cad|myr|rm|hkd|sar|aed|krw|thb|inr|ringgit)\s*\d|\d[\d.,]*\s*(?:usd|gbp|eur|jpy|cny|rmb|aud|sgd|cad|myr|rm|hkd|sar|aed|krw|thb|inr|dollars?|euros?|pounds?|yen|yuan|ringgit)\b)/iu.test(text);
       const fxNeedsRupiah=!quote&&(foreignText||Boolean(purchase.fx_status)&&
         !["none","not_present","not_applicable","no_foreign_amount"].includes(purchase.fx_status));
       if(fxNeedsRupiah) {
@@ -573,17 +654,18 @@
     }
   }
 
-  function finishReflection() {
+  function finishReflection(labResult=null) {
     const context = reflection;
-    if (!context || socratic.analyze(context).status !== "ready") return;
+    if (!labResult && (!context || socratic.analyze(context).status !== "ready")) return;
     check();
     if (next.disabled || step !== 2) { dialog.close(); return; }
     const extra=followup ? followupRules.clean(followup.value) : null;
     if (followup && (!extra || followup.index!==followup.questions.length)) return;
     const {basePayment,monthlyFee,payload}=confirmedPurchase();
     try {
-      saveDraft(payload,{basePayment,monthlyFee,fxQuote:draftQuote,socratic_context:context,
-        ...(extra ? {context_followup:extra} : {})});
+      const answers=labResult ? {regret_lab:labResult} : {socratic_context:context,
+        ...(extra ? {context_followup:extra} : {})};
+      saveDraft(payload,{basePayment,monthlyFee,fxQuote:draftQuote,paymentMethod:pay,...answers});
       dialog.close();
       location.href="hasil.html";
     } catch(error) {
@@ -597,14 +679,23 @@
   dialog.addEventListener("cancel",event=>{event.preventDefault(); dialog.close();});
   dialog.addEventListener("close",()=>{
     if (dialog.open) return;
-    reflection=null;
-    followup=null;
+    reflection=followup=regret=null;
     next.focus({preventScroll:true});
   });
   dialogOptions.addEventListener("change",updateDialogAction);
   dialogForm.addEventListener("submit",event=>{
     event.preventDefault();
-    if (!dialog.open || !reflection) return;
+    if (!dialog.open) return;
+    if (regret) {
+      const answered=regretAnswer();
+      if (!answered) return;
+      regret=answered;
+      const result=regretLab.finish(regret);
+      if (result) finishReflection(result);
+      else drawRegretQuestion();
+      return;
+    }
+    if (!reflection) return;
     if (followup) {
       const answer=followupAnswer(), question=followup.questions[followup.index];
       if (answer===null || !question) return;

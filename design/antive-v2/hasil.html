@@ -61,6 +61,14 @@
   .context-followup-row h3 { font-size:1rem; line-height:1.4; }
   .context-followup-row [data-followup-recheck] { font-weight:650; color:var(--primary); }
 
+  .ledger-result .regret-lab-result { padding:clamp(.875rem,3vw,1.35rem); min-inline-size:0; }
+  .regret-lab-result :is(h2,p,ol) { margin:0; }
+  .regret-trace-caption { color:var(--muted); font-size:.875rem; }
+  .regret-math-trace { border-block-start:1px solid var(--hairline); }
+  .regret-math-trace > summary { cursor:pointer; min-block-size:44px; align-content:center; color:var(--primary); font-weight:650; }
+  .regret-math-trace ol { padding-inline-start:1.25rem; }
+  .regret-math-trace li + li { margin-block-start:.75rem; }
+  .regret-math-trace li p { overflow-wrap:anywhere; }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet"></noscript>
@@ -113,8 +121,9 @@
 <script src="local-budget.js?v=1"></script>
 <script src="socratic-context.js?v=3"></script>
 <script src="context-followups.js?v=1"></script>
+<script src="regret-lab.js?v=2"></script>
 <script src="shell.js?v=24"></script>
-<script src="hasil.js?v=19"></script>
+<script src="hasil.js?v=21"></script>
 <script src="motion.js?v=19"></script>
 </body>
 </html>
