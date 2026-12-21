@@ -177,8 +177,7 @@
     if (!current) return;
     $("socratic-step").textContent=copy("Regret Lab · Pertanyaan ", "Regret Lab · Question ")+(regret.trace.length+1);
     dialogQuestion.textContent=current.question;
-    dialogInstruction.textContent=copy("Pilihan pertanyaan memakai data simulasi, bukan prediksi perilaku.",
-      "Question selection uses synthetic examples, not a prediction of your behavior.");
+    dialogInstruction.textContent="";
     drawOptions(current.choices.map(({id,label})=>[id,[label,label]]));
   }
 
@@ -216,6 +215,7 @@
       } catch { /* The established reflection remains usable if the lab is unavailable. */ }
     }
     dialog.toggleAttribute("data-regret-lab",Boolean(regret));
+    dialogInstruction.hidden=Boolean(regret);
     if (regret) drawRegretQuestion();
     else if (socratic && followupRules) {
       reflection=socratic.create();

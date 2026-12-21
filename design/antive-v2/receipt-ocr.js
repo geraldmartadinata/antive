@@ -509,7 +509,7 @@
       engine:"Antive Engine",pick:"Pilih gambar", previewTitle:"Pratinjau foto nota", previewLoading:"Membuka gambar…", previewFail:"Gambar belum bisa dibuka.", filehint:"PNG, JPG, atau WebP · Maks. 12 MB",
       consent:"Jika kamu setuju, Antive akan mengirim foto ini ke server untuk membaca nama barang dan nominalnya.",
       approve:"Setuju dan unggah foto",
-      close:"Tutup pemindai", closeImage:"Tutup gambar", setup:"Menyiapkan foto…", work:"Antive Engine sedang membaca foto di server…",
+      close:"Tutup pemindai", closeImage:"Tutup gambar", work:"Gambar sedang diproses",
       file:"Gunakan file PNG, JPG, atau WebP yang valid, maksimal 12 MB.",
       big:"Gambar terlalu besar. Coba potong ke ringkasan pembayaran.",
       fail:"Gambar belum bisa dibaca. Tutup pemindai untuk mengisi harga secara manual.",
@@ -529,7 +529,7 @@
       engine:"Antive Engine",pick:"Choose image", previewTitle:"Receipt photo preview", previewLoading:"Opening image…", previewFail:"The image couldn’t be opened.", filehint:"PNG, JPG, or WebP · Up to 12 MB",
       consent:"If you agree, Antive will send this photo to its server to read the item name and amount.",
       approve:"Agree and upload photo",
-      close:"Close scanner", closeImage:"Close image", setup:"Preparing photo…", work:"Antive Engine is reading the photo on the server…",
+      close:"Close scanner", closeImage:"Close image", work:"Processing image",
       file:"Choose a valid PNG, JPG, or WebP up to 12 MB.",
       big:"The image is too large. Try cropping to the checkout summary.",
       fail:"The image couldn’t be read. Close the scanner to enter the price manually.",
@@ -662,6 +662,18 @@
       Object.assign(e,props);
       return e;
     };
+    function loadingOverlay(label) {
+      const veil=make("div","",{className:"ocr-loading",hidden:true});
+      const strokes=make("span","",{className:"result-loading-ledger"});
+      strokes.append(make("span",""),make("span",""),make("span",""));
+      veil.setAttribute("aria-hidden","true");
+      veil.append(strokes,make("span",label));
+      return veil;
+    }
+    function setLoading(veil,announcement,visible) {
+      veil.hidden=!visible;
+      announcement.classList.toggle("sr-only",visible);
+    }
     const trigger=make("button","",{type:"button",className:"ocr-action ocr-trigger"});
     const scannerIcon=make("span","image",{className:"icon ocr-trigger-icon"});
     scannerIcon.setAttribute("aria-hidden","true");
@@ -691,9 +703,11 @@
     previewClose.setAttribute("aria-label",c.closeImage);
     const previewStatus=make("p","",{className:"ocr-status"});
     previewStatus.setAttribute("role","status");
+    previewStatus.setAttribute("aria-atomic","true");
+    const previewLoading=loadingOverlay(c.previewLoading);
     const consent=make("p",c.consent,{className:"ocr-lede",hidden:true});
     const approve=make("button",c.approve,{type:"button",className:"ocr-action",hidden:true});
-    previewCard.append(previewClose,previewStatus,consent,approve);
+    previewCard.append(previewClose,previewStatus,consent,approve,previewLoading);
     preview.append(previewCard);
     const demoButtons=samples.map(number=>{
       const row=make("div","",{className:"ocr-sample-row"});
@@ -709,6 +723,8 @@
     const attribution=make("p",c.engine,{className:"ocr-engine"});
     const status=make("p","",{className:"ocr-status"});
     status.setAttribute("role","status");
+    status.setAttribute("aria-atomic","true");
+    const scanLoading=loadingOverlay(c.work);
     const section=make("div","",{className:"ocr-results",hidden:true});
     const choices=make("ul","",{className:"ocr-options"});
     const view=make("details","",{className:"ocr-preview",hidden:true});
@@ -718,7 +734,7 @@
     section.append(choices,view);
     const controls=make("div","",{className:"ocr-controls"});
     controls.append(pick,input);
-    card.append(top,subtitle,controls,sampleList,hint,status,section,attribution);
+    card.append(top,subtitle,controls,sampleList,hint,status,section,attribution,scanLoading);
     panel.append(card);
     dock.append(trigger,panel,preview);
     const announce=msg=>{status.textContent=msg||"";};
@@ -729,6 +745,7 @@
       const canvas=previewCard.querySelector("canvas");
       if(canvas){canvas.width=0;canvas.height=0;canvas.remove();}
       previewStatus.textContent="";
+      setLoading(previewLoading,previewStatus,false);
       consent.hidden=true;
       approve.hidden=true;
       return job;
@@ -748,9 +765,10 @@
       const job={controller:new AbortController(),opener};
       previewJob=job;
       preview.setAttribute("aria-label",label);
-      previewStatus.textContent=c.previewLoading;
+      setLoading(previewLoading,previewStatus,true);
       preview.showModal();
       previewClose.focus();
+      previewStatus.textContent=c.previewLoading;
       let canvas=null;
       try {
         const blob=await load(job.controller.signal);
@@ -768,6 +786,7 @@
       } catch {
         if(preview.open && previewJob===job)previewStatus.textContent=c.previewFail;
       } finally {
+        if(previewJob===job)setLoading(previewLoading,previewStatus,false);
         if(canvas && !canvas.isConnected){canvas.width=0;canvas.height=0;}
       }
     }
@@ -786,7 +805,10 @@
       serial++;
       active?.controller.abort();
       active=null;
-      panel.removeAttribute("aria-busy");
+      if(!scanLoading.hidden){
+        announce("");
+        setLoading(scanLoading,status,false);
+      }
     }
     function clearView() {
       input.value="";
@@ -901,8 +923,8 @@
       let canvas,watchdog;
       pick.disabled=true;
       demoButtons.forEach(button=>{button.disabled=true;});
-      panel.setAttribute("aria-busy","true");
-      announce(c.setup);
+      setLoading(scanLoading,status,true);
+      announce(c.work);
       dock.dispatchEvent(new CustomEvent("antive:receipt-start",{bubbles:true,
         detail:{source:"receipt_ocr",attempt:job.attempt}}));
       try {
@@ -911,7 +933,6 @@
           if(!current())return null;
           canvas=trimSearchFrame(await screenshotCanvas(imageFile));
           if(!current()) return null;
-          announce(c.work);
           const report=await uploadImage(canvas,job.controller.signal);
           return current()?serverReview(report):null;
         };
@@ -928,7 +949,7 @@
           active=null;
           pick.disabled=false;
           demoButtons.forEach(button=>{button.disabled=false;});
-          panel.removeAttribute("aria-busy");
+          setLoading(scanLoading,status,false);
         }
       }
     }
