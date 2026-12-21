@@ -429,7 +429,8 @@
     let currencyUnknown=false;
     const candidates=new Map();
     const add=entry=>{
-      if(!candidates.has(entry.amount))candidates.set(entry.amount,entry);
+      const prior=candidates.get(entry.amount);
+      if(!prior || entry.kind==="total" && prior.kind!=="total")candidates.set(entry.amount,entry);
     };
     if(receipt.auto)add(receipt.auto);
     receipt.candidates.forEach(add);
@@ -482,20 +483,22 @@
     }
     const countLabel=/^(?:(?:number\s+of|total)\s+(?:items?|produk|barang)|jumlah\s+(?:produk|barang))\s*[:：]?\s*(?:[2-9]|[1-9]\d{1,2})\s*$/iu;
     const multiple=names.size>1||readable.some(line=>MANY.test(clean(line.text))||countLabel.test(clean(line.text)));
-    const options=[...myr,...candidates.values()].sort((a,b)=>Number(b.kind==="total")-Number(a.kind==="total")).slice(0,8);
-    return {auto:multiple||myr.length?null:receipt.auto,options,multiple,foreign,hasMyr,currencyUnknown,conflict:receipt.state==="ambiguous",
+    const conflict=receipt.state==="ambiguous" || data?.price_reason==="ambiguous_total";
+    let auto=multiple||myr.length||conflict?null:receipt.auto;
+    const draftTotal=data?.draft?.price;
+    if(isAmount(draftTotal) && !foreign && !conflict) {
+      if(auto?.amount!==draftTotal)auto=null;
+      add({kind:"total",amount:draftTotal,bbox:candidates.get(draftTotal)?.bbox});
+    }
+    const choices=[...myr,...candidates.values()];
+    const totals=choices.filter(entry=>entry.kind==="total");
+    const options=(totals.length?totals:choices).slice(0,8);
+    return {auto,options,multiple,foreign,hasMyr,currencyUnknown,conflict,
       item:!multiple&&names.size===1?[...names][0]:null};
   }
 
   function serverReview(report) {
     const outcome = reviewImage(report);
-    const price = report.draft?.price;
-    if (isAmount(price) && !outcome.foreign && !outcome.conflict) {
-      if (outcome.auto?.amount !== price) outcome.auto = null;
-      if (!outcome.options.some(option => option.amount === price && option.kind === "total")) {
-        outcome.options.unshift({kind:"total", amount:price});
-      }
-    }
     return {outcome, item:outcome.multiple ? null : report.draft?.item || outcome.item};
   }
 
