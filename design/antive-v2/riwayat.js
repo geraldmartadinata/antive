@@ -7,10 +7,10 @@
   let expenseRequest = null;
   let saving = false;
   const labels = {
-    buy_cash: "Dibeli tunai", buy_installment: "Dibeli dengan cicilan", wait: "Ditunda", skip: "Batal",
+    buy_cash: "Dibeli tunai", buy_installment: "Dibeli dengan cicilan", wait: "Ditunda", skip: "Dilepas",
   };
 
-  const filters = [["all", "Semua"], ["skip", "Batal"], ["buy", "Dibeli"], ["wait", "Ditunda"], ["open", "Belum diputuskan"]];
+  const filters = [["all", "Semua"], ["skip", "Dilepas"], ["buy", "Dibeli"], ["wait", "Ditunda"], ["open", "Belum diputuskan"]];
   let filter = "all";
   let data = null;
   const kind = (check) => {
@@ -34,7 +34,12 @@
         <span class="stamp round" style="right:18px;bottom:20px;color:#f7c9b6;border-color:#f7c9b6;box-shadow:inset 0 0 0 3px var(--primary),inset 0 0 0 4px #f7c9b6" aria-hidden="true">TER<br>TAHAN</span>
         <p class="eyebrow" style="margin:0">Tidak jadi dibelanjakan</p>
         <strong class="h-display amount">${rupiah(profile.summary.money_kept)}</strong>
-        <p class="muted" style="margin:0;padding-right:4.5rem">Dari ${profile.summary.skipped} rencana yang kamu batalkan setelah dicek.</p>
+        <p class="muted" style="margin:0;padding-right:4.5rem">${english
+          ? `From ${profile.summary.skipped} ${profile.summary.skipped === 1 ? "want" : "wants"} you let go${profile.summary.let_go ? `, ${profile.summary.let_go} of them after a pause` : ""}.`
+          : `Dari ${profile.summary.skipped} keinginan yang kamu lepas${profile.summary.let_go ? `, ${profile.summary.let_go} di antaranya setelah dijeda` : ""}.`}</p>
+        <p class="small" style="margin:0;padding-right:4.5rem;opacity:.85">${english
+          ? `${checks.length} logged · ${checks.filter(c => c.decision?.action === "wait").length} paused · ${profile.summary.bought} bought${profile.summary.bought_after_wait ? ` (${profile.summary.bought_after_wait} after a pause)` : ""}`
+          : `${checks.length} dicatat · ${checks.filter(c => c.decision?.action === "wait").length} dijeda · ${profile.summary.bought} dibeli${profile.summary.bought_after_wait ? ` (${profile.summary.bought_after_wait} setelah dijeda)` : ""}`}</p>
       </section>
       <div class="panel-grid history-sections">
         <section aria-labelledby="history-title" class="stack history-filter-panel">
@@ -57,7 +62,7 @@
                 <span class="sub">${day(check.decision?.on || check.created_on)}</span>
                 ${check.decision?.action === "wait" ? `<span class="sub">Jeda sampai ${day(check.decision.until)}</span>` : ""}</span>
               <span class="row-values"><strong class="amount">${check.price === null ? "Belum ada harga" : rupiah(check.price)}</strong>
-                <span class="badge ${tone[kind(check)]}">${labels[check.decision?.action] || "Belum diputuskan"}</span></span>
+                <span class="badge ${tone[kind(check)]}">${labels[check.decision?.action] || "Belum diputuskan"}${check.decision?.after_wait && check.decision.action !== "wait" ? " · " + (english ? "after a pause" : "setelah jeda") : ""}</span></span>
             </a></li>`).join("")}</ul>`
             : `<div class="empty" style="padding:1.5rem 1rem"><p style="margin:0 0 .75rem">${checks.length ? "Tidak ada keputusan dengan status ini." : "Belum ada keputusan belanja."}</p>
               ${checks.length ? '<button class="btn secondary" type="button" data-filter="all">Tampilkan semua</button>' : ""}</div>`}

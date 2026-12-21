@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f4ede4">
 <link rel="preload" as="image" href="antive-wordmark.webp">
-<script src="prefs.js?v=14"></script>
+<script src="prefs.js?v=15"></script>
 <title>Hasil cek · Antive</title>
 
 
@@ -30,6 +30,15 @@
   #wait-date-group { margin-top: .75rem; min-width: 0; }
   #wait-date { box-sizing: border-box; max-width:100%; min-height: 44px; }
   #wait-status { margin: 0; }
+  .mood-card .chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .mood-card .mood-note { margin: 0; }
+  .still-card .actions { display: grid; gap: .5rem; }
+  @media (min-width: 600px) { .still-card .actions { grid-template-columns: repeat(3, 1fr); } }
+  .reason-list .choice { min-height: 46px; padding: .55rem .75rem; text-align: left; }
+  .reason-list .choice[aria-checked="true"] { box-shadow: inset 0 0 0 1.5px var(--primary); }
+  .reason-status { margin: 0; }
+  .reason-status.warn { color: var(--amber); font-weight: 600; }
+  #reason-note { resize: vertical; min-height: 64px; font: inherit; }
   .ledger-result .result-budget-warning {
     padding:clamp(.875rem,3vw,1.35rem); min-inline-size:0;
     border-inline-start:3px solid var(--rose); background:var(--rose-wash);
@@ -82,9 +91,9 @@
 <main class="page" id="page"></main>
 
 <div class="action-bar result-island" hidden>
-  <button type="button" class="btn secondary" data-sheet="buy-sheet">Catat pembelian</button>
-  <button type="button" class="btn primary" data-sheet="wait-sheet">Tunda dulu</button>
-  <button type="button" class="btn ghost" id="skip">Nggak jadi beli</button>
+  <button type="button" class="btn primary" data-sheet="wait-sheet" id="wait-open">Tunda dulu</button>
+  <button type="button" class="btn secondary" id="skip">Nggak jadi beli</button>
+  <button type="button" class="btn ghost" id="buy-anyway">Tetap beli sekarang</button>
 </div>
 </div>
 
@@ -111,6 +120,20 @@
   <button class="btn primary block" type="button" id="notify-yes">Ya, ingatkan aku</button>
   <button class="btn ghost block" type="button" id="notify-no">Nanti saja</button>
 </section>
+<section class="sheet" id="reason-sheet" role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="reason-title" aria-hidden="true">
+  <h2 class="h-section" id="reason-title" style="font-size:18px">Kenapa perlu beli sekarang?</h2>
+  <p class="muted" id="reason-lede" style="margin:-.5rem 0 0">Antive menunda setiap keinginan dulu. Beli sekarang hanya untuk kebutuhan nyata.</p>
+  <form id="reason-form" class="stack" novalidate>
+    <div id="reason-options" class="stack reason-list" style="gap:.5rem"></div>
+    <div id="reason-note-group" hidden>
+      <label for="reason-note">Ceritakan singkat kebutuhannya</label>
+      <textarea id="reason-note" class="input" rows="2" maxlength="200" placeholder="Contoh: HP lama rusak dan dibutuhkan untuk kerja"></textarea>
+    </div>
+    <p id="reason-status" class="reason-status small" aria-live="polite"></p>
+    <button class="btn primary block" type="submit" id="reason-next" disabled>Lanjut pilih cara bayar</button>
+  </form>
+  <button class="btn ghost block" type="button" id="reason-wait">Tunda saja</button>
+</section>
 <section class="sheet" id="buy-sheet" role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="buy-title" aria-hidden="true">
   <h2 class="h-section" id="buy-title" style="font-size:18px">Bayar dengan cara apa?</h2>
   <p class="muted" style="margin:-.5rem 0 0">Pilihanmu dicatat, dan saldo serta tagihan diperbarui.</p>
@@ -122,8 +145,8 @@
 <script src="socratic-context.js?v=3"></script>
 <script src="context-followups.js?v=1"></script>
 <script src="regret-lab.js?v=2"></script>
-<script src="shell.js?v=24"></script>
-<script src="hasil.js?v=21"></script>
+<script src="shell.js?v=25"></script>
+<script src="hasil.js?v=22"></script>
 <script src="motion.js?v=19"></script>
 </body>
 </html>

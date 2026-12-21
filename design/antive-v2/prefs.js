@@ -28,6 +28,30 @@
   if (lang !== "en") return;
 
   const EXACT = {
+"Lagi pengen beli sesuatu? Catat dulu di Antive. Setiap keinginan diberi jeda dan beberapa pertanyaan singkat, supaya kamu memutuskan dengan tenang, bukan karena dorongan sesaat.": "Feel like buying something? Log it in Antive first. Every want gets a pause and a few quick questions, so you decide calmly instead of on a passing urge.",
+"Catat keinginanmu": "Log your want",
+"seperti chat, misalnya \"sepatu flash sale 275rb\"": "like a chat, for example \"sepatu flash sale 275rb\"",
+"Jawab refleksi singkat": "Answer a quick reflection",
+"dorongan, rencana, dan perasaanmu": "the urge, your plan, and how you feel",
+"Beri jeda, lalu putuskan": "Pause, then decide",
+"masih mau? beli, atau lepaskan": "still want it? buy it, or let it go",
+"Kenapa setiap keinginan ditunda dulu?": "Why is every want paused first?",
+"Dorongan membeli sering muncul karena promo, bosan, stres, atau buru-buru, dan biasanya mereda setelah beberapa hari. Antive memberi jeda (bawaan 3 hari) dan beberapa pertanyaan singkat, lalu menanyakan \"Masih mau?\" saat jedanya selesai. Kalau sudah tidak mau, keinginan itu dilepas dan uangnya tercatat sebagai tidak jadi dibelanjakan.": "The urge to buy often comes from a promo, boredom, stress or rush, and usually fades within a few days. Antive adds a pause (3 days by default) and a few quick questions, then asks \"Still want it?\" when the pause ends. If you no longer want it, the want is let go and the money is counted as not spent.",
+"Kapan aku boleh beli tanpa menunggu?": "When can I buy without waiting?",
+"Pilih \"Tetap beli sekarang\" lalu pilih alasan yang menunjukkan kebutuhan nyata, misalnya mengganti barang yang rusak atau kebutuhan kuliah dan kerja yang mendesak, dan jelaskan singkat. Alasan seperti promo yang mau habis atau sekadar ingin tidak membuka pembelian; Antive menyarankan menunggu dulu. Setelah jeda selesai, kamu bisa membeli tanpa alasan.": "Choose \"Buy now anyway\", then pick a reason that shows a real need, such as replacing something broken or an urgent need for school or work, and explain it briefly. Reasons like a promo ending or just wanting it don't unlock the purchase; Antive suggests waiting first. After the pause ends, you can buy without a reason.",
+"Pertanyaan refleksi membantu mengenali tanda keinginan sesaat: kebutuhan atau keinginan, tekanan promo, apakah tetap mau dengan harga normal, barang serupa yang sudah dimiliki, dan perasaanmu saat itu. Jawabannya hanya untukmu dan tidak menilai benar atau salah. Pertanyaan bersumber di bawahnya punya rujukan di halaman Sumber referensi.": "The reflection questions help you spot signs of a passing want: need or want, promo pressure, whether you'd still buy at the normal price, similar things you already own, and how you feel right now. The answers are just for you and aren't graded right or wrong. The sourced question below them has references on the References page.",
+"Jeda selesai": "Pause over",
+"Tanya “Masih mau?” saat jeda keinginan selesai": "Ask “Still want it?” when a pause ends",
+"Alasan": "Reason",
+"Dilepas": "Let go",
+"setelah jeda": "after a pause",
+"Jedanya sudah selesai. Buka Antive untuk memutuskan dengan tenang.": "The pause is over. Open Antive to decide calmly.",
+"Antive menunda setiap keinginan dulu. Beli sekarang hanya untuk kebutuhan nyata.": "Antive pauses every want first. Buying now is only for real needs.",
+"Kenapa perlu beli sekarang?": "Why do you need to buy it now?",
+"Ceritakan singkat kebutuhannya": "Briefly describe the need",
+"Lanjut pilih cara bayar": "Continue to payment",
+"Tunda saja": "Just wait",
+"Tetap beli sekarang": "Buy now anyway",
 "Di demo ini, pilihan profil dan nama panggilan hanya tersimpan di browser ini. Anggaran memakai angka contoh dan tidak bisa diubah.": "In this demo, your profile choice and nickname stay in this browser. The sample budgets cannot be changed.",
 "Demo ini hanya untuk mencoba perhitungan. Perubahan keuangan tidak disimpan.": "This demo lets you try the calculations. Changes to financial data are not saved.",
 "Browser tidak bisa menyimpan profil. Izinkan penyimpanan situs lalu coba lagi.": "Your browser could not save this profile. Allow site storage and try again.",
@@ -496,7 +520,7 @@
 "Sisa {0}": "Left {0}",
 "Terpakai {0}": "Used {0}"
 };
-  const PATTERNS = [["^Halo, (.+)\\.$", "Hi, $1."], ["^(.+) \\((.+)\\) kurang (.+)$", "$1 ($2) short by $3"], ["^(.+) jatuh tempo besok\\.$", "$1 is due tomorrow."], ["^Beralih ke (.+)$", "Switch to $1"], ["^Mau beli (.+)$", "Want to buy $1"], ["^Lengkapi (.+)\\.$", "Fill in the $1."], ["^Periksa (.+)\\.$", "Check the $1."], ["^sampai (.+) masuk$", "until $1 arrives"], ["^Jeda sampai (.+)$", "Paused until $1"]].map(([source, target]) => [new RegExp(source), target]);
+  const PATTERNS = [["^Halo, (.+)\\.$", "Hi, $1."], ["^(.+) \\((.+)\\) kurang (.+)$", "$1 ($2) short by $3"], ["^(.+) jatuh tempo besok\\.$", "$1 is due tomorrow."], ["^Beralih ke (.+)$", "Switch to $1"], ["^Mau beli (.+)$", "Want to buy $1"], ["^Lengkapi (.+)\\.$", "Fill in the $1."], ["^Periksa (.+)\\.$", "Check the $1."], ["^sampai (.+) masuk$", "until $1 arrives"], ["^Jeda sampai (.+)$", "Paused until $1"], ["^Masih mau (.+)\\?$", "Still want $1?"]].map(([source, target]) => [new RegExp(source), target]);
   const months = "Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec|Mei|Agu|Agt|Okt|Des";
   const TOKEN = new RegExp("\\d{1,2} (?:" + months + ")(?: \\d{4})?|Rp ?\\d[\\d.,]*|\\d[\\d.,]*%?", "g");
   const idMonths = { Mei: "May", Agu: "Aug", Agt: "Aug", Okt: "Oct", Des: "Dec" };
