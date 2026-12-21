@@ -732,7 +732,7 @@
       if(!assets || assets.origin!==root.location.origin)throw new Error("origin");
       const options={credentials:"same-origin",mode:"same-origin",redirect:"error",signal};
       const local=await fetch("/api/ocr/samples/"+number,options);
-      const response=local.ok?local:await fetch(new URL("demo/sampel-"+number+".png",assets),options);
+      const response=local.ok?local:await fetch(new URL("demo/sampel-"+number+".jpg",assets),options);
       if(!response.ok)throw new Error("demo");
       const blob=await response.blob();
       if(!await validRaster(blob))throw new Error("file");
