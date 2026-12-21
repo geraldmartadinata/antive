@@ -23,11 +23,15 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field, model_validator
 
 from antive.impulse import ReasonError, check_reason, clean_reflection
-from antive.budget import Expense, Goal, Income, Installment, Obligation, add_months, advance, compare, spending_room
+from antive.budget import (
+    MAX_WAIT_DAYS, WAIT_PROJECTION_MONTHS, Expense, Goal, Income, Installment, Obligation, PaymentMethod,
+    add_months, advance, compare, spending_room,
+)
 from antive.ai.web import PurchaseSignals, analyze as preview, purchase_guidance
 from antive.profiles import TEMPLATES
 from antive.rag import RagSettings
 
+from .receipts import router as receipt_router
 from .store import Store, budget_from_dict, budget_to_dict, new_id
 
 MAX_HORIZON_DAYS = 366
@@ -52,8 +56,25 @@ class PurchaseIn(BaseModel):
     bucket: Literal["flexible", "essential"] = "flexible"
     urgent: bool = False
     pressure: bool = False
+    payment_method: PaymentMethod | None = None
+    cash_buffer: int = Field(default=0, ge=0, le=10**12)
     installment: InstallmentIn | None = None
     text: str | None = Field(default=None, max_length=500)
+
+    @model_validator(mode="after")
+    def payment_terms(self):
+        terms = self.installment
+        if terms is None:
+            return self
+        if self.payment_method == "cash":
+            raise ValueError("Pembayaran tunai tidak memiliki angsuran.")
+        if self.payment_method == "paylater" and terms.months is not None and terms.months > 12:
+            raise ValueError("Tenor PayLater di Antive adalah 1 sampai 12 bulan.")
+        if self.payment_method == "credit" and (terms.months not in (None, 1) or terms.upfront not in (None, 0)):
+            raise ValueError("Masukkan satu jumlah tagihan kartu kredit yang akan dilunasi.")
+        if self.payment_method == "installment" and terms.months == 1:
+            raise ValueError("Cicilan terdiri dari 2 sampai 60 pembayaran bulanan.")
+        return self
 
 
 class CheckIn(PurchaseIn):
@@ -73,7 +94,8 @@ class ReasonIn(BaseModel):
 
 class DecisionIn(BaseModel):
     action: Literal["buy_cash", "buy_installment", "wait", "skip"]
-    days: int = Field(default=1, ge=1, le=30, description="Cooling-off length for 'wait'")
+    days: int = Field(default=1, ge=1, le=MAX_WAIT_DAYS, description="Days until the purchase is reviewed again")
+    until: date | None = None
     reflection: ReflectionIn | None = None
     reason: ReasonIn | None = Field(default=None, description="Required to buy before a pause has ended")
 
@@ -157,7 +179,10 @@ def to_installment(data: dict | None) -> Installment | None:
 
 
 def evaluate(budget, purchase: dict) -> dict:
-    return compare(budget, purchase.get("price"), to_installment(purchase.get("installment")))
+    return compare(
+        budget, purchase.get("price"), to_installment(purchase.get("installment")),
+        method=purchase.get("payment_method"), buffer=purchase.get("cash_buffer", 0),
+    )
 
 
 def signals_for(purchase: dict, comparison: dict) -> PurchaseSignals:
@@ -227,6 +252,7 @@ def create_app(db_path: str | None = None, rag_settings: RagSettings | None | Li
         allow_methods=["*"], allow_headers=["*"],
     )
     app.state.store = store
+    app.include_router(receipt_router)
 
     def load(profile_id: str) -> dict:
         profile = store.get(profile_id)
@@ -344,7 +370,7 @@ def create_app(db_path: str | None = None, rag_settings: RagSettings | None | Li
                 request_id = str(body.request_id)
                 for existing in profile["checks"]:
                     if existing.get("request_id") == request_id:
-                        if any(existing.get(key) != value for key, value in purchase.items()):
+                        if PurchaseIn.model_validate(existing).model_dump(mode="json") != purchase:
                             raise HTTPException(409, "This request ID belongs to another purchase")
                         return check_view(budget, existing)
             check = {"id": new_id(profile, "c"), "created_on": budget.today.isoformat(),
@@ -409,19 +435,27 @@ def create_app(db_path: str | None = None, rag_settings: RagSettings | None | Li
                 budget.expenses.append(Expense(new_id(profile, "e"), budget.today, check["item"],
                                                check["price"], check["bucket"], check["id"]))
             elif body.action == "buy_installment":
-                plan = to_installment(check.get("installment"))
-                if plan is None or plan.missing() or plan.first_due <= budget.today:
+                plan = next((option for option in evaluate(budget, check)["options"]
+                             if option["kind"] == "installment"), None)
+                if plan is None or plan["status"] != "ready":
                     raise HTTPException(422, "Confirm the payment, months, first due date and upfront cost first")
-                if plan.upfront:
-                    budget.balance -= plan.upfront
+                upfront = plan["terms"]["upfront"]
+                if upfront:
+                    budget.balance -= upfront
                     budget.expenses.append(Expense(new_id(profile, "e"), budget.today, f"DP {check['item']}",
-                                                   plan.upfront, check["bucket"], check["id"]))
-                for month in range(plan.months):
+                                                   upfront, check["bucket"], check["id"]))
+                label = {"paylater": "PayLater", "credit": "Tagihan kartu kredit", "installment": "Cicilan"}[plan["method"]]
+                payments = [payment for payment in plan["payments"] if payment["on"] > budget.today]
+                for month, payment in enumerate(payments, start=1):
+                    suffix = f" {month}/{len(payments)}" if len(payments) > 1 else ""
                     budget.obligations.append(Obligation(
-                        f"{check['id']}-{month + 1}", f"Cicilan {check['item']} {month + 1}/{plan.months}",
-                        plan.payment, add_months(plan.first_due, month), "once", "bill"))
+                        f"{check['id']}-{month}", f"{label} {check['item']}{suffix}",
+                        payment["amount"], payment["on"], "once", "bill"))
             elif body.action == "wait":
-                decision["until"] = (budget.today + timedelta(days=body.days)).isoformat()
+                until = body.until or budget.today + timedelta(days=body.days)
+                if not budget.today < until <= add_months(budget.today, WAIT_PROJECTION_MONTHS):
+                    raise HTTPException(422, "Pilih tanggal tinjau setelah hari ini dan dalam lima tahun.")
+                decision["until"] = until.isoformat()
 
             check["decision"] = decision
             profile["budget"] = budget_to_dict(budget)

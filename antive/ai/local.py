@@ -2,6 +2,8 @@
 import os
 from pathlib import Path
 
+from fastapi import HTTPException
+from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from backend.app import create_app
@@ -21,4 +23,14 @@ if SCREENS.resolve() != SCREENS:
 
 app = create_app(db_path=DATABASE, rag_settings=None)
 app.include_router(router)
+
+
+@app.get("/api/ocr/samples/{number}", include_in_schema=False)
+def receipt_sample(number: int):
+    path = ROOT / "data" / "ocr-samples" / f"sampel-{number}.jpg"
+    if number not in (1, 2) or path.resolve() != path or not path.is_file():
+        raise HTTPException(404, "Sampel lokal belum tersedia.")
+    return FileResponse(path, media_type="image/jpeg", headers={"Cache-Control": "no-store"})
+
+
 app.mount("/", StaticFiles(directory=SCREENS, html=True), name="screens")

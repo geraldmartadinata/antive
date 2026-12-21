@@ -232,10 +232,40 @@
 
   function optionLabel(option, paymentMethod) {
     if (option.kind === "installment") {
+      paymentMethod = option.method ?? paymentMethod;
       if (paymentMethod === "paylater") return reflectionText("Bayar dengan PayLater", "Pay with PayLater");
       if (paymentMethod === "credit") return reflectionText("Bayar dengan kredit", "Pay with credit");
     }
     return labels[option.kind];
+  }
+
+  function waitLimit(today) {
+    const end = new Date(today + "T00:00:00Z"), month = end.getUTCMonth();
+    end.setUTCFullYear(end.getUTCFullYear() + 5);
+    if (end.getUTCMonth() !== month) end.setUTCDate(0);
+    return end.toISOString().slice(0, 10);
+  }
+
+  function savingPlanCard(comparison) {
+    const plan = comparison.saving_plan;
+    if (!plan) return "";
+    if (plan.status === "unreached") return `<section class="card stack">
+      <h2 class="h-section">${tr("Dana tunai belum cukup","Cash savings fall short")}</h2>
+      <p>${tr("Harga belum tercapai dengan anggaran ini hingga ", "This budget falls short of the price through ")}${day(plan.checked_until)}.</p>
+    </section>`;
+    const date = day(plan.on);
+    const cadence = plan.cadence === "monthly" ? tr("bulan","month") : tr("minggu","week");
+    const basis = tr(`Dana setelah tagihan, setoran, dan anggaran rutin ${rupiah(comparison.flex_limit)} per ${cadence}.`,
+      `Funds after bills, savings deposits, and ${rupiah(comparison.flex_limit)} per ${cadence} for regular spending.`);
+    return `<section class="card stack" data-saving-plan="${plan.on}">
+      <h2 class="h-section">${tr("Dana diperkirakan cukup ","Funds are projected to cover the price on ")}${date}</h2>
+      <p>${tr(`Tunggu ${count(plan.days,"hari","day","days")} sampai dana tersedia mencapai ${rupiah(plan.available)}.`,
+        `Wait ${count(plan.days,"hari","day","days")} for available funds to reach ${rupiah(plan.available)}.`)}</p>
+      <p class="hint">${basis} ${comparison.buffer
+        ? tr(`Cadangan saldo ${rupiah(comparison.buffer)} sudah disisihkan.`, `This sets aside your ${rupiah(comparison.buffer)} cash reserve.`)
+        : ""}</p>
+      <button type="button" class="btn secondary" data-sheet="wait-sheet">${tr("Bersedia menunggu? Pilih tanggal cek ulang","Willing to wait? Choose a review date")}</button>
+    </section>`;
   }
 
   function optionCard(option, paymentMethod) {
@@ -348,6 +378,7 @@
       ["considerTomorrow", true, 1, t("Menurut jawabanmu, kecil kemungkinan kamu masih mempertimbangkannya besok jika penawarannya sama.", "You said you would be unlikely to still consider it tomorrow even if the offer stayed the same.")],
     ];
     return items.flatMap(([key, inverse, weight, text]) => {
+      if (context.version===4 && key!=="urge" && key!=="pressure") return [];
       const value = context[key];
       if (!Number.isInteger(value) || value < 0 || value > 5) return [];
       const signal = inverse ? 5 - value : value;
@@ -415,7 +446,7 @@
   }
 
   function checkedFollowup(value, assessment) {
-    if (assessment?.context?.version !== 3) return null;
+    if (!assessment?.context) return null;
     return window.AntiveContextFollowups?.clean(value) || null;
   }
 
@@ -671,7 +702,7 @@
     const selected = comparison.options.find(o => o.kind === (installment ? "installment" : "cash_now"));
     const historical = Boolean(checkId);
     const details = historical ? result : draftEntry?.displayDetails;
-    const paymentMethod = details?.paymentMethod;
+    const paymentMethod = result.payment_method ?? details?.paymentMethod;
     const regret = !historical ? regretTrace(details?.regret_lab) : null;
     const reflection = regret ? null : readySocratic(details?.socratic_context);
     socraticNow = reflection;
@@ -691,6 +722,7 @@
         <li aria-current="step"><span aria-hidden="true">3</span><span>${reflectionText("Hasil", "Result")}</span></li>
       </ol>
       ${budgetWarning(comparison, selected, installment)}
+      ${final ? "" : savingPlanCard(comparison)}
       <section class="card decision-hero stack ledger-receipt" aria-label="${reflectionText("Rincian rencana beli", "Purchase plan details")}">
         <p class="ledger-receipt-label">${reflectionText("Rencana beli", "Purchase plan")}</p>
         <div class="between result-heading"><h2 class="h-section" data-no-i18n>${escape(item)}</h2>
@@ -742,14 +774,21 @@
     const income = comparison.options.find((option) => option.kind === "next_income");
     const payDay = income?.pay_on ? daysBetween(date, income.pay_on) : 0;
     const waits = [[1, reflectionText("Besok", "Tomorrow")], [3, reflectionText("Tiga hari", "Three days")]];
-    if (payDay > 0 && payDay <= 30) {
+    if (income?.fits && payDay > 0 && payDay <= 30) {
       const existing = waits.find((option) => option[0] === payDay);
       if (existing) existing[1] += reflectionText(" · saat pemasukan masuk", " · on payday");
       else waits.push([payDay, reflectionText("Saat pemasukan masuk", "On payday")]);
     }
-    const preferred = settings.defaultWait === "payday" ? (payDay > 0 && payDay <= 30 ? payDay : 3) : Number(settings.defaultWait);
+    const planned = comparison.saving_plan?.status === "projected" ? comparison.saving_plan.days : null;
+    if (planned !== null) {
+      const existing = waits.find(([days]) => days === planned);
+      if (existing) existing[1] = tr("Saat dana cukup","When funds cover the price");
+      else waits.unshift([planned, tr("Saat dana cukup","When funds cover the price")]);
+    }
+    const preference = settings.defaultWait === "payday" && income?.fits ? payDay : Number(settings.defaultWait);
+    const preferred = planned ?? (waits.some(([days]) => days === preference) ? preference : 3);
     if (localMode()) {
-      const initial = result.decision?.until || plusDays(date, preferred === 1 || preferred === 3 || preferred === payDay && payDay > 0 ? preferred : 3);
+      const initial = result.decision?.until || plusDays(date, preferred);
       waitForm.hidden = false;
       waitDate.min = plusDays(date, 1);
       waitDate.max = "9999-12-31";
@@ -766,10 +805,10 @@
       waitForm.hidden = true;
       waitDateGroup.hidden = true;
       waitDate.min = plusDays(date, 1);
-      waitDate.max = plusDays(date, 30);
+      waitDate.max = waitLimit(date);
       waitDate.value = "";
       waitOptions.innerHTML = waits.map(([days, label]) =>
-        `<button type="button" class="choice${days === preferred ? " preferred" : ""}" data-days="${days}">${icon("hourglass_top")}${escape(label)}${days === payDay && ![1, 3].includes(days) ? ` · ${day(income.pay_on)}` : ""}</button>`).join("") +
+        `<button type="button" class="choice${days === preferred ? " preferred" : ""}" data-days="${days}">${icon("hourglass_top")}${escape(label)}${[planned,payDay].includes(days) ? ` · ${day(plusDays(date, days))}` : ""}</button>`).join("") +
         `<button type="button" class="choice" data-custom-wait>${icon("calendar_month")}${reflectionText("Pilih tanggal sendiri","Choose a date")}</button>`;
     }
     buyOptions.innerHTML = comparison.options.filter((option) => option.kind !== "next_income" && !notReady(option))
@@ -868,8 +907,11 @@
   }
 
   function undoMessage(decision) {
-    if (decision.action === "wait") return reflectionText(`Ditunda ${count(decision.days, "hari", "day", "days")}`,
-      `Paused for ${count(decision.days, "hari", "day", "days")}`);
+    if (decision.action === "wait") {
+      const days = decision.days ?? daysBetween(result.comparison.today, decision.until);
+      return reflectionText(`Ditunda ${count(days, "hari", "day", "days")}`,
+        `Paused for ${count(days, "hari", "day", "days")}`);
+    }
     if (decision.action === "skip") return reflectionText(`${money(result.price)} tidak jadi keluar`, `${money(result.price)} not spent`);
     return reflectionText("Dicatat sebagai dibeli", "Marked as bought");
   }
@@ -918,7 +960,7 @@
         const saved = await api.check(checkId);
         const recording = saved.decision;
         const expectedUntil = decision.action === "wait"
-          ? new Date(Date.parse(result.comparison.today) + decision.days * 86400000).toISOString().slice(0, 10) : null;
+          ? decision.until ?? plusDays(result.comparison.today, decision.days) : null;
         if (recording?.action === decision.action && (!expectedUntil || recording.until === expectedUntil)) {
           location.href = next;
           return;
@@ -958,11 +1000,11 @@
     if (!result) return null;
     const today = result.comparison.today;
     const until = !localMode() || localWaitChoice === "custom" ? waitDate.value : localWaitChoice;
-    const valid = Antive.dateAfter(today, until) && (localMode() || daysBetween(today, until) <= 30);
+    const valid = Antive.dateAfter(today, until) && (localMode() || until <= waitLimit(today));
     waitDate.setAttribute("aria-invalid", String(showError && !valid));
     waitStatus.textContent = valid
       ? reflectionText("Ditunda sampai ", "Waiting until ") + day(until) + "."
-      : !localMode() ? reflectionText("Pilih 1–30 hari setelah tanggal simulasi.", "Choose a date 1–30 days after the simulation date.")
+      : !localMode() ? reflectionText("Pilih tanggal setelah hari ini dan dalam lima tahun.", "Choose a date after today and within five years.")
         : showError ? reflectionText("Pilih tanggal setelah ", "Choose a date after ") + day(today) + "."
           : reflectionText("Pilih tanggal setelah hari simulasi.", "Choose a date after the simulation date.");
     return valid ? until : null;
@@ -1010,12 +1052,14 @@
   notifySheet.addEventListener("antive:sheetclosed", returnAfterWait);
 
   // Writable native installations keep their existing notification and undo flow.
-  let waitDays = null;
+  let waitUntil = null;
   function beginWritableWait(days) {
-    if (mode !== "writable" || !Number.isInteger(days) || days < 1 || days > 30) return;
-    waitDays = days;
+    if (mode !== "writable" || !Number.isInteger(days) || days < 1 || days > 1830) return;
+    const today = result.comparison.today;
+    waitUntil = plusDays(today, days);
+    if (waitUntil > waitLimit(today)) return;
     if (!settings.notifyAsked) sheet("notify-sheet");
-    else decide({ action: "wait", days: waitDays }, "ditunda.html");
+    else decide({action:"wait", until:waitUntil}, "ditunda.html");
   }
   document.getElementById("notify-yes").onclick = async () => {
     if (localMode()) {
@@ -1031,17 +1075,17 @@
       } finally { reminderBusy = false; }
       return;
     }
-    if (mode !== "writable" || waitDays === null) return;
+    if (mode !== "writable" || waitUntil === null) return;
     const permission = await Antive.askNotifications();
     Object.assign(settings, { notifyAsked: true, notifyPaused: permission === "granted" }); saveSettings();
     if (permission !== "granted") toast(reflectionText("Pengingat tetap muncul di Beranda saat waktunya habis.", "The reminder will still appear on Home when it’s time to review the plan."));
-    decide({ action: "wait", days: waitDays }, "ditunda.html");
+    decide({action:"wait", until:waitUntil}, "ditunda.html");
   };
   document.getElementById("notify-no").onclick = () => {
     if (localMode()) { returnAfterWait(); return; }
-    if (mode !== "writable" || waitDays === null) return;
+    if (mode !== "writable" || waitUntil === null) return;
     Object.assign(settings, { notifyAsked: true, notifyPaused: false }); saveSettings();
-    decide({ action: "wait", days: waitDays }, "ditunda.html");
+    decide({action:"wait", until:waitUntil}, "ditunda.html");
   };
 
   waitOptions.addEventListener("click", (event) => {

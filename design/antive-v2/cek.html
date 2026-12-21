@@ -28,7 +28,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="ledger.css?v=14">
 <link rel="stylesheet" href="motion.css?v=19">
-<link rel="stylesheet" href="receipt-ocr.css?v=3">
+<link rel="stylesheet" href="receipt-ocr.css?v=4">
 </head>
 <body class="flow narrow check-workspace ledger-check" data-workspace data-flow-tabs data-tab="cek" data-title="Cek sebelum beli">
 <div class="app">
@@ -96,27 +96,28 @@
           <button type="button" data-pay="cash" aria-pressed="false">Tunai</button>
           <button type="button" data-pay="paylater" aria-pressed="false">PayLater</button>
           <button type="button" data-pay="credit" aria-pressed="false">Kredit</button>
+          <button type="button" data-pay="installment" aria-pressed="false">Cicilan</button>
         </div>
       </div>
 
       <fieldset id="plan" class="check-plan" hidden>
         <legend>Rincian cicilan</legend>
-        <p class="hint" id="credit-single-hint" hidden>Untuk satu tagihan kartu kredit, isi jumlah tagihan, tenor 1 bulan, dan tanggal jatuh tempo.</p>
+        <p class="hint" id="credit-single-hint" hidden>Lunasi satu tagihan penuh sesuai tanggal jatuh tempo dari penerbit kartu.</p>
         <div class="check-fields">
           <div class="field">
             <label for="payment">Cicilan per bulan</label>
             <div class="input-prefix"><span>Rp</span><input class="input" id="payment" inputmode="numeric" aria-describedby="payment-warn"></div>
             <p class="hint form-error" id="payment-warn" hidden></p>
           </div>
-          <div class="field"><label for="months">Tenor (bulan)</label><input class="input" id="months" inputmode="numeric" placeholder="1–60"></div>
+          <div class="field" id="months-field"><label for="months">Tenor (bulan)</label><input class="input" id="months" inputmode="numeric" placeholder="2–60"></div>
           <div class="field"><label for="first">Tanggal bayar pertama</label><input class="input" id="first" type="date" aria-describedby="date-hint"></div>
-          <div class="field">
+          <div class="field" id="upfront-field">
             <label for="upfront">Biaya awal / DP</label>
             <div class="input-prefix"><span>Rp</span><input class="input" id="upfront" inputmode="numeric" placeholder="0 jika tidak ada" aria-describedby="upfront-cues upfront-warn"></div>
             <p class="hint" id="upfront-cues" hidden></p>
             <p class="hint form-error" id="upfront-warn" hidden></p>
           </div>
-          <div class="field check-fee">
+          <div class="field check-fee" id="fee-field">
             <label for="monthly-fee"><span id="fee-label">Biaya tambahan per bulan</span> <span class="hint" id="fee-optional">Opsional</span></label>
             <div class="input-prefix"><span>Rp</span><input class="input" id="monthly-fee" inputmode="numeric" aria-describedby="fee-hint monthly-fee-warn fee-summary"></div>
             <p class="hint" id="fee-hint">Isi hanya biaya yang belum masuk cicilan, misalnya langganan atau biaya admin bulanan. Kosong berarti tidak dihitung.</p>
@@ -126,6 +127,11 @@
         </div>
         <p class="hint" id="date-hint"></p>
       </fieldset>
+      <div class="field">
+        <label for="cash-buffer">Cadangan saldo tambahan</label>
+        <div class="input-prefix"><span>Rp</span><input class="input" id="cash-buffer" inputmode="numeric" aria-describedby="buffer-hint"></div>
+        <p class="hint" id="buffer-hint">Opsional. Isi saldo yang ingin kamu sisakan untuk biaya tak terduga.</p>
+      </div>
       <div class="check-extras">
         <details class="check-detail" id="check-context">
           <summary><span>Konteks pembelian</span><span class="hint" id="context-active">Opsional</span></summary>
@@ -180,14 +186,14 @@
   </form>
 </dialog>
 
-<script src="socratic-context.js?v=3"></script>
+<script src="socratic-context.js?v=4"></script>
 <script src="context-followups.js?v=1"></script>
 <script src="catalog/taxonomy.js?v=1"></script>
-<script src="regret-lab.js?v=2"></script>
+<script src="regret-lab.js?v=3"></script>
 <script src="local-budget.js?v=1"></script>
 <script src="shell.js?v=25"></script>
-<script src="cek.js?v=22"></script>
-<script defer src="receipt-ocr.js?v=3"></script>
+<script src="cek.js?v=23"></script>
+<script defer src="receipt-ocr.js?v=4"></script>
 <script src="motion.js?v=19"></script>
 </body>
 </html>

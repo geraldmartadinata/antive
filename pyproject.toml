@@ -2,4 +2,9 @@
 name = "antive"
 version = "0.1.0"
 requires-python = ">=3.13,<3.14"
-dependencies = ["fastapi>=0.115,<1"]
+dependencies = [
+    "fastapi>=0.115,<1",
+    "rapidocr==3.10.1",
+    "onnxruntime>=1.23,<2",
+    "pillow>=12,<13",
+]
