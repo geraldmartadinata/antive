@@ -75,6 +75,7 @@
   let pendingReason = null;
   let socraticNow = null;
   let impulseNow = null;
+  const impulseBand = percent => percent <= 30 ? "light" : percent <= 60 ? "reflect" : "pause";
   // One impulse signal from whichever reflection the Cek page used: the agreement questions or Regret Lab.
   function impulseFrom(socratic, regret) {
     if (socratic) return { band: socratic.band, planned: socratic.context?.planned };
@@ -83,7 +84,7 @@
     const plan = regret.dto?.answers?.planning;
     const planned = { prior_plan: 5, changed_plan: 2, new_today: 0 }[plan];
     if (percent == null && planned === undefined) return null;
-    return { band: percent == null ? undefined : percent <= 30 ? "light" : percent <= 60 ? "reflect" : "pause", planned };
+    return { band: percent == null ? undefined : impulseBand(percent), planned };
   }
   const MOODS = [
     ["calm", tr("Tenang", "Calm"), "sentiment_calm"], ["happy", tr("Senang", "Excited"), "sentiment_very_satisfied"],
@@ -582,21 +583,38 @@
       "Name one main need, then compare the price and usefulness with one equivalent option.");
   }
 
+  const impulsePartNames = Object.freeze({
+    urge:["Seberapa ingin membeli", "How much you want it"],
+    planning:["Rencana sebelumnya", "Earlier plans"],
+    thought:["Kegunaan dan perbandingan", "Use and comparison"],
+    pressure:["Tekanan promo atau tren", "Promo or trend pressure"],
+  });
+
   function regretImpulseCard(trace) {
     if (!trace) return "";
     const t = reflectionText;
     const index = window.AntiveRegretLab.impulseIndex?.(trace.dto);
+    const breakdown = window.AntiveRegretLab.impulseBreakdown?.(trace.dto, englishUI ? "en" : "id");
     const urgeOnly = trace.dto.version === 2;
+    const band = index == null ? null : impulseBand(index);
+    const level = band === "pause" ? t("Tinggi", "High") : band === "reflect" ? t("Sedang", "Moderate") : t("Rendah", "Low");
     return `<section class="card stack impulse-decision" aria-labelledby="regret-impulse-title" data-no-i18n>
       <h2 class="h-section" id="regret-impulse-title">${t("Indeks sinyal impulsif", "Impulse signal index")}</h2>
       ${index == null ? `<p class="hint">${urgeOnly
         ? t("Indeks perlu jawaban tentang seberapa ingin kamu beli sekarang.", "The index needs your answer about how much you want to buy now.")
         : t("Indeks memerlukan jawaban tentang rencana dan dorongan membeli.", "The index needs answers about your plans and urge to buy.")}</p>` : `
         <div class="signal-index">
-          <p class="signal-index-values"><strong>${index}%</strong></p>
+          <p class="signal-index-values"><span data-impulse-band>${level}</span><strong>${index}%</strong></p>
           <div class="signal-index-track" aria-hidden="true" style="--signal-min:${index}%"><span></span></div>
-          <p class="small muted">${urgeOnly
-            ? t("Indeks ini merangkum seberapa ingin kamu beli sekarang. Ini bukan prediksi.", "This index reflects how much you want to buy now. It isn’t a prediction.")
+          ${breakdown ? `<dl class="signal-parts" data-impulse-parts>
+            ${breakdown.parts.map(({key,answers,points,maximum}) => `<div data-impulse-part="${key}">
+              <dt>${t(...impulsePartNames[key])}<small>${answers.map(escape).join(" · ")}</small></dt>
+              <dd>${points}<small> / ${maximum}</small></dd></div>`).join("")}
+          </dl>` : ""}
+          <p class="small muted">${breakdown
+            ? t("Dihitung dari semua jawaban di atas. Dorongan dan rencana paling berpengaruh. Harga dan cara bayar dinilai terpisah di hitungan anggaran. Ini bukan prediksi.",
+              "Calculated from all the answers above. Your urge and your plans count the most. Price and payment are checked separately in the budget result. It isn’t a prediction.")
+            : urgeOnly ? t("Indeks ini merangkum seberapa ingin kamu beli sekarang. Ini bukan prediksi.", "This index reflects how much you want to buy now. It isn’t a prediction.")
             : t("Indeks ini merangkum kapan kamu mulai merencanakan pembelian dan seberapa ingin kamu beli sekarang.", "This index reflects when you first planned the purchase and how much you want to buy now.")}</p>
         </div>`}
     </section>`;

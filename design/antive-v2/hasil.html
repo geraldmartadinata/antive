@@ -61,6 +61,12 @@
   .signal-index { display:grid; gap:.4rem; padding-block:.45rem; border-block:1px solid var(--hairline); }
   .signal-index-values { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:.375rem .75rem; }
   .signal-index-values strong { font-variant-numeric:tabular-nums; font-size:1.1rem; }
+  .signal-parts { display:grid; gap:.5rem; margin:.35rem 0 .15rem; }
+  .signal-parts > div { display:flex; align-items:baseline; justify-content:space-between; gap:1rem; }
+  .signal-parts dt { min-inline-size:0; }
+  .signal-parts dt small { display:block; color:var(--text-muted); }
+  .signal-parts dd { margin:0; flex:none; font-variant-numeric:tabular-nums; font-weight:600; }
+  .signal-parts dd small { font-weight:400; color:var(--text-muted); }
   .signal-index-track { position:relative; block-size:6px; border-radius:999px; overflow:hidden; background:var(--ledger-track); }
   .signal-index-track span { position:absolute; inset-block:0; inset-inline-start:0; inline-size:var(--signal-max); background:var(--ledger-rule); opacity:.45; }
   .signal-index-track span:first-child { z-index:1; inline-size:var(--signal-min); background:var(--ledger-fill); opacity:1; }
@@ -72,7 +78,7 @@
 
   .ledger-result .regret-lab-result { padding:clamp(.875rem,3vw,1.35rem); min-inline-size:0; }
   .regret-lab-result :is(h2,p,ol) { margin:0; }
-  .regret-trace-caption { color:var(--muted); font-size:.875rem; }
+  .regret-trace-caption { color:var(--text-muted); font-size:.875rem; }
   .regret-math-trace { border-block-start:1px solid var(--hairline); }
   .regret-math-trace > summary { cursor:pointer; min-block-size:44px; align-content:center; color:var(--primary); font-weight:650; }
   .regret-math-trace ol { padding-inline-start:1.25rem; }
@@ -144,9 +150,9 @@
 <script src="local-budget.js?v=1"></script>
 <script src="socratic-context.js?v=4"></script>
 <script src="context-followups.js?v=1"></script>
-<script src="regret-lab.js?v=4"></script>
+<script src="regret-lab.js?v=5"></script>
 <script src="shell.js?v=25"></script>
-<script src="hasil.js?v=24"></script>
+<script src="hasil.js?v=25"></script>
 <script src="motion.js?v=19"></script>
 </body>
 </html>
