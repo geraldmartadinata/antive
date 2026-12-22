@@ -158,6 +158,8 @@ body.check-workspace main#check-main {
   padding:.65rem .875rem; margin:0; border-radius:0 6px 6px 0; font-size:.8125rem;
   overflow-wrap:anywhere;
 }
+.paid-notice { display:grid; gap:.5rem; justify-items:start; }
+.paid-notice p { margin:0; }
 .check-error { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.5rem; }
 .check-actions { display:flex; justify-content:space-between; gap:.5rem 1rem; align-items:center; border-top:1px solid var(--hairline-strong); padding-top:1rem; }
 .check-actions .hint { flex:1; overflow-wrap:anywhere; }

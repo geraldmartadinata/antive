@@ -316,9 +316,16 @@
     if (min>0 && amount(id)===0) return copy("Isi nominal lebih dari nol.","Enter an amount greater than zero.");
     return amountFormatHelp();
   }
-  function setNotice(message = "") {
+  // An already-paid purchase is shown above the form, because the regular notice sits below it.
+  function setNotice(message = "", paid = false) {
     say(notice,message);
     notice.hidden=!message;
+    $("paid-notice").hidden=!paid;
+    if(!paid) return;
+    $("paid-title").textContent=copy("Sepertinya ini sudah kamu beli","It looks like you already bought this");
+    $("paid-text").textContent=copy("Kalau benar, catat saja sebagai pengeluaran di Riwayat. Lanjutkan di bawah hanya kalau kamu ingin menyimulasikan pembelian.",
+      "If so, record it as an expense in History. Continue below only if you want to simulate a purchase.");
+    $("paid-link").textContent=copy("Buka Riwayat","Open History");
   }
 
   function check() {
@@ -663,7 +670,7 @@
       }
       fill(purchase,true);
       if(fxNeedsRupiah) setNotice(copy("Kurs referensi tidak tersedia untuk harga ini. Masukkan harga yang sudah kamu konversi ke rupiah.","A reference rate is unavailable for this price. Enter the amount converted into rupiah."));
-      else if(intent==="expense") setNotice(copy("Sepertinya transaksi ini sudah dibayar. Lanjutkan hanya jika kamu ingin menyimulasikan pembelian.","This looks like an expense you already paid. Continue only if you want to simulate a purchase."));
+      else if(intent==="expense") setNotice("",true);
       else if(!purchase.model&&purchase.language!=="en"&&!quote) setNotice(manualHelp);
       else if(purchase.confirm_price) setNotice(copy("Periksa harga setelah potongan.","Check the price after the discount."));
       else if(intent==="clarify"&&purchase.question) setNotice(copy(purchase.question,"Check whether this is a purchase plan or an expense you already paid."));
