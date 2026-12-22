@@ -48,7 +48,7 @@ test("the same strong urge scores differently depending on the other answers", (
   const calm={first_use:"scheduled",trend_survives:"same_choice",planning:"prior_plan",urge:"strong",alternatives:"compared"};
   const rushed={first_use:"none_yet",trend_survives:"no_longer",planning:"new_today",urge:"strong",alternatives:"none"};
   assert.equal(index(calm,"shoe"), 43);
-  assert.equal(index({...calm,planning:"new_today"},"shoe"), 71);
+  assert.equal(index({...calm,planning:"new_today"},"shoe"), 72);
   assert.equal(index(rushed,"shoe"), 100);
   assert.equal(index({...rushed,urge:"quiet"},"shoe"), 57);
   assert.equal(index({...calm,urge:"quiet"},"shoe"), 0);
@@ -59,11 +59,12 @@ test("no single answer decides the band on any path", () => {
   for (const dto of journeys) {
     const score=lab.impulseIndex(dto);
     assert.ok(Number.isInteger(score) && score>=0 && score<=100);
-    if (dto.answers.urge==="strong") assert.ok(score>30, JSON.stringify(dto.answers));
+    if (dto.answers.urge==="strong" && !lab.urgentNeed(dto.answers)) assert.ok(score>30, JSON.stringify(dto.answers));
     if (dto.answers.urge==="quiet") assert.ok(score<=60, JSON.stringify(dto.answers));
     const {index:shown,parts}=lab.impulseBreakdown(dto);
     assert.equal(shown,score);
     assert.equal(parts.reduce((sum,part)=>sum+part.points,0),score);
+    assert.equal(parts.reduce((sum,part)=>sum+part.maximum,0),100);
   }
 });
 
@@ -82,4 +83,26 @@ test("a more impulsive answer never lowers the index", () => {
 test("payment and funding answers stay out of the index", () => {
   const base={device_condition:"works",productivity:"preference",planning:"new_today",urge:"some"};
   assert.equal(index({payment:"not_yet",funding:"not_ready",...base},"phone"), index(base,"phone"));
+});
+
+test("shoes that broke today are an urgent need, not a high impulse signal", () => {
+  const answers={replacement:"needed_now",first_use:"scheduled",trend_survives:"same_choice",planning:"new_today",urge:"strong"};
+  assert.equal(index(answers,"shoe"), 0);
+  assert.equal(index({...answers,replacement:"has_spare"},"shoe"), 72);
+  assert.equal(index({...answers,replacement:"not_replacement"},"shoe"), 72);
+  assert.equal(index({...answers,first_use:"none_yet",trend_survives:"no_longer"},"shoe"), 28);
+  const {urgent,parts}=lab.impulseBreakdown({version:lab.version,category:"shoe",answers,trace:Object.keys(answers)});
+  assert.equal(urgent, true);
+  assert.deepEqual(Array.from(parts).filter(part=>part.excused).map(part=>part.key), ["urge","planning"]);
+});
+
+test("an urgent need stays low on every path and every item is asked once", () => {
+  const urgent=journeys.filter(dto=>lab.urgentNeed(dto.answers));
+  assert.ok(urgent.length>100);
+  for (const dto of urgent) assert.ok(lab.impulseIndex(dto)<=30, JSON.stringify(dto.answers));
+  for (const dto of journeys) {
+    assert.equal(dto.trace[0]==="replacement", dto.category!=="phone");
+    assert.ok(dto.trace.length<=7);
+    assert.ok(["planning","urge"].every(id=>dto.trace.includes(id)));
+  }
 });
