@@ -9,6 +9,7 @@ from .currency_fx import inspect_fx
 from .english_drafts import analyze_english, is_english
 from .explain.antive_shap import model, background
 from .explain.contrast import explain_contrast
+from .paid_rules import already_paid
 
 logger = logging.getLogger("antive.ai.web")
 MODEL_ERRORS = (OSError, ValueError, ArithmeticError, KeyError, TypeError, IndexError)
@@ -97,9 +98,11 @@ def analyze(text: str, today: date, *, parse_fn=None, explain_fn=None) -> dict:
     if not parsed or parsed["intent_reason"] == "model_tidak_tersedia":
         if fx["quote"] and draft["price"] != fx["quote"]["idr"]:
             metadata["fx_quote"] = None
-        return {**draft, **metadata, "intent": "clarify", "model": None, "shap": None,
-                "question": "Konfirmasi dulu: ini rencana pembelian atau sudah dibayar?",
-                "intent_source": "manual", "field_source": "rules",
+        # Without V4, clear wording such as "tadi udah beli" still gets the already-paid notice.
+        paid = already_paid(text)
+        return {**draft, **metadata, "intent": "expense" if paid else "clarify", "model": None, "shap": None,
+                "question": None if paid else "Konfirmasi dulu: ini rencana pembelian atau sudah dibayar?",
+                "intent_source": "rules" if paid else "manual", "field_source": "rules",
                 "requires_confirmation": True, "transaction_written": False}
 
     slots = {name: field["value"] for name, field in parsed["slots"].items() if field["status"] == "known"}
