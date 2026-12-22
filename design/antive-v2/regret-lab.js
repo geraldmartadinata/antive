@@ -2,7 +2,7 @@
   "use strict";
   // Authored counts for a synthetic reflection exercise, not observations or
   // a calibrated prediction. Rows represent practical / pressure / mixed patterns.
-  const VERSION=2, MIN=2, ROUTED_MAX=5, MIN_GAIN=.065;
+  const VERSION=3, MIN=2, ROUTED_MAX=5, MIN_GAIN=.065;
   const impulseQuestions=["planning","urge"];
   const MAX=ROUTED_MAX+impulseQuestions.length;
   const cats=["phone","shoe","tumbler","generic"];
@@ -218,13 +218,14 @@
       default: return "";
     }
   }
+  const choiceLabel=(id,key,i)=>key==="none"&&id==="deadline"
+    ? ["Tidak ada batas promo","No promotional deadline"][i] : options[key][i];
   function next(state,lang="id") {
     const candidate=best(state);
     if(!candidate) return null;
     const id=candidate.purpose, en=lang==="en"||lang==="en-US", i=en?1:0;
     return {purpose:id,question:phrase(id,state,en),
-      choices:bank[id].a.map(key=>({id:key,label:key==="none"&&id==="deadline"
-        ? (en?"No promotional deadline":"Tidak ada batas promo") : options[key][i]})),
+      choices:bank[id].a.map(key=>({id:key,label:choiceLabel(id,key,i)})),
       reason:rationale[bank[id].r][i]};
   }
   function answer(state,purpose,value) {
@@ -232,7 +233,7 @@
     return {...state,answers:{...state.answers,[purpose]:value},trace:[...state.trace,purpose]};
   }
   function clean(value) {
-    if(!exact(value,["version","category","answers","trace"]) || ![1,VERSION].includes(value.version) ||
+    if(!exact(value,["version","category","answers","trace"]) || ![1,2,VERSION].includes(value.version) ||
       !cats.includes(value.category) || !obj(value.answers) || !Array.isArray(value.trace) ||
       value.trace.length<MIN || value.trace.length>MAX ||
       Reflect.ownKeys(value.answers).length!==value.trace.length ||
@@ -257,11 +258,54 @@
     return valid ? valid.trace.map(purpose=>({purpose,reason:rationale[bank[purpose].r][i]})) : [];
   }
 
+  // How impulsive each answer is, from 0 (not at all) to 2 (clearly). An impulse buy is a strong
+  // urge together with little planning or thought, so no single answer decides the index.
+  // Weights are a reasoned choice, not learned from users: docs/indeks-sinyal-impulsif.md.
+  // Funding and payment answers are about affordability and stay in the budget result.
+  const impulseParts=[
+    {key:"urge",weight:3,levels:{urge:{quiet:0,some:1,strong:2}}},
+    {key:"planning",weight:2,levels:{planning:{prior_plan:0,changed_plan:1,new_today:2}}},
+    {key:"thought",weight:1,levels:{
+      device_condition:{failed:0,limited:0,first_device:0,works:2},
+      productivity:{essential_tasks:0,clear_upgrade:1,preference:2},
+      first_use:{scheduled:0,general:1,none_yet:2},
+      need:{essential:0,planned_use:0,discretionary:2},
+      existing_alternative:{not_fit:0,none:0,adequate:2},
+      identity:{function:0,both:1,mostly_look:2},
+      alternatives:{compared:0,one_seen:1,none:2}}},
+    {key:"pressure",weight:1,levels:{
+      trend_survives:{same_choice:0,consider_other:1,no_longer:2},
+      promo_persists:{same_choice:0,consider_other:1,no_longer:2},
+      deadline:{none:0,documented:1,uncertain:2}}},
+  ];
+  // Each part averages the questions that were asked. Parts that were never asked are left out,
+  // so a skipped question neither raises nor lowers the index.
+  function impulseBreakdown(value,lang="id") {
+    const valid=clean(value), i=lang==="en"||lang==="en-US"?1:0;
+    if(!valid || valid.version!==VERSION || impulseQuestions.some(id=>!owns(valid.answers,id))) return null;
+    const asked=impulseParts.flatMap(({key,weight,levels})=>{
+      const ids=valid.trace.filter(id=>owns(levels,id));
+      if(!ids.length) return [];
+      const level=ids.reduce((sum,id)=>sum+levels[id][valid.answers[id]],0)/(2*ids.length);
+      return [{key,weight,level,answers:ids.map(id=>choiceLabel(id,valid.answers[id],i))}];
+    });
+    const total=asked.reduce((sum,part)=>sum+part.weight,0);
+    const exact=asked.map(part=>100*part.weight*part.level/total);
+    const index=Math.round(exact.reduce((a,b)=>a+b,0));
+    // Round the parts so the points on screen always add up to the index.
+    const points=exact.map(Math.floor);
+    const order=exact.map((_,n)=>n).sort((a,b)=>(exact[b]-points[b])-(exact[a]-points[a])||a-b);
+    for(let left=index-points.reduce((a,b)=>a+b,0),n=0;left>0;left--,n++) points[order[n]]++;
+    return {index,parts:asked.map(({key,weight,answers},n)=>
+      ({key,answers,points:points[n],maximum:Math.round(100*weight/total)}))};
+  }
   function impulseIndex(value) {
     const valid=clean(value);
+    if(valid?.version===VERSION) return impulseBreakdown(valid)?.index??null;
+    // Saved checks keep the index they were shown with.
     const urge=({quiet:0,some:50,strong:100})[valid?.answers.urge];
     if (urge===undefined) return null;
-    if (valid.version===VERSION) return urge;
+    if (valid.version===2) return urge;
     const planning=({prior_plan:0,changed_plan:1,new_today:2})[valid.answers.planning];
     return planning===undefined?null:Math.round(planning*20+urge*.6);
   }
@@ -280,5 +324,5 @@
       headroom:["clear","tight","short"].includes(headroom)?headroom:null};
   }
 
-  window.AntiveRegretLab=Object.freeze({version:VERSION,start,next,answer,finish,clean,trace,impulseIndex,features,rank});
+  window.AntiveRegretLab=Object.freeze({version:VERSION,start,next,answer,finish,clean,trace,impulseIndex,impulseBreakdown,features,rank});
 })();
