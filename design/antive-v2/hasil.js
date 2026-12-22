@@ -514,6 +514,7 @@
     generic:["Pembelian umum", "General purchase"],
   });
   const regretPurposes = Object.freeze({
+    replacement:["Pengganti barang rusak atau hilang", "Replacing something broken or lost"],
     device_condition:["Kondisi perangkat sekarang", "Condition of your current device"],
     productivity:["Manfaat untuk tugas penting", "Usefulness for important tasks"],
     planning:["Kapan pembelian direncanakan", "When the purchase was planned"],
@@ -564,6 +565,9 @@
     if (["partly","not_yet"].includes(answers.payment)) return t(
       "Cocokkan total pembayaran, biaya tambahan, dan tanggal bayar pertama dengan penawaran sebelum memutuskan.",
       "Check the full cost, extra fees and first payment date against the offer before deciding.");
+    if (window.AntiveRegretLab?.urgentNeed?.(answers)) return t(
+      "Kamu memang butuh penggantinya sekarang. Bandingkan harga satu barang setara yang bisa didapat hari ini, supaya tidak membayar lebih dari yang perlu.",
+      "You do need a replacement now. Compare the price of one similar item you can get today, so you don’t pay more than you need to.");
     if (answers.deadline === "uncertain") return t(
       "Cek tanggal dan syarat promo terlebih dulu. Klaim batas waktu belum tentu mengharuskan keputusan hari ini.",
       "Check the promotion’s terms and date first. A deadline claim doesn’t automatically mean you need to decide today.");
@@ -597,7 +601,8 @@
     const breakdown = window.AntiveRegretLab.impulseBreakdown?.(trace.dto, englishUI ? "en" : "id");
     const urgeOnly = trace.dto.version === 2;
     const band = index == null ? null : impulseBand(index);
-    const level = band === "pause" ? t("Tinggi", "High") : band === "reflect" ? t("Sedang", "Moderate") : t("Rendah", "Low");
+    const level = breakdown?.urgent ? t("Kebutuhan mendesak", "Urgent need")
+      : band === "pause" ? t("Tinggi", "High") : band === "reflect" ? t("Sedang", "Moderate") : t("Rendah", "Low");
     return `<section class="card stack impulse-decision" aria-labelledby="regret-impulse-title" data-no-i18n>
       <h2 class="h-section" id="regret-impulse-title">${t("Indeks sinyal impulsif", "Impulse signal index")}</h2>
       ${index == null ? `<p class="hint">${urgeOnly
@@ -607,11 +612,14 @@
           <p class="signal-index-values"><span data-impulse-band>${level}</span><strong>${index}%</strong></p>
           <div class="signal-index-track" aria-hidden="true" style="--signal-min:${index}%"><span></span></div>
           ${breakdown ? `<dl class="signal-parts" data-impulse-parts>
-            ${breakdown.parts.map(({key,answers,points,maximum}) => `<div data-impulse-part="${key}">
-              <dt>${t(...impulsePartNames[key])}<small>${answers.map(escape).join(" · ")}</small></dt>
+            ${breakdown.parts.map(({key,excused,answers,points,maximum}) => `<div data-impulse-part="${key}">
+              <dt>${t(...impulsePartNames[key])}<small>${answers.map(escape).join(" · ")}${excused ? t(" (tidak dihitung)", " (not counted)") : ""}</small></dt>
               <dd>${points}<small> / ${maximum}</small></dd></div>`).join("")}
           </dl>` : ""}
-          <p class="small muted">${breakdown
+          <p class="small muted">${breakdown?.urgent
+            ? t("Kamu butuh pengganti sekarang, jadi dorongan dan rencana tidak menambah indeks. Promo dan perbandingan tetap dihitung. Harga dan cara bayar dinilai terpisah di hitungan anggaran.",
+              "You need a replacement now, so your urge and plans don’t add to the index. Promotions and comparison still count. Price and payment are checked separately in the budget result.")
+            : breakdown
             ? t("Dihitung dari semua jawaban di atas. Dorongan dan rencana paling berpengaruh. Harga dan cara bayar dinilai terpisah di hitungan anggaran. Ini bukan prediksi.",
               "Calculated from all the answers above. Your urge and your plans count the most. Price and payment are checked separately in the budget result. It isn’t a prediction.")
             : urgeOnly ? t("Indeks ini merangkum seberapa ingin kamu beli sekarang. Ini bukan prediksi.", "This index reflects how much you want to buy now. It isn’t a prediction.")

@@ -27,23 +27,35 @@ Penelitian ini mendukung **apa yang dihitung dan arahnya**. Angka bobotnya sendi
 
 1. Setiap jawaban bernilai 0, 0,5, atau 1. Makin tinggi, makin impulsif.
 2. Kalau satu bagian punya beberapa pertanyaan, nilainya dirata-rata.
-3. Indeks = jumlah (bobot × nilai) ÷ jumlah bobot dari bagian yang ditanyakan × 100.
+3. Indeks = jumlah (bobot × nilai) ÷ jumlah bobot dari bagian yang ditanyakan × 100. Poin tiap bagian dibulatkan supaya jumlahnya selalu sama dengan indeks.
 
 Bagian yang tidak ditanyakan tidak dihitung, jadi tidak menaikkan atau menurunkan indeks. `funding` dan `payment` tidak masuk indeks.
 
 Batas kategori tidak berubah: rendah sampai 30, sedang sampai 60, tinggi di atas 60.
+
+## Kebutuhan mendesak
+
+Pembelian yang tidak direncanakan belum tentu impulsif, misalnya sepatu yang rusak hari itu. Karena itu Regret Lab selalu mulai dengan pertanyaan `replacement`: "Apakah ... untuk mengganti yang rusak atau hilang?"
+
+- **Ya, dan tidak punya pengganti:** dorongan dan rencana tidak menambah poin, dan hasilnya ditandai "Kebutuhan mendesak". Tekanan promo, kegunaan, dan perbandingan tetap dihitung, jadi indeksnya paling tinggi 28%.
+- **Ya, tapi masih ada yang bisa dipakai**, atau **Bukan:** dihitung seperti biasa.
+
+Untuk ponsel, pertanyaan ini tidak diajukan karena kondisi ponsel sudah ditanyakan. Ponsel dianggap kebutuhan mendesak kalau rusak, terganggu, atau belum ada, dan dibutuhkan untuk tugas penting.
+
+Jawaban ini berdasarkan kejujuran pengguna dan tidak diverifikasi.
 
 ## Contoh untuk sepatu
 
 | Dorongan | Jawaban lain | Dulu | Sekarang |
 | --- | --- | ---: | ---: |
 | Sangat ingin | Direncanakan, ada jadwal pakai, sudah membandingkan | 100% | 43% |
-| Sangat ingin | Sama, tapi baru terpikir hari ini | 100% | 71% |
+| Sangat ingin | Sama, tapi baru terpikir hari ini | 100% | 72% |
+| Sangat ingin | Sepatu rusak hari ini, tidak ada pengganti, ada jadwal pakai | 100% | 0% (Kebutuhan mendesak) |
 | Sangat ingin | Semua jawaban impulsif | 100% | 100% |
 | Tidak terlalu ingin | Semua jawaban lain impulsif | 0% | 57% |
 | Tidak terlalu ingin | Semua jawaban lain tenang | 0% | 0% |
 
-Tes memeriksa semua jalur pertanyaan yang mungkin untuk delapan contoh pembelian: "Sangat ingin" saja tidak pernah menghasilkan kategori rendah, dan "Tidak terlalu ingin" tidak pernah menghasilkan kategori tinggi.
+Tes memeriksa semua jalur pertanyaan yang mungkin untuk delapan contoh pembelian: di luar kebutuhan mendesak, "Sangat ingin" saja tidak pernah menghasilkan kategori rendah, dan "Tidak terlalu ingin" tidak pernah menghasilkan kategori tinggi.
 
 ## Data lama
 

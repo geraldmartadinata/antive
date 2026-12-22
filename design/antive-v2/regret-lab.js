@@ -7,6 +7,7 @@
   const MAX=ROUTED_MAX+impulseQuestions.length;
   const cats=["phone","shoe","tumbler","generic"];
   const bank={
+    replacement:{a:["needed_now","has_spare","not_replacement"],n:[[46,20,34],[6,18,76],[18,30,52]],r:"replacement"},
     device_condition:{cat:"phone",a:["works","limited","failed","first_device"],n:[[8,34,36,22],[78,14,4,4],[41,34,12,13]],r:"device"},
     productivity:{cat:"phone",a:["essential_tasks","clear_upgrade","preference"],n:[[57,36,7],[6,24,70],[20,48,32]],r:"device",after:"device_condition"},
     first_use:{a:["scheduled","general","none_yet"],n:[[76,20,4],[13,32,55],[32,46,22]],r:"use"},
@@ -92,6 +93,9 @@
     // Keep related follow-up purposeful. No prior answer is treated as a verified external fact.
     if(id==="identity" && a.existing_alternative==="none" && !state.facts.brand) return false;
     if(id==="need" && owns(a,"first_use") || id==="first_use" && owns(a,"need")) return false;
+    // The phone questions already cover a broken or missing device.
+    if(id==="replacement" && state.category==="phone") return false;
+    if(["existing_alternative","need"].includes(id) && a.replacement==="needed_now") return false;
     return true;
   }
   function rank(state) {
@@ -105,7 +109,8 @@
     // When one is eligible, audit it before remaining purely creative questions.
     const guards=ids.filter(id=>bank[id].guard);
     const impulse=ids.filter(id=>impulseQuestions.includes(id));
-    if(state.trace.length>=ROUTED_MAX) ids=impulse;
+    if(ids.includes("replacement")) ids=["replacement"];
+    else if(state.trace.length>=ROUTED_MAX) ids=impulse;
     else if(guards.length) ids=guards;
     else {
       const grounded=ids.filter(id=>primary[state.category].includes(id));
@@ -121,6 +126,7 @@
     if(!first) return null;
     const q=bank[first.purpose];
     const core=primary[state.category].includes(first.purpose) || impulseQuestions.includes(first.purpose) ||
+      first.purpose==="replacement" ||
       (first.purpose==="deadline"&&state.facts.promo);
     if(state.trace.length>=MIN && first.gain<MIN_GAIN && !q.guard&&!core) return null;
     return first;
@@ -133,6 +139,9 @@
     generic:[["barang ini","barang yang sekarang"],["this purchase","what you already have"]],
   };
   const options={
+    needed_now:["Ya, dan saya tidak punya pengganti yang bisa dipakai","Yes, and I have nothing else I can use"],
+    has_spare:["Ya, tapi masih ada yang bisa dipakai","Yes, but I still have one I can use"],
+    not_replacement:["Bukan","No"],
     works:["Masih cukup untuk kebutuhan utama","It still meets my main needs"],
     limited:["Masih bisa dipakai, tapi ada fungsi penting yang terganggu","It works, but an important function is limited"],
     failed:["Sudah tidak berfungsi untuk kebutuhan utama","It no longer meets my main needs"],
@@ -173,6 +182,7 @@
     not_yet:["Belum mengecek","I haven’t checked yet"],
   };
   const rationale={
+    replacement:["Membedakan kebutuhan mendesak, seperti barang yang rusak, dari keinginan sesaat.","Separates an urgent need, such as something that broke, from a passing want."],
     device:["Memeriksa kondisi atau fungsi perangkat tanpa menyimpulkan bahwa penggantian wajib.","Checks the device’s current condition or function without assuming replacement is necessary."],
     use:["Memilah kegunaan nyata, pilihan yang sudah ada, dan preferensi.","Separates specific uses, existing options and preferences."],
     pressure:["Memeriksa apakah dorongan berubah jika tekanan berkurang.","Checks whether the decision changes when pressure is reduced."],
@@ -187,6 +197,7 @@
     const flip=(state.facts.variant+state.trace.length)%2===1;
     const q=(id,enText)=>en?enText:id;
     switch(id){
+      case "replacement": return q("Apakah "+item+" untuk mengganti yang rusak atau hilang?", "Are you buying "+(state.category==="generic" ? "this item" : item)+" to replace something broken or lost?");
       case "device_condition": return flip
         ? q("Bagaimana kondisi ponsel yang kamu pakai sekarang untuk tugas utama?", "How does your current phone handle your main tasks?")
         : q("Apakah ponsel yang kamu pakai masih bisa menjalankan fungsi utama?", "Can your current phone still handle its main functions?");
@@ -278,26 +289,30 @@
       promo_persists:{same_choice:0,consider_other:1,no_longer:2},
       deadline:{none:0,documented:1,uncertain:2}}},
   ];
+  // Needing a replacement now explains both the urge and the missing plan, so neither adds points.
+  // Promo pressure and thin comparison still count: a replacement can also be overbought.
+  const urgentNeed=a=>a.replacement==="needed_now" ||
+    ["failed","limited","first_device"].includes(a.device_condition)&&a.productivity==="essential_tasks";
   // Each part averages the questions that were asked. Parts that were never asked are left out,
   // so a skipped question neither raises nor lowers the index.
   function impulseBreakdown(value,lang="id") {
     const valid=clean(value), i=lang==="en"||lang==="en-US"?1:0;
     if(!valid || valid.version!==VERSION || impulseQuestions.some(id=>!owns(valid.answers,id))) return null;
+    const urgent=urgentNeed(valid.answers);
     const asked=impulseParts.flatMap(({key,weight,levels})=>{
       const ids=valid.trace.filter(id=>owns(levels,id));
       if(!ids.length) return [];
-      const level=ids.reduce((sum,id)=>sum+levels[id][valid.answers[id]],0)/(2*ids.length);
-      return [{key,weight,level,answers:ids.map(id=>choiceLabel(id,valid.answers[id],i))}];
+      const excused=urgent&&impulseQuestions.includes(key);
+      const level=excused?0:ids.reduce((sum,id)=>sum+levels[id][valid.answers[id]],0)/(2*ids.length);
+      return [{key,weight,level,excused,answers:ids.map(id=>choiceLabel(id,valid.answers[id],i))}];
     });
     const total=asked.reduce((sum,part)=>sum+part.weight,0);
-    const exact=asked.map(part=>100*part.weight*part.level/total);
-    const index=Math.round(exact.reduce((a,b)=>a+b,0));
-    // Round the parts so the points on screen always add up to the index.
-    const points=exact.map(Math.floor);
-    const order=exact.map((_,n)=>n).sort((a,b)=>(exact[b]-points[b])-(exact[a]-points[a])||a-b);
-    for(let left=index-points.reduce((a,b)=>a+b,0),n=0;left>0;left--,n++) points[order[n]]++;
-    return {index,parts:asked.map(({key,weight,answers},n)=>
-      ({key,answers,points:points[n],maximum:Math.round(100*weight/total)}))};
+    // Whole points that add up to 100, so the parts on screen always add up to the index.
+    const parts=asked.map(({key,weight,level,excused,answers})=>{
+      const maximum=Math.round(100*weight/total);
+      return {key,excused,answers,points:Math.round(maximum*level),maximum};
+    });
+    return {index:parts.reduce((sum,part)=>sum+part.points,0),urgent,parts};
   }
   function impulseIndex(value) {
     const valid=clean(value);
@@ -319,10 +334,10 @@
       promoActive:a.deadline==="documented"?true:a.deadline==="none"?false:null,
       deadlineContext:a.deadline??null,
       compared:a.alternatives==="compared"?true:owns(a,"alternatives")?false:null,
-      need:replacements?"essential_replacement":a.need==="planned_use"||a.first_use==="scheduled"?"planned_use":
+      need:replacements||a.replacement==="needed_now"?"essential_replacement":a.need==="planned_use"||a.first_use==="scheduled"?"planned_use":
         a.need==="discretionary"?"discretionary":null,
       headroom:["clear","tight","short"].includes(headroom)?headroom:null};
   }
 
-  window.AntiveRegretLab=Object.freeze({version:VERSION,start,next,answer,finish,clean,trace,impulseIndex,impulseBreakdown,features,rank});
+  window.AntiveRegretLab=Object.freeze({version:VERSION,start,next,answer,finish,clean,trace,impulseIndex,impulseBreakdown,urgentNeed,features,rank});
 })();
