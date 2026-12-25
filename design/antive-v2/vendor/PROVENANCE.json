@@ -1,0 +1,16 @@
+{
+  "packages": {
+    "@supabase/auth-js": "2.121.0",
+    "@supabase/postgrest-js": "2.121.0"
+  },
+  "license": "MIT (LICENSE-supabase.txt)",
+  "entry": "export { AuthClient } from \"@supabase/auth-js\"; export { PostgrestClient } from \"@supabase/postgrest-js\";",
+  "build": "npx esbuild entry.js --bundle --minify --format=iife --global-name=supabase --target=es2020 --outfile=supabase-client.js",
+  "assets": [
+    {
+      "name": "supabase-client.js",
+      "bytes": 122954,
+      "sha256": "4e26b63509698ff66a528f645ec7a1699c1925b9b9ee1d1bd4ea7a624ff1c3a5"
+    }
+  ]
+}

@@ -739,7 +739,10 @@
         ${!checkId && draftEntry ? `<a class="btn secondary" href="cek.html?edit=1">${reflectionText("Ubah angka atau cara bayar", "Edit amounts or payment method")}</a>` : ""}
         ${mode === "browser_demo" ? `<p class="hint">${localMode()
           ? (result.calculation_mode === "browser_local"
-            ? reflectionText("Perhitungan dan keputusan memakai anggaran yang tersimpan di browser ini.", "This result uses the budget saved in this browser. Your decision stays here too.")
+            ? Antive.cloudLinked() ? reflectionText("Perhitungan memakai anggaranmu. Keputusan disimpan di akunmu.", "This result uses your budget. Your decision is saved in your account.")
+            : reflectionText("Perhitungan dan keputusan memakai anggaran yang tersimpan di browser ini.", "This result uses the budget saved in this browser. Your decision stays here too.")
+            : Antive.cloudLinked() ? reflectionText("Perhitungan berjalan di server Antive. Keputusan disimpan di akunmu; saldo dan tagihan contoh tidak berubah.",
+              "Antive’s server calculates the result. Decisions are saved in your account; sample balances and bills do not change.")
             : reflectionText("Perhitungan berjalan di server Antive. Keputusan tersimpan di browser ini; saldo dan tagihan contoh tidak berubah.",
               "Antive’s server calculates the result. Decisions stay in this browser; sample balances and bills do not change."))
           : reflectionText("Demo ini hanya untuk perhitungan. Keputusan tidak disimpan.", "This demo is for calculations only. Decisions are not saved.")}</p>` : ""}
@@ -886,7 +889,9 @@
         Antive.profileMode().catch(() => null)
       ]);
       if (localMode()) {
-        document.querySelector("#buy-sheet p").textContent = reflectionText("Keputusan disimpan di browser ini, tanpa mengubah saldo atau membuat tagihan.",
+        document.querySelector("#buy-sheet p").textContent = Antive.cloudLinked() ? reflectionText("Keputusan disimpan di akunmu, tanpa mengubah saldo atau membuat tagihan.",
+          "The decision is saved in your account. It does not change your balance or create a bill.")
+          : reflectionText("Keputusan disimpan di browser ini, tanpa mengubah saldo atau membuat tagihan.",
           "The decision stays in this browser. It does not change your balance or create a bill.");
         document.querySelector("#wait-sheet p").textContent = reflectionText("Pilih tanggal untuk meninjau ulang. Tanggal ini mengikuti simulasi, bukan kalender perangkatmu.",
           "Choose a date to review this plan. It follows the simulation calendar, not your device.");

@@ -48,7 +48,8 @@
     page.innerHTML = `<section class="card stack" id="${section}" aria-labelledby="local-editor-title">
       <h2 class="h-section" id="local-editor-title" tabindex="-1">${cfg[0]}</h2><p class="hint">${cfg[1]}</p>
       <form class="stack" id="local-budget-form">${fields}
-        <p class="hint">${t("Angka ini untuk simulasi. Perubahan hanya tersimpan untuk profil ini di browser ini.", "These are simulation figures. Changes are saved for this profile in this browser only.")}</p>
+        <p class="hint">${Antive.cloudLinked() ? t("Angka ini untuk simulasi. Perubahan tersimpan untuk profil ini di akunmu.", "These are simulation figures. Changes are saved for this profile in your account.")
+          : t("Angka ini untuk simulasi. Perubahan hanya tersimpan untuk profil ini di browser ini.", "These are simulation figures. Changes are saved for this profile in this browser only.")}</p>
         <p class="well" role="alert" id="settings-error" hidden></p>
         <div class="local-budget-actions"><button type="submit" class="btn primary" id="local-save" disabled>${saveLabel}</button>
         <a class="btn ghost" id="local-cancel" href="${backUrl}">${t("Batal","Cancel")}</a></div>

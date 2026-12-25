@@ -19,7 +19,7 @@ Gunakan angka fiktif di demo: jangan masukkan PIN, OTP, nomor rekening, atau kre
 | | [Demo Vercel](https://antive.vercel.app/) | Lokal |
 | --- | --- | --- |
 | Profil | Dua profil fiktif dari server. | Profil dibuat dari template dan dapat diubah. Profil baru dan reset kembali ke skenario awal. |
-| Penyimpanan | Nama panggilan, preferensi, edit anggaran, jurnal keputusan, dan pengeluaran yang dicatat tersimpan di browser itu saja. Tidak sinkron antardevice; menghapus data situs menghapus catatan. Server menolak penulisan ke profil/ledger demo. | FastAPI menyimpan profil, anggaran, cek, keputusan, dan pengeluaran di SQLite (`data/antive.sqlite3` secara default). |
+| Penyimpanan | Nama panggilan, preferensi, edit anggaran, jurnal keputusan, dan pengeluaran yang dicatat tersimpan di browser itu. Jika [database online](docs/database.md) aktif dan pengguna masuk dengan Google, data itu juga disimpan di akunnya dan bisa dibuka di perangkat lain. Tanpa masuk, menghapus data situs menghapus catatan. Server menolak penulisan ke profil/ledger demo. | FastAPI menyimpan profil, anggaran, cek, keputusan, dan pengeluaran di SQLite (`data/antive.sqlite3` secara default). |
 | Perhitungan | Anggaran yang diedit dihitung di browser. Cek dari profil contoh tanpa edit bisa memakai API stateless. Pembaca teks juga memakai API; demo bukan aplikasi yang sepenuhnya offline. | Mesin Python menghitung anggaran dan menerapkan keputusan yang dikonfirmasi pada catatan lokal. |
 | Penggunaan | Simulasi, bukan rekening atau pembukuan bersama. | Untuk pengembangan dan pengujian di localhost, bukan layanan multiuser siap produksi. |
 

@@ -7,6 +7,9 @@
     loading(page);
     try {
       const [profile, mode] = await Promise.all([api.profile(), Antive.profileMode()]);
+      const online = Antive.cloudLinked();
+      const account = mode === "browser_demo" && (online || Boolean((await window.AntiveCloud.config().catch(() => null))?.enabled));
+      const en = Antive.locale === "en-US";
       const { budget, settings } = profile;
       const localBudget = mode === "browser_demo" && Antive.runtime?.()?.capabilities?.local_budget_edit === true;
       const alternate = profile.template === "pekerja" ? "mahasiswa" : "pekerja";
@@ -22,8 +25,8 @@
       const readOnly = (symbol, title, sub) => `<li><div class="row"><span class="leading">${icon(symbol)}</span>
         <span class="grow"><span class="title" style="display:block">${title}</span><span class="sub">${escape(sub)}</span></span></div></li>`;
       const profileHint = localBudget ? (Antive.locale === "en-US"
-        ? "Edits to spending limits, bills and savings goals are saved in this browser."
-        : "Perubahan batas belanja, tagihan, dan tujuan tabungan hanya tersimpan di browser ini.")
+        ? `Edits to spending limits, bills and savings goals are saved ${online ? "in your account" : "in this browser"}.`
+        : `Perubahan batas belanja, tagihan, dan tujuan tabungan ${online ? "tersimpan di akunmu" : "hanya tersimpan di browser ini"}.`)
         : Antive.locale === "en-US" ? "This demo uses fixed sample figures." : "Versi demo memakai angka contoh yang tetap.";
       page.removeAttribute("aria-busy");
       page.innerHTML = `<section class="card hstack" style="gap:1rem">
@@ -38,11 +41,16 @@
         </section>
         <section class="stack col-6" aria-labelledby="app"><h2 class="h-section" id="app">Aplikasi</h2>
           <ul class="list card flush">
+            ${account ? link("akun.html", online ? "cloud_done" : "cloud", en ? "Account" : "Akun", online
+              ? window.AntiveCloud.link().email || (en ? "Saved online" : "Tersimpan online")
+              : en ? "Sign in to save your data online" : "Masuk untuk menyimpan datamu online") : ""}
+            ${account ? link("bareng.html", "group", en ? "Shared wishes" : "Keinginan Bareng", en ? "Save for a want together" : "Nabung untuk satu keinginan bersama") : ""}
             ${link("pengaturan-aplikasi.html", "settings", "Pengaturan aplikasi", "Notifikasi, tampilan, keamanan, data")}
             <li><button class="row" id="switch" type="button" style="width:100%;border:0;border-top:1px solid var(--hairline);background:none;text-align:left;cursor:pointer">
               <span class="leading">${icon("swap_horiz")}</span><span class="grow"><span class="title" style="display:block">Beralih ke ${templates[alternate]}</span>
               <span class="sub">Kedua profil punya anggaran dan riwayat sendiri</span></span>${icon("chevron_right", "muted")}</button></li>
             ${mode === "writable" ? link("pengaturan.html#tanggal-demo", "event_upcoming", "Majukan tanggal demo", "Hitung pemasukan dan tagihan berikutnya") : ""}
+            ${online ? link("akun.html#keluar", "logout", en ? "Log out" : "Keluar", en ? "Your data stays in your account" : "Datamu tetap tersimpan di akun") : ""}
           </ul>
         </section>`;
       document.getElementById("rename").onclick = () => {

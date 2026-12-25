@@ -108,11 +108,15 @@
     if (location.hash === "#kotak-pengingat") group.querySelector("#kotak-pengingat").scrollIntoView();
     page.querySelector("#export .title").textContent = t("Unduh CSV riwayat", "Download history CSV");
     page.querySelector("#export .sub").textContent = t("Keputusan belanja dan pengeluaran yang kamu catat di profil aktif. Tidak termasuk saldo, tagihan, atau transaksi contoh.", "Purchase decisions and expenses you recorded for the active profile. Balances, bills, and sample transactions are not included.");
+    const online = Antive.cloudLinked();
     const control = page.querySelector('[data-sheet="delete-sheet"]');
-    control.querySelector(".title").textContent = t("Hapus data Antive dari browser ini", "Delete Antive data from this browser");
+    control.querySelector(".title").textContent = online ? t("Hapus data dari akun dan browser ini", "Delete data from my account and this browser")
+      : t("Hapus data Antive dari browser ini", "Delete Antive data from this browser");
     control.querySelector(".sub").textContent = t("Termasuk anggaran kustom dan jurnal kedua profil, nama panggilan, PIN, dan preferensi.", "Includes both profiles’ custom budgets and journals, nicknames, PIN and preferences.");
-    document.getElementById("delete-title").textContent = t("Hapus data lokal kedua profil?", "Delete both profiles’ local data?");
+    document.getElementById("delete-title").textContent = online ? t("Hapus data online dan lokal kedua profil?", "Delete both profiles’ online and local data?")
+      : t("Hapus data lokal kedua profil?", "Delete both profiles’ local data?");
     document.querySelector("#delete-sheet p").textContent = t("Anggaran kustom, jurnal, nama panggilan, PIN dan preferensi Antive di browser ini akan dihapus. Unduh jurnal yang ingin disimpan terlebih dahulu. Angka contoh tidak ikut berubah.", "This removes both custom budgets and journals, nicknames, PIN and settings from this browser. Download any records you want to keep first. Sample balances stay unchanged.");
+    if (online) document.querySelector("#delete-sheet p").textContent = t("Anggaran kustom, jurnal, dan nama panggilan dihapus dari akunmu dan browser ini, dan akan hilang juga di perangkat lain yang memakai akun ini. Keinginan Bareng tidak ikut dihapus. PIN dan preferensi di browser ini ikut dihapus. Unduh jurnal yang ingin disimpan terlebih dahulu.", "This removes your custom budgets, journals and nicknames from your account and this browser. They will also disappear from other devices signed in to this account. Shared wishes are not deleted. This browser's PIN and settings are removed too. Download any records you want to keep first.");
   }).catch(() => {});
 
   const permissionText = document.getElementById("permission-text");
@@ -236,7 +240,7 @@
     }
     if (event.target.closest("#restart")) {
       event.preventDefault();
-      try { Antive.restartOnboarding(); location.href = "onboarding.html"; }
+      try { Antive.restartOnboarding(); location.replace("onboarding.html"); }
       catch (error) { toast(error.message); }
     }
   });
