@@ -2,6 +2,9 @@
 
 Local development with a writable ledger still uses antive.ai.local:app.
 """
+import base64
+import json
+import os
 from pathlib import Path
 import re
 
@@ -36,6 +39,36 @@ async def read_only_preview(request, call_next):
             status_code=403,
         )
     return await call_next(request)
+
+
+def cloud_config(environ=os.environ) -> dict:
+    """Public connection details for online saving, or {"enabled": False} when not set up.
+
+    The publishable key is meant for browsers; Row Level Security protects the rows. A secret key
+    would bypass that, so one pasted by mistake is refused instead of being sent to every visitor.
+    """
+    url = environ.get("SUPABASE_URL", "").strip().rstrip("/")
+    key = environ.get("SUPABASE_PUBLISHABLE_KEY", "").strip()
+    local = re.fullmatch(r"http://(127\.0\.0\.1|localhost):\d+", url)
+    if not (re.fullmatch(r"https://[a-z0-9.-]+", url) or local):
+        return {"enabled": False}
+    if not re.fullmatch(r"sb_publishable_[A-Za-z0-9_-]+", key) and _legacy_role(key) != "anon":
+        return {"enabled": False}
+    return {"enabled": True, "url": url, "key": key}
+
+
+def _legacy_role(key: str) -> str | None:
+    """Role inside an older JWT-style key (eyJ...). Only "anon" is safe to publish."""
+    try:
+        payload = key.split(".")[1]
+        return json.loads(base64.urlsafe_b64decode(payload + "=" * (-len(payload) % 4))).get("role")
+    except (IndexError, ValueError, AttributeError):
+        return None
+
+
+@app.get("/api/cloud/config", include_in_schema=False)
+def read_cloud_config():
+    return JSONResponse(cloud_config(), headers={"Cache-Control": "no-store"})
 
 
 screens = Path(__file__).resolve().parent / "design" / "antive-v2"

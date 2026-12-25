@@ -299,6 +299,9 @@
   }
 
   const storageError = () => new Error("Browser tidak bisa menyimpan profil. Izinkan penyimpanan situs lalu coba lagi.");
+  // Tells online saving (cloud.js) which entry is about to change. Does nothing when signed out.
+  const cloudLinked = () => Boolean(window.AntiveCloud?.linked());
+  const changing = (key) => window.AntiveCloud?.changing(key);
   const budgetFields = new Set(["flex_limit", "obligations", "goal"]);
   const budgetKey = id => "antive-v2-budget:" + id;
   // Invalidate only old cached sample profiles, never a user budget or journal.
@@ -341,6 +344,7 @@
     if (!safe || !Object.keys(safe).length || !Object.keys(safe).every(k=>budgetFields.has(k))) throw new ApiError(422);
     const merged = {...(prior || {}), ...safe};
     const profile = withBudget(seed, merged);
+    changing(budgetKey(id));
     if (!write("localStorage", budgetKey(id), merged)) throw storageError();
     // This is only the unmodified, publicly available seed, never the user's data.
     write("sessionStorage", seedKey(id), seed);
@@ -395,6 +399,7 @@
   async function setNickname(name) {
     if (await profileMode() === "browser_demo") {
       if (!Object.hasOwn(templates, state.profile)) throw new Error("Pilih profil contoh.");
+      changing("name:" + state.profile);
       state.demoNames[state.profile] = name;
       if (!save()) throw storageError();
     } else {
@@ -415,6 +420,7 @@
     }).sort((a,b) => b.recorded_at.localeCompare(a.recorded_at));
   }
   function storeEntry(entry) {
+    changing(journalPrefix() + entry.id);
     if (!write("localStorage", journalPrefix() + entry.id, entry)) throw storageError();
     return entry;
   }
@@ -469,6 +475,7 @@
       return prior;
     }
     const row = {id, on:fixture.settings.today, item, amount, bucket, local:true, recorded_at:new Date().toISOString()};
+    changing(key);
     if (!write("localStorage", key, row)) throw storageError();
     return row;
   }
@@ -602,7 +609,15 @@
       return mode === "browser_demo" ? [...localExpenses(profile), ...sample] : sample;
     },
     logExpense: recordExpense,
-    reset: async () => (await profileMode()) === "browser_demo" ? clearJournal() : request(profilePath() + "/reset", "POST"),
+    reset: async () => {
+      if (await profileMode() !== "browser_demo") return request(profilePath() + "/reset", "POST");
+      if (cloudLinked()) {
+        // Online rows go first. If that fails, nothing is deleted here either.
+        try { await window.AntiveCloud.wipe(); }
+        catch (error) { throw new Error(window.AntiveCloud.message(error)); }
+      }
+      clearJournal();
+    },
   };
 
   async function selectProfile(template) {
@@ -866,7 +881,9 @@
         }
       }).catch((failure) => {
         recovering = false;
-        draw(failure.message || error.message, "Pilih profil contoh", () => { location.href = "onboarding.html"; });
+        draw(failure.message || error.message, "Pilih profil contoh", () => {
+          try { restartOnboarding(); location.replace("onboarding.html"); } catch (problem) { toast(problem.message); }
+        });
       });
       return;
     }
@@ -928,7 +945,7 @@
   window.Antive = {
     api, state, saveState: save, templates, selectProfile, profileMode, setNickname, restartOnboarding, saveDraft, draft, resultLink, rupiah, numeric, escape, icon,
     day, daysBetween, whenLabel, toast, loading, showError, sheet, closeSheet, settings, saveSettings, applySettings,
-    notify, askNotifications, lock, keypad, locale, dateAfter, showWaitReturn, popWaitReturn, runtime: () => runtimeInfo, impulse,
+    notify, askNotifications, lock, keypad, locale, dateAfter, showWaitReturn, popWaitReturn, runtime: () => runtimeInfo, impulse, cloudLinked,
   };
 
   state.layout = "auto"; // the layout follows the screen width
@@ -940,8 +957,16 @@
       document.body.classList.remove("hide-amounts");
     }
   });
-  if (document.body.dataset.onboarding !== "true") {
-    if (!state.profile) location.replace("onboarding.html");
+  // A page kept alive behind the Back button may belong to a profile or account that has since changed.
+  const owner = () => JSON.stringify([read("localStorage", storageKey)?.profile ?? null, read("localStorage", "antive-cloud-link")?.user ?? null]);
+  const ownerAtLoad = owner();
+  window.addEventListener("pageshow", (event) => { if (event.persisted && owner() !== ownerAtLoad) location.reload(); });
+  if (document.body.dataset.onboarding === "true") {
+    // The start pages are only for someone without a profile. "Ulangi dari awal" clears it first.
+    if (state.profile) location.replace("beranda.html");
+  } else {
+    // The account page also has to open on a new device, before a profile is chosen.
+    if (!state.profile && document.body.dataset.account !== "true") location.replace("onboarding.html");
     header();
     tabbar();
     rail();
@@ -949,20 +974,23 @@
     setTimeout(checkReminders, 1500);
   }
 
-  if (document.getElementById("privacy-info")) profileMode().then(mode => {
+  if (document.getElementById("privacy-info")) profileMode().then(async mode => {
     if (mode !== "browser_demo") return;
+    const cloudOn = cloudLinked() || Boolean((await window.AntiveCloud?.config().catch(() => null))?.enabled);
     const en = locale === "en-US";
     const sections = en ? [
       ["Where is my plan processed?", "Purchase text is sent to Antive’s server for reading, and guide questions are sent to look up sources. Without a custom budget, the server calculates the impact using sample figures. Once you edit a supported budget field, the comparison runs in this browser; the values you set are not sent to the server."],
-      ["What stays in this browser?", "Your custom spending limit, bills and savings goal, nickname, purchase decisions, expense journal and settings stay in this browser, not in a shared account. A purchase draft lasts only for this tab session. A display PIN does not encrypt the data."],
+      ["What stays in this browser?", `Your custom spending limit, bills and savings goal, nickname, purchase decisions, expense journal and settings stay in this browser${cloudOn ? " unless you sign in" : ", not in a shared account"}. A purchase draft lasts only for this tab session. A display PIN does not encrypt the data.`],
+      ...(cloudOn ? [["If you sign in with Google", `Signing in is optional. When you do, your nicknames, edited budgets, purchase checks, decisions and logged expenses are also saved in Antive’s online database (Supabase), together with the email address, name and profile picture link that Google shares when you sign in. Each account can only open its own entries, but the Antive team manages the database and could see them, so keep using sample figures. In Shared wishes, the other members see the name you choose there, the amounts you log and your notes, never your email. Settings and your PIN stay on this device. To remove everything including the sign-in, use “Delete account” on the Account page. ${cloudLinked() ? "You are signed in now, so “Delete” below also deletes your online entries." : "You are not signed in, so nothing is saved online from this browser."}`]] : []),
       ["Download or delete", "Export decisions and expenses you recorded for the active profile as CSV. Delete removes both profiles’ custom budgets, local journals, settings, nicknames and PIN. It cannot remove copies you downloaded."]
     ] : [
       ["Di mana rencana diproses?", "Teks pembelian dikirim ke server Antive untuk dibaca. Pertanyaan Panduan juga dikirim untuk mencari rujukan. Jika anggaran belum diubah, server menghitung dampaknya dengan angka contoh. Setelah kamu mengedit anggaran yang didukung, perbandingan dihitung di browser tanpa mengirim nilai anggaranmu ke server."],
-      ["Apa yang tinggal di browser?", "Batas belanja, tagihan, dan tujuan tabungan yang kamu edit, bersama nama panggilan, keputusan belanja, catatan pengeluaran, dan pengaturan, tersimpan di browser ini, bukan di akun bersama. Draf cek hanya untuk sesi tab ini. PIN tampilan tidak mengenkripsi data."],
+      ["Apa yang tinggal di browser?", `Batas belanja, tagihan, dan tujuan tabungan yang kamu edit, bersama nama panggilan, keputusan belanja, catatan pengeluaran, dan pengaturan, tersimpan di browser ini${cloudOn ? ", kecuali kamu masuk" : ", bukan di akun bersama"}. Draf cek hanya untuk sesi tab ini. PIN tampilan tidak mengenkripsi data.`],
+      ...(cloudOn ? [["Kalau kamu masuk dengan Google", `Masuk itu opsional. Kalau kamu masuk, nama panggilan, anggaran yang diubah, cek belanja, keputusan, dan pengeluaran yang dicatat juga disimpan di database online Antive (Supabase), bersama alamat email, nama, dan tautan foto profil yang dibagikan Google saat masuk. Setiap akun hanya bisa membuka catatannya sendiri, tetapi tim Antive mengelola database itu dan bisa melihatnya, jadi tetap gunakan angka contoh. Di Keinginan Bareng, anggota lain melihat nama yang kamu pilih di sana, jumlah yang kamu catat, dan catatanmu, tetapi tidak emailmu. Pengaturan dan PIN tetap di perangkat ini. Untuk menghapus semuanya termasuk login, pakai “Hapus akun” di halaman Akun. ${cloudLinked() ? "Kamu sedang masuk, jadi “Hapus” di bawah juga menghapus catatan online-mu." : "Kamu belum masuk, jadi tidak ada yang disimpan online dari browser ini."}`]] : []),
       ["Unduh atau hapus", "Unduh keputusan dan pengeluaran yang kamu catat untuk profil aktif sebagai CSV. Hapus data menghapus anggaran kustom dan jurnal kedua profil, preferensi, nama panggilan, dan PIN dari browser ini. Salinan yang sudah diunduh tetap ada."]
     ];
     document.getElementById("privacy-info").innerHTML = sections.map(([title, body], i) =>
-      `<section class="card stack" data-no-i18n><h2 class="h-section">${title}</h2><p>${body}</p>${i === 2 ? `<a class="btn secondary" href="pengaturan-aplikasi.html#h-data">${en ? "Open data settings" : "Buka pengaturan data"}</a>` : ""}</section>`).join("");
+      `<section class="card stack" data-no-i18n><h2 class="h-section">${title}</h2><p>${body}</p>${i === sections.length - 1 ? `<a class="btn secondary" href="pengaturan-aplikasi.html#h-data">${en ? "Open data settings" : "Buka pengaturan data"}</a>` : ""}</section>`).join("");
 
   }).catch(() => {});
   // Installable app shell (works on localhost and HTTPS).

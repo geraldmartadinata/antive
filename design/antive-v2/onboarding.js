@@ -19,6 +19,14 @@
         "In this demo, your profile choice and nickname stay in this browser. The sample budgets cannot be changed.");
     }
   }).catch(() => {}); // The submit handler retries and shows any connection error.
+  // Someone with an account can fetch their data instead of starting over.
+  window.AntiveCloud?.config().then(({ enabled }) => {
+    if (!enabled) return;
+    const account = document.getElementById("have-account");
+    if (window.AntiveCloud.linked()) return; // already signed in, only the sample profile is missing
+    account.textContent = t("Sudah punya akun? Masuk", "Already have an account? Sign in");
+    account.hidden = false;
+  }).catch(() => {});
   const first = document.getElementById("step-1");
   const second = document.getElementById("step-2");
   const finish = document.getElementById("finish");
@@ -62,7 +70,7 @@
     try {
       await selectProfile(chosen);
       if (nickname) await setNickname(nickname);
-      location.href = "beranda.html";
+      location.replace("beranda.html"); // Back must not return to this step
     } catch (failure) {
       status.textContent = failure.message;
       for (const control of controls) control.disabled = false;

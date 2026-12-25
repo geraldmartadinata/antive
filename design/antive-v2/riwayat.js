@@ -88,8 +88,8 @@
       data = { profile, checks, expenses, mode, canLogExpense: mode === "writable" || localJournal };
       draw();
       document.getElementById("expense-policy").textContent = localJournal
-        ? (Antive.locale === "en-US" ? "Saved in this browser. The sample budget stays the same."
-          : "Catatan disimpan di browser ini. Anggaran contoh tidak berubah.")
+        ? (Antive.locale === "en-US" ? `Saved in ${Antive.cloudLinked() ? "your account" : "this browser"}. The sample budget stays the same.`
+          : `Catatan disimpan di ${Antive.cloudLinked() ? "akunmu" : "browser ini"}. Anggaran contoh tidak berubah.`)
         : (Antive.locale === "en-US" ? "Wants reduce the spending limit. Essentials only reduce the balance."
           : "Keinginan mengurangi batas belanja. Kebutuhan pokok hanya mengurangi saldo.");
     } catch (error) { showError(page, error, render); }
