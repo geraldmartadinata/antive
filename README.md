@@ -6,26 +6,25 @@ Antive membantu kamu **cek dampak belanja sebelum memutuskan**. Saldo yang cukup
 
 ## Cara mencoba
 
-1. **Mulai dari profil contoh.** Pilih uang saku mingguan (**Mahasiswa**) atau gaji bulanan (**Pekerja**). Nama panggilan opsional. Profil contoh baru mulai dari **22 Desember 2026** agar skenario bisa dicoba ulang. Ini jam simulasi, bukan tanggal hari ini. Pada versi lokal, profil yang sudah tersimpan tidak otomatis diubah.
-2. **Lihat Beranda.** Periksa ruang belanja, tanggal pemasukan berikutnya, tagihan, dan setoran yang perlu disisihkan. Di **Profil → Pengaturan keuangan**, ubah angka contoh untuk mencoba anggaran lain.
+1. **Masuk atau coba tanpa akun.** Halaman pertama menawarkan **Masuk dengan Google** dan **Coba tanpa akun**. Tombol Google baru aktif setelah [database online](docs/database.md) dipasang. Setelah itu isi anggaran singkat: pemasukan mingguan atau bulanan, tanggal masuk berikutnya, saldo, dan batas belanja keinginan. Nama panggilan opsional.
+2. **Lihat Beranda.** Periksa ruang belanja, tanggal pemasukan berikutnya, tagihan, dan setoran yang perlu disisihkan. Tambahkan tagihan dan tujuan tabungan, atau perbarui saldo, lewat **Profil**. Antive memakai tanggal hari ini: pemasukan, tagihan, dan setoran dihitung otomatis saat tanggalnya lewat.
 3. **Buka Cek.** Coba ketik “Mau beli sepatu Rp275 ribu, bayar tunai”, atau isi formulir manual. Periksa barang, harga, dan apakah uangnya sudah keluar. Untuk cicilan, konfirmasi pembayaran per bulan, tenor, jatuh tempo pertama, dan biaya awal. Jika belum diketahui, jangan isi Rp0.
 4. **Bandingkan Hasil.** Lihat dampak bayar tunai sekarang, menunggu pemasukan berikutnya, dan mencicil bila rinciannya lengkap. Periksa selisih anggaran dan tagihan atau target tabungan yang terdampak. Kartu refleksi menyertakan rujukan; kartu itu tidak menentukan apakah kamu boleh membeli.
 5. **Putuskan atau beri jeda.** Simpan pilihan beli, tunda, atau tidak jadi. Buka kembali rencana di **Ditunda** dan cek keputusan atau pengeluaran yang dicatat di **Riwayat**. Antive tidak membeli barang, mengakses rekening, atau memindahkan uang.
 
-Gunakan angka fiktif di demo: jangan masukkan PIN, OTP, nomor rekening, atau kredensial. Bahasa antarmuka Indonesia/Inggris dan tema terang/gelap bisa diubah di **Pengaturan aplikasi**.
+Angka boleh dibulatkan. Jangan masukkan PIN, OTP, nomor rekening, nomor kartu, atau kata sandi. Bahasa antarmuka Indonesia/Inggris dan tema terang/gelap bisa diubah di **Pengaturan aplikasi**.
 
-## Demo publik dan instalasi lokal
+## Situs publik dan instalasi lokal
 
-| | [Demo Vercel](https://antive.vercel.app/) | Lokal |
-| --- | --- | --- |
-| Profil | Dua profil fiktif dari server. | Profil dibuat dari template dan dapat diubah. Profil baru dan reset kembali ke skenario awal. |
-| Penyimpanan | Nama panggilan, preferensi, edit anggaran, jurnal keputusan, dan pengeluaran yang dicatat tersimpan di browser itu. Jika [database online](docs/database.md) aktif dan pengguna masuk dengan Google, data itu juga disimpan di akunnya dan bisa dibuka di perangkat lain. Tanpa masuk, menghapus data situs menghapus catatan. Server menolak penulisan ke profil/ledger demo. | FastAPI menyimpan profil, anggaran, cek, keputusan, dan pengeluaran di SQLite (`data/antive.sqlite3` secara default). |
-| Perhitungan | Anggaran yang diedit dihitung di browser. Cek dari profil contoh tanpa edit bisa memakai API stateless. Pembaca teks juga memakai API; demo bukan aplikasi yang sepenuhnya offline. | Mesin Python menghitung anggaran dan menerapkan keputusan yang dikonfirmasi pada catatan lokal. |
-| Penggunaan | Simulasi, bukan rekening atau pembukuan bersama. | Untuk pengembangan dan pengujian di localhost, bukan layanan multiuser siap produksi. |
+Halamannya sama di [Vercel](https://antive.vercel.app/) dan di lokal:
+
+- **Penyimpanan:** anggaran, keputusan, pengeluaran, dan preferensi tersimpan di browser. Jika [database online](docs/database.md) aktif dan pengguna masuk dengan Google, data itu juga disimpan di akunnya dan bisa dibuka di perangkat lain. Tanpa akun, menghapus data situs menghapus semuanya.
+- **Perhitungan:** saldo, ruang belanja, dan dampak pembelian dihitung di browser. Teks belanja, foto struk, dan pertanyaan panduan dikirim ke API untuk dibaca, jadi aplikasi tidak sepenuhnya offline.
+- **Versi lokal** menambahkan artefak model yang tidak ada di Git, bila tersedia. API-nya masih punya profil fiktif dan SQLite (`data/antive.sqlite3`) untuk pengujian; halaman aplikasi tidak memakainya.
 
 ## Cara kerja
 
-- **Antarmuka:** HTML, CSS, dan JavaScript di [`design/antive-v2/`](design/antive-v2/README.md). [`shell.js`](design/antive-v2/shell.js) memilih alur demo atau lokal; [`local-budget.js`](design/antive-v2/local-budget.js) menghitung skenario anggaran yang diubah di browser.
+- **Antarmuka:** HTML, CSS, dan JavaScript di [`design/antive-v2/`](design/antive-v2/README.md). [`shell.js`](design/antive-v2/shell.js) menyimpan data dan menghubungkan halaman ke API; [`local-budget.js`](design/antive-v2/local-budget.js) menghitung anggaran di browser, dengan hasil yang diuji sama dengan mesin Python.
 - **API dan anggaran:** [FastAPI](backend/README.md) melayani halaman dan API pada origin yang sama. [`antive/budget.py`](antive/budget.py) menghitung rupiah dan jadwal secara deterministik. Ruang belanja dibatasi oleh sisa batas fleksibel dan saldo setelah menyisihkan tagihan atau setoran sebelum pemasukan berikutnya. Nilainya bukan prediksi ML atau skor impulsivitas.
 - **Pembacaan teks:** [Parser](antive/parser.py) dan [adaptor AI](antive/ai/drafts.py) menyiapkan draf yang bisa dikoreksi. Tanpa bobot V4, jalur bahasa Indonesia tetap bisa menyarankan isian berdasarkan aturan, tetapi meminta konfirmasi maksud. Jalur Inggris memakai aturan tersendiri untuk kalimat yang didukung. Draf tidak mencatat transaksi.
 - **Retrieval dan panduan:** [Korpus terkurasi](antive/ai/rag/evidence.json) dan [retrieval lokal](antive/ai/rag/antive_guidance.py) tersedia dalam repo. Aplikasi menggunakan kartu/templat bersitasi, bukan jawaban generatif dalam alur standar. Peluncur Vercel dan lokal tidak membutuhkan API key atau layanan LLM pihak ketiga.
@@ -56,7 +55,7 @@ Tes parity perhitungan browser membutuhkan Node.js; tes model beku dilewati bila
 
 ### Deploy preview Vercel
 
-Pilih preset **FastAPI** dan **Root Directory** di root repo, bukan `design/antive-v2`. Entrypoint-nya [`app.py`](app.py). Setelah deploy, periksa `GET /health`, mulai salah satu profil contoh, dan jalankan satu cek belanja fiktif. Jangan menggunakan SQLite lokal untuk penyimpanan pengguna di Vercel.
+Pilih preset **FastAPI** dan **Root Directory** di root repo, bukan `design/antive-v2`. Entrypoint-nya [`app.py`](app.py). Setelah deploy, periksa `GET /health`, pilih **Coba tanpa akun**, dan jalankan satu cek belanja fiktif. Jangan menggunakan SQLite lokal untuk penyimpanan pengguna di Vercel.
 
 ## Baca lebih lanjut
 
