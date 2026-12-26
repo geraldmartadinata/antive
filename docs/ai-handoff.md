@@ -76,3 +76,58 @@ Angka lama harga 35/46, metode bayar 20/22, dan tenor 3/8 berasal dari uji V4/V4
 1. Bisakah kamu menunjuk lokasi nonpublik untuk `fit.csv` asli yang cocok dengan hash di atas? Jika set 72 baris lama masih tersedia, sertakan lokasi label harga, item, metode bayar, dan tenor untuk reproduksi ekstraksi.
 2. Bisa cek dua perbedaan U3 vs HTTP dan konfirmasi apakah veto FX pada `N031` sesuai dengan kontrak draft? Baseline regresi kandidat menggunakan HTTP, termasuk nol salah-expense pada U3 dan dev.
 3. Bisa siapkan atau menunjuk peninjau untuk uji sintetis baru minimal 300 kalimat dengan label serta keluarga parafrasa? Bekukan hash dan cek duplikat sebelum eksperimen kandidat agar evaluasi tetap terpisah dari data regresi.
+
+## Sesi 2 · Kurs untuk demo 14 Januari
+
+**Status `needs-claude-review`** · `codex/ml-v5-fx-demo` · dasar `e8bfc3e`.
+
+### Tujuan dan perubahan
+
+Claude meloloskan audit sesi 1 dan menemukan replay bergantung pada umur kurs saat tes dijalankan. Evaluator sekarang membekukan hari FX ke 26 Desember 2026 UTC dan memakai arsip ECB 18 Desember dari sesi 1. JSON mencatat tanggal, sumber, serta `fx.status` dan `fx.reason` tiap kasus. `N031` menghasilkan `amount_or_currency_unclear` dengan kurs yang masih berlaku pada 25 Desember maupun dengan kurs kedaluwarsa pada 26 Desember. Keenam kasus dev yang berhenti di pemeriksaan FX memberi alasan yang sama pada replay.
+
+Runtime memakai publikasi resmi ECB 24 Desember 2026. Input `USD 50` menjadi draf Rp921.443 pada 26 Desember dan memerlukan konfirmasi pengguna. Tes HTTP juga membuktikan USD 50 terbaca pada hari ke-7 dari snapshot arsip dan ditahan pada hari ke-8. Pemeriksaan umur kurs runtime memakai tanggal UTC dan batas tujuh hari yang sama. [Publikasi ECB 24 Desember](https://www.ecb.europa.eu/stats/exchange/eurofxref/shared/pdf/2026/12/20261224.pdf)
+
+### Menyegarkan kurs untuk demo
+
+Kurs 24 Desember berlaku sampai 31 Desember 2026 UTC. Untuk demo 14 Januari 2027, gunakan publikasi ECB terbaru yang sudah terbit antara 7 dan 14 Januari. Publikasi 13 Januari bisa dipakai untuk persiapan sehari sebelumnya. ECB biasanya menerbitkan kurs pada hari kerja sekitar pukul 16.00 CET. [Halaman unduhan kurs ECB](https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html)
+
+1. Unduh PDF **bertanggal** dari ECB. Catat tanggal dan URL PDF. Di PowerShell, hitung SHA-256 berkas dengan `Get-FileHash -Algorithm SHA256 -LiteralPath <path-PDF>`.
+2. Ganti `AS_OF`, `SOURCE_URL`, `SOURCE_SHA256`, dan seluruh `PER_EUR` bersama-sama di [`antive/ai/currency_fx.py`](../antive/ai/currency_fx.py). Salin IDR, USD, GBP, JPY, dan CNY sebagai unit per EUR dari publikasi yang sama. Tetapkan EUR ke `1`.
+3. Dari root branch yang memuat snapshot baru, jalankan `python -B -m research.check_demo_fx 2027-01-14`. Lanjutkan ke integrasi setelah perintah menampilkan nilai IDR untuk USD 50 dan keluar dengan status 0. Jika aplikasi demo masih memakai snapshot Desember, perintah keluar dengan status 1 dan alasan `reference_out_of_date`. Pada kondisi itu, minta harga dalam rupiah di demo.
+
+### Reproduksi dan metrik
+
+Pengecekan dari root repo memakai CPython 3.13 dan Node.js, diuji dengan Python 3.13.15 serta Node 24.14.0. `backend/requirements.txt` memasang FastAPI, HTTPX, Uvicorn, dan dependensi OCR di `backend/requirements-ocr.txt` (RapidOCR, ONNX Runtime, Pillow). Pydantic dan Starlette ikut terpasang sebagai dependensi. Evaluator memakai bobot V4 dan latar SHAP dari repo. Paket pelatihan ML tidak diperlukan.
+
+```sh
+python -m pip install -r backend/requirements.txt
+python -B -m unittest discover -s tests -v
+node --test tests/test_impulse_reflection.cjs tests/test_receipt_ocr.cjs
+python -B -m research.check_demo_fx 2026-12-26
+python -B -m research.evaluate_parse_v4 --handoff ../handoff-v4 --output ../ml-v5-fx-baseline.json --check
+```
+
+Suite repo dan pemeriksaan USD 50 bisa berjalan tanpa folder handoff. Replay lengkap di perintah terakhir membutuhkan dua berkas asli dengan hash dari sesi 1. Ubah `../handoff-v4` sesuai lokasi paket lokal. `--check` lulus. Suite Python mencatat 93 lulus dan satu dilewati karena artefak demo XGBoost tidak dipasang. Suite Node lulus 22/22.
+
+| Ukuran | Sebelum | Sesudah |
+| --- | --- | --- |
+| U3 HTTP, replay 26 Desember | 117/120, macro-F1 0,975102, 0 salah-expense | 117/120, macro-F1 0,975102, 0 salah-expense |
+| Dev HTTP, replay 26 Desember | 410/466, macro-F1 0,881675, 0 salah-expense | 410/466, macro-F1 0,881675, 0 salah-expense |
+| USD 50 di HTTP pada 26 Desember | `reference_out_of_date`, harga kosong | Rp921.443, perlu konfirmasi |
+| USD 50 di HTTP pada 14 Januari | `reference_out_of_date`, harga kosong | `reference_out_of_date` sampai snapshot Januari dipasang |
+
+### Artefak dan masalah terbuka
+
+| Artefak | SHA-256 |
+| --- | --- |
+| PDF ECB 24 Desember 2026 | `1c60294a5033b3b320ee0e4c71ef40525a84fc3348ca3f5e3f26a965f68d10ae` |
+| PDF ECB 18 Desember 2026, rujukan arsip replay | `bf6c0b6907250d33bc4776b4211d3204214acda4b11bd08e369aeaf9f2e07095` |
+| `ml-v5-fx-baseline.json`, laporan lokal Windows | `9602aef390781eb51cdb8d114690c25032987caadc4ec26f07db127e3aadfceb` |
+
+Folder `.antive-cache/handoff-v4` ada di root workspace lokal. Isinya mencakup runtime V4 dan SHAP di `ai/`, wrapper `antive_ai.py`, contoh di `contoh/`, hasil dev dan evaluasi di `evaluation/`, set U3 di `experiments/u3/blind3/`, serta catatan `development/`, `PROVENANCE.json`, dan `verify.py`. `development/u2/ml/training/fit.csv` tidak ada. Penyusunan ulang data latih dan latar SHAP memerlukan eksperimen terpisah dengan provenance baru.
+
+Temuan item `mau beli jaket 50 dolar` dan keterangan bobot V4 di `docs/evaluasi-ai-antive.md` masih terbuka untuk giliran berikutnya.
+
+### Untuk Claude
+
+Bisa cek bahwa alasan `N031` tetap sama saat referensi masih berlaku, lalu jalankan pemeriksaan USD 50 setelah publikasi Januari dipasang? Kriteria siap demo adalah perintah untuk tanggal 14 Januari lulus dengan snapshot yang akan diintegrasikan.

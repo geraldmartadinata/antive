@@ -9,12 +9,12 @@ from datetime import date, datetime, timezone
 from decimal import Decimal, ROUND_HALF_UP, localcontext
 import re
 
-AS_OF = '2026-12-18'
-SOURCE_URL = 'https://www.ecb.europa.eu/stats/exchange/eurofxref/shared/pdf/2026/12/20261218.pdf'
-PER_EUR = {'EUR':'1', 'IDR':'19717.36', 'USD':'1.0704', 'GBP':'0.83648', 'JPY':'172.87', 'CNY':'7.1757'}
+AS_OF = '2026-12-24'
+SOURCE_URL = 'https://www.ecb.europa.eu/stats/exchange/eurofxref/shared/pdf/2026/12/20261224.pdf'
+PER_EUR = {'EUR': '1', 'IDR': '19709.66', 'USD': '1.0695', 'GBP': '0.83718', 'JPY': '173.21', 'CNY': '7.1433'}
 # SHA-256 of the dated official PDF; IDR cross-rates are derived by Antive,
 # not an ECB direct quotation, a transaction price or a live FX feed.
-SOURCE_SHA256 = 'bf6c0b6907250d33bc4776b4211d3204214acda4b11bd08e369aeaf9f2e07095'
+SOURCE_SHA256 = '1c60294a5033b3b320ee0e4c71ef40525a84fc3348ca3f5e3f26a965f68d10ae'
 MAX_AGE_DAYS = 7
 MAX_IDR = 10**12
 

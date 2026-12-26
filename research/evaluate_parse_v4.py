@@ -3,6 +3,7 @@
 import argparse
 from collections import Counter
 import csv
+from datetime import date
 from hashlib import sha256
 from importlib.metadata import version
 import json
@@ -14,10 +15,12 @@ from fastapi.testclient import TestClient
 
 from antive.ai import extract
 from app import app
+from research.fx_replay_reference import V4_FX_REFERENCE, frozen_v4_fx
 
 
 LABELS = ("purchase", "expense", "clarify")
 ENDPOINT = "/profiles/mahasiswa/parse"
+FX_REPLAY_DAY = date(2026, 12, 26)
 SETS = {
     "u3_blind3": ("experiments/u3/blind3/intent.jsonl", "intent", 120,
                   "c3e6992d8e32898cd258166bff6d8ff4d37f3145a2b699fb970475a6b841f4c5"),
@@ -99,6 +102,7 @@ def evaluate_case(client, case_id, text, gold):
         "rules": {**{key: model.get(key) for key in RULES},
                   "extract_reason": parsed.get("intent_reason"), "http_reason": draft.get("reason")},
         "intent_source": draft["intent_source"],
+        "fx": {"status": draft["fx_status"], "reason": draft["fx_reason"]},
         "error_stage": error_stage(gold, stages, model),
     }, draft, parsed.get("slots", {})
 
@@ -190,7 +194,7 @@ def main():
     args = parser.parse_args()
 
     cases = {name: load_cases(args.handoff / spec[0], *spec[1:]) for name, spec in SETS.items()}
-    with TestClient(app) as client:
+    with frozen_v4_fx(FX_REPLAY_DAY), TestClient(app) as client:
         sets = {name: summarize([evaluate_case(client, *row)[0] for row in rows]) for name, rows in cases.items()}
         probes = extraction_probes(client)
     historical_u3 = replay_historical_u3(cases["u3_blind3"], sets["u3_blind3"]["rows"])
@@ -200,6 +204,10 @@ def main():
     report = {
         "endpoint": ENDPOINT, "labels": LABELS, "sets": sets, "historical_u3": historical_u3,
         "extraction_probes": probes,
+        "fx_reference": {
+            "evaluation_day_utc": FX_REPLAY_DAY.isoformat(), "as_of": V4_FX_REFERENCE["AS_OF"],
+            "source_url": V4_FX_REFERENCE["SOURCE_URL"], "source_sha256": V4_FX_REFERENCE["SOURCE_SHA256"],
+        },
         "input_sha256": {spec[0]: spec[-1] for spec in SETS.values()},
         "artifact_sha256": {path.name: digest(path) for path in artifacts},
         "environment": {"python": sys.version.split()[0],
