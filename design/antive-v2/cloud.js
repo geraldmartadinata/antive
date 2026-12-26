@@ -16,7 +16,7 @@
   const SESSION = "antive-cloud-session";    // written by the auth client
   const RETURN = "antive-cloud-return";      // page to reopen after Google
   const LIVE = "antive-v2-live";             // shell.js state: active profile and nicknames
-  const TEMPLATES = ["mahasiswa", "pekerja"];
+  const TEMPLATES = ["utama"];                // one budget per person
   const PAGE = 500;
   const CHUNK = 50;
 
@@ -31,10 +31,10 @@
       : JSON.stringify(value ?? null);
 
   const patterns = {
-    check: /^antive-journal-v1:(mahasiswa|pekerja):(.+)$/,
-    expense: /^antive-v2-expense:(mahasiswa|pekerja):(.+)$/,
-    budget: /^antive-v2-budget:(mahasiswa|pekerja)$/,
-    name: /^name:(mahasiswa|pekerja)$/,
+    check: /^antive-journal-v1:(utama):(.+)$/,
+    expense: /^antive-v2-expense:(utama):(.+)$/,
+    budget: /^antive-v2-budget:(utama)$/,
+    name: /^name:(utama)$/,
   };
   function parse(key) {
     for (const [kind, pattern] of Object.entries(patterns)) {
@@ -197,7 +197,7 @@
       if (wanted.has(key) || dirty.has(key)) continue;
       localStorage.removeItem(key); changed = true;
     }
-    const live = read(LIVE) || { profile: null, profiles: {}, layout: "auto", nickname: "" };
+    const live = read(LIVE) || { profile: null, layout: "auto" };
     const demoNames = { ...live.demoNames };
     for (const template of TEMPLATES) {
       if (dirty.has("name:" + template)) continue;
@@ -262,7 +262,7 @@
   function takeReturn() {
     const back = sessionStorage.getItem(RETURN) || "";
     sessionStorage.removeItem(RETURN);
-    return /^bareng\.html(#[\w=-]*)?$/.test(back) ? back : "";
+    return /^(beranda|bareng)\.html(#[\w=-]*)?$/.test(back) ? back : "";
   }
 
   function clearLocal() {
@@ -306,18 +306,13 @@
     return result;
   }
 
-  // On a new device, open the profile that was used last.
+  // Opens the account's budget. Null when the account has none yet.
   function chooseProfile() {
-    const live = read(LIVE) || { profiles: {}, layout: "auto", nickname: "" };
-    if (live.profile) return live.profile;
-    const latest = localRecords().map((key) => ({ template: parse(key).template, at: read(key)?.recorded_at || "" }))
-      .sort((a, b) => b.at.localeCompare(a.at))[0]?.template
-      || localBudgets().map((key) => parse(key).template)[0]
-      || TEMPLATES.find((template) => live.demoNames?.[template]);
-    if (!latest) return null;
-    write(LIVE, { ...live, profile: latest });
-    if (window.Antive) window.Antive.state.profile = latest;
-    return latest;
+    const live = read(LIVE) || { demoNames: {}, layout: "auto" };
+    const profile = localBudgets().length ? TEMPLATES[0] : null;
+    write(LIVE, { ...live, profile });
+    if (window.Antive) window.Antive.state.profile = profile;
+    return profile;
   }
 
   async function signOut({ force = false } = {}) {

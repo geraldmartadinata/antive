@@ -21,6 +21,8 @@ Open http://127.0.0.1:8000/docs for interactive documentation of every endpoint.
 | `ANTIVE_CORS_ORIGINS` | `http://localhost:5173,http://127.0.0.1:5173` | Frontend origins, comma separated. |
 | `ANTIVE_RAG_ENDPOINT`, `ANTIVE_RAG_MODEL`, `ANTIVE_RAG_API_KEY` | unset | Optional model generation. See the main README. |
 
+The app's own pages no longer use the stored profiles: they keep the budget in the browser and call only `POST /api/parse`, the receipt reader and the guide. The profile endpoints below stay for tests and the pilot protocol.
+
 On first start the database gets two fictional profiles from the pilot: `pekerja` (young worker) and `mahasiswa` (student), both dated 11 January 2027.
 
 ## Endpoints
@@ -34,6 +36,7 @@ All amounts are integer rupiah. All dates are `YYYY-MM-DD`.
 | `POST /profiles/{id}/reset` | Pilot | Restore the fictional starting values |
 | `GET /profiles/{id}/budget` | Beranda | Spending room, bills due before income, goal |
 | `POST /profiles/{id}/advance` | Demo | Move the simulated date forward; income, bills and deposits are processed |
+| `POST /api/parse` | Cek belanja | Same as below without a profile: `{text, today}` → intent and draft |
 | `POST /profiles/{id}/parse` | Cek belanja | Text → intent and draft. `needs_confirmation` lists fields the user must fill |
 | `POST /profiles/{id}/checks/evaluate` | Cek belanja → Evaluasi | Compare cash now, next income date and installments without saving |
 | `POST /profiles/{id}/checks` | Evaluasi | Save a check and return the comparison |

@@ -37,71 +37,110 @@ def serve(app):
             thread.join(10)
 
 
-def exercise(browser, origin, template, nickname, demo):
-    with browser.new_context(service_workers="block") as ctx:
-        # Run the real app and API; only third-party font requests are blocked.
-        ctx.route("**/*", lambda route: route.continue_() if route.request.url.startswith(origin + "/")
-                  else route.abort())
-        page = ctx.new_page()
-        errors, traffic = [], []
-        page.on("pageerror", lambda error: errors.append(str(error)))
-        page.on("response", lambda r: traffic.append(
-            (r.request.method, urlsplit(r.url).path, r.status, r.request.post_data or "")))
-        page.goto(origin)
-        page.locator("#to-step-2").click()
-        page.locator(f'[data-profile="{template}"]').click()
-        if nickname:
-            page.locator("#nickname").fill(nickname)
-        if demo:
-            expect(page.locator("#profile-intro")).to_contain_text("browser ini")
-        page.locator("#finish").click()
-        page.wait_for_url("**/beranda.html")
-        budget = ctx.request.get(f"{origin}/profiles/{template}/budget").json()
-        for reload in (False, True):
-            if reload:
-                page.reload()
-            expect(page.locator("#room-label")).to_be_visible()
-            expect(page.locator(".h-display.amount")).to_have_text("Rp" + f"{budget['room']:,}".replace(",", "."))
-            if nickname:
-                expect(page.locator("#page h1")).to_have_text(f"Halo, {nickname}.")
-            else:
-                expect(page.locator("#page h1")).to_have_count(0)
-        selected = page.evaluate("Antive.state.profile")
-        if demo:
-            assert selected == template
-            assert all(m == "GET" and s < 400 for m, p, s, _ in traffic if p.startswith("/profiles"))
-            if nickname:
-                assert all(nickname not in body for _, _, _, body in traffic)
-            assert ctx.request.get(f"{origin}/profiles/{template}").json()["name"] != nickname
-        else:
-            assert selected.startswith(template + "-")
-            assert any((m, p, s) == ("POST", "/profiles", 201) for m, p, s, _ in traffic)
-            assert any((m, p, s) == ("PATCH", "/profiles/" + selected, 200) for m, p, s, _ in traffic)
-        # The immediate next step uses the actual calculation, not a saved/imaginary result.
-        page.locator('.decision-hero + section a[href="cek.html"]').click()
-        page.locator("#manual").click()
-        page.locator("#item").fill("Sepatu")
-        page.locator("#price").fill("275000")
-        page.locator("#next").click()
-        expect(page.locator("article.option").first).to_be_visible()
-        assert any((m, p, s) == ("POST", "/profiles/" + selected + "/checks/evaluate", 200)
-                   for m, p, s, _ in traffic)
-        assert not errors, errors
+def set_up(page, origin, name="Ani", income="700000", balance="500000", limit="300000", payday="2027-01-04", every="weekly"):
+    """Login page, then the budget form, as someone without an account."""
+    page.goto(origin)
+    page.locator("#guest").click()
+    page.locator("#nickname").fill(name)
+    page.locator(f'label[for="every-{every}"]').click()
+    for field, value in (("#income", income), ("#payday", payday), ("#balance", balance), ("#limit", limit)):
+        page.locator(field).fill(value)
+    page.locator("#finish").click()
+    page.wait_for_url("**/beranda.html")
 
 
 def main():
-    os.environ["ANTIVE_DB"] = ":memory:"
-    from app import app as demo
-    from antive.ai.local import app as writable
-    with sync_playwright() as pw, pw.chromium.launch(executable_path=os.getenv("ANTIVE_CHROMIUM")) as browser:
-        with serve(demo) as url:
-            for template in ("pekerja", "mahasiswa"):
-                for nickname in ("Gerald", ""):
-                    exercise(browser, url, template, nickname, True)
-                    print(f"PASS demo {template}, nickname={bool(nickname)}, reload + calculation")
-        with serve(writable) as url:
-            exercise(browser, url, "pekerja", "Nama lokal", False)
-            print("PASS native write, rename, reload + calculation")
+    from app import app
+    executable = os.getenv("ANTIVE_CHROMIUM")
+    with sync_playwright() as playwright, serve(app) as origin:
+        browser = playwright.chromium.launch(**({"executable_path": executable} if executable else {}))
+        context = browser.new_context(service_workers="block", timezone_id="Asia/Jakarta", viewport={"width": 390, "height": 844})
+        context.route("**/*", lambda route: route.continue_() if route.request.url.startswith(origin + "/") else route.abort())
+        page = context.new_page()
+        errors, writes = [], []
+        page.on("pageerror", lambda error: errors.append(str(error)))
+        page.on("request", lambda request: writes.append((urlsplit(request.url).path, request.post_data or "")) if request.method == "POST" else None)
+        page.clock.install(time="2026-12-29T09:00:00+07:00")
+        budget = lambda: page.evaluate("async () => { const p = await Antive.api.profile(); return [p.budget.balance, p.budget.room, p.settings.obligations.length, p.budget.due_before_income.length] }")
+
+        page.goto(origin + "/beranda.html")
+        page.wait_for_url("**/onboarding.html")
+        expect(page.locator("#google")).to_be_disabled()
+        page.locator("#guest").click()
+        page.locator("#finish").click()
+        expect(page.locator("#setup-error")).to_contain_text("pemasukan")
+        print("PASS login page first, empty form explained")
+
+        set_up(page, origin)
+        expect(page.locator("#page")).to_contain_text("Halo, Ani")
+        assert budget() == [500_000, 300_000, 0, 0], budget()
+        page.go_back()
+        page.wait_for_timeout(500)
+        assert "onboarding" not in page.url
+        print("PASS own figures on Home, login page stays closed")
+
+        page.goto(origin + "/riwayat.html")
+        page.locator('[data-sheet="expense-sheet"]').first.click()
+        page.locator("#e-item").fill("Kopi")
+        page.locator("#e-amount").fill("50.000")
+        page.locator("#expense-sheet [type=submit], #expense-form [type=submit]").first.click()
+        expect(page.locator("#page")).to_contain_text("Kopi")
+        assert budget()[:2] == [450_000, 250_000], budget()
+        print("PASS logged expense lowers balance and spending room")
+
+        page.goto(origin + "/cek.html")
+        page.locator("#text").fill("mau beli tas 100 ribu bayar tunai")
+        parsed = page.evaluate("async () => (await Antive.api.preview('mau beli tas 100 ribu bayar tunai')).draft.price")
+        assert parsed == 100_000
+        reason = {"code": "broken", "note": "tas lama robek dan tidak bisa dipakai"}
+        page.evaluate("""async (reason) => {
+          const buy = async (purchase, action) => { const saved = await Antive.api.saveCheck({bucket:"flexible", ...purchase}, crypto.randomUUID()); await Antive.api.decide(saved.id, {action, reason}); };
+          await buy({item:"Tas", price:100000, payment_method:"cash"}, "buy_cash");
+          await buy({item:"HP", price:900000, payment_method:"installment", installment:{payment:80000, months:12, upfront:20000, first_due:"2027-01-02"}}, "buy_installment");
+        }""", reason)
+        assert budget() == [330_000, 130_000, 0, 1], budget()
+        page.goto(origin + "/beranda.html")
+        expect(page.locator("#page")).to_contain_text("Cicilan HP 1/12")
+        print("PASS purchases lower the balance, instalments become bills")
+
+        page.clock.set_system_time("2027-01-05T09:00:00+07:00")
+        page.reload()
+        expect(page.locator("#page")).to_contain_text("5 Jan 2027")
+        assert budget()[0] == 330_000 - 80_000 + 700_000, budget()
+        assert budget()[1] == 300_000, budget()
+        print("PASS a week later: payday and instalment counted, limit renewed")
+
+        page.goto(origin + "/pengaturan.html#saldo")
+        page.locator('[name="balance"]').fill("1000000")
+        page.locator("#local-save").click()
+        page.wait_for_url("**/profil.html")
+        assert budget()[0] == 1_000_000, budget()
+        page.goto(origin + "/pengaturan.html#pemasukan")
+        page.locator('[name="income-next"]').fill("2027-03-01")
+        page.locator("#local-save").click()
+        expect(page.locator("#settings-error")).to_contain_text("satu periode")
+        print("PASS balance corrected, impossible payday explained")
+
+        assert all("500000" not in body and "700000" not in body for _, body in writes), writes
+        page.goto(origin + "/pengaturan-aplikasi.html")
+        page.locator('[data-sheet="delete-sheet"]').click()
+        page.locator("#confirm-delete").click()
+        page.wait_for_url("**/onboarding.html")
+        assert page.evaluate("Object.keys(localStorage).filter(k => /journal|expense|budget|live/.test(k))") == []
+        page.evaluate("localStorage.setItem('antive-v2-live', JSON.stringify({profile:'mahasiswa', profiles:{}, demoNames:{mahasiswa:'Lama'}}))")
+        page.goto(origin + "/beranda.html")
+        page.wait_for_url("**/onboarding.html")
+        assert not errors, errors
+        print("PASS delete clears everything, old sample profiles return to the login page")
+
+        wide = browser.new_context(service_workers="block", viewport={"width": 1280, "height": 720})
+        wide.route("**/*", lambda route: route.continue_() if route.request.url.startswith(origin + "/") else route.abort())
+        page = wide.new_page()
+        page.goto(origin)
+        page.locator("#guest").click()
+        expect(page.locator("#nickname")).to_be_visible(timeout=1000)
+        print("PASS a quick first click works on a wide screen")
+        browser.close()
 
 
 if __name__ == "__main__":

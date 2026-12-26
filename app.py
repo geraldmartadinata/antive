@@ -1,4 +1,4 @@
-"""Vercel entrypoint: serve the existing screens against fictional, read-only profiles.
+"""Vercel entrypoint: the screens plus stateless reading and guidance. Budgets never reach this server.
 
 Local development with a writable ledger still uses antive.ai.local:app.
 """
@@ -15,7 +15,7 @@ from antive.ai.web import router as ai_router
 from backend.app import create_app
 
 app = create_app(db_path=":memory:", rag_settings=None)
-# Seed the two fictional templates first, then make the connection read-only.
+# The two fictional templates only serve the API tests. Seed them first, then make the connection read-only.
 app.state.store.db.execute("PRAGMA query_only = ON")
 app.state.profile_mode = "browser_demo"
 app.include_router(ai_router)
@@ -23,7 +23,7 @@ app.include_router(ai_router)
 # POST also carries stateless calculations. Allow only those handlers, not ledger
 # edits: SQLite memory is per function instance, not per visitor or durable.
 _STATELESS = {
-    "/guidance", "/api/ai/search", "/api/ai/intent-shap", "/api/ai/scenario", "/api/ocr/parse",
+    "/api/parse", "/guidance", "/api/ai/search", "/api/ai/intent-shap", "/api/ai/scenario", "/api/ocr/parse",
 }
 _PROFILE_CALCULATION = re.compile(r"/profiles/(mahasiswa|pekerja)/(parse|checks/evaluate)")
 
