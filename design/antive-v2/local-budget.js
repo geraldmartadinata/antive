@@ -1,9 +1,9 @@
-/* Local edits to the two fictional public-preview budgets.
-   Integer rupiah / UTC-date mirror of antive/budget.py, not a network client. */
+/* The budget engine in the browser: integer rupiah, whole dates, no network.
+   A mirror of antive/budget.py; tests/test_browser_budget.py keeps the two in step. */
 (() => {
   "use strict";
   const DAY = 86_400_000, MAX_AMOUNT = 1_000_000_000_000;
-  const templates = ["pekerja", "mahasiswa"];
+  const templates = ["pekerja", "mahasiswa"]; // sample figures, only used by the parity tests
   const scopes = ["flex_limit", "obligations", "goal"];
   const obligationKeys = ["id", "name", "amount", "due", "every", "kind", "anchor_day"];
   const goalKeys = ["name", "saved", "target"];
@@ -322,7 +322,9 @@
   }
   function check(profileWithSettings, purchase) {
     seed(profileWithSettings);
-    const budget = modelSettings(profileWithSettings.settings);
+    return checkBudget(modelSettings(profileWithSettings.settings), purchase);
+  }
+  function checkBudget(budget, purchase) {
     const clean = confirmed(budget, purchase);
     const comparison = compare(budget, clean.price, clean.installment, clean.payment_method, clean.cash_buffer);
     const cash = comparison.options[0], plan = comparison.options.find(option => option.kind === "installment");
@@ -332,5 +334,77 @@
       bill_gap:!!cash.bill_gap, goal_gap:!!cash.goal_gap,
     }};
   }
-  window.AntiveLocalBudget = Object.freeze({normalize, profile, check});
+
+  /* ---------- A person's own budget ----------
+     "base" is what they typed, on the day they typed it (as_of) at a moment (set_at).
+     Everything later is worked out from it: paydays and bills that have passed, and "moves":
+       moves.spends    [{on, amount, bucket, at}]   expenses and purchases, counted once after set_at
+       moves.payments  [{id, name, due, amount}]    instalments still to pay or already due */
+  const baseKeys = ["version", "as_of", "set_at", "balance", "flex_limit", "income", "obligations", "goal"];
+  const stampOf = value => typeof value === "string" && Number.isFinite(Date.parse(value)) ? value : fail();
+  function ownIncome(value, today, previous = null) {
+    record(value, ["name", "amount", "next_on", "every", "anchor_day"], ["name", "amount", "next_on", "every"]);
+    const next_on = dateBound(value.next_on, today), every = categories(value.every, ["monthly", "weekly"]);
+    // A payday must fall within one period, or the current period would not have started yet.
+    if (next_on > (every === "weekly" ? plusDays(today, 7) : plusMonths(today, 1))) fail("Tanggal pemasukan terlalu jauh.");
+    const kept = previous && previous.next_on === next_on && previous.every === every ? previous.anchor_day : null;
+    return {name:text(value.name, 60), amount:integer(value.amount), next_on, every,
+      anchor_day:every === "monthly" ? kept ?? dayOf(next_on) : null};
+  }
+  function start(input, today, set_at) {
+    record(input, ["balance", "flex_limit", "income"], ["balance", "flex_limit", "income"]);
+    return {version:2, as_of:date(today), set_at:stampOf(set_at), balance:integer(input.balance, -MAX_AMOUNT),
+      flex_limit:integer(input.flex_limit), income:ownIncome(input.income, today), obligations:[], goal:null};
+  }
+  // Mirror of antive.budget.advance: receive income, pay bills and deposits.
+  function advance(budget, to) {
+    if (to < budget.today) fail("Tanggal tidak valid.");
+    const from = plusDays(budget.today, 1), end = plusDays(to, 1);
+    const paid = obligationsBetween(budget, from, end);
+    const income = [...dates(budget.income.next_on, budget.income.every, budget.income.anchor_day, from, end)].length * budget.income.amount;
+    const obligations = budget.obligations.flatMap(row => {
+      let due = row.due;
+      while (due !== null && due <= to) due = step(due, row.every, 1, row.anchor_day);
+      return due === null ? [] : [{...row, due}];
+    });
+    const deposits = sum(paid.filter(row => row.kind === "saving").map(row => row.amount));
+    return {...budget, today:to, balance:exact(budget.balance + income - sum(paid.map(row => row.amount))),
+      income:{...budget.income, next_on:nextAfter(budget.income, to)}, obligations,
+      goal:budget.goal ? {...budget.goal, saved:exact(budget.goal.saved + deposits)} : null};
+  }
+  function current(base, moves, today) {
+    record(base, baseKeys, baseKeys);
+    if (base.version !== 2) fail();
+    const set_at = stampOf(base.set_at);
+    const {balance, flex_limit, income, obligations, goal} = base;
+    const begun = modelSettings({today:base.as_of, balance, flex_limit, income, obligations, goal, expenses:[]});
+    // A device clock set back must not undo days that were already counted.
+    const now = date(today) < begun.today ? begun.today : today;
+    const rolled = advance(begun, now);
+    const spent = sum(moves.spends.filter(row => row.at > set_at).map(row => row.amount));
+    const paid = sum(moves.payments.filter(row => row.due > begun.today && row.due <= now).map(row => row.amount));
+    const settings = {...rolled, balance:exact(rolled.balance - spent - paid)};
+    const period = previousPayday(settings.income);
+    const flexible = sum(moves.spends.filter(row => row.bucket === "flexible" && row.on >= period && row.on <= now).map(row => row.amount));
+    settings.expenses = flexible ? [{id:"tercatat", on:now, item:"Tercatat", amount:flexible, bucket:"flexible", check_id:null}] : [];
+    const budget = {...settings, obligations:[...settings.obligations, ...moves.payments.filter(row => row.due > now)
+      .map(row => ({...row, every:"once", kind:"bill", anchor_day:null}))]};
+    return {settings, budget};
+  }
+  function own(base, moves, today) {
+    const {settings, budget} = current(base, moves, today);
+    return {settings, budget:spendingRoom(budget)};
+  }
+  const ownCheck = (base, moves, today, purchase) => checkBudget(current(base, moves, today).budget, purchase);
+  // Saving an edit starts a new base from today's figures.
+  function rebase(base, moves, today, patch, set_at) {
+    const {settings} = current(base, moves, today);
+    const {balance, income, ...rest} = record(patch, ["balance", "income", ...scopes]);
+    const next = {...settings, ...normalize(settings, rest)};
+    if (Object.hasOwn(patch, "balance")) next.balance = integer(balance, -MAX_AMOUNT);
+    if (Object.hasOwn(patch, "income")) next.income = ownIncome(income, settings.today, settings.income);
+    return {version:2, as_of:settings.today, set_at:stampOf(set_at), balance:next.balance, flex_limit:next.flex_limit,
+      income:next.income, obligations:next.obligations, goal:next.goal};
+  }
+  window.AntiveLocalBudget = Object.freeze({normalize, profile, check, start, own, ownCheck, rebase});
 })();

@@ -111,12 +111,12 @@
           : null)
         : ready[0];
       page.removeAttribute("aria-busy");
-      const named = !Object.values(Antive.templates).includes(profile.name);
+      const named = Boolean(profile.name);
       const usedPct = budget.flex_limit ? Math.min(100, Math.round(budget.flex_spent / budget.flex_limit * 100)) : 0;
       const daysLeft = daysBetween(budget.today, budget.next_income.on);
       page.innerHTML = `
         <section>
-          <p class="eyebrow">${mode === "browser_demo" ? t("Tanggal simulasi · ", "Simulation date · ") : ""}${day(budget.today)}${named ? "" : " · " + escape(profile.name)}</p>
+          <p class="eyebrow">${day(budget.today)}</p>
           ${named ? `<h1 class="serif" style="font-size:30px;line-height:36px;margin:.375rem 0 0">Halo, ${escape(profile.name)}.</h1>` : ""}
         </section>
 
@@ -199,13 +199,14 @@
             <div class="well stack" style="gap:.5rem;margin-top:.25rem">
               <div class="between"><span>Sisa batas belanja</span><strong class="amount">${rupiah(budget.flex_left)}</strong></div>
               <div class="between"><span>Saldo setelah tagihan dan setoran</span><strong class="amount">${rupiah(budget.free_balance)}</strong></div>
+              <p class="hint" style="margin:0">${t(`Saldo tercatat ${rupiah(budget.balance)}. Antive menghitungnya dari pemasukan, tagihan, pengeluaran, dan pembelian yang tercatat.`, `Recorded balance ${rupiah(budget.balance)}. Antive works it out from the income, bills, expenses and purchases on record.`)} <a href="pengaturan.html?from=home#saldo" style="text-decoration:underline">${t("Beda dengan saldo asli? Perbarui", "Different from your real balance? Update it")}</a></p>
               <p class="hint" style="margin:0">${t("Antive memakai angka yang lebih kecil dari dua rincian di atas, dengan batas bawah Rp0.", "Antive uses the smaller of the two amounts above, with a minimum of Rp0.")}</p>
             </div>
           </details>${editLink("batas", t("Ubah batas belanja", "Edit spending limit"))}</div>
         </section>
 
           <section class="card stack" aria-labelledby="due-title">
-            <div class="between"><h2 class="h-section" id="due-title">Sebelum ${escape(budget.next_income.name.toLowerCase())} masuk</h2>${editLink("tagihan", t("Ubah tagihan dan setoran", "Edit bills and deposits"), t("Lihat rincian tagihan dan setoran", "View bill and deposit details"))}</div>
+            <div class="between"><h2 class="h-section" id="due-title" data-no-i18n>${t("Sebelum pemasukan masuk", "Before your next income")}</h2>${editLink("tagihan", t("Ubah tagihan dan setoran", "Edit bills and deposits"), t("Lihat rincian tagihan dan setoran", "View bill and deposit details"))}</div>
             ${budget.due_before_income.length ? `<ul class="plain-list">${budget.due_before_income.map((row) => `
               <li class="between"><span>${escape(row.name)}<small>${day(row.due)} · ${row.kind === "saving" ? "Setoran" : "Tagihan"}</small></span>
                 <span class="row-values"><span class="amount">${rupiah(row.amount)}</span><span class="badge ${daysBetween(budget.today, row.due) <= 1 ? "amber" : ""}">${whenLabel(budget.today, row.due)}</span></span></li>`).join("")}</ul>
