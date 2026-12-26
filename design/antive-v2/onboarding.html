@@ -15,26 +15,18 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Antive">
-<link rel="stylesheet" href="antive.css?v=24">
+<link rel="stylesheet" href="antive.css?v=25">
 <link rel="stylesheet" href="motion.css?v=19">
-<script src="motion.js?v=19"></script>
+<script src="motion.js?v=20"></script>
 <style>
   .intro { min-height: 100dvh; display: flex; flex-direction: column; padding: calc(2.5rem + env(safe-area-inset-top, 0px)) var(--page-x) calc(1.5rem + env(safe-area-inset-bottom, 0px)); gap: 2rem; }
   .intro .grow { flex: 1; display: flex; flex-direction: column; gap: 1.5rem; }
-  .dots { display: flex; gap: 6px; justify-content: center; }
-  .dots span { width: 6px; height: 6px; border-radius: 6px; background: var(--hairline-strong); }
-  .dots span.on { width: 20px; background: var(--primary); }
-  .promise { display: flex; gap: 0.875rem; align-items: flex-start; }
-  .promise .leading { flex-shrink: 0; }
-  .pick { display: flex; flex-direction: column; gap: 0.75rem; }
   .profile-radio { position:absolute; width:1px; height:1px; padding:0; margin:-1px; clip-path:inset(50%); overflow:hidden; }
   .profile-radio:checked + .choice { border:1.5px solid var(--primary); background-color:#fbf7f1; }
   :root[data-theme="dark"] .profile-radio:checked + .choice { background-color:#1f2a34; }
   .profile-radio:focus-visible + .choice { outline:2px solid var(--primary); outline-offset:3px; }
   .profile-radio:disabled + .choice { cursor:wait; }
-  .pick .choice { cursor:pointer; }
-  .pick .choice > .grow { display: flex; flex-direction: column; gap: 2px; }
-  .figures { display: grid; grid-template-columns: 1fr 1fr; gap: 0.25rem 1rem; margin-top: 0.5rem; font-size: 13px; }
+  #setup .choice { cursor:pointer; font: 600 15px/20px var(--sans, inherit); letter-spacing:0; text-transform:none; color:var(--text); }
   [hidden] { display: none !important; }
   .intro { padding-top: calc(1.75rem + env(safe-area-inset-top, 0px)); gap: 1.25rem; }
   .intro .grow { gap: 1rem; }
@@ -71,67 +63,28 @@
       </figure>
       <h1 id="intro-title" tabindex="-1" class="serif" style="font-size:36px;line-height:42px;margin:0;text-align:center">Pikir dua kali<br>sebelum bayar.</h1>
       <p class="muted" style="margin:0;font-size:15px;line-height:24px;text-align:center">Lagi pengen beli sesuatu? Catat dulu di Antive. Setiap keinginan diberi jeda dan beberapa pertanyaan singkat, supaya kamu memutuskan dengan tenang, bukan karena dorongan sesaat.</p>
-      <ol class="promises">
+      <ol class="promises" id="promises">
         <li><b>01</b><span><strong>Catat keinginanmu</strong> seperti chat, misalnya "sepatu flash sale 275rb"</span></li>
         <li><b>02</b><span><strong>Jawab refleksi singkat</strong> dorongan, rencana, dan perasaanmu</span></li>
         <li><b>03</b><span><strong>Beri jeda, lalu putuskan</strong> masih mau? beli, atau lepaskan</span></li>
       </ol>
     </div>
-    <div class="stack">
-      <div class="dots" aria-hidden="true"><span class="on"></span><span></span></div>
-      <button class="btn primary block" id="to-step-2">Mulai</button>
-      <a class="btn ghost block" id="have-account" href="akun.html" data-no-i18n hidden></a>
+    <div class="stack" id="login" data-no-i18n>
+      <button class="btn primary block" type="button" id="google" disabled></button>
+      <button class="btn secondary block" type="button" id="guest"></button>
+      <p class="hint" id="login-hint" role="status" style="margin:0;text-align:center;min-height:2.6em"></p>
     </div>
   </section>
 
-  <section class="intro" id="step-2" hidden aria-labelledby="pick-title">
-    <div class="between">
-      <button class="icon-btn" id="to-step-1" aria-label="Kembali" style="margin-left:-.75rem"><span class="icon">arrow_back</span></button>
-      <span class="eyebrow">Langkah 2 dari 2</span>
-    </div>
-    <div class="grow">
-      <div class="stack" style="gap:.5rem">
-        <h1 id="pick-title" tabindex="-1" class="serif" style="font-size:30px;line-height:36px;margin:0">Mulai dari profil contoh</h1>
-        <p class="muted" id="profile-intro" style="margin:0">Pilih satu anggaran contoh untuk mencoba cek belanja.</p>
-      </div>
-      <div class="pick" role="radiogroup" aria-required="true" aria-label="Profil contoh" aria-describedby="pick-error">
-        <input class="profile-radio" type="radio" name="sample-budget" id="profile-mahasiswa" value="mahasiswa" data-profile="mahasiswa" autocomplete="off" required>
-        <label class="choice" for="profile-mahasiswa">
-          <span class="leading" aria-hidden="true"><span class="icon">school</span></span>
-          <span class="grow" style="flex:1">
-            <span style="font-weight:600;display:block">Mahasiswa</span>
-            <span class="small muted">Uang saku mingguan</span>
-            <span class="figures muted"><span>Uang saku</span><span class="amount" style="color:var(--text)">Rp350.000/minggu</span><span>Batas belanja</span><span class="amount" style="color:var(--text)">Rp300.000/minggu</span></span>
-          </span>
-        </label>
-        <input class="profile-radio" type="radio" name="sample-budget" id="profile-pekerja" value="pekerja" data-profile="pekerja" autocomplete="off" required>
-        <label class="choice" for="profile-pekerja">
-          <span class="leading" aria-hidden="true"><span class="icon">work</span></span>
-          <span class="grow" style="flex:1">
-            <span style="font-weight:600;display:block">Pekerja muda</span>
-            <span class="small muted">Gaji bulanan</span>
-            <span class="figures muted"><span>Gaji</span><span class="amount" style="color:var(--text)">Rp2.700.000/bulan</span><span>Batas belanja</span><span class="amount" style="color:var(--text)">Rp950.000/bulan</span></span>
-          </span>
-        </label>
-      </div>
-      <p class="hint warn" id="pick-error" role="alert" hidden></p>
-      <div class="field">
-        <label for="nickname">Nama panggilan (opsional)</label>
-        <input class="input" id="nickname" maxlength="30" autocomplete="given-name" placeholder="Nama panggilanmu">
-      </div>
-      <div class="well small muted hstack" style="align-items:flex-start"><span class="icon" style="font-size:18px">lock</span><span id="sample-data-warning">Angka contoh ini fiktif. Antive tidak meminta data bank atau kata sandi.</span></div>
-    </div>
-    <div class="stack">
-      <div class="dots" aria-hidden="true"><span></span><span class="on"></span></div>
-      <p class="hint" id="onboarding-status" role="status"></p>
-      <button class="btn primary block" id="finish">Masuk ke Beranda</button>
-    </div>
+  <section class="intro" id="step-2" hidden aria-labelledby="setup-title" data-no-i18n>
+    <button class="icon-btn" type="button" id="to-step-1" style="margin-left:-.75rem;align-self:flex-start"><span class="icon" aria-hidden="true">arrow_back</span></button>
+    <form class="grow" id="setup" novalidate></form>
   </section>
 
 </div>
-<script src="local-budget.js?v=1"></script>
-<script src="cloud.js?v=1"></script>
-<script src="shell.js?v=26"></script>
-<script src="onboarding.js?v=17"></script>
+<script src="local-budget.js?v=2"></script>
+<script src="cloud.js?v=2"></script>
+<script src="shell.js?v=27"></script>
+<script src="onboarding.js?v=18"></script>
 </body>
 </html>
