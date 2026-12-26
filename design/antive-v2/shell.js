@@ -4,7 +4,7 @@
   const storageKey = "antive-v2-live";
   const draftKey = "antive-v2-confirmed";
   const modes = ["auto", "phone", "desktop"];
-  const templates = { pekerja: "Pekerja muda", mahasiswa: "Mahasiswa" };
+  const OWN = "utama"; // everyone has one budget of their own
   const tabs = [
     ["beranda", "Beranda", "home"],
     ["cek", "Cek", "add_circle"],
@@ -35,17 +35,13 @@
     return true;
   }
 
-  const legacy = read("localStorage", "antive-v2");
   const saved = read("localStorage", storageKey);
-  const legacyProfile = legacy?.onboarded && Object.hasOwn(templates, legacy.profile)
-    ? legacy.profile : null;
+  const budgetKey = "antive-v2-budget:" + OWN;
   const state = {
-    profile: saved && Object.hasOwn(saved, "profile") ? saved.profile : legacyProfile,
-    profiles: saved?.profiles ?? (legacyProfile ? { [legacyProfile]: legacyProfile } : {}),
-    demoNames: Object.fromEntries(Object.keys(templates).filter((key) =>
-      typeof saved?.demoNames?.[key] === "string").map((key) => [key, saved.demoNames[key].slice(0, 30)])),
+    // Without a budget there is nothing to open yet, for example after deleting the data on another device.
+    profile: saved?.profile === OWN && read("localStorage", budgetKey) ? OWN : null,
+    demoNames: typeof saved?.demoNames?.[OWN] === "string" ? { [OWN]: saved.demoNames[OWN].slice(0, 30) } : {},
     layout: "auto",
-    nickname: typeof saved?.nickname === "string" ? saved.nickname.slice(0, 30) : "",
   };
   const save = () => write("localStorage", storageKey, state);
 
@@ -245,7 +241,7 @@
   class ApiError extends Error {
     constructor(status) {
       const messages = {
-        404: "Data ini sudah tidak tersedia. Buka ulang halaman atau pilih profil contoh.",
+        404: "Data ini sudah tidak tersedia. Buka ulang halaman.",
         409: "Data sudah berubah. Periksa kembali sebelum melanjutkan.",
         422: "Periksa nominal, tanggal, dan isian wajib.",
       };
@@ -269,11 +265,7 @@
       throw new Error("Koneksi ke server terputus. Coba lagi.");
     }
     if (!response.ok) {
-      const error = new ApiError(response.status);
-      if (response.status === 403 && (await response.json().catch(() => null))?.code === "read_only_demo") {
-        error.message = "Anggaran contoh tidak dapat diubah. Keputusan dan pengeluaran dapat dicatat di riwayat browser ini.";
-      }
-      throw error;
+      throw new ApiError(response.status);
     }
     return response.status === 204 ? null : response.json();
   }
@@ -282,73 +274,77 @@
   // A network error is retryable; it must never turn into an offline success.
   let modeRequest;
   let runtimeInfo = {};
+  /* Budgets, decisions and expenses live in this browser (and in the account when signed in).
+     The server only reads text and looks up guidance, so the same screens work locally and online. */
   function profileMode() {
     if (!modeRequest) modeRequest = request("/health").then((health) => {
-      if (!health.ok || !["browser_demo", "writable"].includes(health.profile_mode)) {
-        throw new Error("Mode profil tidak tersedia. Coba lagi.");
-      }
-      runtimeInfo = { ...health, capabilities: {
-        ...health.capabilities,
-        ...(health.profile_mode === "browser_demo" ? {
-          local_journal: true, local_budget_edit: Boolean(budgetEngine()),
-        } : { local_budget_edit: false }),
-      }};
-      return health.profile_mode;
+      if (!health.ok) throw new Error("Antive belum siap. Coba lagi.");
+      runtimeInfo = { ...health, capabilities: { ...health.capabilities, local_journal: true, local_budget_edit: true } };
+      return "browser_demo";
     }).catch((error) => { modeRequest = null; throw error; });
     return modeRequest;
   }
 
-  const storageError = () => new Error("Browser tidak bisa menyimpan profil. Izinkan penyimpanan situs lalu coba lagi.");
+  const storageError = () => new Error("Browser tidak bisa menyimpan data. Izinkan penyimpanan situs lalu coba lagi.");
   // Tells online saving (cloud.js) which entry is about to change. Does nothing when signed out.
   const cloudLinked = () => Boolean(window.AntiveCloud?.linked());
   const changing = (key) => window.AntiveCloud?.changing(key);
-  const budgetFields = new Set(["flex_limit", "obligations", "goal"]);
-  const budgetKey = id => "antive-v2-budget:" + id;
-  // Invalidate only old cached sample profiles, never a user budget or journal.
-  const seedKey = id => "antive-v2-seed-v2:" + id;
-  const seedCache = new Map();
-  function budgetEngine() {
-    const engine = window.AntiveLocalBudget;
-    return engine && ["normalize","profile","check"].every(key => typeof engine[key] === "function") ? engine : null;
+
+  const today = () => {
+    const now = new Date(), two = (value) => String(value).padStart(2, "0");
+    return `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}`;
+  };
+  function engine() {
+    if (!window.AntiveLocalBudget) throw new Error(locale === "en-US" ? "Your budget could not be loaded. Reload and try again." : "Anggaran belum dapat dimuat. Muat ulang lalu coba lagi.");
+    return window.AntiveLocalBudget;
   }
-  function overridesFor(id) {
-    if (!Object.hasOwn(templates, id)) throw new ApiError(422);
-    const raw = localStorage.getItem(budgetKey(id));
-    if (raw === null) return null;
-    const data = JSON.parse(raw);
-    if (!data || typeof data !== "object" || !Object.keys(data).length || !Object.keys(data).every(k=>budgetFields.has(k))) throw new ApiError(422);
-    return data;
+  function baseBudget() {
+    const base = read("localStorage", budgetKey);
+    if (!base) throw new ApiError(404);
+    return base;
   }
-  async function seedFor(id) {
-    if (!Object.hasOwn(templates, id)) throw new ApiError(422);
-    const cached = seedCache.get(id) || read("sessionStorage", seedKey(id));
-    if (cached?.id === id && cached.settings && cached.budget) return cached;
-    const seed = await request("/profiles/" + encodeURIComponent(id));
-    if (seed?.id !== id || !seed.settings || !seed.budget) throw new ApiError(422);
-    seedCache.set(id, seed);
-    return seed;
+  function saveBase(base) {
+    changing(budgetKey);
+    if (!write("localStorage", budgetKey, base)) throw storageError();
   }
-  function withBudget(seed, changes) {
-    if (!changes) return seed;
-    const engine = budgetEngine();
-    if (!engine) throw new Error(locale === "en-US" ? "Your local budget could not be loaded. Reload and try again." : "Anggaran lokal belum dapat dimuat. Muat ulang lalu coba lagi.");
-    return engine.profile(seed, changes);
+  /* What happened to the money since the budget was set: logged expenses, purchases and instalments. */
+  function moves() {
+    const spends = localExpenses(OWN).map((row) => ({ on:row.on, amount:row.amount, bucket:row.bucket, at:row.recorded_at }));
+    const payments = [];
+    for (const row of journal()) {
+      const { action, on, at } = row.decision || {};
+      if (!at) continue;
+      if (action === "buy_cash" && row.price > 0) spends.push({ on, amount:row.price, bucket:row.bucket, at });
+      if (action !== "buy_installment") continue;
+      const plan = row.comparison.options.find((option) => option.kind === "installment");
+      if (plan?.status !== "ready") continue;
+      if (plan.terms.upfront) spends.push({ on, amount:plan.terms.upfront, bucket:row.bucket, at });
+      const label = { paylater:"PayLater", credit:"Kartu kredit", installment:"Cicilan" }[plan.method] || "Cicilan";
+      const later = plan.payments.filter((payment) => payment.on > on);
+      later.forEach((payment, index) => payments.push({
+        id:`beli-${row.id.toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 12)}-${index + 1}`,
+        name:`${label} ${row.item}${later.length > 1 ? ` ${index + 1}/${later.length}` : ""}`,
+        due:payment.on, amount:payment.amount,
+      }));
+    }
+    return { spends, payments };
+  }
+  async function startBudget(input, name) {
+    const base = engine().start(input, today(), new Date().toISOString());
+    if (name) { changing("name:" + OWN); state.demoNames[OWN] = name.slice(0, 30); }
+    saveBase(base);
+    state.profile = OWN;
+    if (!save()) throw storageError();
+  }
+  // Reopens a budget that is already in this browser. False when there is none.
+  function resumeBudget() {
+    if (!read("localStorage", budgetKey)) return false;
+    state.profile = OWN;
+    return save();
   }
   async function editProfile(patch) {
-    const id = state.profile;
-    if (await profileMode() !== "browser_demo") return request("/profiles/" + encodeURIComponent(id), "PATCH", patch);
-    if (!budgetEngine() || !patch || !Object.keys(patch).length || !Object.keys(patch).every(k=>budgetFields.has(k))) throw new ApiError(422);
-    const seed = await seedFor(id);
-    const prior = overridesFor(id);
-    const safe = budgetEngine().normalize(withBudget(seed, prior).settings, patch);
-    if (!safe || !Object.keys(safe).length || !Object.keys(safe).every(k=>budgetFields.has(k))) throw new ApiError(422);
-    const merged = {...(prior || {}), ...safe};
-    const profile = withBudget(seed, merged);
-    changing(budgetKey(id));
-    if (!write("localStorage", budgetKey(id), merged)) throw storageError();
-    // This is only the unmodified, publicly available seed, never the user's data.
-    write("sessionStorage", seedKey(id), seed);
-    return profile;
+    saveBase(engine().rebase(baseBudget(), moves(), today(), patch, new Date().toISOString()));
+    return readProfile();
   }
   const purchaseFields = ["item", "price", "installment", "bucket", "pressure", "urgent", "text", "payment_method", "cash_buffer"];
   const selectFields = (value, fields) => Object.fromEntries(fields
@@ -363,32 +359,15 @@
     return body;
   }
   async function evaluatePurchase(purchase) {
-    const id = state.profile;
-    const body = purchasePayload(purchase);
-    if (await profileMode() === "browser_demo") {
-      const overrides = overridesFor(id);
-      if (overrides) {
-        const effective = withBudget(await seedFor(id), overrides);
-        return {...budgetEngine().check(effective, body), calculation_mode:"browser_local"};
-      }
-    }
-    return request("/profiles/" + encodeURIComponent(id) + "/checks/evaluate", "POST", body);
+    return {...engine().ownCheck(baseBudget(), moves(), today(), purchasePayload(purchase)), calculation_mode:"browser_local"};
   }
   async function readProfile() {
-    const id = state.profile;
-    if (!id) throw new ApiError(422);
-    // Both reads are required, but the profile GET does not depend on the mode.
-    // Do not persist or reuse writable profile results across requests.
-    const [mode, seed] = await Promise.all([profileMode(), request("/profiles/" + encodeURIComponent(id))]);
-    if (mode !== "browser_demo") return seed;
-    const updates = overridesFor(id);
-    if (seed?.id !== id || !seed.settings || !seed.budget) throw new ApiError(422);
-    seedCache.set(id, seed);
-    if (updates) write("sessionStorage", seedKey(id), seed);
-    const profile = withBudget(seed, updates), name = state.demoNames[id];
-    const rows = journal(id), skipped = rows.filter(x => x.decision?.action === "skip");
-    return {...profile, name:name || profile.name, summary:{
-      ...profile.summary, checks:rows.length, skipped:skipped.length,
+    if (!state.profile) throw new ApiError(422);
+    await profileMode();
+    const { settings, budget } = engine().own(baseBudget(), moves(), today());
+    const rows = journal(), skipped = rows.filter(x => x.decision?.action === "skip");
+    return {id:OWN, template:OWN, name:state.demoNames[OWN] || "", settings, budget, summary:{
+      checks:rows.length, skipped:skipped.length,
       money_kept:skipped.reduce((sum,r) => sum + (r.price || 0), 0),
       bought:rows.filter(r => r.decision?.action?.startsWith("buy")).length,
       open:rows.filter(r => !r.decision || r.decision.action === "wait").length,
@@ -397,19 +376,11 @@
     }};
   }
   async function setNickname(name) {
-    if (await profileMode() === "browser_demo") {
-      if (!Object.hasOwn(templates, state.profile)) throw new Error("Pilih profil contoh.");
-      changing("name:" + state.profile);
-      state.demoNames[state.profile] = name;
-      if (!save()) throw storageError();
-    } else {
-      await request(profilePath(), "PATCH", { name });
-      state.nickname = name;
-      save();
-    }
+    changing("name:" + OWN);
+    state.demoNames[OWN] = name;
+    if (!save()) throw storageError();
   }
 
-  // A decision journal, not a shared account or an amendment to the fixture balance.
   const journalPrefix = (id = state.profile) => "antive-journal-v1:" + id + ":";
   function journal(id = state.profile) {
     const prefix = journalPrefix(id);
@@ -449,7 +420,7 @@
     return rec;
   }
   function expensePrefix(profile) {
-    if (!Object.hasOwn(templates, profile)) throw new ApiError(422);
+    if (profile !== OWN) throw new ApiError(422);
     return "antive-v2-expense:" + profile + ":";
   }
   function localExpenses(profile) {
@@ -463,24 +434,21 @@
   }
   async function recordExpense(expense) {
     const profile = state.profile;
-    if (await profileMode() !== "browser_demo") return request("/profiles/" + encodeURIComponent(profile) + "/expenses", "POST", expense);
     const prefix = expensePrefix(profile), {amount, bucket, request_id:id} = expense;
     const item = typeof expense.item === "string" ? expense.item.trim() : "";
     if (!item || item.length > 100 || !Number.isSafeInteger(amount) || amount < 1 || amount > 1e12 ||
       !["essential","flexible"].includes(bucket) || typeof id !== "string" || !/^[A-Za-z0-9_-]{1,100}$/.test(id)) throw new ApiError(422);
-    const fixture = await request("/profiles/" + encodeURIComponent(profile));
     const key = prefix + id, prior = read("localStorage", key);
     if (prior) {
       if (prior.item !== item || prior.amount !== amount || prior.bucket !== bucket) throw new ApiError(409);
       return prior;
     }
-    const row = {id, on:fixture.settings.today, item, amount, bucket, local:true, recorded_at:new Date().toISOString()};
+    const row = {id, on:today(), item, amount, bucket, local:true, recorded_at:new Date().toISOString()};
     changing(key);
     if (!write("localStorage", key, row)) throw storageError();
     return row;
   }
   function clearJournal() {
-    seedCache.clear();
     for (const store of [localStorage,sessionStorage]) {
       Object.keys(store).filter(k => k === "antive-v2" || k.startsWith("antive-v2-") || k.startsWith("antive-journal-v1:")).forEach(k => store.removeItem(k));
     }
@@ -530,24 +498,19 @@
     const waitedOut = (decision, today) => decision?.action === "wait" && typeof decision.until === "string" && decision.until <= today;
     return { reasonError, clean, waitedOut, valid, impulsive, moods };
   })();
-  const profilePath = () => "/profiles/" + encodeURIComponent(state.profile);
   const api = {
     profile: readProfile,
     updateProfile: editProfile,
-    advance: (to) => request(profilePath() + "/advance", "POST", { to }),
-    preview: (text) => request(profilePath() + "/parse", "POST", { text }),
-    checks: async () => (await profileMode()) === "browser_demo" ? journal() : request(profilePath() + "/checks"),
+    preview: (text) => request("/api/parse", "POST", { text, today: today() }),
+    checks: async () => journal(),
     check: async (id) => {
-      if (await profileMode() !== "browser_demo") return request(profilePath() + "/checks/" + encodeURIComponent(id));
       const row = getLocal(id);
-      if (row.decision && row.decision.action !== "wait" || !overridesFor(state.profile)) return row;
+      if (row.decision && row.decision.action !== "wait") return row;
       return {...row, ...await evaluatePurchase(row), id:row.id, created_on:row.created_on, recorded_at:row.recorded_at, decision:row.decision};
     },
     evaluate: evaluatePurchase,
     saveCheck: async (draft, requestId, reflection, contextFollowup) => {
-      const profile = state.profile, mode = await profileMode();
-      if (profile !== state.profile) throw new ApiError(409);
-      if (mode !== "browser_demo") return request(profilePath() + "/checks", "POST", {...purchasePayload(draft), request_id:requestId});
+      const profile = state.profile;
       const existing = read("localStorage", journalPrefix(profile) + requestId);
       if (existing) return existing;
       const result = await api.evaluate(draft);
@@ -556,12 +519,10 @@
         recorded_at:new Date().toISOString(), decision:null});
     },
     saveLocalWait: async (id, result, until, reflection, contextFollowup, thought) => {
-      const profile = state.profile;
-      if (await profileMode() !== "browser_demo" || profile !== state.profile) throw new ApiError(409);
       if (typeof id !== "string" || !id || !result?.comparison?.today) throw new ApiError(422);
       const current = read("localStorage", journalPrefix() + id);
       if (current?.decision && current.decision.action !== "wait") throw new ApiError(409);
-      const on = (current || result).comparison.today;
+      const on = today();
       if (!dateAfter(on, until)) throw new ApiError(422);
       if (current?.decision?.until === until) return current;
       const entry = current || {...withLocalReflection(result, reflection, contextFollowup), id, created_on:on, recorded_at:new Date().toISOString()};
@@ -570,14 +531,12 @@
         ...(kept ? {reflection:kept} : {}), ...(current?.decision ? {after_wait:true} : {})}});
     },
     setLocalWaitReminder: async (id, until) => {
-      if (await profileMode() !== "browser_demo") throw new ApiError(409);
       const entry = getLocal(id), prior = entry.decision;
       if (prior?.action !== "wait" || prior.until !== until) throw new ApiError(409);
       if (prior.reminder === true) return entry;
       return storeEntry({...entry, decision:{...prior, reminder:true}});
     },
     decide: async (id, choice) => {
-      if (await profileMode() !== "browser_demo") return request(profilePath() + "/checks/" + encodeURIComponent(id) + "/decision", "POST", choice);
       // Freeze the comparison the user is deciding on, not an earlier draft
       // computed before they changed this browser's budget.
       const entry = await api.check(id), on = entry.comparison.today;
@@ -586,7 +545,10 @@
         throw new ApiError(409);
       }
       if (!["wait","buy_cash","buy_installment","skip"].includes(choice.action)) throw new ApiError(422);
-      const decision = {action:choice.action, on};
+      // Buying changes the budget, so the amounts have to be known.
+      const plan = entry.comparison.options.find((option) => option.kind === "installment");
+      if (choice.action === "buy_cash" && !entry.price || choice.action === "buy_installment" && plan?.status !== "ready") throw new ApiError(422);
+      const decision = {action:choice.action, on, at:new Date().toISOString()};
       const prior = entry.decision, kept = impulse.clean(choice.reflection) || prior?.reflection;
       if (choice.action.startsWith("buy") && !impulse.waitedOut(prior, on)) {
         const problem = impulse.reasonError(choice.reason, kept);
@@ -603,14 +565,9 @@
     },
     searchGuide: (text) => request("/api/ai/search", "POST", {text}),
     guidance: (signals) => request("/guidance", "POST", signals),
-    expenses: async () => {
-      const profile = state.profile;
-      const [sample, mode] = await Promise.all([request(profilePath() + "/expenses"), profileMode()]);
-      return mode === "browser_demo" ? [...localExpenses(profile), ...sample] : sample;
-    },
+    expenses: async () => localExpenses(state.profile),
     logExpense: recordExpense,
     reset: async () => {
-      if (await profileMode() !== "browser_demo") return request(profilePath() + "/reset", "POST");
       if (cloudLinked()) {
         // Online rows go first. If that fails, nothing is deleted here either.
         try { await window.AntiveCloud.wipe(); }
@@ -619,49 +576,6 @@
       clearJournal();
     },
   };
-
-  async function selectProfile(template) {
-    if (!Object.hasOwn(templates, template)) throw new Error("Pilih profil contoh.");
-    if (await profileMode() === "browser_demo") {
-      // Use the genuine budget and stateless AI endpoints for this exact seed.
-      await request("/profiles/" + template);
-      state.profile = template;
-      // Keep any native profile mapping intact; do not create a shared record.
-      if (!save()) throw storageError();
-      return;
-    }
-    let id = state.profiles[template];
-    if (!id || Object.hasOwn(templates, id)) {
-      id = template + "-" + crypto.randomUUID().replaceAll("-", "").slice(0, 25);
-      state.profiles[template] = id;
-      save();
-    }
-    const path = "/profiles/" + encodeURIComponent(id);
-    try {
-      await request(path);
-    } catch (error) {
-      if (error.status !== 404) throw error;
-      try {
-        await request("/profiles", "POST", { id, template });
-      } catch (creationError) {
-        if (creationError.status !== 409) throw creationError;
-        await request(path);
-      }
-    }
-    state.profile = id;
-    save();
-  }
-
-  function restartOnboarding() {
-    // Forget only the current selection. Selecting a persona again must restore
-    // its original ledger, nickname and settings, including the display PIN.
-    const old = state.profile;
-    state.profile = null;
-    if (!save()) { state.profile = old; throw storageError(); }
-    sessionStorage.removeItem(draftKey);
-    sessionStorage.removeItem(unlockedKey);
-    sessionStorage.removeItem(waitReturnKey);
-  }
 
   function saveDraft(purchase, displayDetails = null) {
     const details = displayDetails && {...displayDetails};
@@ -844,50 +758,13 @@
     page.innerHTML = '<p role="status" class="well">Memuat data…</p>';
   }
 
-  /* A 404 usually means the server lost this device's profile (for example after a restart with a
-     temporary database). Recreate the same sample profile and carry on instead of showing a dead end. */
-  let recovering = false;
-  async function profileMissing() {
-    try { await request(profilePath()); return false; }
-    catch (error) { return error.status === 404; }
-  }
-  async function recoverProfile() {
-    const template = (Object.hasOwn(templates, state.profile) ? state.profile : null)
-      || Object.keys(state.profiles).find((key) => state.profiles[key] === state.profile)
-      || Object.keys(templates).find((key) => String(state.profile || "").startsWith(key + "-")) || "pekerja";
-    delete state.profiles[template];
-    await selectProfile(template);
-    if (state.nickname && await profileMode() === "writable") await setNickname(state.nickname).catch(() => {});
-  }
   function showError(page, error, retry) {
     page.removeAttribute("aria-busy");
-    const draw = (message, label, action) => {
-      page.innerHTML = `<section class="card stack"><p role="alert" style="margin:0">${escape(message)}</p>
-        <button class="btn secondary" type="button">${label}</button></section>`;
-      page.querySelector("button").onclick = action;
-    };
-    if (error.status === 404 && state.profile && !recovering) {
-      recovering = true;
-      page.innerHTML = '<section class="card"><p style="margin:0">Menyiapkan ulang profil…</p></section>';
-      profileMissing().then(async (missing) => {
-        if (missing) {
-          await recoverProfile();
-          toast("Server dimulai ulang tanpa data lama, jadi profil contoh dibuat lagi.");
-          recovering = false;
-          retry();
-        } else {
-          recovering = false;
-          draw("Data ini sudah tidak ada. Mungkin sudah dihapus atau profilnya direset.", "Kembali ke Beranda", () => { location.href = "beranda.html"; });
-        }
-      }).catch((failure) => {
-        recovering = false;
-        draw(failure.message || error.message, "Pilih profil contoh", () => {
-          try { restartOnboarding(); location.replace("onboarding.html"); } catch (problem) { toast(problem.message); }
-        });
-      });
-      return;
-    }
-    draw(error.message, "Coba lagi", retry);
+    const missing = error.status === 404;
+    page.innerHTML = `<section class="card stack"><p role="alert" style="margin:0">${escape(missing
+      ? "Data ini sudah tidak ada. Mungkin sudah dihapus." : error.message)}</p>
+      <button class="btn secondary" type="button">${missing ? "Kembali ke Beranda" : "Coba lagi"}</button></section>`;
+    page.querySelector("button").onclick = missing ? () => { location.href = "beranda.html"; } : retry;
   }
 
   let activeSheet = null;
@@ -943,7 +820,7 @@
   });
 
   window.Antive = {
-    api, state, saveState: save, templates, selectProfile, profileMode, setNickname, restartOnboarding, saveDraft, draft, resultLink, rupiah, numeric, escape, icon,
+    api, state, saveState: save, profileMode, setNickname, startBudget, resumeBudget, today, saveDraft, draft, resultLink, rupiah, numeric, escape, icon,
     day, daysBetween, whenLabel, toast, loading, showError, sheet, closeSheet, settings, saveSettings, applySettings,
     notify, askNotifications, lock, keypad, locale, dateAfter, showWaitReturn, popWaitReturn, runtime: () => runtimeInfo, impulse, cloudLinked,
   };
@@ -962,7 +839,7 @@
   const ownerAtLoad = owner();
   window.addEventListener("pageshow", (event) => { if (event.persisted && owner() !== ownerAtLoad) location.reload(); });
   if (document.body.dataset.onboarding === "true") {
-    // The start pages are only for someone without a profile. "Ulangi dari awal" clears it first.
+    // The login page is only for someone without an open budget.
     if (state.profile) location.replace("beranda.html");
   } else {
     // The account page also has to open on a new device, before a profile is chosen.
@@ -974,20 +851,22 @@
     setTimeout(checkReminders, 1500);
   }
 
-  if (document.getElementById("privacy-info")) profileMode().then(async mode => {
-    if (mode !== "browser_demo") return;
+  if (document.getElementById("privacy-info")) profileMode().then(async () => {
     const cloudOn = cloudLinked() || Boolean((await window.AntiveCloud?.config().catch(() => null))?.enabled);
     const en = locale === "en-US";
+    const linked = cloudLinked();
     const sections = en ? [
-      ["Where is my plan processed?", "Purchase text is sent to Antive’s server for reading, and guide questions are sent to look up sources. Without a custom budget, the server calculates the impact using sample figures. Once you edit a supported budget field, the comparison runs in this browser; the values you set are not sent to the server."],
-      ["What stays in this browser?", `Your custom spending limit, bills and savings goal, nickname, purchase decisions, expense journal and settings stay in this browser${cloudOn ? " unless you sign in" : ", not in a shared account"}. A purchase draft lasts only for this tab session. A display PIN does not encrypt the data.`],
-      ...(cloudOn ? [["If you sign in with Google", `Signing in is optional. When you do, your nicknames, edited budgets, purchase checks, decisions and logged expenses are also saved in Antive’s online database (Supabase), together with the email address, name and profile picture link that Google shares when you sign in. Each account can only open its own entries, but the Antive team manages the database and could see them, so keep using sample figures. In Shared wishes, the other members see the name you choose there, the amounts you log and your notes, never your email. Settings and your PIN stay on this device. To remove everything including the sign-in, use “Delete account” on the Account page. ${cloudLinked() ? "You are signed in now, so “Delete” below also deletes your online entries." : "You are not signed in, so nothing is saved online from this browser."}`]] : []),
-      ["Download or delete", "Export decisions and expenses you recorded for the active profile as CSV. Delete removes both profiles’ custom budgets, local journals, settings, nicknames and PIN. It cannot remove copies you downloaded."]
+      ["Where is my plan processed?", "Purchase text you type is sent to Antive’s server to be read, and guide questions are sent to look up sources. Your budget is not sent: spending room and purchase impact are worked out in this browser."],
+      ["What stays in this browser?", `Your balance, income, bills, spending limit, savings goal, nickname, purchase decisions, expenses and settings stay in this browser${cloudOn ? " unless you sign in" : ""}. A purchase draft lasts only for this tab session. A display PIN does not encrypt the data.`],
+      ...(cloudOn ? [["If you sign in with Google", `Signing in is optional. When you do, your nickname, budget, purchase checks, decisions and logged expenses are also saved in Antive’s online database (Supabase), together with the email address, name and profile picture link that Google shares when you sign in. Each account can only open its own entries, but the Antive team manages the database and could see them. Rounded figures are fine. In Shared wishes, the other members see the name you choose there, the amounts you log and your notes, never your email. Settings and your PIN stay on this device. To remove everything including the sign-in, use “Delete account” on the Account page. ${linked ? "You are signed in now, so “Delete” below also deletes your online entries." : "You are not signed in, so nothing is saved online from this browser."}`]] : []),
+      ["What Antive never asks for", "Antive never asks for access to a bank account or e-wallet, or for account numbers, card numbers or passwords. You type every figure yourself, and Antive never moves money."],
+      ["Download or delete", "Export the decisions and expenses you recorded as CSV. Delete removes your budget, history, settings, nickname and PIN. It cannot remove copies you downloaded."]
     ] : [
-      ["Di mana rencana diproses?", "Teks pembelian dikirim ke server Antive untuk dibaca. Pertanyaan Panduan juga dikirim untuk mencari rujukan. Jika anggaran belum diubah, server menghitung dampaknya dengan angka contoh. Setelah kamu mengedit anggaran yang didukung, perbandingan dihitung di browser tanpa mengirim nilai anggaranmu ke server."],
-      ["Apa yang tinggal di browser?", `Batas belanja, tagihan, dan tujuan tabungan yang kamu edit, bersama nama panggilan, keputusan belanja, catatan pengeluaran, dan pengaturan, tersimpan di browser ini${cloudOn ? ", kecuali kamu masuk" : ", bukan di akun bersama"}. Draf cek hanya untuk sesi tab ini. PIN tampilan tidak mengenkripsi data.`],
-      ...(cloudOn ? [["Kalau kamu masuk dengan Google", `Masuk itu opsional. Kalau kamu masuk, nama panggilan, anggaran yang diubah, cek belanja, keputusan, dan pengeluaran yang dicatat juga disimpan di database online Antive (Supabase), bersama alamat email, nama, dan tautan foto profil yang dibagikan Google saat masuk. Setiap akun hanya bisa membuka catatannya sendiri, tetapi tim Antive mengelola database itu dan bisa melihatnya, jadi tetap gunakan angka contoh. Di Keinginan Bareng, anggota lain melihat nama yang kamu pilih di sana, jumlah yang kamu catat, dan catatanmu, tetapi tidak emailmu. Pengaturan dan PIN tetap di perangkat ini. Untuk menghapus semuanya termasuk login, pakai “Hapus akun” di halaman Akun. ${cloudLinked() ? "Kamu sedang masuk, jadi “Hapus” di bawah juga menghapus catatan online-mu." : "Kamu belum masuk, jadi tidak ada yang disimpan online dari browser ini."}`]] : []),
-      ["Unduh atau hapus", "Unduh keputusan dan pengeluaran yang kamu catat untuk profil aktif sebagai CSV. Hapus data menghapus anggaran kustom dan jurnal kedua profil, preferensi, nama panggilan, dan PIN dari browser ini. Salinan yang sudah diunduh tetap ada."]
+      ["Di mana rencana diproses?", "Teks pembelian yang kamu ketik dikirim ke server Antive untuk dibaca, dan pertanyaan Panduan dikirim untuk mencari rujukan. Anggaranmu tidak dikirim: ruang belanja dan dampak pembelian dihitung di browser ini."],
+      ["Apa yang tinggal di browser?", `Saldo, pemasukan, tagihan, batas belanja, tujuan tabungan, nama panggilan, keputusan belanja, pengeluaran, dan pengaturan tersimpan di browser ini${cloudOn ? ", kecuali kamu masuk" : ""}. Draf cek hanya untuk sesi tab ini. PIN tampilan tidak mengenkripsi data.`],
+      ...(cloudOn ? [["Kalau kamu masuk dengan Google", `Masuk itu opsional. Kalau kamu masuk, nama panggilan, anggaran, cek belanja, keputusan, dan pengeluaran yang dicatat juga disimpan di database online Antive (Supabase), bersama alamat email, nama, dan tautan foto profil yang dibagikan Google saat masuk. Setiap akun hanya bisa membuka catatannya sendiri, tetapi tim Antive mengelola database itu dan bisa melihatnya. Angka boleh dibulatkan. Di Keinginan Bareng, anggota lain melihat nama yang kamu pilih di sana, jumlah yang kamu catat, dan catatanmu, tetapi tidak emailmu. Pengaturan dan PIN tetap di perangkat ini. Untuk menghapus semuanya termasuk login, pakai “Hapus akun” di halaman Akun. ${linked ? "Kamu sedang masuk, jadi “Hapus” di bawah juga menghapus catatan online-mu." : "Kamu belum masuk, jadi tidak ada yang disimpan online dari browser ini."}`]] : []),
+      ["Yang tidak pernah diminta", "Antive tidak meminta akses rekening bank atau e-wallet, nomor rekening, nomor kartu, atau kata sandi. Semua angka diisi sendiri, dan Antive tidak pernah memindahkan uang."],
+      ["Unduh atau hapus", "Unduh keputusan dan pengeluaran yang kamu catat sebagai CSV. Hapus data menghapus anggaran, riwayat, preferensi, nama panggilan, dan PIN. Salinan yang sudah diunduh tetap ada."]
     ];
     document.getElementById("privacy-info").innerHTML = sections.map(([title, body], i) =>
       `<section class="card stack" data-no-i18n><h2 class="h-section">${title}</h2><p>${body}</p>${i === sections.length - 1 ? `<a class="btn secondary" href="pengaturan-aplikasi.html#h-data">${en ? "Open data settings" : "Buka pengaturan data"}</a>` : ""}</section>`).join("");

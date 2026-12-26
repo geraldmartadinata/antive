@@ -314,7 +314,7 @@
         : t("Kekurangan ruang belanja pertama", "First spending room shortfall");
       return `<div class="remainder ledger-short">
         <p>${title}</p><strong class="h-display amount">${rupiah(gap.amount)}</strong>
-        <p class="small muted ledger-simulation">${day(gap.on)} · ${t("Berdasarkan anggaran contoh.", "Based on the sample budget.")}</p>
+        <p class="small muted ledger-simulation">${day(gap.on)} · ${t("Berdasarkan anggaranmu.", "Based on your budget.")}</p>
         <dl class="ledger-calculation"><div><dt>${t("Pembayaran pertama", "First payment")} · ${day(p.on)}</dt><dd class="amount">${rupiah(p.amount)}</dd></div>
           <div><dt>${t("Ruang sebelum bayar", "Room before payment")}</dt><dd class="amount">${rupiah(p.room)}</dd></div></dl>
       </div>`;
@@ -737,15 +737,7 @@
           `Equivalent to ${count(comparison.price_in_income_days, "hari", "day", "days")} of income`)}</span></div>` : ""}
         ${leadSummary(selected, installment)}
         ${!checkId && draftEntry ? `<a class="btn secondary" href="cek.html?edit=1">${reflectionText("Ubah angka atau cara bayar", "Edit amounts or payment method")}</a>` : ""}
-        ${mode === "browser_demo" ? `<p class="hint">${localMode()
-          ? (result.calculation_mode === "browser_local"
-            ? Antive.cloudLinked() ? reflectionText("Perhitungan memakai anggaranmu. Keputusan disimpan di akunmu.", "This result uses your budget. Your decision is saved in your account.")
-            : reflectionText("Perhitungan dan keputusan memakai anggaran yang tersimpan di browser ini.", "This result uses the budget saved in this browser. Your decision stays here too.")
-            : Antive.cloudLinked() ? reflectionText("Perhitungan berjalan di server Antive. Keputusan disimpan di akunmu; saldo dan tagihan contoh tidak berubah.",
-              "Antive’s server calculates the result. Decisions are saved in your account; sample balances and bills do not change.")
-            : reflectionText("Perhitungan berjalan di server Antive. Keputusan tersimpan di browser ini; saldo dan tagihan contoh tidak berubah.",
-              "Antive’s server calculates the result. Decisions stay in this browser; sample balances and bills do not change."))
-          : reflectionText("Demo ini hanya untuk perhitungan. Keputusan tidak disimpan.", "This demo is for calculations only. Decisions are not saved.")}</p>` : ""}
+        ${final ? "" : `<p class="hint">${reflectionText("Dihitung dari anggaranmu. Saldo berubah hanya kalau kamu mencatat pembelian.", "Based on your budget. Your balance only changes if you record the purchase.")}</p>`}
         ${decision ? `<p class="small" style="margin:0">${decision.action === "wait" && !waitedOut
           ? tr("Ditunda sampai ", "Paused until ") + day(decision.until) + " · " + Antive.whenLabel(comparison.today, decision.until)
           : decisions[decision.action] + " · " + day(decision.until || decision.on)}${decision.after_wait && final ? " · " + tr("setelah jeda", "after a pause") : ""}</p>` : ""}
@@ -877,7 +869,7 @@
     const selectedProfile = new URLSearchParams(location.search).get("profile");
     if ((checkId && selectedProfile !== state.profile) || (!checkId && !draftEntry)) {
       page.innerHTML = `<div class="card stack"><h2 class="h-section">${reflectionText("Mulai dari Cek Belanja", "Start with a purchase check")}</h2>
-        <p>${reflectionText("Konfirmasi barang dan harga untuk melihat dampaknya pada anggaran profil ini.", "Confirm an item and its price to see how it affects this budget.")}</p>
+        <p>${reflectionText("Konfirmasi barang dan harga untuk melihat dampaknya pada anggaranmu.", "Confirm an item and its price to see how it affects your budget.")}</p>
         <a class="btn primary" href="cek.html">${reflectionText("Cek belanja", "Check a purchase")}</a></div>`;
       return;
     }
@@ -889,12 +881,9 @@
         Antive.profileMode().catch(() => null)
       ]);
       if (localMode()) {
-        document.querySelector("#buy-sheet p").textContent = Antive.cloudLinked() ? reflectionText("Keputusan disimpan di akunmu, tanpa mengubah saldo atau membuat tagihan.",
-          "The decision is saved in your account. It does not change your balance or create a bill.")
-          : reflectionText("Keputusan disimpan di browser ini, tanpa mengubah saldo atau membuat tagihan.",
-          "The decision stays in this browser. It does not change your balance or create a bill.");
-        document.querySelector("#wait-sheet p").textContent = reflectionText("Pilih tanggal untuk meninjau ulang. Tanggal ini mengikuti simulasi, bukan kalender perangkatmu.",
-          "Choose a date to review this plan. It follows the simulation calendar, not your device.");
+        document.querySelector("#buy-sheet p").textContent = reflectionText("Pembelian dicatat dan mengurangi saldomu. Cicilan ditambahkan ke tagihan. Antive tidak membayar apa pun.",
+          "The purchase is recorded and lowers your balance. Instalments are added to your bills. Antive does not pay for anything.");
+        document.querySelector("#wait-sheet p").textContent = reflectionText("Pilih tanggal untuk meninjau ulang keinginan ini.", "Choose a date to look at this want again.");
       }
       loadMood();
       draw();
@@ -1012,7 +1001,7 @@
       ? reflectionText("Ditunda sampai ", "Waiting until ") + day(until) + "."
       : !localMode() ? reflectionText("Pilih tanggal setelah hari ini dan dalam lima tahun.", "Choose a date after today and within five years.")
         : showError ? reflectionText("Pilih tanggal setelah ", "Choose a date after ") + day(today) + "."
-          : reflectionText("Pilih tanggal setelah hari simulasi.", "Choose a date after the simulation date.");
+          : reflectionText("Pilih tanggal setelah hari ini.", "Choose a date after today.");
     return valid ? until : null;
   }
 
@@ -1035,8 +1024,8 @@
       document.getElementById("wait-reminder-date").textContent = reflectionText("Rencana disimpan sampai ", "Plan saved until ") + day(until) + ".";
       document.getElementById("notify-title").textContent = reflectionText("Tandai jadwal ini di Beranda?", "Show this date on Home?");
       document.getElementById("notify-yes").textContent = reflectionText("Ya, tandai di Beranda", "Yes, show it on Home");
-      document.getElementById("wait-reminder-detail").textContent = reflectionText("Ini hanya penanda di Beranda pada tanggal simulasi, bukan notifikasi perangkat.",
-        "This is a reminder on Home for the simulation date, not a device notification.");
+      document.getElementById("wait-reminder-detail").textContent = reflectionText("Ini hanya penanda di Beranda pada tanggal itu, bukan notifikasi perangkat.",
+        "This is a reminder on Home for that date, not a device notification.");
       setSaving(false);
       sheet("notify-sheet");
     } catch (error) {
