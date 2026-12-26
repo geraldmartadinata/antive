@@ -1,6 +1,6 @@
 # Database online Antive
 
-Situs publik bisa menyimpan data pengguna di **Supabase (PostgreSQL)** setelah mereka masuk dengan Google. Masuk itu opsional: tanpa akun, Antive tetap menyimpan di browser seperti sebelumnya. Versi lokal tetap memakai SQLite.
+Situs publik bisa menyimpan data pengguna di **Supabase (PostgreSQL)** setelah mereka masuk dengan Google. Masuk itu opsional: tanpa akun, Antive tetap menyimpan di browser seperti sebelumnya.
 
 Selama dua variabel di langkah 4 belum diisi, fitur ini mati dan situs berjalan seperti biasa. Jadi kodenya aman di-deploy lebih dulu.
 
@@ -10,7 +10,7 @@ Selama dua variabel di langkah 4 belum diisi, fitur ini mati dan situs berjalan 
 
 1. Masuk ke [supabase.com](https://supabase.com/dashboard), pilih **New project**, lalu pilih region Singapore.
 2. Simpan kata sandi database di tempat aman. Aplikasi tidak memakainya. Jangan taruh di GitHub atau di chat.
-3. Buka **SQL Editor → New query**, tempel seluruh isi [`supabase/migrations/20261225000000_antive_cloud.sql`](../supabase/migrations/20261225000000_antive_cloud.sql), lalu **Run**. Setelah itu lakukan hal yang sama untuk [`20261225010000_antive_shared_wishes.sql`](../supabase/migrations/20261225010000_antive_shared_wishes.sql). Jalankan masing-masing sekali, sesuai urutan.
+3. Buka **SQL Editor → New query**, tempel seluruh isi [`supabase/migrations/20261225000000_antive_cloud.sql`](../supabase/migrations/20261225000000_antive_cloud.sql), lalu **Run**. Setelah itu lakukan hal yang sama untuk [`20261225010000_antive_shared_wishes.sql`](../supabase/migrations/20261225010000_antive_shared_wishes.sql), lalu [`20261225020000_antive_own_budget.sql`](../supabase/migrations/20261225020000_antive_own_budget.sql). Jalankan masing-masing sekali, sesuai urutan. Kalau dua file pertama sudah pernah dijalankan, cukup jalankan yang ketiga.
 4. Buka **Table Editor**. Harus ada enam tabel: `budget_profiles`, `purchase_checks`, `expenses`, `shared_wishes`, `shared_wish_members`, dan `shared_wish_entries`, semuanya dengan RLS aktif.
 
 ### 2. Buat login Google
@@ -45,7 +45,7 @@ Setelah itu **Redeploy**. Jangan pernah memakai `sb_secret_…` atau `service_ro
 ### 5. Periksa
 
 1. `https://antive.vercel.app/api/cloud/config` menampilkan `"enabled": true`.
-2. Masuk lewat **Profil → Akun**, simpan satu cek belanja fiktif, lalu lihat barisnya di Table Editor.
+2. Pilih **Masuk dengan Google** di halaman pertama, isi anggaran, simpan satu cek belanja fiktif, lalu lihat barisnya di Table Editor.
 3. Masuk dengan akun Google lain. Data akun pertama tidak boleh terlihat.
 4. Buat satu **Keinginan Bareng**, buka tautan undangannya dengan akun kedua, dan catat tabungan dari keduanya.
 5. Coba **Hapus akun** dengan akun uji, lalu pastikan penggunanya hilang dari **Authentication → Users**.
@@ -67,9 +67,9 @@ erDiagram
     }
     BUDGET_PROFILES {
         uuid user_id PK, FK
-        text template PK "mahasiswa / pekerja"
+        text template PK "selalu utama"
         text nickname
-        jsonb overrides "batas, tagihan, tujuan yang diubah"
+        jsonb overrides "saldo, pemasukan, batas, tagihan, tujuan"
     }
     PURCHASE_CHECKS {
         uuid user_id PK, FK
@@ -137,6 +137,6 @@ erDiagram
 ## Keamanan dan batasan
 
 - Row Level Security membuat setiap akun hanya bisa membuka barisnya sendiri. Jangan dimatikan.
-- Pengelola proyek Supabase tetap bisa melihat semua baris. Karena itu aplikasi tetap meminta angka contoh, bukan data keuangan asli.
+- Pengelola proyek Supabase tetap bisa melihat semua baris. Aplikasi memberi tahu hal ini saat pengguna mengisi anggaran, menyarankan angka dibulatkan, dan tidak pernah meminta nomor rekening, kartu, atau kata sandi.
 - **Hapus semua data** menghapus anggaran, cek, dan pengeluaran, tetapi tidak akun login atau Keinginan Bareng. **Hapus akun** menghapus login dan semua datanya. Di Keinginan Bareng, jumlahnya tetap ada tanpa nama dan catatan.
 - Proyek paket gratis dijeda setelah sekitar satu minggu tanpa aktivitas. Buka dashboard dan pilih **Resume project**. Selama dijeda, aplikasi tetap berjalan dari browser.
