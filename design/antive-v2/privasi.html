@@ -15,9 +15,9 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Antive">
-<link rel="stylesheet" href="antive.css?v=24">
+<link rel="stylesheet" href="antive.css?v=25">
 <link rel="stylesheet" href="motion.css?v=19">
-<script src="motion.js?v=19"></script>
+<script src="motion.js?v=20"></script>
 <style>
   .doc { display: flex; flex-direction: column; gap: 1rem; max-width: 720px; }
   .doc h2 { margin-top: .5rem; }
@@ -38,39 +38,11 @@
 <div class="app">
 <main class="page doc" id="privacy-info">
 
-<p class="muted" style="margin:0">Antive versi ini adalah demo dengan profil contoh. Berikut data yang disimpan dan cara menghapusnya.</p>
-<section class="card stack">
-  <h2 class="h-section">Pada versi dengan penyimpanan server</h2>
-  <ul style="margin:0;padding-left:1.25rem">
-    <li>Angka anggaran yang kamu isi: saldo, pemasukan, tagihan, setoran, batas belanja, dan tujuan tabungan.</li>
-    <li>Cek belanja: nama barang, harga, rincian cicilan, dan keputusanmu.</li>
-    <li>Pengeluaran yang kamu catat, serta nama panggilan jika diisi.</li>
-  </ul>
-</section>
-<section class="card stack">
-  <h2 class="h-section">Foto nota</h2>
-  <p style="margin:0">Setelah kamu setuju untuk mengunggah foto, Antive membacanya di memori server. Jurnal menyimpan rincian pembelian yang kamu konfirmasi.</p>
-</section>
-<section class="card stack">
-  <h2 class="h-section">Yang disimpan di perangkat ini</h2>
-  <ul style="margin:0;padding-left:1.25rem">
-    <li>Profil yang sedang dipakai dan pilihan tampilan.</li>
-    <li>Pengaturan aplikasi seperti notifikasi dan ukuran teks.</li>
-    <li>Kunci aplikasi disimpan sebagai hash PIN, bukan PIN-nya.</li>
-  </ul>
-</section>
-<section class="card stack">
-  <h2 class="h-section">Yang tidak pernah diminta</h2>
-  <p style="margin:0">Antive tidak meminta akses rekening bank, e-wallet, email, kata sandi, atau nomor kartu. Semua angka diisi sendiri.</p>
-</section>
-<section class="card stack">
-  <h2 class="h-section">Menghapus data</h2>
-  <p style="margin:0">Buka Pengaturan aplikasi lalu pilih "Unduh data saya" untuk menyimpan salinan, atau "Hapus semua data" untuk mengembalikan profil ke angka contoh. "Ulangi dari awal" melepas profil dari perangkat ini.</p>
-</section>
+<p role="status" class="well">Memuat data…</p>
 </main>
 </div>
-<script src="local-budget.js?v=1"></script>
-<script src="cloud.js?v=1"></script>
-<script src="shell.js?v=26"></script>
+<script src="local-budget.js?v=2"></script>
+<script src="cloud.js?v=2"></script>
+<script src="shell.js?v=27"></script>
 </body>
 </html>

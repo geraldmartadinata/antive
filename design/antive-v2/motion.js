@@ -42,8 +42,7 @@
       "#confirm > .field", "body.flow main > .result-progress",
       ".intro-wordmark", ".intro .poem", ".intro .promises",
       ".intro .grow > h1", ".intro .grow > p.muted", ".intro .grow > .stack",
-      ".intro .choice", ".intro .grow > .field", ".intro .grow > .well",
-      ".intro > .stack"
+      ".intro .choice", ".intro .grow > .field", ".intro .grow > .well"
     ].join(",");
     const skipped = '[role="alert"], [role="status"], [aria-live], .action-bar, .sheet';
     const played = new WeakSet(), observed = new WeakSet(), outside = new WeakSet(), active = new Map();

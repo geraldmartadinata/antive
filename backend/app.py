@@ -43,6 +43,10 @@ class TextIn(BaseModel):
     text: str = Field(min_length=1, max_length=500)
 
 
+class DatedTextIn(TextIn):
+    today: date
+
+
 class InstallmentIn(BaseModel):
     payment: int | None = Field(default=None, ge=1, le=10**12)
     months: int | None = Field(default=None, ge=1, le=60)
@@ -347,8 +351,15 @@ def create_app(db_path: str | None = None, rag_settings: RagSettings | None | Li
     # Text to draft
     @app.post("/profiles/{profile_id}/parse")
     def parse(profile_id: str, body: TextIn):
-        today = budget_from_dict(load(profile_id)["budget"]).today
-        draft = preview(body.text, today)
+        return read_text(body.text, budget_from_dict(load(profile_id)["budget"]).today)
+
+    # The screens keep the budget in the browser, so they send only the text and their date.
+    @app.post("/api/parse")
+    def parse_text(body: DatedTextIn):
+        return read_text(body.text, body.today)
+
+    def read_text(text: str, today: date) -> dict:
+        draft = preview(text, today)
         intent = draft["intent"]  # Intent and fields must describe one and the same draft.
         confirm = [name for name in ("item", "price") if not draft[name]]
         if draft["installment"]:
