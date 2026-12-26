@@ -1,6 +1,6 @@
 # Antive V2
 
-Antive V2 is a local purchase-check app for the fictional worker and student profiles. FastAPI serves the pages and stores the profiles, budgets, expenses, and decisions in SQLite. A purchase check runs before a decision is saved.
+Antive V2 is a purchase-check app for people who want to pause before an impulsive buy. FastAPI serves the pages and reads purchase text. The budget, decisions and expenses live in the browser, and in the person's account when they sign in with Google and the [online database](../../docs/database.md) is set up.
 
 ## Run locally
 
@@ -11,9 +11,9 @@ python -m pip install -r backend/requirements.txt
 python -m uvicorn antive.ai.local:app --host 127.0.0.1 --port 8000
 ```
 
-Open [Antive on localhost](http://127.0.0.1:8000/). Start with a fictional profile, check a purchase, review the parsed amount, then compare the payment options. The layout follows the screen width: phone, tablet or desktop. Profil lets you switch between the two demo profiles and advance the simulated date.
+Open [Antive on localhost](http://127.0.0.1:8000/). Choose **Coba tanpa akun**, fill in the short budget form, check a purchase, then compare the payment options. The layout follows the screen width: phone, tablet or desktop.
 
-The default database is `data/antive.sqlite3`, which keeps profiles between restarts. For a throwaway demo on PowerShell, set `$env:ANTIVE_DB = ':memory:'` before launching; profiles then disappear when the server stops, and the app recreates the sample profile on the next visit. The browser retains the selected demo profile and the short-lived purchase draft. SQLite holds purchase decisions and recorded expenses.
+The app uses today's date. When a payday, bill or deposit date passes, `local-budget.js` applies it to the balance. Logged expenses and purchases lower the balance too, and an instalment plan becomes scheduled bills. Correct the balance any time in **Profil → Saldo**. `tests/test_own_budget.py` checks this engine against `antive/budget.py`.
 
 ## Photo receipts
 
@@ -85,7 +85,7 @@ There is no layout switch: resize the window or use the browser's device mode to
 
 **Content pages:** `bantuan.html` (FAQ), `sumber.html` (the references in `antive/ai/rag/evidence.json`), `privasi.html` (what is stored where).
 
-**Pengaturan aplikasi** (from Profil) holds notification, purchase-check, display and security preferences in the browser (`antive-v2-settings`). It can download the profile's decisions and expenses as CSV and reset the profile through `POST /profiles/{id}/reset`.
+**Pengaturan aplikasi** (from Profil) holds notification, purchase-check, display and security preferences in the browser (`antive-v2-settings`). It can download the decisions and expenses as CSV and delete everything Antive stored.
 
 ## Local AI artifacts
 
@@ -105,7 +105,7 @@ An installation without model artifacts can run budget calculations, manual entr
 python -m unittest discover -s tests -v
 ```
 
-Tests for frozen models require their corresponding local artifacts. API tests use an in-memory database. The demo backend is intended for localhost and requires user isolation and persistent storage before public deployment. See the [backend API guide](../../backend/README.md) and the [development proposal](../../docs/proposal-pengembangan-antive.md).
+Tests for frozen models require their corresponding local artifacts. API tests use an in-memory database. See the [backend API guide](../../backend/README.md) and the [development proposal](../../docs/proposal-pengembangan-antive.md).
 
 ## Language and theme
 

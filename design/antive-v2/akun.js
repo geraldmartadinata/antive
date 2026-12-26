@@ -25,7 +25,7 @@
         : t("Masuk supaya keputusan, anggaran, dan catatan pengeluaranmu tidak hilang saat data browser dihapus, dan bisa dibuka di perangkat lain. Tanpa masuk, Antive tetap bisa dipakai seperti biasa.",
             "Sign in so your decisions, budget and expenses survive clearing the browser and open on your other devices. Antive works the same without signing in.")}</p>
       <button class="btn primary block" type="button" id="sign-in">${icon("login")} ${t("Lanjutkan dengan Google", "Continue with Google")}</button>
-      <p class="hint" style="margin:0">${t("Gunakan angka contoh saja. Jangan masukkan nomor rekening atau kata sandi.", "Use sample figures only. Do not enter bank account numbers or passwords.")}
+      <p class="hint" style="margin:0">${t("Angka boleh dibulatkan. Jangan masukkan nomor rekening, kartu, atau kata sandi.", "Rounded figures are fine. Never enter account numbers, card numbers or passwords.")}
         <a href="privasi.html" style="text-decoration:underline">${t("Data yang disimpan", "What is saved")}</a></p>`);
     const button = document.getElementById("sign-in");
     button.onclick = async () => {
@@ -39,7 +39,7 @@
   function choose(user, found) {
     const parts = [
       found.records ? t(`${found.records} catatan belanja`, `${found.records} purchase ${found.records === 1 ? "entry" : "entries"}`) : "",
-      found.budgets ? t("anggaran yang sudah diubah", "an edited budget") : "",
+      found.budgets ? t("anggaran", "a budget") : "",
     ].filter(Boolean).join(t(" dan ", " and "));
     card(`${title(t("Data di browser ini", "Data in this browser"))}
       <p style="margin:0">${t(`Kamu masuk sebagai <strong>${escape(user.email)}</strong>. Browser ini menyimpan ${parts}. Mau ditambahkan ke akunmu?`,
@@ -62,7 +62,7 @@
       const result = await cloud.adopt(choice);
       if (result.state === "signin") return signedOut();
       const back = cloud.takeReturn();
-      if (back) return location.replace(back);
+      if (back) return location.replace(back === "beranda.html" && !Antive.state.profile ? "onboarding.html" : back);
       signedIn(user, result);
     } catch (error) { failed(error); }
   }
@@ -84,7 +84,7 @@
       <div class="hstack" style="gap:1rem"><span class="avatar" style="width:48px;height:48px">${icon("person")}</span>
         <span style="flex:1;min-width:0;overflow-wrap:anywhere"><strong>${escape(user.email)}</strong></span></div>
       <p class="well" role="status" id="cloud-status" style="margin:0"></p>
-      <a class="btn primary block" id="continue" href="${ready ? "beranda.html" : "onboarding.html"}">${ready ? t("Buka Antive", "Open Antive") : t("Pilih profil contoh", "Choose a sample profile")}</a>
+      <a class="btn primary block" id="continue" href="${ready ? "beranda.html" : "onboarding.html"}">${ready ? t("Buka Antive", "Open Antive") : t("Isi anggaranmu", "Set up your budget")}</a>
       <button class="btn secondary block" type="button" id="sync">${t("Simpan sekarang", "Save now")}</button>
 `);
     const row = (id, symbol, label, sub, danger = "") => `<li><button class="row" id="${id}" type="button" style="width:100%;border-left:0;border-right:0;border-bottom:0;background:none;text-align:left;cursor:pointer;font:inherit;color:inherit">

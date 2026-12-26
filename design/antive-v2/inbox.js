@@ -74,7 +74,7 @@
           url = "pengaturan.html#tagihan"; link = t("Lihat tagihan", "View bills");
         } else if (row.key === "notifyIncome") {
           title = t("Periode baru", "New budget period");
-          detail = t(`Jadwal contoh: ${row.name} ${rupiah(row.amount)} pada ${day(row.date)}.`, `Sample schedule: ${row.name} ${rupiah(row.amount)} on ${day(row.date)}.`);
+          detail = t(`Jadwal: ${row.name} ${rupiah(row.amount)} pada ${day(row.date)}.`, `Schedule: ${row.name} ${rupiah(row.amount)} on ${day(row.date)}.`);
         } else {
           title = t("Ringkasan mingguan", "Weekly summary");
           detail = t(`${day(row.start)} – ${day(row.end)}: ${row.count} rencana dibatalkan, ${rupiah(row.amount)} tidak jadi dibelanjakan.`, `${day(row.start)} – ${day(row.end)}: ${row.count} plans cancelled, ${rupiah(row.amount)} not spent.`);

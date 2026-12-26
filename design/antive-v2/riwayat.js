@@ -72,7 +72,7 @@
           <div class="section-head history-actions">${expenseAction}</div>
           ${expenses.length ? `<ul class="list card flush">${expenses.map((expense) => `
             <li class="row"><span class="leading">${icon("receipt")}</span><span class="grow"><strong class="title">${escape(expense.item)}</strong>
-              <span class="sub">${day(expense.on)} · ${expense.bucket === "flexible" ? "Keinginan" : "Kebutuhan pokok"}${local && !expense.local ? " · Contoh" : ""}</span></span>
+              <span class="sub">${day(expense.on)} · ${expense.bucket === "flexible" ? "Keinginan" : "Kebutuhan pokok"}</span></span>
               <strong class="amount">${rupiah(expense.amount)}</strong></li>`).join("")}</ul>`
             : '<p class="well small">Belum ada pengeluaran.</p>'}
         </section>
@@ -87,11 +87,9 @@
       const localJournal = mode === "browser_demo" && Antive.runtime().capabilities?.local_journal === true;
       data = { profile, checks, expenses, mode, canLogExpense: mode === "writable" || localJournal };
       draw();
-      document.getElementById("expense-policy").textContent = localJournal
-        ? (Antive.locale === "en-US" ? `Saved in ${Antive.cloudLinked() ? "your account" : "this browser"}. The sample budget stays the same.`
-          : `Catatan disimpan di ${Antive.cloudLinked() ? "akunmu" : "browser ini"}. Anggaran contoh tidak berubah.`)
-        : (Antive.locale === "en-US" ? "Wants reduce the spending limit. Essentials only reduce the balance."
-          : "Keinginan mengurangi batas belanja. Kebutuhan pokok hanya mengurangi saldo.");
+      document.getElementById("expense-policy").textContent = Antive.locale === "en-US"
+        ? "Wants reduce your spending limit and balance. Essentials only reduce the balance."
+        : "Keinginan mengurangi batas belanja dan saldo. Kebutuhan pokok hanya mengurangi saldo.";
     } catch (error) { showError(page, error, render); }
   }
 
