@@ -31,7 +31,7 @@ Halamannya sama di [Vercel](https://antive.vercel.app/) dan di lokal:
 
 ### Status model
 
-Implementasi dan eksperimen adalah hal yang berbeda. **Bobot intent V4, latar SHAP, dan model risiko portabel tidak ikut clone Git biasa.** V4 dan SHAP linear membutuhkan artefak yang sesuai; SHAP menjelaskan kontribusi terhadap skor model intent, bukan motif seseorang atau kemampuan membayar. XGBoost + TreeSHAP adalah eksperimen dengan skenario fiktif dan tidak memberi skor risiko personal di aplikasi. Benchmark survei PayLater adalah studi terpisah dengan target per responden, bukan label impulsivitas transaksi. Untuk metode, hasil uji, dan keterbatasan, lihat [evaluasi AI](docs/evaluasi-ai-antive.md) dan [dokumen pelatihan (Word)](docs/Antive_Dokumentasi_Pelatihan_dan_Evaluasi.docx).
+Implementasi dan eksperimen adalah hal yang berbeda. **Bobot intent V4 dan latar SHAP ikut di repo ini; model risiko portabel tidak.** Keduanya hanya dipakai bila hash-nya cocok; SHAP menjelaskan kontribusi terhadap skor model intent, bukan motif seseorang atau kemampuan membayar. XGBoost + TreeSHAP adalah eksperimen dengan skenario fiktif dan tidak memberi skor risiko personal di aplikasi. Benchmark survei PayLater adalah studi terpisah dengan target per responden, bukan label impulsivitas transaksi. Untuk metode, hasil uji, dan keterbatasan, lihat [evaluasi AI](docs/evaluasi-ai-antive.md) dan [dokumen pelatihan (Word)](docs/Antive_Dokumentasi_Pelatihan_dan_Evaluasi.docx).
 
 ## Jalankan lokal
 
