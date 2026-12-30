@@ -68,3 +68,17 @@ Real CLI without frozen candidate exits 2 and creates no files. After
 G1/M2 freeze run `python -m research.v5.shap.audit_candidate --output-dir /tmp/antive-v5-audit`
 then independently verify and report actual results, never substitute V4
 or fixture metrics.
+
+A5 M2 development HTTP fold audit after G1:
+`research/v5/shap/FOLD_PROTOCOL.md`, `audit_fold.py`,
+`tests/test_v5_runtime_fold.py` (3 fabricated membership/checkpoint tests).
+Requires exact G1 corpus/plan, A1 complete checkpoint, A3 calibration report
+and .export.json + scaled files. B1 uses exact old V4 checkout separately;
+no locked data, no fit, no persistent frozen-candidate manifest.
+Completed B2/L1 outer_1 at integrated app source e0d38bc: each 300/300
+actual raw+threshold parity vs calibrated OOF, 300/300 exact additive and
+final HTTP SHAP. B2 HTTP F1 .732959 (false-expense 0/200), L1 .805388
+(0/200). Threshold->V4 guard correct→wrong 20 (B2) /17 (L1), wrong→correct
+3/0; preserve stage losses. Full per-case ID-only JSON + SHA marker under
+`research/v5/shap/folds/{system}/outer_1.json`. Next B1/L2 and remaining
+folds; same completion digest allows resume only exact input/code.
