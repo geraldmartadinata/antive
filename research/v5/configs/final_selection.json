@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "system": "L1",
+  "C": 2,
+  "gate1_commit": "710dc60a674f278e93ad538f01f9c7760bdea774",
+  "corpus_sha256": "dd23e638b6809d978b5cfb85a00129f8fd1bc29ce54024a8da05f806c894e878",
+  "protocol_sha256": "49bc19df663d31f14738c924ff1f8a68e33d4f8742e1a3c245e8d828409c9aa5",
+  "selection_decision_commit": "85a6ff9e7a6a0badd0b7d7bcf4471133a3046960",
+  "source": "D06 grouped outer development only, independently verified; no locked test",
+  "http_n": 1500,
+  "nonexpense_n": 1000,
+  "mean_cost": 0.20266666666666666,
+  "macro_f1": 0.81512749,
+  "false_expense": 0,
+  "inner_grid_mean_cost": 0.32716666666666666,
+  "inner_grid_n_repeated": 6000,
+  "status": "selected-for-development-final-fit-not-frozen-not-deployed"
+}
