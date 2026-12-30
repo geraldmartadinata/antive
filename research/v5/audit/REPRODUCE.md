@@ -8,13 +8,13 @@ In a clean **ml-v5** clone, with the repository's Python dependencies installed 
 python -B -m research.v5.audit.reproduce --output /tmp/antive-v5-replay
 ```
 
-The output path must not exist and must be outside the checkout. Use a Windows absolute directory instead of /tmp where appropriate. The command restores raw and calibration archives into that directory, checks source and member digests, independently recomputes primary and calibrated metrics/intervals, full saved HTTP stages and paired intervals, reconstructs the ablation/learning-curve tables, recounts OCR evidence, and executes the deterministic Regret Lab simulation. `reproduction.json` records check commands, SHA-256 and explicit missing items; a strict run fails if anything required is missing. `--available` is a progress-only replay, not final acceptance. This does not retrain, run HTTP inference afresh, or access Claude's locked test. Do not run against a checkout containing real customer information.
+The output path must not exist and must be outside the checkout. Use a Windows absolute directory instead of /tmp where appropriate. The command restores raw and calibration archives into that directory, checks source and member digests, independently recomputes primary and calibrated metrics/intervals, full saved HTTP stages and paired intervals, reconstructs the ablation/learning-curve and baseline comparison tables, independently checks paired ablation CIs, verifies the final raw crossfit and calibrated candidate bytes, recounts OCR evidence, and executes the deterministic Regret Lab simulation. `reproduction.json` records check commands, SHA-256 and explicit missing items; a strict run fails if anything required is missing. `--available` is a progress-only replay, not final acceptance. This does not retrain, run HTTP inference afresh, or access Claude's locked test. Do not run against a checkout containing real customer information.
 
 Real HTTP and OCR report metrics are computed from saved synthetic rows. To rerun actual inference, follow `research/v5/shap/FOLD_PROTOCOL.md` and `research/v5/ocr/README.md` separately. The independent pooled HTTP verifier requires the original Git history (not shallow checkout). Expected Python numerical dependency versions are recorded in the training protocol and OCR summary. Node v24.24.0 produced the Regret Lab evidence; the raw session CSV is compared after decompression.
 
 ## Explicit full refit (not used by replay)
 
-Use new empty output locations; exact G1 commit and hashes are checked by the training program. This is compute-intensive, and uses only the new synthetic train/dev split. Baseline B0/B1 run original frozen inference, not refit:
+Use new empty output locations; exact G1 commit and hashes are checked by the training program. This is compute-intensive, and uses only the new synthetic train/dev split. Full refit commands recreate the experiment; do not promise bit-identical timings or floating-point output across environments. Baseline B0/B1 run original frozen inference, not refit:
 
 ```sh
 git worktree add --detach /tmp/antive-v4-frozen 65cabdb553c9c162741453dcf3ae2f29c1e6fa25

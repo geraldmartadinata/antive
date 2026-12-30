@@ -64,6 +64,8 @@ def main():
     if require('25 HTTP fold reports + aggregate',all(x.is_file() for x in reports) and (http/'pooled_http.json').is_file()):
         run('http_folds','research.v5.audit.verify_http','--corpus',corpus,'--plan',plan,'--raw-a1',raw,'--raw-a2',ab,'--calib',cal,'--source-repo',ROOT,*[v for x in reports for v in ('--report',x)])
         run('http_pooled','research.v5.audit.verify_http_pooled','--root',http)
+    # Baseline comparison uses the same immutable primary fold plan.
+    (raw/'fold_plan.json').write_bytes(plan.read_bytes())
     expected=[ab/q/f'outer_{k}'/'complete.json' for q in ablation.VARIANTS for k in range(1,6)]
     if require('75 ablation variant checkpoints (LC100 reuses L1)',all(x.is_file() for x in expected)):
         run('ablation_replay','research.v5.src.ablation','--summarize','--gate1-commit',GATE,'--corpus-sha256',CORPUS,'--protocol-sha256',PROTOCOL,'--input',corpus,'--output',ab,'--reference-output',raw,'--figure-dir',fig)
@@ -74,6 +76,13 @@ def main():
             # Context/source hashes separately checked by archive/gate; exact numeric tables.
             for key in ('systems','n','n_families','folds','missing_checkpoints'):assert original[key]==reconstructed[key],key
             for name in ('ablation_summary.csv','learning_curve.csv'):exact(ROOT/'research/v5/figures'/name,fig/name)
+            run('ablation_independent','research.v5.audit.verify_ablation','--repo',ROOT,'--raw-root',raw,'--ablation-root',ab,'--report',expected_report)
+            run('baseline_layer_replay','research.v5.src.ablation_baseline_comparison','--gate1-commit',GATE,'--corpus-sha256',CORPUS,'--protocol-sha256',PROTOCOL,'--input',corpus,'--oof',raw,'--ablation',ab,'--figures',fig)
+            exact(res/'ablation/baseline_layer_comparison.json',ab/'baseline_layer_comparison.json')
+            exact(ROOT/'research/v5/figures/baseline_layers.csv',fig/'baseline_layers.csv')
+    finalraw=res/'final_raw/L1';finalreport=res/'final';candidate=finalreport/'candidate'
+    if require('final crossfit/raw archive and calibrated candidate',all((finalraw/x).is_file() for x in ('assembled_raw.zip','assembled_raw.manifest.json')) and (finalreport/'final_export_report.json').is_file() and (candidate/'model_v5.json').is_file()):
+        run('final_calibrated','research.v5.audit.verify_final','--archive',finalraw,'--destination',out/'final_raw','--reports',finalreport,'--candidate',candidate,'--corpus',corpus)
     if require('OCR synthetic raw log',all((ocr/x).is_file() for x in ('checkpoint.jsonl','fixture_manifest.json','summary.json'))):
         meta,*rows=[json.loads(s) for s in (ocr/'checkpoint.jsonl').read_text().splitlines()];manifest=read(ocr/'fixture_manifest.json');summary=read(ocr/'summary.json');assert sha(ocr/'fixture_manifest.json')==meta['dataset_sha256'] and meta==summary['metadata']
         keys={(x['id'],x['angle']):(x['sha256'],x['total']) for x in manifest};assert len(keys)==len(rows)==280

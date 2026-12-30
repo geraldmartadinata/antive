@@ -133,3 +133,5 @@ A1 B0/B1/B2/L1, A2 L2/L3 + 10 ablations and learning curves, A3 fold-local calib
 - Fallback wrapper exact A3 source c7a314afe03e102abbf91d9da313de7c2b63bc30 with --selection-file verifying committed bytes/ancestry and rejecting writes to original L1 subtree. A1 independent review no model math change, py_compile exit0. L2 one fallback authorized at selection commit33f70392; proceed clean integrated checkout.
 
 - A6 independent exact 886 ID/gold/family rows, 20 paired deltas, FE Wilson/IDs, p95 nearest-rank & bootstrap, perturbation/size/checks. L1 operational 7.239ms p95, 3,509,912 bytes, 660/660 SHAP exact but old dev2/311 and new dev2/100 FE vs V4 zero: rejected. No locked/freeze. D06 next ranked fallback active. Source b992d8f855ff53992e923f28a3da73eca4e92975.
+
+- A6 all75 remote restores exact, 17 systems bootstraps, final L1 raw 5/5 and calibrated byte reconstruction exact; independent verification supports evidence not release. Strict final replay update and fallback due next. Source 94fd8cf6321d90aafc6b03445a31788d149553be.
