@@ -109,3 +109,5 @@ A1 B0/B1/B2/L1, A2 L2/L3 + 10 ablations and learning curves, A3 fold-local calib
 - A3 final crossfit 5/5 durable source branch 5b25e9f7; selective calibration_final.py wrapper copied from exact Git blob fdbed741f9d6735eb7cdc5064333fb9c758ca649 to allow clean integrated final export. A3 assembling and calibrating, no frozen manifest yet.
 
 - A1 25 only_* folds, ZIP+member hashes exact. A1 independent aggregate check (all systems) passed; A6 strict integrated replay pending. Source dcedc1de8a979df8656a8347243201f9c5903306.
+
+- A2 15 LC10/25/50 grouped fold fits, LC100 reuse L1. A2 raw result archives remote exact. Curve early nonmonotonic; A6 replay pending. Source 1095848d22088ade1b5d977fa96b81294a219e0c.
