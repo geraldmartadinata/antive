@@ -39,3 +39,5 @@ A5 f40791d: final evaluator, six unit tests, three-system synthetic smoke and OO
 A4 E2 feature checkpoint 510076e; exact source-only runtime 54e859d, 14 contextual cues only fifth feature block, legacy event/gate byte-identical, 28 synthetic contrast examples no human_dev verbatim. No fit or human_val, branch auto-deploy disabled. Candidate loader must validate new signals pin; no loosened production model guard.
 
 A1 E0 no-fit reproduction pass (2c6a539), clean exact protocol and PR, 4/4 tests, manifest exact model/background and thresholds. A5 human_val eval pending, no fit or raw publication.
+
+A5 E0 one-shot done 1a1fff4: human_val n60, 44 correct, F1 .723563, expense recall 9/18=.50, FE2/42, SHAP60/60 exact, p95 predictor 56.12ms shared-host. Four open sets FE0, 886/886 SHAP. No raw/per-row in repo; one-run receipt preserved. E1 still corpus and QA/permission pending; do not rerun E0 val.
