@@ -47,3 +47,6 @@ New standalone E0 full-HTTP evaluator pinned to the prefit selection plan hash e
 
 ### A5 E0 held-new selection COMPLETE
 Actual HTTP 707 rows/240 families, 574 correct, macro F1 .8172593, FE6/473, expense recall .7435897; 696/696 scored SHAP additive + final label. Aggregate SHA 7b081401..., private row table SHA 1eab1dec..., owner-only. No human_val access. Private OOF wrapper supports exact local-only fold commits, reuses cached E0 labels and private training-root; synthetic 6-case replay parity verified. Next E1/E2 held-fold HTTP and native threshold parity; only aggregate receipts pushed.
+
+### A5 E1 — five-fold OOF and one-shot validation COMPLETE (release rejected)
+707 held-new / 240 families, E1 F1 .8402145292 vs E0 .8172592957, FE6/473 equal, expense recall .747863; 696/696 SHAP. E1 full-fit one-shot human_val 44/60 F1 .724691 vs E0 .723563, expense recall .50 unchanged, FE3/42 > E0 2 (FAIL); open new150 FE1>0 (FAIL), 3 other old sets FE0. All SHAP additive/final, p95 max14.64ms; no rerun. Aggregate SHA1766b11e..., exact local eval candidate cfb637c... and manifest7329d575..., no model/row/cache in this commit. Git bundle exact 6 refs against public c359c315 verified 8,255,662 bytes, SHA dd5ff5a5...; private encrypted retention, public recipe/hash only. Next E2 fit + held fold OOF; E3 selection solely OOF. Keep validation cache private.
