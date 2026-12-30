@@ -120,3 +120,5 @@
 ## Replacement confirmation — interruption 00.08 WIB
 
 - [Interruption log](../../research/v5/ocr_cord_confirmation/replacement/INTERRUPTIONS.md): cloud executor diganti saat baseline group01. Last verified 61/125 complete, 62 started, recovery timeout45s, workspace kosong; no complete group survives, remote0/24. Progress saja, bukan skor; no partial score read. Amendment mengizinkan hanya group01 belum committed restart dari awal setelah exact runtime/source/data/authorization recovery; satu worker. Source/gates tidak berubah, app-path tetap cancelled. Tidak ada app/main/config/PR/deploy.
+
+- Replacement group checkpoint baseline01: 1/24 complete, 125/3.000 execution units. [Seven-field journal](../../research/v5/ocr_cord_confirmation/replacement/groups/baseline/group-01.jsonl) SHA256 `f753071a7d9c93b98a551fc07ec11217ff177334abeed7be3d6218b0b7e2b89a`; exact order/schema/hash mechanically validated. No outcome aggregation or partial score. Next baseline02 only after verified remote ACK.
