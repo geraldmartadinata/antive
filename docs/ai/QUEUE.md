@@ -4,12 +4,12 @@ Status: WAITING/READY/RUNNING/REVIEW/DONE/BLOCKED. Setiap tugas satu pemilik, se
 
 | ID | Tugas | Bergantung pada | Status | Agent | Mulai WIB | Percobaan | File milik | Syarat selesai | Bukti |
 |---|---|---|---|---|---|---|---|---|---|
-| M0.1 | Inventaris artefak V4, sejarah, model card, asal data | - | READY | A1 | - | 1 | docs/ai/MODEL_CARD_V4.md, TRAINING_HISTORY.md; research/v5/wip/archive/ | Hash, lokasi/hilang; setiap fakta status | - |
-| M1.1 | Panduan label, korpus sintetis ≥1500/300 keluarga, pemeriksaan duplikat | - | READY | A2 | - | 1 | docs/ai/LABEL_GUIDE.md, DATA_CARD.md; research/v5/data/, src/data* | Distribusi, split, duplikat, laporan pasangan mirip dan hash | - |
-| M1.2 | Protokol dan evaluator HTTP terkunci | - | READY | A3 | - | 1 | docs/ai/EVAL_PROTOCOL.md; research/v5/evaluate_locked.py, src/eval*, tests/test_v5_eval* | Uji contoh dari clone bersih, interval, tahapan, biaya dan rilis | - |
-| M3.1 | Set slot 150+, regresi dan perbaikan ekstraksi T10 | - | READY | A4 | - | 1 | antive/ai/currency_fx.py, extract.py, drafts.py, english_drafts.py, tests/test_v5_slots*, research/v5/slots/ | Baseline/after per slot; bug regressions; suite lama | - |
-| M3.2 | Konsistensi panel SHAP dan desain simulasi Regret Lab | - | READY | A5 | - | 1 | antive/ai/explain/contrast.py; tests/test_v5_shap*, research/v5/shap/, regret/ | 100% label sama pada dev; tidak mengubah drafter langsung | - |
-| M0.2 | Audit awal independen T1–T10 dan baseline | - | READY | A6 | - | 1 | research/v5/audit/ | Repro bukti yang tersedia, temuan lain unverified | - |
+| M0.1 | Inventaris artefak V4, sejarah, model card, asal data | - | RUNNING | A1 | 17.26 | 1 | docs/ai/MODEL_CARD_V4.md, TRAINING_HISTORY.md; research/v5/wip/archive/ | Hash, lokasi/hilang; setiap fakta status | - |
+| M1.1 | Panduan label, korpus sintetis ≥1500/300 keluarga, pemeriksaan duplikat | - | RUNNING | A2 | 17.26 | 1 | docs/ai/LABEL_GUIDE.md, DATA_CARD.md; research/v5/data/, src/data* | Distribusi, split, duplikat, laporan pasangan mirip dan hash | - |
+| M1.2 | Protokol dan evaluator HTTP terkunci | - | RUNNING | A3 | 17.26 | 1 | docs/ai/EVAL_PROTOCOL.md; research/v5/evaluate_locked.py, src/eval*, tests/test_v5_eval* | Uji contoh dari clone bersih, interval, tahapan, biaya dan rilis | - |
+| M3.1 | Set slot 150+, regresi dan perbaikan ekstraksi T10 | - | RUNNING | A4 | 17.26 | 1 | antive/ai/currency_fx.py, extract.py, drafts.py, english_drafts.py, tests/test_v5_slots*, research/v5/slots/ | Baseline/after per slot; bug regressions; suite lama | - |
+| M3.2 | Konsistensi panel SHAP dan desain simulasi Regret Lab | - | RUNNING | A5 | 17.26 | 1 | antive/ai/explain/contrast.py; tests/test_v5_shap*, research/v5/shap/, regret/ | 100% label sama pada dev; tidak mengubah drafter langsung | - |
+| M0.2 | Audit awal independen T1–T10 dan baseline | - | RUNNING | A6 | 17.26 | 1 | research/v5/audit/ | Repro bukti yang tersedia, temuan lain unverified | - |
 | M1.3 | Review 100 baris, family overlap, near dup, hash, clean clone evaluator | M1.1,M1.2 | WAITING | A6 | - | 1 | research/v5/audit/ | Audit terpisah; perbaiki melalui A2/A3 | - |
 | M0.3 | Finalisasi DATA_CARD asal V4, status klaim lama, keputusan | M0.1,M0.2 | WAITING | Koordinator | - | 1 | docs/ai/CLAIMS.csv, DECISIONS.md, INDEX.md | Semua T1–T10 ditanggapi, status sumber | - |
 | G1 | Gerbang 1 | M0.1,M0.2,M0.3,M1.1,M1.2,M1.3 | WAITING | Koordinator | - | 1 | docs/ai/HANDOFF.md | M0 dan M1 lulus, hash korpus dan protokol committed | - |

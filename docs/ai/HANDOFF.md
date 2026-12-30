@@ -15,3 +15,9 @@ Tanggal: 2026-12-30. Branch integrasi: `ml-v5`. Jangan merge/push main, force pu
 4. Push setiap tugas dan checkpoint maksimal 15 menit. Semua angka harus punya bukti; jangan mengaku hasil eksperimen yang belum dijalankan.
 
 Antrean `docs/ai/QUEUE.md` dibuat, gelombang pertama siap. Agent memakai brief dokumen tugas, tidak memakai set terkunci dan tidak melakukan training sebelum G1.
+
+## 17.30 WIB — baseline dan temuan awal
+- Clean clone branch `ml-v5` HEAD 0dce08a619627cc749bdd462251b762d2e6179aa = ls-remote origin refs/heads/ml-v5. Python 3.12.16, Node 24.24.0. `python -m unittest discover -s tests -v`: 97 tests, 96 pass, 1 skip (exit 0); Node 22/22 (exit 0).
+- A1 menemukan `fit.csv` asli dalam arsip privat `Antive_AI_Handoff.zip`, hash cocok persis `4bb6b006edffe3438d9aa69301d69fdc8af752b368c9987caaab48d0e580823b`; dev dan train.py juga ditemukan. Verifikasi privasi/provenance masih berlangsung sebelum publikasi; jangan publikasikan arsip.
+- A6 mereproduksi skor V4 dari 150 kalimat historis via ASGI, mentah 138/150, threshold 138/150, guard 132/150, HTTP 126/150, false expense HTTP 0/100. Detail alat dan JSON akan masuk branch A6. A2 dan A3 sudah memiliki checkpoint branch masing-masing. Semua 6 agent masih bekerja; tidak ada fitting.
+- Lanjutkan M0/M1 dan review independen sebelum G1. Watchdog pemulihan tiap 30 menit (cadence aktif push ≤15 menit).
