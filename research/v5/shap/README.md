@@ -33,5 +33,15 @@ After-patch count via actual HTTP: 144/144 available panels matched;
 6/150 FX bypasses (no model, no fabricated SHAP), no mismatch;
 maximum margin reconstruction error 1.7763568394002505e-15.
 Node regressions 22/22. The first restricted Python suite attempt had
-one environment error (no writable temp directory); rerun with writable
-temporary directory pending.
+one environment error (no writable temp directory); writable reruns after each
+patch ran 102 tests: 101 pass, 1 existing skipped (optional XGBoost).
+
+Standalone route follow-up: prepatch `/api/ai/intent-shap` directly
+returned V4 for "I want to buy a coat for Rp500000" (clarify) and
+"mau beli kaos 999 HKD" (purchase), although the real parse route bypassed
+V4. Now the standalone route calls the same full draft adapter and returns
+503 without attribution for both bypass cases; valid cases still 200.
+No changes to FX rules or extraction logic.
+
+Machine-readable open-set evidence: run `python -m research.v5.shap.audit_open --output /tmp/open150.json`.
+The old U2 proxy is evaluated from the now-complete trace; prepatch HTTP assertion failures were observed separately.

@@ -71,6 +71,9 @@ class FullDecisionTraceTests(unittest.TestCase):
                     draft = response.json()["draft"]
                     self.assertIsNone(draft["model"])
                     self.assertIsNone(draft["shap"])
+                    standalone = client.post("/api/ai/intent-shap", json={"text": text})
+                    self.assertEqual(standalone.status_code, 503)
+                    self.assertNotIn("raw_argmax", standalone.text)
 
     def test_normalized_input_has_same_margin(self):
         a = explain_contrast("mau beli laptop 3jt")

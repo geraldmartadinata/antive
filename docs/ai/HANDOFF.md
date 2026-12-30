@@ -24,3 +24,12 @@ Antrean `docs/ai/QUEUE.md` dibuat, gelombang pertama siap. Agent memakai brief d
 - Run `python -B -m unittest discover -s tests -p test_v5_shap.py`.
 - M4.1 protocol predeclared in `research/v5/regret/PROTOCOL.md` before
   simulation. Next implement/run audit-only JS comparison and sensitivity.
+
+A5 follow-up: standalone SHAP route now shares full draft routing; skips
+FX/English bypass with HTTP 503 instead of giving unrelated V4 attributions.
+Old Python suite in writable temp: 102 tests, 101 pass, 1 existing skip.
+Regret audit: `node research/v5/regret/simulate.cjs /tmp/regret-audit`,
+28,800 synthetic sessions, 5,346 exhaustive current paths; 243 shoe paths
+one set and 30/121 multi-candidate nodes. Efficiency gate fails, use
+"urutan pertanyaan berbasis perolehan informasi"; sensitivity CSV/JSON and
+compressed raw-session evidence. No app changes to Regret, no training.
