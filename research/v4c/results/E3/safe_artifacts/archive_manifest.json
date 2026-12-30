@@ -1,0 +1,50 @@
+{
+  "archive": "final-safe.zip",
+  "bytes": 1400785,
+  "sha256": "a90fe78acbb0747c20b3058903c66f2c87d96ebe8ee7dfd80b3b4201fad4bdef",
+  "git_blob_sha": "5efeca2b9ee85d7979fcf349f209690e65d3e2fe",
+  "members": {
+    "background_v4c.json": {
+      "bytes": 1078636,
+      "sha256": "7c258b7375b72a917870d08e47b480d5bf8b908d9922c4a39c1062b5c63881d3"
+    },
+    "manifest.json": {
+      "bytes": 3371,
+      "sha256": "7ac3484fa293af6aa3a03a885370e61818fb801faae3961003044d32a7db10f9"
+    },
+    "model_v4c.json": {
+      "bytes": 3518560,
+      "sha256": "b3e330a76f92680829e4d4a6c521317eda5285f1cc848bbdca843cf87bf9ef69"
+    }
+  },
+  "selection_report_sha256": "075ec56be7764d37e41396c0281e31ad35c2576108f75d414edead5212388aaa",
+  "selection_report_gzip_sha256": "ba50512947b043170268ff7d235c108a221e5d35278243adacbf6149de9f29fd",
+  "strict_diff": {
+    "background_byte_inverse_exact": true,
+    "background_values_except_model_sha256_equal": true,
+    "changed_fields": [
+      "thresholds.expense",
+      "thresholds.purchase",
+      "background.model_sha256"
+    ],
+    "features_per_block": [
+      24823,
+      9445,
+      1875,
+      182,
+      545
+    ],
+    "model_byte_inverse_exact": true,
+    "model_values_except_thresholds_equal": true,
+    "new_fit": false
+  },
+  "independent_review": {
+    "agent": "A6",
+    "strict_diff_zip_checks_passed": 14,
+    "strict_diff_zip_checks_total": 14,
+    "vocabulary_keys_existing": 36870,
+    "new_pattern_matches": 0,
+    "grid_checks": 441
+  },
+  "release_status": "REJECTED_DEVELOPMENT_GATES; NO_DEPLOYMENT"
+}
