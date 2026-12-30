@@ -1,0 +1,51 @@
+{
+  "sha256": "f9616b6d856625d022266464aeda0ec2d26b2ee0d7ba9f81d5d7821059c54069",
+  "n": 1650,
+  "n_id": 1650,
+  "n_family": 330,
+  "exact_duplicates": 0,
+  "normalized_duplicates": 0,
+  "overlap_families": 0,
+  "near_pair_n": 94,
+  "near_pairs_match_manifest": true,
+  "cross_family": 0,
+  "cross_split": 0,
+  "split_labels": {
+    "train": {
+      "purchase": 500,
+      "expense": 500,
+      "clarify": 500
+    },
+    "dev": {
+      "purchase": 50,
+      "expense": 50,
+      "clarify": 50
+    }
+  },
+  "split_slices": {
+    "train": {
+      "promo/FOMO": 125,
+      "paylater/cicilan": 150,
+      "negasi": 140,
+      "slang/typo": 135,
+      "tanpa_kata_kerja": 115,
+      "pihak_ketiga": 145,
+      "perencanaan": 255,
+      "biaya_jasa": 50,
+      "pembayaran": 150,
+      "pembayaran_gagal": 60,
+      "di_luar_topik": 80,
+      "tanya_informasi": 20,
+      "transaksi_campuran": 35,
+      "ambigu": 40
+    },
+    "dev": {
+      "promo/FOMO": 25,
+      "negasi": 10,
+      "slang/typo": 15,
+      "pembayaran": 50,
+      "tanya_informasi": 25,
+      "transaksi_campuran": 25
+    }
+  }
+}

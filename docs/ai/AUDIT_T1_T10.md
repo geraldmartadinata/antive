@@ -1,6 +1,6 @@
-# Audit T1–T10 dan status bukti Gerbang 1 (WIP)
+# Audit T1–T10 dan status bukti Gerbang 1 (terverifikasi)
 
-Baseline main `65cabdb553c9c162741453dcf3ae2f29c1e6fa25`, integrasi awal `0dce08a`. Jangan mencampur set lama dan uji locked baru. Catatan ini akan diselesaikan saat M0/M1 lulus. Tidak ada pelatihan baru.
+Baseline main `65cabdb553c9c162741453dcf3ae2f29c1e6fa25`, integrasi awal `0dce08a`. Jangan mencampur set lama dan uji locked baru. Gerbang 1 lulus setelah audit independen. Saat dokumen ini dikunci belum ada pelatihan baru.
 
 | Temuan | Status dan tanggapan |
 |---|---|
