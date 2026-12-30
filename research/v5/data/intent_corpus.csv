@@ -1,19 +1,19 @@
 id,text,label,sub_reason,family_id,source,author_type,slice,split
-P001-1,"Diskon sampai tengah malam, gue tergoda ambil sepatu lari",purchase,,v5-p001,a2_synthetic_v1,synthetic_ai,promo/FOMO,dev
-P001-2,"Niat checkout sepatu lari sebelum promo kelar, belum bayar",purchase,,v5-p001,a2_synthetic_v1,synthetic_ai,promo/FOMO,dev
-P001-3,Ngelihat sepatu lari lagi murah bikin pengin punya sendiri,purchase,,v5-p001,a2_synthetic_v1,synthetic_ai,promo/FOMO,dev
-P001-4,"Diskon sampai tengah malam, gw tergoda ambil sepatu lari deh",purchase,,v5-p001,a2_synthetic_v1,synthetic_ai,promo/FOMO,dev
-P001-5,"Niat checkout sepatu lari sebelum promo kelar, blm bayar ya",purchase,,v5-p001,a2_synthetic_v1,synthetic_ai,promo/FOMO,dev
-P002-1,"Semua temen pakai tas selempang, aku lagi ngincer juga",purchase,,v5-p002,a2_synthetic_v1,synthetic_ai,promo/FOMO,dev
-P002-2,Racun konten fesyen bikin ingin beli tas selempang akhir bulan,purchase,,v5-p002,a2_synthetic_v1,synthetic_ai,promo/FOMO,dev
-P002-3,Masih lihat-lihat tas selempang gara-gara lagi viral di kampus,purchase,,v5-p002,a2_synthetic_v1,synthetic_ai,promo/FOMO,dev
-P002-4,"Semua temen pakai tas selempang, gw lg ngincer juga sih",purchase,,v5-p002,a2_synthetic_v1,synthetic_ai,promo/FOMO,dev
-P002-5,Racun konten fesyen bikin pgn beli tas selempang akhir bln kok,purchase,,v5-p002,a2_synthetic_v1,synthetic_ai,promo/FOMO,dev
-P003-1,Video review tadi bikin pengen order serum wajah padahal belum butuh,purchase,,v5-p003,a2_synthetic_v1,synthetic_ai,promo/FOMO,dev
-P003-2,"Lagi kebayang beli serum wajah habis lihat trend, belum pesan",purchase,,v5-p003,a2_synthetic_v1,synthetic_ai,promo/FOMO,dev
-P003-3,Masukin serum wajah ke daftar incaran karena influencer,purchase,,v5-p003,a2_synthetic_v1,synthetic_ai,promo/FOMO,dev
-P003-4,Video review td bikin pengen order serum wajah padahal blm butuh kok,purchase,,v5-p003,a2_synthetic_v1,synthetic_ai,promo/FOMO,dev
-P003-5,"lg kebayang beli serum wajah habis lihat trend, blm pesan sih",purchase,,v5-p003,a2_synthetic_v1,synthetic_ai,promo/FOMO,dev
+P001-1,"Diskon sampai tengah malam, gue tergoda ambil sepatu lari",purchase,,v5-p001,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
+P001-2,"Niat checkout sepatu lari sebelum promo kelar, belum bayar",purchase,,v5-p001,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
+P001-3,Ngelihat sepatu lari lagi murah bikin pengin punya sendiri,purchase,,v5-p001,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
+P001-4,"Diskon sampai tengah malam, gw tergoda ambil sepatu lari deh",purchase,,v5-p001,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
+P001-5,"Niat checkout sepatu lari sebelum promo kelar, blm bayar ya",purchase,,v5-p001,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
+P002-1,"Semua temen pakai tas selempang, aku lagi ngincer juga",purchase,,v5-p002,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
+P002-2,Racun konten fesyen bikin ingin beli tas selempang akhir bulan,purchase,,v5-p002,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
+P002-3,Masih lihat-lihat tas selempang gara-gara lagi viral di kampus,purchase,,v5-p002,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
+P002-4,"Semua temen pakai tas selempang, gw lg ngincer juga sih",purchase,,v5-p002,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
+P002-5,Racun konten fesyen bikin pgn beli tas selempang akhir bln kok,purchase,,v5-p002,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
+P003-1,Video review tadi bikin pengen order serum wajah padahal belum butuh,purchase,,v5-p003,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
+P003-2,"Lagi kebayang beli serum wajah habis lihat trend, belum pesan",purchase,,v5-p003,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
+P003-3,Masukin serum wajah ke daftar incaran karena influencer,purchase,,v5-p003,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
+P003-4,Video review td bikin pengen order serum wajah padahal blm butuh kok,purchase,,v5-p003,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
+P003-5,"lg kebayang beli serum wajah habis lihat trend, blm pesan sih",purchase,,v5-p003,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
 P004-1,Voucher khusus hari ini bikin rencana beli headset nirkabel mendadak,purchase,,v5-p004,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
 P004-2,"Ada potongan buat headset nirkabel, kepikiran ambil satu nanti",purchase,,v5-p004,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
 P004-3,Pengin pakai kupon di headset nirkabel ini tapi masih mikir,purchase,,v5-p004,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
@@ -24,26 +24,26 @@ P005-2,"Tertarik ikut tren kacamata hitam, pengen pesan kalau gajian",purchase,,
 P005-3,"Naksir kacamata hitam setelah lihat foto seleb, belum beli",purchase,,v5-p005,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
 P005-4,"temen udah punya model baru, gw ikut kepengin kacamata hitam nih",purchase,,v5-p005,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
 P005-5,"oke, tertarik ikut tren kacamata hitam, pgn pesan kalau gajian",purchase,,v5-p005,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
-P006-1,Pengen borong baju olahraga mumpung stok promo tinggal dikit,purchase,,v5-p006,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
-P006-2,"Takut kehabisan baju olahraga di bazar, sedang pertimbangkan beli",purchase,,v5-p006,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
-P006-3,"Belum bayar, cuma kegoda baju olahraga yang katanya edisi terbatas",purchase,,v5-p006,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
-P006-4,"oh, pgn borong baju olahraga mumpung stok promo tinggal dikit",purchase,,v5-p006,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
-P006-5,"iya, takut kehabisan baju olahraga di bazar, lg timbang beli",purchase,,v5-p006,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
+P006-1,Pengen borong baju olahraga mumpung stok promo tinggal dikit,purchase,,v5-p006,a2_synthetic_v1,synthetic_ai,promo/FOMO,dev
+P006-2,"Takut kehabisan baju olahraga di bazar, sedang pertimbangkan beli",purchase,,v5-p006,a2_synthetic_v1,synthetic_ai,promo/FOMO,dev
+P006-3,"Belum bayar, cuma kegoda baju olahraga yang katanya edisi terbatas",purchase,,v5-p006,a2_synthetic_v1,synthetic_ai,promo/FOMO,dev
+P006-4,"oh, pgn borong baju olahraga mumpung stok promo tinggal dikit",purchase,,v5-p006,a2_synthetic_v1,synthetic_ai,promo/FOMO,dev
+P006-5,"iya, takut kehabisan baju olahraga di bazar, lg timbang beli",purchase,,v5-p006,a2_synthetic_v1,synthetic_ai,promo/FOMO,dev
 P007-1,"Ada koleksi baru botol minum, naksir padahal lama masih bagus",purchase,,v5-p007,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
 P007-2,Keranjangku sudah ada botol minum karena promo pelajar,purchase,,v5-p007,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
 P007-3,Viral botol minum bikin kepengen nambah satu lagi,purchase,,v5-p007,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
 P007-4,"iya, ada koleksi baru botol minum, naksir padahal lama masih bagus",purchase,,v5-p007,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
 P007-5,"oh, keranjangku udah ada botol minum krn promo pelajar",purchase,,v5-p007,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
-P008-1,Pengin checkout jaket denim di live sale nanti malam,purchase,,v5-p008,a2_synthetic_v1,synthetic_ai,promo/FOMO,dev
-P008-2,"Lagi mantengin flash sale jaket denim, niat rebut satu",purchase,,v5-p008,a2_synthetic_v1,synthetic_ai,promo/FOMO,dev
-P008-3,Kalau diskon jaket denim turun lagi rencananya mau pesan,purchase,,v5-p008,a2_synthetic_v1,synthetic_ai,promo/FOMO,dev
-P008-4,"btw, pengin checkout jaket denim di live sale nanti malam",purchase,,v5-p008,a2_synthetic_v1,synthetic_ai,promo/FOMO,dev
-P008-5,"eh, lg mantengin flash sale jaket denim, niat rebut 1",purchase,,v5-p008,a2_synthetic_v1,synthetic_ai,promo/FOMO,dev
-P009-1,"Ketemu sepatu kanvas warna langka, takut nyesel kalau nggak pesan nanti",purchase,,v5-p009,a2_synthetic_v1,synthetic_ai,promo/FOMO,dev
-P009-2,Mau amankan sepatu kanvas pas lelang promo dibuka,purchase,,v5-p009,a2_synthetic_v1,synthetic_ai,promo/FOMO,dev
-P009-3,"Belum transaksi, sepatu kanvas ini bikin kepikiran terus sejak lihat iklan",purchase,,v5-p009,a2_synthetic_v1,synthetic_ai,promo/FOMO,dev
-P009-4,"Ketemu sepatu kanvas warna langka, takut nyesel kalau nggak pesan nanti nih",purchase,,v5-p009,a2_synthetic_v1,synthetic_ai,promo/FOMO,dev
-P009-5,"oke, mw amankan sepatu kanvas pas lelang promo dibuka",purchase,,v5-p009,a2_synthetic_v1,synthetic_ai,promo/FOMO,dev
+P008-1,Pengin checkout jaket denim di live sale nanti malam,purchase,,v5-p008,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
+P008-2,"Lagi mantengin flash sale jaket denim, niat rebut satu",purchase,,v5-p008,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
+P008-3,Kalau diskon jaket denim turun lagi rencananya mau pesan,purchase,,v5-p008,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
+P008-4,"btw, pengin checkout jaket denim di live sale nanti malam",purchase,,v5-p008,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
+P008-5,"eh, lg mantengin flash sale jaket denim, niat rebut 1",purchase,,v5-p008,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
+P009-1,"Ketemu sepatu kanvas warna langka, takut nyesel kalau nggak pesan nanti",purchase,,v5-p009,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
+P009-2,Mau amankan sepatu kanvas pas lelang promo dibuka,purchase,,v5-p009,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
+P009-3,"Belum transaksi, sepatu kanvas ini bikin kepikiran terus sejak lihat iklan",purchase,,v5-p009,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
+P009-4,"Ketemu sepatu kanvas warna langka, takut nyesel kalau nggak pesan nanti nih",purchase,,v5-p009,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
+P009-5,"oke, mw amankan sepatu kanvas pas lelang promo dibuka",purchase,,v5-p009,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
 P010-1,"Paket bonus bikin pengin beli lampu meja, meski belum perlu sekarang",purchase,,v5-p010,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
 P010-2,"lampu meja aku lirik gara-gara bonus aksesorinya, mau dipertimbangkan",purchase,,v5-p010,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
 P010-3,"Iklan bundling lampu meja masuk wishlist, uangnya masih utuh",purchase,,v5-p010,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
@@ -69,11 +69,11 @@ P014-2,"Gaji bulan depan mungkin buat DP telepon genggam, masih wacana",purchase
 P014-3,Rencana mulai nyicil telepon genggam kalau total per bulannya masuk,purchase,,v5-p014,a2_synthetic_v1,synthetic_ai,paylater/cicilan,train
 P014-4,Tertarik beli telepon genggam model anyar pake kredit nol persen nanti kok,purchase,,v5-p014,a2_synthetic_v1,synthetic_ai,paylater/cicilan,train
 P014-5,"Gaji bln depan mungkin buat DP telepon genggam, masih wacana sih",purchase,,v5-p014,a2_synthetic_v1,synthetic_ai,paylater/cicilan,train
-P015-1,"kamera digital pengen banget, coba hitung cicilan kalau jadi beli",purchase,,v5-p015,a2_synthetic_v1,synthetic_ai,paylater/cicilan,train
-P015-2,"Membandingkan DP buat kamera digital, belum keluar uang",purchase,,v5-p015,a2_synthetic_v1,synthetic_ai,paylater/cicilan,train
-P015-3,Sepertinya mau cari skema pembiayaan kamera digital termurah dulu,purchase,,v5-p015,a2_synthetic_v1,synthetic_ai,paylater/cicilan,train
-P015-4,"oke, kamera digital pgn banget, coba hitung cicilan kalau jadi beli",purchase,,v5-p015,a2_synthetic_v1,synthetic_ai,paylater/cicilan,train
-P015-5,"Membandingkan DP buat kamera digital, blm kluar uang nih",purchase,,v5-p015,a2_synthetic_v1,synthetic_ai,paylater/cicilan,train
+P015-1,"kamera digital pengen banget, coba hitung cicilan kalau jadi beli",purchase,,v5-p015,a2_synthetic_v1,synthetic_ai,paylater/cicilan,dev
+P015-2,"Membandingkan DP buat kamera digital, belum keluar uang",purchase,,v5-p015,a2_synthetic_v1,synthetic_ai,paylater/cicilan,dev
+P015-3,Sepertinya mau cari skema pembiayaan kamera digital termurah dulu,purchase,,v5-p015,a2_synthetic_v1,synthetic_ai,paylater/cicilan,dev
+P015-4,"oke, kamera digital pgn banget, coba hitung cicilan kalau jadi beli",purchase,,v5-p015,a2_synthetic_v1,synthetic_ai,paylater/cicilan,dev
+P015-5,"Membandingkan DP buat kamera digital, blm kluar uang nih",purchase,,v5-p015,a2_synthetic_v1,synthetic_ai,paylater/cicilan,dev
 P016-1,"Mau ambil mesin cuci pakai angsuran toko tiga kali, belum dibayar",purchase,,v5-p016,a2_synthetic_v1,synthetic_ai,paylater/cicilan,train
 P016-2,Lagi timbang kredit mesin cuci untuk rumah kontrakan,purchase,,v5-p016,a2_synthetic_v1,synthetic_ai,paylater/cicilan,train
 P016-3,Bulan depan baru pengin pesan mesin cuci kalau tenor cocok,purchase,,v5-p016,a2_synthetic_v1,synthetic_ai,paylater/cicilan,train
@@ -84,21 +84,21 @@ P017-2,"Mau cari pembiayaan meja kantor untuk ruang kerja, belum setuju",purchas
 P017-3,meja kantor sedang masuk rencana belanja tertunda bayar per bulan,purchase,,v5-p017,a2_synthetic_v1,synthetic_ai,paylater/cicilan,train
 P017-4,"Dapat tawaran cicilan meja kantor, baru timbang ya",purchase,,v5-p017,a2_synthetic_v1,synthetic_ai,paylater/cicilan,train
 P017-5,"Mau cari pembiayaan meja kantor buat ruang kerja, blm setuju deh",purchase,,v5-p017,a2_synthetic_v1,synthetic_ai,paylater/cicilan,train
-P018-1,kursi ergonomis mau kubeli via angsuran 4x kalau jadi,purchase,,v5-p018,a2_synthetic_v1,synthetic_ai,paylater/cicilan,train
-P018-2,"Sedang simulasi kredit untuk kursi ergonomis, kontrak masih kosong",purchase,,v5-p018,a2_synthetic_v1,synthetic_ai,paylater/cicilan,train
-P018-3,"Belum keluar biaya apapun untuk kursi ergonomis, niat ambil cicilan",purchase,,v5-p018,a2_synthetic_v1,synthetic_ai,paylater/cicilan,train
-P018-4,kursi ergonomis mw kubeli via angsuran 4x kalau jadi deh,purchase,,v5-p018,a2_synthetic_v1,synthetic_ai,paylater/cicilan,train
-P018-5,"lg simulasi kredit buat kursi ergonomis, kontrak masih kosong ya",purchase,,v5-p018,a2_synthetic_v1,synthetic_ai,paylater/cicilan,train
+P018-1,kursi ergonomis mau kubeli via angsuran 4x kalau jadi,purchase,,v5-p018,a2_synthetic_v1,synthetic_ai,paylater/cicilan,dev
+P018-2,"Sedang simulasi kredit untuk kursi ergonomis, kontrak masih kosong",purchase,,v5-p018,a2_synthetic_v1,synthetic_ai,paylater/cicilan,dev
+P018-3,"Belum keluar biaya apapun untuk kursi ergonomis, niat ambil cicilan",purchase,,v5-p018,a2_synthetic_v1,synthetic_ai,paylater/cicilan,dev
+P018-4,kursi ergonomis mw kubeli via angsuran 4x kalau jadi deh,purchase,,v5-p018,a2_synthetic_v1,synthetic_ai,paylater/cicilan,dev
+P018-5,"lg simulasi kredit buat kursi ergonomis, kontrak masih kosong ya",purchase,,v5-p018,a2_synthetic_v1,synthetic_ai,paylater/cicilan,dev
 P019-1,"televisi lagi diincer, total kalau diangsur pengin dibandingkan",purchase,,v5-p019,a2_synthetic_v1,synthetic_ai,paylater/cicilan,train
 P019-2,Bimbang mau tunai atau kredit untuk televisi pas pindahan,purchase,,v5-p019,a2_synthetic_v1,synthetic_ai,paylater/cicilan,train
 P019-3,Cari penawaran bulanan televisi sebelum mutusin beli pribadi,purchase,,v5-p019,a2_synthetic_v1,synthetic_ai,paylater/cicilan,train
 P019-4,"televisi lg diincer, total kalau diangsur pengin dibandingkan sih",purchase,,v5-p019,a2_synthetic_v1,synthetic_ai,paylater/cicilan,train
 P019-5,Bimbang mw tunai atau kredit buat televisi pas pindahan kok,purchase,,v5-p019,a2_synthetic_v1,synthetic_ai,paylater/cicilan,train
-P020-1,"Niat memiliki sepeda listrik, lagi jajaki pilihan uang muka",purchase,,v5-p020,a2_synthetic_v1,synthetic_ai,paylater/cicilan,train
-P020-2,Rencana beli sepeda listrik dengan tenor setahun setelah hitung pengeluaran rutin,purchase,,v5-p020,a2_synthetic_v1,synthetic_ai,paylater/cicilan,train
-P020-3,"Masih riset kredit sepeda listrik, bukan kontrak yang sudah jalan",purchase,,v5-p020,a2_synthetic_v1,synthetic_ai,paylater/cicilan,train
-P020-4,"oh, niat memiliki sepeda listrik, lg jajaki pilihan uang muka",purchase,,v5-p020,a2_synthetic_v1,synthetic_ai,paylater/cicilan,train
-P020-5,"iya, plan beli sepeda listrik pake tenor setahun setelah hitung pengeluaran rutin",purchase,,v5-p020,a2_synthetic_v1,synthetic_ai,paylater/cicilan,train
+P020-1,"Niat memiliki sepeda listrik, lagi jajaki pilihan uang muka",purchase,,v5-p020,a2_synthetic_v1,synthetic_ai,paylater/cicilan,dev
+P020-2,Rencana beli sepeda listrik dengan tenor setahun setelah hitung pengeluaran rutin,purchase,,v5-p020,a2_synthetic_v1,synthetic_ai,paylater/cicilan,dev
+P020-3,"Masih riset kredit sepeda listrik, bukan kontrak yang sudah jalan",purchase,,v5-p020,a2_synthetic_v1,synthetic_ai,paylater/cicilan,dev
+P020-4,"oh, niat memiliki sepeda listrik, lg jajaki pilihan uang muka",purchase,,v5-p020,a2_synthetic_v1,synthetic_ai,paylater/cicilan,dev
+P020-5,"iya, plan beli sepeda listrik pake tenor setahun setelah hitung pengeluaran rutin",purchase,,v5-p020,a2_synthetic_v1,synthetic_ai,paylater/cicilan,dev
 P021-1,"Belum ambil panci stainless, masih pengin bandingin toko",purchase,,v5-p021,a2_synthetic_v1,synthetic_ai,negasi,train
 P021-2,"Nggak jadi beli sekarang, panci stainless tetap rencana bulan depan",purchase,,v5-p021,a2_synthetic_v1,synthetic_ai,negasi,train
 P021-3,panci stainless belum kebeli karena nunggu ukur dapur,purchase,,v5-p021,a2_synthetic_v1,synthetic_ai,negasi,train
@@ -129,21 +129,21 @@ P026-2,"Sedang cari alat potong kuku, bukan catatan uang keluar",purchase,,v5-p0
 P026-3,Belum beli alat potong kuku; mau yang ukurannya kecil,purchase,,v5-p026,a2_synthetic_v1,synthetic_ai,negasi,train
 P026-4,"oke, enggak jadi bayar dulu, masih timbang alat potong kuku baru",purchase,,v5-p026,a2_synthetic_v1,synthetic_ai,negasi,train
 P026-5,"lg cari alat potong kuku, bkn catatan uang keluar nih",purchase,,v5-p026,a2_synthetic_v1,synthetic_ai,negasi,train
-P027-1,"papan tulis belum kupesan, lagi menimbang buat belajar",purchase,,v5-p027,a2_synthetic_v1,synthetic_ai,negasi,train
-P027-2,Rencana beli papan tulis bukan karena butuh hari ini,purchase,,v5-p027,a2_synthetic_v1,synthetic_ai,negasi,train
-P027-3,Belum nyerahin uang untuk papan tulis karena nunggu harga tetap,purchase,,v5-p027,a2_synthetic_v1,synthetic_ai,negasi,train
-P027-4,"papan tulis blm kupesan, lg menimbang buat belajar kok",purchase,,v5-p027,a2_synthetic_v1,synthetic_ai,negasi,train
-P027-5,plan beli papan tulis bukan krn butuh hari ini sih,purchase,,v5-p027,a2_synthetic_v1,synthetic_ai,negasi,train
-P028-1,"Enggak pesan pemanggang roti hari ini, tapi mau setelah survei",purchase,,v5-p028,a2_synthetic_v1,synthetic_ai,negasi,dev
-P028-2,"Belum transaksi, baru niatan ganti pemanggang roti",purchase,,v5-p028,a2_synthetic_v1,synthetic_ai,negasi,dev
-P028-3,pemanggang roti belum kubayar karena mau lihat yang lain,purchase,,v5-p028,a2_synthetic_v1,synthetic_ai,negasi,dev
-P028-4,"oke, enggak pesan pemanggang roti hari ini, tapi mw setelah survei",purchase,,v5-p028,a2_synthetic_v1,synthetic_ai,negasi,dev
-P028-5,"blm trx, baru niatan ganti pemanggang roti nih",purchase,,v5-p028,a2_synthetic_v1,synthetic_ai,negasi,dev
-P029-1,"Gak beli ember lipat kemarin, bisa jadi ambil minggu depan",purchase,,v5-p029,a2_synthetic_v1,synthetic_ai,negasi,dev
-P029-2,"ember lipat masih niat aja, belum ada transfer",purchase,,v5-p029,a2_synthetic_v1,synthetic_ai,negasi,dev
-P029-3,"Masih naksir ember lipat, belum yakin warna",purchase,,v5-p029,a2_synthetic_v1,synthetic_ai,negasi,dev
-P029-4,"Gak beli ember lipat kmrn, bisa jadi ambil mgg depan nih",purchase,,v5-p029,a2_synthetic_v1,synthetic_ai,negasi,dev
-P029-5,"oke, ember lipat masih niat aja, blm ada tf",purchase,,v5-p029,a2_synthetic_v1,synthetic_ai,negasi,dev
+P027-1,"papan tulis belum kupesan, lagi menimbang buat belajar",purchase,,v5-p027,a2_synthetic_v1,synthetic_ai,negasi,dev
+P027-2,Rencana beli papan tulis bukan karena butuh hari ini,purchase,,v5-p027,a2_synthetic_v1,synthetic_ai,negasi,dev
+P027-3,Belum nyerahin uang untuk papan tulis karena nunggu harga tetap,purchase,,v5-p027,a2_synthetic_v1,synthetic_ai,negasi,dev
+P027-4,"papan tulis blm kupesan, lg menimbang buat belajar kok",purchase,,v5-p027,a2_synthetic_v1,synthetic_ai,negasi,dev
+P027-5,plan beli papan tulis bukan krn butuh hari ini sih,purchase,,v5-p027,a2_synthetic_v1,synthetic_ai,negasi,dev
+P028-1,"Enggak pesan pemanggang roti hari ini, tapi mau setelah survei",purchase,,v5-p028,a2_synthetic_v1,synthetic_ai,negasi,train
+P028-2,"Belum transaksi, baru niatan ganti pemanggang roti",purchase,,v5-p028,a2_synthetic_v1,synthetic_ai,negasi,train
+P028-3,pemanggang roti belum kubayar karena mau lihat yang lain,purchase,,v5-p028,a2_synthetic_v1,synthetic_ai,negasi,train
+P028-4,"oke, enggak pesan pemanggang roti hari ini, tapi mw setelah survei",purchase,,v5-p028,a2_synthetic_v1,synthetic_ai,negasi,train
+P028-5,"blm trx, baru niatan ganti pemanggang roti nih",purchase,,v5-p028,a2_synthetic_v1,synthetic_ai,negasi,train
+P029-1,"Gak beli ember lipat kemarin, bisa jadi ambil minggu depan",purchase,,v5-p029,a2_synthetic_v1,synthetic_ai,negasi,train
+P029-2,"ember lipat masih niat aja, belum ada transfer",purchase,,v5-p029,a2_synthetic_v1,synthetic_ai,negasi,train
+P029-3,"Masih naksir ember lipat, belum yakin warna",purchase,,v5-p029,a2_synthetic_v1,synthetic_ai,negasi,train
+P029-4,"Gak beli ember lipat kmrn, bisa jadi ambil mgg depan nih",purchase,,v5-p029,a2_synthetic_v1,synthetic_ai,negasi,train
+P029-5,"oke, ember lipat masih niat aja, blm ada tf",purchase,,v5-p029,a2_synthetic_v1,synthetic_ai,negasi,train
 P030-1,Belum keluar sepeserpun buat jam dinding; tetap pengin punya,purchase,,v5-p030,a2_synthetic_v1,synthetic_ai,negasi,train
 P030-2,"Nggak mau terburu-buru beli jam dinding, rencana cari pembanding",purchase,,v5-p030,a2_synthetic_v1,synthetic_ai,negasi,train
 P030-3,"jam dinding cuma baru rencana, bukan tagihan",purchase,,v5-p030,a2_synthetic_v1,synthetic_ai,negasi,train
@@ -159,11 +159,11 @@ P032-2,"Kyknya mau bungkus celana kargo pas payday, skrg baru lirik",purchase,,v
 P032-3,"Mupeng celana kargo, br mau pilih toko",purchase,,v5-p032,a2_synthetic_v1,synthetic_ai,slang/typo,train
 P032-4,"Gua lg kepengen celana kargo, cari ukuran dulu deh",purchase,,v5-p032,a2_synthetic_v1,synthetic_ai,slang/typo,train
 P032-5,"Kyknya mw bungkus celana kargo pas payday, skrg baru lirik ya",purchase,,v5-p032,a2_synthetic_v1,synthetic_ai,slang/typo,train
-P033-1,baterai kamera gw pengen beli buat trip bulan dpn,purchase,,v5-p033,a2_synthetic_v1,synthetic_ai,slang/typo,train
-P033-2,"Mo nyari baterai kamera yg tahan lama, lom order",purchase,,v5-p033,a2_synthetic_v1,synthetic_ai,slang/typo,train
-P033-3,"Butuh ganti baterai kamera, lg nyusun rencana belanja",purchase,,v5-p033,a2_synthetic_v1,synthetic_ai,slang/typo,train
-P033-4,baterai kamera gw pgn beli buat trip bln dpn ya,purchase,,v5-p033,a2_synthetic_v1,synthetic_ai,slang/typo,train
-P033-5,"Mo nyari baterai kamera yg tahan lama, lom order deh",purchase,,v5-p033,a2_synthetic_v1,synthetic_ai,slang/typo,train
+P033-1,baterai kamera gw pengen beli buat trip bulan dpn,purchase,,v5-p033,a2_synthetic_v1,synthetic_ai,slang/typo,dev
+P033-2,"Mo nyari baterai kamera yg tahan lama, lom order",purchase,,v5-p033,a2_synthetic_v1,synthetic_ai,slang/typo,dev
+P033-3,"Butuh ganti baterai kamera, lg nyusun rencana belanja",purchase,,v5-p033,a2_synthetic_v1,synthetic_ai,slang/typo,dev
+P033-4,baterai kamera gw pgn beli buat trip bln dpn ya,purchase,,v5-p033,a2_synthetic_v1,synthetic_ai,slang/typo,dev
+P033-5,"Mo nyari baterai kamera yg tahan lama, lom order deh",purchase,,v5-p033,a2_synthetic_v1,synthetic_ai,slang/typo,dev
 P034-1,Pgn pesen tas ransel warna ijo tp blom,purchase,,v5-p034,a2_synthetic_v1,synthetic_ai,slang/typo,train
 P034-2,"Kepikiran ambil tas ransel yg anti air, besok cek lg",purchase,,v5-p034,a2_synthetic_v1,synthetic_ai,slang/typo,train
 P034-3,tas ransel cakep; gw consider buat kuliah semester depan,purchase,,v5-p034,a2_synthetic_v1,synthetic_ai,slang/typo,train
@@ -174,26 +174,26 @@ P035-2,"Lg naksirr gitar akustik, blom ada cash yg kluar",purchase,,v5-p035,a2_s
 P035-3,"Mau gitar akustik buat belajar lagu, baca review dl",purchase,,v5-p035,a2_synthetic_v1,synthetic_ai,slang/typo,train
 P035-4,"btw, nabungg buat gitar akustik, rencananya mo kuambil bln depan",purchase,,v5-p035,a2_synthetic_v1,synthetic_ai,slang/typo,train
 P035-5,"eh, lg naksirr gitar akustik, blom ada cash yg kluar",purchase,,v5-p035,a2_synthetic_v1,synthetic_ai,slang/typo,train
-P036-1,piring keramik pengennn tapi blm tau pilih motif apa,purchase,,v5-p036,a2_synthetic_v1,synthetic_ai,slang/typo,dev
-P036-2,Mo beliiin diri sendiri piring keramik buat debut kos,purchase,,v5-p036,a2_synthetic_v1,synthetic_ai,slang/typo,dev
-P036-3,"Masih incer piring keramik, ntar cari diskon",purchase,,v5-p036,a2_synthetic_v1,synthetic_ai,slang/typo,dev
-P036-4,piring keramik pengennn tapi blm tau pilih motif apa kok,purchase,,v5-p036,a2_synthetic_v1,synthetic_ai,slang/typo,dev
-P036-5,Mo beliiin diri sendiri piring keramik buat debut kos sih,purchase,,v5-p036,a2_synthetic_v1,synthetic_ai,slang/typo,dev
+P036-1,piring keramik pengennn tapi blm tau pilih motif apa,purchase,,v5-p036,a2_synthetic_v1,synthetic_ai,slang/typo,train
+P036-2,Mo beliiin diri sendiri piring keramik buat debut kos,purchase,,v5-p036,a2_synthetic_v1,synthetic_ai,slang/typo,train
+P036-3,"Masih incer piring keramik, ntar cari diskon",purchase,,v5-p036,a2_synthetic_v1,synthetic_ai,slang/typo,train
+P036-4,piring keramik pengennn tapi blm tau pilih motif apa kok,purchase,,v5-p036,a2_synthetic_v1,synthetic_ai,slang/typo,train
+P036-5,Mo beliiin diri sendiri piring keramik buat debut kos sih,purchase,,v5-p036,a2_synthetic_v1,synthetic_ai,slang/typo,train
 P037-1,"Kpngn pemutar musik second, skrg msh nanya harga",purchase,,v5-p037,a2_synthetic_v1,synthetic_ai,slang/typo,train
 P037-2,"pemutar musik masuk plan gw, lom beli",purchase,,v5-p037,a2_synthetic_v1,synthetic_ai,slang/typo,train
 P037-3,Ttar gw cari pemutar musik kalau sisa uang cukup,purchase,,v5-p037,a2_synthetic_v1,synthetic_ai,slang/typo,train
 P037-4,"oke, kpngn pemutar musik second, skrg msh nanya hrg",purchase,,v5-p037,a2_synthetic_v1,synthetic_ai,slang/typo,train
 P037-5,"pemutar musik masuk plan gw, lom beli nih",purchase,,v5-p037,a2_synthetic_v1,synthetic_ai,slang/typo,train
-P038-1,"Gue mo rak sepatu biar lorong rapi, belom order",purchase,,v5-p038,a2_synthetic_v1,synthetic_ai,slang/typo,dev
-P038-2,"Niat nyetok rak sepatu satu, cek dimensi dlu",purchase,,v5-p038,a2_synthetic_v1,synthetic_ai,slang/typo,dev
-P038-3,"rak sepatu br jadi ide, pengen lihat aslinya dulu",purchase,,v5-p038,a2_synthetic_v1,synthetic_ai,slang/typo,dev
-P038-4,"iya, gw mo rak sepatu biar lorong rapi, belom order",purchase,,v5-p038,a2_synthetic_v1,synthetic_ai,slang/typo,dev
-P038-5,"oh, niat nyetok rak sepatu 1, cek dimensi dlu",purchase,,v5-p038,a2_synthetic_v1,synthetic_ai,slang/typo,dev
-P039-1,Pgn beli kipas angin baru sblm musim panas,purchase,,v5-p039,a2_synthetic_v1,synthetic_ai,slang/typo,dev
-P039-2,"Minat kipas angin mini, tpi blom milih merek",purchase,,v5-p039,a2_synthetic_v1,synthetic_ai,slang/typo,dev
-P039-3,"kipas angin gw lg taksir, msh survey",purchase,,v5-p039,a2_synthetic_v1,synthetic_ai,slang/typo,dev
-P039-4,Pgn beli kipas angin baru sblm musim panas sih,purchase,,v5-p039,a2_synthetic_v1,synthetic_ai,slang/typo,dev
-P039-5,"Minat kipas angin mini, tpi blom milih merek kok",purchase,,v5-p039,a2_synthetic_v1,synthetic_ai,slang/typo,dev
+P038-1,"Gue mo rak sepatu biar lorong rapi, belom order",purchase,,v5-p038,a2_synthetic_v1,synthetic_ai,slang/typo,train
+P038-2,"Niat nyetok rak sepatu satu, cek dimensi dlu",purchase,,v5-p038,a2_synthetic_v1,synthetic_ai,slang/typo,train
+P038-3,"rak sepatu br jadi ide, pengen lihat aslinya dulu",purchase,,v5-p038,a2_synthetic_v1,synthetic_ai,slang/typo,train
+P038-4,"iya, gw mo rak sepatu biar lorong rapi, belom order",purchase,,v5-p038,a2_synthetic_v1,synthetic_ai,slang/typo,train
+P038-5,"oh, niat nyetok rak sepatu 1, cek dimensi dlu",purchase,,v5-p038,a2_synthetic_v1,synthetic_ai,slang/typo,train
+P039-1,Pgn beli kipas angin baru sblm musim panas,purchase,,v5-p039,a2_synthetic_v1,synthetic_ai,slang/typo,train
+P039-2,"Minat kipas angin mini, tpi blom milih merek",purchase,,v5-p039,a2_synthetic_v1,synthetic_ai,slang/typo,train
+P039-3,"kipas angin gw lg taksir, msh survey",purchase,,v5-p039,a2_synthetic_v1,synthetic_ai,slang/typo,train
+P039-4,Pgn beli kipas angin baru sblm musim panas sih,purchase,,v5-p039,a2_synthetic_v1,synthetic_ai,slang/typo,train
+P039-5,"Minat kipas angin mini, tpi blom milih merek kok",purchase,,v5-p039,a2_synthetic_v1,synthetic_ai,slang/typo,train
 P040-1,"Mo ambil kaus kaki yg adem, baru cari link",purchase,,v5-p040,a2_synthetic_v1,synthetic_ai,slang/typo,train
 P040-2,"Minggu dpan pengen borong kaus kaki, blm paid",purchase,,v5-p040,a2_synthetic_v1,synthetic_ai,slang/typo,train
 P040-3,Gua mw pesan kaus kaki nanti sm ongkirnya,purchase,,v5-p040,a2_synthetic_v1,synthetic_ai,slang/typo,train
@@ -244,16 +244,16 @@ P049-2,Daftar aktivitas bulan depan: tiket museum sebagai calon pembelian,purcha
 P049-3,"Rencana akhir pekan, tiket museum belum dipesan",purchase,,v5-p049,a2_synthetic_v1,synthetic_ai,tanpa_kata_kerja,train
 P049-4,Incaran liburan depan: tiket museum buat diri sendiri kok,purchase,,v5-p049,a2_synthetic_v1,synthetic_ai,tanpa_kata_kerja,train
 P049-5,Daftar aktivitas bln depan: tiket museum sebagai calon pembelian sih,purchase,,v5-p049,a2_synthetic_v1,synthetic_ai,tanpa_kata_kerja,train
-P050-1,Wishlist dapur kali ini: kotak bekal,purchase,,v5-p050,a2_synthetic_v1,synthetic_ai,tanpa_kata_kerja,train
-P050-2,"Belum checkout, kotak bekal di keranjang toko",purchase,,v5-p050,a2_synthetic_v1,synthetic_ai,tanpa_kata_kerja,train
-P050-3,Target belanja minggu depan: kotak bekal kedap udara,purchase,,v5-p050,a2_synthetic_v1,synthetic_ai,tanpa_kata_kerja,train
-P050-4,Wishlist dapur kali ini: kotak bekal deh,purchase,,v5-p050,a2_synthetic_v1,synthetic_ai,tanpa_kata_kerja,train
-P050-5,"blm checkout, kotak bekal di keranjang toko ya",purchase,,v5-p050,a2_synthetic_v1,synthetic_ai,tanpa_kata_kerja,train
-P051-1,"Mau beli karpet untuk hadiah ibu, belum bayar",purchase,,v5-p051,a2_synthetic_v1,synthetic_ai,pihak_ketiga,train
-P051-2,"Lagi pertimbangkan kasih karpet ke kakak, uang sendiri masih utuh",purchase,,v5-p051,a2_synthetic_v1,synthetic_ai,pihak_ketiga,train
-P051-3,Rencana pesan karpet sebagai kado tetangga,purchase,,v5-p051,a2_synthetic_v1,synthetic_ai,pihak_ketiga,train
-P051-4,"mw beli karpet untuk hadiah ibu, blm bayar sih",purchase,,v5-p051,a2_synthetic_v1,synthetic_ai,pihak_ketiga,train
-P051-5,"lg timbang kasih karpet ke kakak, uang sendiri masih utuh kok",purchase,,v5-p051,a2_synthetic_v1,synthetic_ai,pihak_ketiga,train
+P050-1,Wishlist dapur kali ini: kotak bekal,purchase,,v5-p050,a2_synthetic_v1,synthetic_ai,tanpa_kata_kerja,dev
+P050-2,"Belum checkout, kotak bekal di keranjang toko",purchase,,v5-p050,a2_synthetic_v1,synthetic_ai,tanpa_kata_kerja,dev
+P050-3,Target belanja minggu depan: kotak bekal kedap udara,purchase,,v5-p050,a2_synthetic_v1,synthetic_ai,tanpa_kata_kerja,dev
+P050-4,Wishlist dapur kali ini: kotak bekal deh,purchase,,v5-p050,a2_synthetic_v1,synthetic_ai,tanpa_kata_kerja,dev
+P050-5,"blm checkout, kotak bekal di keranjang toko ya",purchase,,v5-p050,a2_synthetic_v1,synthetic_ai,tanpa_kata_kerja,dev
+P051-1,"Mau beli karpet untuk hadiah ibu, belum bayar",purchase,,v5-p051,a2_synthetic_v1,synthetic_ai,pihak_ketiga,dev
+P051-2,"Lagi pertimbangkan kasih karpet ke kakak, uang sendiri masih utuh",purchase,,v5-p051,a2_synthetic_v1,synthetic_ai,pihak_ketiga,dev
+P051-3,Rencana pesan karpet sebagai kado tetangga,purchase,,v5-p051,a2_synthetic_v1,synthetic_ai,pihak_ketiga,dev
+P051-4,"mw beli karpet untuk hadiah ibu, blm bayar sih",purchase,,v5-p051,a2_synthetic_v1,synthetic_ai,pihak_ketiga,dev
+P051-5,"lg timbang kasih karpet ke kakak, uang sendiri masih utuh kok",purchase,,v5-p051,a2_synthetic_v1,synthetic_ai,pihak_ketiga,dev
 P052-1,"Teman minta rekomendasi, aku sendiri pengin beli pot tanaman",purchase,,v5-p052,a2_synthetic_v1,synthetic_ai,pihak_ketiga,train
 P052-2,"Kakak bilang pot tanaman bagus, aku jadi berminat beli untuk rumah",purchase,,v5-p052,a2_synthetic_v1,synthetic_ai,pihak_ketiga,train
 P052-3,Saran teman bikin aku pertimbangkan pesan pot tanaman sendiri,purchase,,v5-p052,a2_synthetic_v1,synthetic_ai,pihak_ketiga,train
@@ -299,10 +299,10 @@ P065-2,"Aku pengin punya tenda, baca spesifikasi tahan hujan",purchase,,v5-p065,
 P065-3,"Kemah bulan depan, rencana invest beli tenda bukan sewa",purchase,,v5-p065,a2_synthetic_v1,synthetic_ai,perencanaan,train
 P065-4,lg cari tenda yang cocok buat acara alam nanti kok,purchase,,v5-p065,a2_synthetic_v1,synthetic_ai,perencanaan,train
 P065-5,"gw pengin punya tenda, baca spesifikasi tahan hujan sih",purchase,,v5-p065,a2_synthetic_v1,synthetic_ai,perencanaan,train
-P066-1,Mau siapkan karung tidur untuk perjalanan ke gunung,purchase,,v5-p066,a2_synthetic_v1,synthetic_ai,perencanaan,train
+P066-1,Mau beli karung tidur untuk perjalanan ke gunung,purchase,,v5-p066,a2_synthetic_v1,synthetic_ai,perencanaan,train
 P066-2,karung tidur rencana beli setelah cek temperatur minimum,purchase,,v5-p066,a2_synthetic_v1,synthetic_ai,perencanaan,train
 P066-3,"Sedang timbang beli karung tidur, kebutuhan tidur semalam di luar",purchase,,v5-p066,a2_synthetic_v1,synthetic_ai,perencanaan,train
-P066-4,mw siapkan karung tidur buat perjalanan ke gunung ya,purchase,,v5-p066,a2_synthetic_v1,synthetic_ai,perencanaan,train
+P066-4,mw beli karung tidur buat perjalanan ke gunung ya,purchase,,v5-p066,a2_synthetic_v1,synthetic_ai,perencanaan,train
 P066-5,karung tidur plan beli setelah cek temperatur minimum deh,purchase,,v5-p066,a2_synthetic_v1,synthetic_ai,perencanaan,train
 P067-1,Ingin punya solder untuk proyek perbaikan kecil,purchase,,v5-p067,a2_synthetic_v1,synthetic_ai,perencanaan,train
 P067-2,Rencana beli solder supaya bisa servis barang sendiri,purchase,,v5-p067,a2_synthetic_v1,synthetic_ai,perencanaan,train
@@ -519,21 +519,21 @@ P109-2,"Mau mulai langganan musik ketika promo trial berakhir, masih wacana",pur
 P109-3,"langganan musik masuk bujet rencana, belum ada tagihan",purchase,,v5-p109,a2_synthetic_v1,synthetic_ai,perencanaan,train
 P109-4,"oh, lg pertimbangin ambil langganan musik bulanan, blm aktif",purchase,,v5-p109,a2_synthetic_v1,synthetic_ai,perencanaan,train
 P109-5,"iya, mw mulai langganan musik ketika promo trial berakhir, masih wacana",purchase,,v5-p109,a2_synthetic_v1,synthetic_ai,perencanaan,train
-P110-1,"Pengen bayar langganan jurnal buat akses referensi nanti, belum berlangganan",purchase,,v5-p110,a2_synthetic_v1,synthetic_ai,perencanaan,train
-P110-2,Lagi memikirkan daftar langganan jurnal untuk tugas akhir,purchase,,v5-p110,a2_synthetic_v1,synthetic_ai,perencanaan,train
-P110-3,langganan jurnal rencana pembelian akses ketika riset dimulai,purchase,,v5-p110,a2_synthetic_v1,synthetic_ai,perencanaan,train
-P110-4,"oke, pgn bayar langganan jurnal buat akses referensi nanti, blm berlangganan",purchase,,v5-p110,a2_synthetic_v1,synthetic_ai,perencanaan,train
-P110-5,lg memikirkan daftar langganan jurnal buat tugas akhir nih,purchase,,v5-p110,a2_synthetic_v1,synthetic_ai,perencanaan,train
+P110-1,"Pengen bayar langganan jurnal buat akses referensi nanti, belum berlangganan",purchase,,v5-p110,a2_synthetic_v1,synthetic_ai,perencanaan,dev
+P110-2,Lagi memikirkan daftar langganan jurnal untuk tugas akhir,purchase,,v5-p110,a2_synthetic_v1,synthetic_ai,perencanaan,dev
+P110-3,langganan jurnal rencana pembelian akses ketika riset dimulai,purchase,,v5-p110,a2_synthetic_v1,synthetic_ai,perencanaan,dev
+P110-4,"oke, pgn bayar langganan jurnal buat akses referensi nanti, blm berlangganan",purchase,,v5-p110,a2_synthetic_v1,synthetic_ai,perencanaan,dev
+P110-5,lg memikirkan daftar langganan jurnal buat tugas akhir nih,purchase,,v5-p110,a2_synthetic_v1,synthetic_ai,perencanaan,dev
 P111-1,"Aku pengin daftar kelas fotografi pas libur, belum bayar kursus",purchase,,v5-p111,a2_synthetic_v1,synthetic_ai,perencanaan,train
 P111-2,Sedang menilai cocok nggak ikut kelas fotografi,purchase,,v5-p111,a2_synthetic_v1,synthetic_ai,perencanaan,train
 P111-3,Rencana ikut kelas fotografi akhir bulan jika masih ada tempat,purchase,,v5-p111,a2_synthetic_v1,synthetic_ai,perencanaan,train
 P111-4,"gw pengin daftar kelas fotografi pas libur, blm bayar kursus deh",purchase,,v5-p111,a2_synthetic_v1,synthetic_ai,perencanaan,train
 P111-5,lg menilai cocok nggak ikut kelas fotografi ya,purchase,,v5-p111,a2_synthetic_v1,synthetic_ai,perencanaan,train
-P112-1,Mau beli karpet yoga untuk mulai latihan rutin,purchase,,v5-p112,a2_synthetic_v1,synthetic_ai,perencanaan,train
-P112-2,"karpet yoga mulai masuk incaran, ketebalan belum dipilih",purchase,,v5-p112,a2_synthetic_v1,synthetic_ai,perencanaan,train
-P112-3,Aku lagi banding harga karpet yoga sebelum pesan,purchase,,v5-p112,a2_synthetic_v1,synthetic_ai,perencanaan,train
-P112-4,mw beli karpet yoga buat mulai latihan rutin sih,purchase,,v5-p112,a2_synthetic_v1,synthetic_ai,perencanaan,train
-P112-5,"karpet yoga mulai masuk incaran, ketebalan blm dipilih kok",purchase,,v5-p112,a2_synthetic_v1,synthetic_ai,perencanaan,train
+P112-1,Mau beli karpet yoga untuk mulai latihan rutin,purchase,,v5-p112,a2_synthetic_v1,synthetic_ai,perencanaan,dev
+P112-2,"karpet yoga mulai masuk incaran, ketebalan belum dipilih",purchase,,v5-p112,a2_synthetic_v1,synthetic_ai,perencanaan,dev
+P112-3,Aku lagi banding harga karpet yoga sebelum pesan,purchase,,v5-p112,a2_synthetic_v1,synthetic_ai,perencanaan,dev
+P112-4,mw beli karpet yoga buat mulai latihan rutin sih,purchase,,v5-p112,a2_synthetic_v1,synthetic_ai,perencanaan,dev
+P112-5,"karpet yoga mulai masuk incaran, ketebalan blm dipilih kok",purchase,,v5-p112,a2_synthetic_v1,synthetic_ai,perencanaan,dev
 P113-1,Pengin pesan tali sepatu warna biru buat mengganti yang putus,purchase,,v5-p113,a2_synthetic_v1,synthetic_ai,perencanaan,train
 P113-2,Sedang cari tali sepatu dengan panjang pas,purchase,,v5-p113,a2_synthetic_v1,synthetic_ai,perencanaan,train
 P113-3,tali sepatu rencana belanja kecil ketika toko buka,purchase,,v5-p113,a2_synthetic_v1,synthetic_ai,perencanaan,train
@@ -569,11 +569,11 @@ E004-2,"headset nirkabel diskon, aku sudah bayar tunai sore tadi",expense,,v5-e0
 E004-3,Uang transaksi headset nirkabel promo memang sudah terdebit dari rekeningku,expense,,v5-e004,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
 E004-4,"eh, voucher td bikin gw spontan bayar headset nirkabel dari dompetku",expense,,v5-e004,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
 E004-5,"btw, headset nirkabel diskon, gw udah bayar tunai sore tadi",expense,,v5-e004,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
-E005-1,Kemarin aku beli kacamata hitam yang trend pakai dana sendiri,expense,,v5-e005,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
-E005-2,Aku kepikiran influencer lalu uangku sudah keluar beli kacamata hitam,expense,,v5-e005,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
-E005-3,Barusan lunas kacamata hitam dari kantongku karena tren,expense,,v5-e005,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
-E005-4,"oh, kmrn gw beli kacamata hitam yang trend pakai dana sendiri",expense,,v5-e005,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
-E005-5,"iya, gw kepikiran influencer lalu duitku sudah keluar beli kacamata hitam",expense,,v5-e005,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
+E005-1,Kemarin aku beli kacamata hitam yang trend pakai dana sendiri,expense,,v5-e005,a2_synthetic_v1,synthetic_ai,promo/FOMO,dev
+E005-2,Aku kepikiran influencer lalu uangku sudah keluar beli kacamata hitam,expense,,v5-e005,a2_synthetic_v1,synthetic_ai,promo/FOMO,dev
+E005-3,Barusan lunas kacamata hitam dari kantongku karena tren,expense,,v5-e005,a2_synthetic_v1,synthetic_ai,promo/FOMO,dev
+E005-4,"oh, kmrn gw beli kacamata hitam yang trend pakai dana sendiri",expense,,v5-e005,a2_synthetic_v1,synthetic_ai,promo/FOMO,dev
+E005-5,"iya, gw kepikiran influencer lalu duitku sudah keluar beli kacamata hitam",expense,,v5-e005,a2_synthetic_v1,synthetic_ai,promo/FOMO,dev
 E006-1,"Kuambil baju olahraga di bazar, bayar langsung dengan uang sendiri",expense,,v5-e006,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
 E006-2,"Promo tinggal dikit, aku sudah mengeluarkan uang untuk baju olahraga",expense,,v5-e006,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
 E006-3,"baju olahraga diskon, tadi kasir menerima pembayaran dari aku",expense,,v5-e006,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
@@ -584,11 +584,11 @@ E007-2,Dompetku berkurang buat botol minum yang ada bonus,expense,,v5-e007,a2_sy
 E007-3,Aku baru menghabiskan uang sendiri buat botol minum promo tadi,expense,,v5-e007,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
 E007-4,"Gara-gara koleksi viral, aku beli botol minum lg dan udah bayar sih",expense,,v5-e007,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
 E007-5,Dompetku berkurang buat botol minum yang ada bonus kok,expense,,v5-e007,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
-E008-1,Live sale tadi udah kubayar jaket denim dari akun bankku,expense,,v5-e008,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
-E008-2,Potongannya menggoda; aku langsung bayar jaket denim dan dana terpotong,expense,,v5-e008,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
-E008-3,Aku habis mengeluarkan uang pribadi untuk jaket denim flash sale,expense,,v5-e008,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
-E008-4,Live sale td udah kubayar jaket denim dari akun bankku nih,expense,,v5-e008,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
-E008-5,"oke, potongannya menggoda; gw langsung bayar jaket denim dan dana terpotong",expense,,v5-e008,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
+E008-1,Live sale tadi udah kubayar jaket denim dari akun bankku,expense,,v5-e008,a2_synthetic_v1,synthetic_ai,promo/FOMO,dev
+E008-2,Potongannya menggoda; aku langsung bayar jaket denim dan dana terpotong,expense,,v5-e008,a2_synthetic_v1,synthetic_ai,promo/FOMO,dev
+E008-3,Aku habis mengeluarkan uang pribadi untuk jaket denim flash sale,expense,,v5-e008,a2_synthetic_v1,synthetic_ai,promo/FOMO,dev
+E008-4,Live sale td udah kubayar jaket denim dari akun bankku nih,expense,,v5-e008,a2_synthetic_v1,synthetic_ai,promo/FOMO,dev
+E008-5,"oke, potongannya menggoda; gw langsung bayar jaket denim dan dana terpotong",expense,,v5-e008,a2_synthetic_v1,synthetic_ai,promo/FOMO,dev
 E009-1,Aku membayar sepatu kanvas warna langka di bazar barusan,expense,,v5-e009,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
 E009-2,"sepatu kanvas katanya edisi akhir, tadi kubayar dari saldo sendiri",expense,,v5-e009,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
 E009-3,Duit sendiri sudah kepakai untuk sepatu kanvas incaran yang murah,expense,,v5-e009,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
@@ -639,11 +639,11 @@ E018-2,"kursi ergonomis belum dilunasi penuh, hari ini kuangsur 200rb",expense,,
 E018-3,Uang keluar untuk cicilan kursi ergonomis yang sudah kubayar,expense,,v5-e018,a2_synthetic_v1,synthetic_ai,paylater/cicilan,train
 E018-4,"oh, gw telah tf angsuran ketiga kursi ergonomis dari rekening sendiri",expense,,v5-e018,a2_synthetic_v1,synthetic_ai,paylater/cicilan,train
 E018-5,"iya, kursi ergonomis blm dilunasi penuh, hari ini kuangsur 200rb",expense,,v5-e018,a2_synthetic_v1,synthetic_ai,paylater/cicilan,train
-E019-1,Duitku terdebit untuk tagihan televisi satu bulan kemarin,expense,,v5-e019,a2_synthetic_v1,synthetic_ai,paylater/cicilan,train
-E019-2,Tadi aku bayarkan angsuran televisi Rp275rb secara tunai,expense,,v5-e019,a2_synthetic_v1,synthetic_ai,paylater/cicilan,train
-E019-3,"Sudah kubayar 275 ribu sebagai cicilan televisi, bukan total",expense,,v5-e019,a2_synthetic_v1,synthetic_ai,paylater/cicilan,train
-E019-4,"iya, duitku terdebit buat tagihan televisi 1 bulan kemarin",expense,,v5-e019,a2_synthetic_v1,synthetic_ai,paylater/cicilan,train
-E019-5,"oh, td gw bayarkan angsuran televisi Rp275rb secara tunai",expense,,v5-e019,a2_synthetic_v1,synthetic_ai,paylater/cicilan,train
+E019-1,Duitku terdebit untuk tagihan televisi satu bulan kemarin,expense,,v5-e019,a2_synthetic_v1,synthetic_ai,paylater/cicilan,dev
+E019-2,Tadi aku bayarkan angsuran televisi Rp275rb secara tunai,expense,,v5-e019,a2_synthetic_v1,synthetic_ai,paylater/cicilan,dev
+E019-3,"Sudah kubayar 275 ribu sebagai cicilan televisi, bukan total",expense,,v5-e019,a2_synthetic_v1,synthetic_ai,paylater/cicilan,dev
+E019-4,"iya, duitku terdebit buat tagihan televisi 1 bulan kemarin",expense,,v5-e019,a2_synthetic_v1,synthetic_ai,paylater/cicilan,dev
+E019-5,"oh, td gw bayarkan angsuran televisi Rp275rb secara tunai",expense,,v5-e019,a2_synthetic_v1,synthetic_ai,paylater/cicilan,dev
 E020-1,Aku setor DP sepeda listrik tadi di dealer pakai uang pribadi,expense,,v5-e020,a2_synthetic_v1,synthetic_ai,paylater/cicilan,train
 E020-2,Uang muka sepeda listrik sudah terbayar dari rekeningku pagi ini,expense,,v5-e020,a2_synthetic_v1,synthetic_ai,paylater/cicilan,train
 E020-3,Aku telah bayar bagian pembuka kredit sepeda listrik sendiri,expense,,v5-e020,a2_synthetic_v1,synthetic_ai,paylater/cicilan,train
@@ -654,11 +654,11 @@ E021-2,"panci stainless tidak hanya kulihat, aku sudah mengeluarkan uang tadi",e
 E021-3,"Nggak sekadar naksir, aku bayar lunas panci stainless Rp80rb",expense,,v5-e021,a2_synthetic_v1,synthetic_ai,negasi,train
 E021-4,"oh, bkn baru wacana, panci stainless telah gw bayar dari dompet sendiri",expense,,v5-e021,a2_synthetic_v1,synthetic_ai,negasi,train
 E021-5,"iya, panci stainless gak hanya kulihat, gw sudah mengeluarkan uang tadi",expense,,v5-e021,a2_synthetic_v1,synthetic_ai,negasi,train
-E022-1,Tidak ada orang lain yang bayar dompet kulit; uangku sudah keluar,expense,,v5-e022,a2_synthetic_v1,synthetic_ai,negasi,train
-E022-2,"Aku bukan mau beli saja, dompet kulit tadi telah kubayar",expense,,v5-e022,a2_synthetic_v1,synthetic_ai,negasi,train
-E022-3,"Bukan pakai uang kakak, dompet kulit lunas dari saldo sendiri",expense,,v5-e022,a2_synthetic_v1,synthetic_ai,negasi,train
-E022-4,"eh, tidak ada orang lain yang bayar dompet kulit; duitku sudah kluar",expense,,v5-e022,a2_synthetic_v1,synthetic_ai,negasi,train
-E022-5,"btw, gw bkn mau beli saja, dompet kulit tadi telah kubayar",expense,,v5-e022,a2_synthetic_v1,synthetic_ai,negasi,train
+E022-1,Tidak ada orang lain yang bayar dompet kulit; uangku sudah keluar,expense,,v5-e022,a2_synthetic_v1,synthetic_ai,negasi,dev
+E022-2,"Aku bukan mau beli saja, dompet kulit tadi telah kubayar",expense,,v5-e022,a2_synthetic_v1,synthetic_ai,negasi,dev
+E022-3,"Bukan pakai uang kakak, dompet kulit lunas dari saldo sendiri",expense,,v5-e022,a2_synthetic_v1,synthetic_ai,negasi,dev
+E022-4,"eh, tidak ada orang lain yang bayar dompet kulit; duitku sudah kluar",expense,,v5-e022,a2_synthetic_v1,synthetic_ai,negasi,dev
+E022-5,"btw, gw bkn mau beli saja, dompet kulit tadi telah kubayar",expense,,v5-e022,a2_synthetic_v1,synthetic_ai,negasi,dev
 E023-1,"Nggak nyicil, aku sudah beli sandal rumah pakai uang kontan sendiri",expense,,v5-e023,a2_synthetic_v1,synthetic_ai,negasi,train
 E023-2,"Belum lama ini sandal rumah kubayar, bukan sekadar niat",expense,,v5-e023,a2_synthetic_v1,synthetic_ai,negasi,train
 E023-3,"Aku tidak memakai voucher saja, uang asli keluar untuk sandal rumah",expense,,v5-e023,a2_synthetic_v1,synthetic_ai,negasi,train
@@ -670,10 +670,10 @@ E024-3,"Tidak pakai kredit, setrika tadi kubeli tunai sendiri",expense,,v5-e024,
 E024-4,"setrika bkn masih keranjang, sudah kubayar td nih",expense,,v5-e024,a2_synthetic_v1,synthetic_ai,negasi,train
 E024-5,"oke, aku nggak menunggu gajian, brsn mengeluarkan ongkos buat setrika",expense,,v5-e024,a2_synthetic_v1,synthetic_ai,negasi,train
 E025-1,"Bukan checkout belum bayar, set sarung bantal sudah kutunaikan dari uangku",expense,,v5-e025,a2_synthetic_v1,synthetic_ai,negasi,train
-E025-2,Aku bukan bertanya harga; pembayaran set sarung bantal telah berhasil,expense,,v5-e025,a2_synthetic_v1,synthetic_ai,negasi,train
+E025-2,Aku bukan bertanya harga; aku sudah bayar set sarung bantal dari uangku,expense,,v5-e025,a2_synthetic_v1,synthetic_ai,negasi,train
 E025-3,"Enggak pakai uang orang, aku baru bayar set sarung bantal",expense,,v5-e025,a2_synthetic_v1,synthetic_ai,negasi,train
 E025-4,"Bukan checkout blm bayar, set sarung bantal sudah kutunaikan dari duitku sih",expense,,v5-e025,a2_synthetic_v1,synthetic_ai,negasi,train
-E025-5,Aku bukan bertanya hrg; byran set sarung bantal telah berhasil kok,expense,,v5-e025,a2_synthetic_v1,synthetic_ai,negasi,train
+E025-5,Aku bukan bertanya hrg; aku sudah bayar set sarung bantal dari duitku kok,expense,,v5-e025,a2_synthetic_v1,synthetic_ai,negasi,train
 E026-1,"Tidak sekadar nyari, alat potong kuku barusan kubayar via rekening pribadi",expense,,v5-e026,a2_synthetic_v1,synthetic_ai,negasi,train
 E026-2,"Belum aku pakai, tapi alat potong kuku sudah lunas dibayar sendiri",expense,,v5-e026,a2_synthetic_v1,synthetic_ai,negasi,train
 E026-3,"Aku enggak berencana lagi, uangku sudah keluar buat alat potong kuku",expense,,v5-e026,a2_synthetic_v1,synthetic_ai,negasi,train
@@ -744,11 +744,11 @@ E039-2,kipas angin kemrn udah kubayar pakai gaji sendiri,expense,,v5-e039,a2_syn
 E039-3,Udah berkurang saldo gw buat kipas angin td,expense,,v5-e039,a2_synthetic_v1,synthetic_ai,slang/typo,train
 E039-4,td gw udah tebus kipas angin pakai doku sendiri kok,expense,,v5-e039,a2_synthetic_v1,synthetic_ai,slang/typo,train
 E039-5,kipas angin kemrn udah kubayar pakai gaji sendiri sih,expense,,v5-e039,a2_synthetic_v1,synthetic_ai,slang/typo,train
-E040-1,Gw udh byr kaus kaki 45k di kasir tadi,expense,,v5-e040,a2_synthetic_v1,synthetic_ai,slang/typo,train
-E040-2,kaus kaki pagi ini dipaid pake cash gue sndiri,expense,,v5-e040,a2_synthetic_v1,synthetic_ai,slang/typo,train
-E040-3,"Barusan jajan kaus kaki, uang yg gw punya udh keluar",expense,,v5-e040,a2_synthetic_v1,synthetic_ai,slang/typo,train
-E040-4,Gw udh byr kaus kaki 45k di kasir td kok,expense,,v5-e040,a2_synthetic_v1,synthetic_ai,slang/typo,train
-E040-5,kaus kaki pagi ini dipaid pake cash gw sndiri sih,expense,,v5-e040,a2_synthetic_v1,synthetic_ai,slang/typo,train
+E040-1,Gw udh byr kaus kaki 45k di kasir tadi,expense,,v5-e040,a2_synthetic_v1,synthetic_ai,slang/typo,dev
+E040-2,kaus kaki pagi ini dipaid pake cash gue sndiri,expense,,v5-e040,a2_synthetic_v1,synthetic_ai,slang/typo,dev
+E040-3,"Barusan jajan kaus kaki, uang yg gw punya udh keluar",expense,,v5-e040,a2_synthetic_v1,synthetic_ai,slang/typo,dev
+E040-4,Gw udh byr kaus kaki 45k di kasir td kok,expense,,v5-e040,a2_synthetic_v1,synthetic_ai,slang/typo,dev
+E040-5,kaus kaki pagi ini dipaid pake cash gw sndiri sih,expense,,v5-e040,a2_synthetic_v1,synthetic_ai,slang/typo,dev
 E041-1,Bukti uang pribadi keluar tadi: senter isi ulang Rp85rb,expense,,v5-e041,a2_synthetic_v1,synthetic_ai,tanpa_kata_kerja,train
 E041-2,Pengeluaran tunai pribadiku kemarin: senter isi ulang,expense,,v5-e041,a2_synthetic_v1,synthetic_ai,tanpa_kata_kerja,train
 E041-3,"senter isi ulang 85rb tadi, dari uangku",expense,,v5-e041,a2_synthetic_v1,synthetic_ai,tanpa_kata_kerja,train
@@ -784,11 +784,11 @@ E047-2,Pembayaran kas pribadi kemarin: kertas foto,expense,,v5-e047,a2_synthetic
 E047-3,Bukti dana keluar sendiri hari Sabtu: kertas foto,expense,,v5-e047,a2_synthetic_v1,synthetic_ai,tanpa_kata_kerja,train
 E047-4,"oh, kertas foto brsn 30rb dari duitku",expense,,v5-e047,a2_synthetic_v1,synthetic_ai,tanpa_kata_kerja,train
 E047-5,"iya, byran kas pribadi kmrn: kertas foto",expense,,v5-e047,a2_synthetic_v1,synthetic_ai,tanpa_kata_kerja,train
-E048-1,"jaket hujan 150rb tadi, pengeluaran pribadi",expense,,v5-e048,a2_synthetic_v1,synthetic_ai,tanpa_kata_kerja,train
-E048-2,Nota lunas jaket hujan dari saldo sendiri pagi ini,expense,,v5-e048,a2_synthetic_v1,synthetic_ai,tanpa_kata_kerja,train
-E048-3,Kas pribadi keluar: jaket hujan Rp150rb kemarin,expense,,v5-e048,a2_synthetic_v1,synthetic_ai,tanpa_kata_kerja,train
-E048-4,"iya, jaket hujan 150rb td, pengeluaran pribadi",expense,,v5-e048,a2_synthetic_v1,synthetic_ai,tanpa_kata_kerja,train
-E048-5,"oh, nota lunas jaket hujan dari sld sendiri pagi ini",expense,,v5-e048,a2_synthetic_v1,synthetic_ai,tanpa_kata_kerja,train
+E048-1,"jaket hujan 150rb tadi, pengeluaran pribadi",expense,,v5-e048,a2_synthetic_v1,synthetic_ai,tanpa_kata_kerja,dev
+E048-2,Nota lunas jaket hujan dari saldo sendiri pagi ini,expense,,v5-e048,a2_synthetic_v1,synthetic_ai,tanpa_kata_kerja,dev
+E048-3,Kas pribadi keluar: jaket hujan Rp150rb kemarin,expense,,v5-e048,a2_synthetic_v1,synthetic_ai,tanpa_kata_kerja,dev
+E048-4,"iya, jaket hujan 150rb td, pengeluaran pribadi",expense,,v5-e048,a2_synthetic_v1,synthetic_ai,tanpa_kata_kerja,dev
+E048-5,"oh, nota lunas jaket hujan dari sld sendiri pagi ini",expense,,v5-e048,a2_synthetic_v1,synthetic_ai,tanpa_kata_kerja,dev
 E049-1,tiket museum 45rb kemarin dibayar dari dompetku,expense,,v5-e049,a2_synthetic_v1,synthetic_ai,tanpa_kata_kerja,train
 E049-2,Pengeluaran tiket milik sendiri hari ini: tiket museum,expense,,v5-e049,a2_synthetic_v1,synthetic_ai,tanpa_kata_kerja,train
 E049-3,"Bukti transaksi pribadiku tadi: tiket museum, lunas",expense,,v5-e049,a2_synthetic_v1,synthetic_ai,tanpa_kata_kerja,train
@@ -844,21 +844,21 @@ E059-2,set teh untuk tuan rumah kemarin sudah aku bayar kontan,expense,,v5-e059,
 E059-3,Aku tadi mengeluarkan uang pribadi sebagai pembayaran set teh acara keluarga,expense,,v5-e059,a2_synthetic_v1,synthetic_ai,pihak_ketiga,train
 E059-4,gw lunasi set teh hadiah orang tua pakai uang sendiri nih,expense,,v5-e059,a2_synthetic_v1,synthetic_ai,pihak_ketiga,train
 E059-5,"oke, set teh untuk tuan rumah kmrn udah aku bayar kontan",expense,,v5-e059,a2_synthetic_v1,synthetic_ai,pihak_ketiga,train
-E060-1,"Aku sudah membeli powerbank untuk dipinjamkan, uangku keluar",expense,,v5-e060,a2_synthetic_v1,synthetic_ai,pihak_ketiga,train
-E060-2,powerbank yang kupinjamkan ke teman sudah kubayar sendiri,expense,,v5-e060,a2_synthetic_v1,synthetic_ai,pihak_ketiga,train
-E060-3,Aku habis bayar powerbank buat alat kerja bersama dari rekeningku,expense,,v5-e060,a2_synthetic_v1,synthetic_ai,pihak_ketiga,train
-E060-4,"gw sudah membeli powerbank untuk dipinjamkan, uangku kluar deh",expense,,v5-e060,a2_synthetic_v1,synthetic_ai,pihak_ketiga,train
-E060-5,powerbank yang kupinjamkan ke temen udah kubayar sendiri ya,expense,,v5-e060,a2_synthetic_v1,synthetic_ai,pihak_ketiga,train
+E060-1,"Aku sudah membeli powerbank untuk dipinjamkan, uangku keluar",expense,,v5-e060,a2_synthetic_v1,synthetic_ai,pihak_ketiga,dev
+E060-2,powerbank yang kupinjamkan ke teman sudah kubayar sendiri,expense,,v5-e060,a2_synthetic_v1,synthetic_ai,pihak_ketiga,dev
+E060-3,Aku habis bayar powerbank buat alat kerja bersama dari rekeningku,expense,,v5-e060,a2_synthetic_v1,synthetic_ai,pihak_ketiga,dev
+E060-4,"gw sudah membeli powerbank untuk dipinjamkan, uangku kluar deh",expense,,v5-e060,a2_synthetic_v1,synthetic_ai,pihak_ketiga,dev
+E060-5,powerbank yang kupinjamkan ke temen udah kubayar sendiri ya,expense,,v5-e060,a2_synthetic_v1,synthetic_ai,pihak_ketiga,dev
 E064-1,Aku telah bayar uang kelas pelatihan renang dari rekening sendiri kemarin,expense,,v5-e064,a2_synthetic_v1,synthetic_ai,biaya_jasa,train
 E064-2,Biaya pelatihan renang terbayar tunai dari kantongku tadi,expense,,v5-e064,a2_synthetic_v1,synthetic_ai,biaya_jasa,train
 E064-3,"Pengeluaran nyata untuk pelatihan renang sudah kucatat, tagihan lunas",expense,,v5-e064,a2_synthetic_v1,synthetic_ai,biaya_jasa,train
 E064-4,"eh, gw telah bayar uang kelas pelatihan renang dari rekening sendiri kmrn",expense,,v5-e064,a2_synthetic_v1,synthetic_ai,biaya_jasa,train
 E064-5,"btw, ongkos pelatihan renang terbayar tunai dari kantongku td",expense,,v5-e064,a2_synthetic_v1,synthetic_ai,biaya_jasa,train
-E065-1,Tadi aku lunasi penginapan dengan saldo pribadiku,expense,,v5-e065,a2_synthetic_v1,synthetic_ai,biaya_jasa,train
-E065-2,Dana sendiri telah dipotong untuk reservasi penginapan yang lunas,expense,,v5-e065,a2_synthetic_v1,synthetic_ai,biaya_jasa,train
-E065-3,Semalam penginapan dibayar aku sendiri via debit,expense,,v5-e065,a2_synthetic_v1,synthetic_ai,biaya_jasa,train
-E065-4,"btw, td gw lunasi penginapan dengan saldo pribadiku",expense,,v5-e065,a2_synthetic_v1,synthetic_ai,biaya_jasa,train
-E065-5,"eh, dana sendiri telah dipotong buat reservasi penginapan yang lunas",expense,,v5-e065,a2_synthetic_v1,synthetic_ai,biaya_jasa,train
+E065-1,Tadi aku lunasi penginapan dengan saldo pribadiku,expense,,v5-e065,a2_synthetic_v1,synthetic_ai,biaya_jasa,dev
+E065-2,Dana sendiri telah dipotong untuk reservasi penginapan yang lunas,expense,,v5-e065,a2_synthetic_v1,synthetic_ai,biaya_jasa,dev
+E065-3,Semalam penginapan dibayar aku sendiri via debit,expense,,v5-e065,a2_synthetic_v1,synthetic_ai,biaya_jasa,dev
+E065-4,"btw, td gw lunasi penginapan dengan saldo pribadiku",expense,,v5-e065,a2_synthetic_v1,synthetic_ai,biaya_jasa,dev
+E065-5,"eh, dana sendiri telah dipotong buat reservasi penginapan yang lunas",expense,,v5-e065,a2_synthetic_v1,synthetic_ai,biaya_jasa,dev
 E066-1,Aku barusan membayar teknisi pelayanan reparasi dengan uang cashku,expense,,v5-e066,a2_synthetic_v1,synthetic_ai,biaya_jasa,train
 E066-2,Tadi dari dompet sendiri aku keluarkan biaya pelayanan reparasi,expense,,v5-e066,a2_synthetic_v1,synthetic_ai,biaya_jasa,train
 E066-3,pelayanan reparasi sudah kulunasi saat teknisi selesai bekerja,expense,,v5-e066,a2_synthetic_v1,synthetic_ai,biaya_jasa,train
@@ -1029,56 +1029,56 @@ E099-2,Duit sendiri 18rb tadi keluar untuk sikat gigi,expense,,v5-e099,a2_synthe
 E099-3,Tagihan sikat gigi sudah kubayar di kasir sore tadi,expense,,v5-e099,a2_synthetic_v1,synthetic_ai,pembayaran,train
 E099-4,gw bayar sikat gigi kontan dari uang pribadi pagi ini nih,expense,,v5-e099,a2_synthetic_v1,synthetic_ai,pembayaran,train
 E099-5,"oke, duit sendiri 18rb td kluar untuk sikat gigi",expense,,v5-e099,a2_synthetic_v1,synthetic_ai,pembayaran,train
-E100-1,Aku melunasi dispenser saat pengiriman dengan uang sendiri,expense,,v5-e100,a2_synthetic_v1,synthetic_ai,pembayaran,dev
-E100-2,Uang pribadiku terpakai Rp180rb beli dispenser kemarin,expense,,v5-e100,a2_synthetic_v1,synthetic_ai,pembayaran,dev
-E100-3,Tadi aku membayar sendiri biaya dispenser,expense,,v5-e100,a2_synthetic_v1,synthetic_ai,pembayaran,dev
-E100-4,"btw, gw melunasi dispenser saat pengiriman pake uang sendiri",expense,,v5-e100,a2_synthetic_v1,synthetic_ai,pembayaran,dev
-E100-5,"eh, uang pribadiku terpakai Rp180rb beli dispenser kmrn",expense,,v5-e100,a2_synthetic_v1,synthetic_ai,pembayaran,dev
-E101-1,Aku habis bayar talenan dari dompet sendiri di pasar,expense,,v5-e101,a2_synthetic_v1,synthetic_ai,pembayaran,dev
-E101-2,"Tadi talenan dibayar tunai olehku, saldo kas berkurang",expense,,v5-e101,a2_synthetic_v1,synthetic_ai,pembayaran,dev
-E101-3,Dana pribadiku terpakai buat talenan yang baru dibeli,expense,,v5-e101,a2_synthetic_v1,synthetic_ai,pembayaran,dev
-E101-4,"iya, gw habis bayar talenan dari dompet sendiri di pasar",expense,,v5-e101,a2_synthetic_v1,synthetic_ai,pembayaran,dev
-E101-5,"oh, td talenan dibayar tunai olehku, sld kas berkurang",expense,,v5-e101,a2_synthetic_v1,synthetic_ai,pembayaran,dev
-E102-1,Aku telah bayar buku catatan 30rb dari kantong pribadi hari ini,expense,,v5-e102,a2_synthetic_v1,synthetic_ai,pembayaran,dev
-E102-2,buku catatan hari Senin kubeli dan sudah lunas,expense,,v5-e102,a2_synthetic_v1,synthetic_ai,pembayaran,dev
-E102-3,Tadi dari saldo sendiri aku keluarkan dana buat buku catatan,expense,,v5-e102,a2_synthetic_v1,synthetic_ai,pembayaran,dev
-E102-4,gw telah bayar buku catatan 30rb dari kantong pribadi hari ini sih,expense,,v5-e102,a2_synthetic_v1,synthetic_ai,pembayaran,dev
-E102-5,buku catatan hari Senin kubeli dan udah lunas kok,expense,,v5-e102,a2_synthetic_v1,synthetic_ai,pembayaran,dev
+E100-1,Aku melunasi dispenser saat pengiriman dengan uang sendiri,expense,,v5-e100,a2_synthetic_v1,synthetic_ai,pembayaran,train
+E100-2,Uang pribadiku terpakai Rp180rb beli dispenser kemarin,expense,,v5-e100,a2_synthetic_v1,synthetic_ai,pembayaran,train
+E100-3,Tadi aku membayar sendiri biaya dispenser,expense,,v5-e100,a2_synthetic_v1,synthetic_ai,pembayaran,train
+E100-4,"btw, gw melunasi dispenser saat pengiriman pake uang sendiri",expense,,v5-e100,a2_synthetic_v1,synthetic_ai,pembayaran,train
+E100-5,"eh, uang pribadiku terpakai Rp180rb beli dispenser kmrn",expense,,v5-e100,a2_synthetic_v1,synthetic_ai,pembayaran,train
+E101-1,Aku habis bayar talenan dari dompet sendiri di pasar,expense,,v5-e101,a2_synthetic_v1,synthetic_ai,pembayaran,train
+E101-2,"Tadi talenan dibayar tunai olehku, saldo kas berkurang",expense,,v5-e101,a2_synthetic_v1,synthetic_ai,pembayaran,train
+E101-3,Dana pribadiku terpakai buat talenan yang baru dibeli,expense,,v5-e101,a2_synthetic_v1,synthetic_ai,pembayaran,train
+E101-4,"iya, gw habis bayar talenan dari dompet sendiri di pasar",expense,,v5-e101,a2_synthetic_v1,synthetic_ai,pembayaran,train
+E101-5,"oh, td talenan dibayar tunai olehku, sld kas berkurang",expense,,v5-e101,a2_synthetic_v1,synthetic_ai,pembayaran,train
+E102-1,Aku telah bayar buku catatan 30rb dari kantong pribadi hari ini,expense,,v5-e102,a2_synthetic_v1,synthetic_ai,pembayaran,train
+E102-2,buku catatan hari Senin kubeli dan sudah lunas,expense,,v5-e102,a2_synthetic_v1,synthetic_ai,pembayaran,train
+E102-3,Tadi dari saldo sendiri aku keluarkan dana buat buku catatan,expense,,v5-e102,a2_synthetic_v1,synthetic_ai,pembayaran,train
+E102-4,gw telah bayar buku catatan 30rb dari kantong pribadi hari ini sih,expense,,v5-e102,a2_synthetic_v1,synthetic_ai,pembayaran,train
+E102-5,buku catatan hari Senin kubeli dan udah lunas kok,expense,,v5-e102,a2_synthetic_v1,synthetic_ai,pembayaran,train
 E103-1,Aku sudah transfer harga rak buku dengan tabungan pribadi,expense,,v5-e103,a2_synthetic_v1,synthetic_ai,pembayaran,dev
 E103-2,Uangku terdebit kemarin untuk rak buku yang diantar,expense,,v5-e103,a2_synthetic_v1,synthetic_ai,pembayaran,dev
 E103-3,Pembelian rak buku sudah lunas aku bayarkan sendiri,expense,,v5-e103,a2_synthetic_v1,synthetic_ai,pembayaran,dev
 E103-4,"iya, aku sudah transfer hrg rak buku pake tabungan pribadi",expense,,v5-e103,a2_synthetic_v1,synthetic_ai,pembayaran,dev
 E103-5,"oh, uangku terdebit kmrn buat rak buku yang diantar",expense,,v5-e103,a2_synthetic_v1,synthetic_ai,pembayaran,dev
-E104-1,Aku mengeluarkan 45rb uangku sendiri buat kotak penyimpanan hari ini,expense,,v5-e104,a2_synthetic_v1,synthetic_ai,pembayaran,dev
-E104-2,kotak penyimpanan kubayar saat datang di toko kemarin,expense,,v5-e104,a2_synthetic_v1,synthetic_ai,pembayaran,dev
-E104-3,Transaksi kotak penyimpanan lunas dari rekeningku sendiri,expense,,v5-e104,a2_synthetic_v1,synthetic_ai,pembayaran,dev
-E104-4,"oh, gw mengeluarkan 45rb duitku sendiri buat kotak penyimpanan hari ini",expense,,v5-e104,a2_synthetic_v1,synthetic_ai,pembayaran,dev
-E104-5,"iya, kotak penyimpanan kubayar saat datang di toko kmrn",expense,,v5-e104,a2_synthetic_v1,synthetic_ai,pembayaran,dev
+E104-1,Aku mengeluarkan 45rb uangku sendiri buat kotak penyimpanan hari ini,expense,,v5-e104,a2_synthetic_v1,synthetic_ai,pembayaran,train
+E104-2,kotak penyimpanan kubayar saat datang di toko kemarin,expense,,v5-e104,a2_synthetic_v1,synthetic_ai,pembayaran,train
+E104-3,Transaksi kotak penyimpanan lunas dari rekeningku sendiri,expense,,v5-e104,a2_synthetic_v1,synthetic_ai,pembayaran,train
+E104-4,"oh, gw mengeluarkan 45rb duitku sendiri buat kotak penyimpanan hari ini",expense,,v5-e104,a2_synthetic_v1,synthetic_ai,pembayaran,train
+E104-5,"iya, kotak penyimpanan kubayar saat datang di toko kmrn",expense,,v5-e104,a2_synthetic_v1,synthetic_ai,pembayaran,train
 E105-1,Aku telah bayar alat penyeduh kopi Rp170rb via rekening pribadiku,expense,,v5-e105,a2_synthetic_v1,synthetic_ai,pembayaran,dev
 E105-2,Kemarin aku keluarkan uang sendiri untuk membeli alat penyeduh kopi,expense,,v5-e105,a2_synthetic_v1,synthetic_ai,pembayaran,dev
 E105-3,"alat penyeduh kopi baru kulunasi saat diantar, sumber uang pribadi",expense,,v5-e105,a2_synthetic_v1,synthetic_ai,pembayaran,dev
 E105-4,"eh, gw telah bayar alat penyeduh kopi Rp170rb via rekening pribadiku",expense,,v5-e105,a2_synthetic_v1,synthetic_ai,pembayaran,dev
 E105-5,"btw, kemarin gw keluarkan uang sendiri buat membeli alat penyeduh kopi",expense,,v5-e105,a2_synthetic_v1,synthetic_ai,pembayaran,dev
-E106-1,Aku tadi membayar gelas ukur 25rb dari dompetku,expense,,v5-e106,a2_synthetic_v1,synthetic_ai,pembayaran,dev
-E106-2,"gelas ukur dibeli kemarin, aku sendiri telah melunasinya",expense,,v5-e106,a2_synthetic_v1,synthetic_ai,pembayaran,dev
-E106-3,Pengeluaran pribadiku hari ini untuk gelas ukur sudah terjadi,expense,,v5-e106,a2_synthetic_v1,synthetic_ai,pembayaran,dev
-E106-4,"btw, gw tadi bayar gelas ukur 25rb dari dompetku",expense,,v5-e106,a2_synthetic_v1,synthetic_ai,pembayaran,dev
-E106-5,"eh, gelas ukur dibeli kmrn, gw sendiri telah melunasinya",expense,,v5-e106,a2_synthetic_v1,synthetic_ai,pembayaran,dev
-E107-1,Aku sudah bayar baterai isi ulang di toko dari uang sendiri,expense,,v5-e107,a2_synthetic_v1,synthetic_ai,pembayaran,dev
-E107-2,Saldo pribadi terpakai Rp80rb untuk baterai isi ulang barusan,expense,,v5-e107,a2_synthetic_v1,synthetic_ai,pembayaran,dev
-E107-3,"Uangku tadi keluar membeli baterai isi ulang, status lunas",expense,,v5-e107,a2_synthetic_v1,synthetic_ai,pembayaran,dev
-E107-4,gw udah bayar baterai isi ulang di toko dari uang sendiri deh,expense,,v5-e107,a2_synthetic_v1,synthetic_ai,pembayaran,dev
-E107-5,sld pribadi terpakai Rp80rb buat baterai isi ulang barusan ya,expense,,v5-e107,a2_synthetic_v1,synthetic_ai,pembayaran,dev
-E108-1,Tadi aku melunasi pengeras suara dari dana pribadi,expense,,v5-e108,a2_synthetic_v1,synthetic_ai,pembayaran,dev
-E108-2,Rekeningku sudah berkurang karena beli pengeras suara kemarin,expense,,v5-e108,a2_synthetic_v1,synthetic_ai,pembayaran,dev
-E108-3,"pengeras suara tadi dibayar aku saat checkout, dananya sudah keluar",expense,,v5-e108,a2_synthetic_v1,synthetic_ai,pembayaran,dev
-E108-4,td gw melunasi pengeras suara dari dana pribadi ya,expense,,v5-e108,a2_synthetic_v1,synthetic_ai,pembayaran,dev
-E108-5,rek ku sudah berkurang karena beli pengeras suara kmrn deh,expense,,v5-e108,a2_synthetic_v1,synthetic_ai,pembayaran,dev
-E109-1,Aku telah membayar filter air dan biaya pemasangan sendiri,expense,,v5-e109,a2_synthetic_v1,synthetic_ai,pembayaran,dev
-E109-2,Dana sendiri keluar untuk filter air yang telah dipasang,expense,,v5-e109,a2_synthetic_v1,synthetic_ai,pembayaran,dev
-E109-3,Tadi aku bayar tunai filter air kepada penjual,expense,,v5-e109,a2_synthetic_v1,synthetic_ai,pembayaran,dev
-E109-4,Aku telah bayar filter air dan ongkos pemasangan sendiri deh,expense,,v5-e109,a2_synthetic_v1,synthetic_ai,pembayaran,dev
-E109-5,Dana sendiri kluar buat filter air yang telah dipasang ya,expense,,v5-e109,a2_synthetic_v1,synthetic_ai,pembayaran,dev
+E106-1,Aku tadi membayar gelas ukur 25rb dari dompetku,expense,,v5-e106,a2_synthetic_v1,synthetic_ai,pembayaran,train
+E106-2,"gelas ukur dibeli kemarin, aku sendiri telah melunasinya",expense,,v5-e106,a2_synthetic_v1,synthetic_ai,pembayaran,train
+E106-3,Pengeluaran pribadiku hari ini untuk gelas ukur sudah terjadi,expense,,v5-e106,a2_synthetic_v1,synthetic_ai,pembayaran,train
+E106-4,"btw, gw tadi bayar gelas ukur 25rb dari dompetku",expense,,v5-e106,a2_synthetic_v1,synthetic_ai,pembayaran,train
+E106-5,"eh, gelas ukur dibeli kmrn, gw sendiri telah melunasinya",expense,,v5-e106,a2_synthetic_v1,synthetic_ai,pembayaran,train
+E107-1,Aku sudah bayar baterai isi ulang di toko dari uang sendiri,expense,,v5-e107,a2_synthetic_v1,synthetic_ai,pembayaran,train
+E107-2,Saldo pribadi terpakai Rp80rb untuk baterai isi ulang barusan,expense,,v5-e107,a2_synthetic_v1,synthetic_ai,pembayaran,train
+E107-3,"Uangku tadi keluar membeli baterai isi ulang, status lunas",expense,,v5-e107,a2_synthetic_v1,synthetic_ai,pembayaran,train
+E107-4,gw udah bayar baterai isi ulang di toko dari uang sendiri deh,expense,,v5-e107,a2_synthetic_v1,synthetic_ai,pembayaran,train
+E107-5,sld pribadi terpakai Rp80rb buat baterai isi ulang barusan ya,expense,,v5-e107,a2_synthetic_v1,synthetic_ai,pembayaran,train
+E108-1,Tadi aku melunasi pengeras suara dari dana pribadi,expense,,v5-e108,a2_synthetic_v1,synthetic_ai,pembayaran,train
+E108-2,Rekeningku sudah berkurang karena beli pengeras suara kemarin,expense,,v5-e108,a2_synthetic_v1,synthetic_ai,pembayaran,train
+E108-3,"pengeras suara tadi dibayar aku saat checkout, dananya sudah keluar",expense,,v5-e108,a2_synthetic_v1,synthetic_ai,pembayaran,train
+E108-4,td gw melunasi pengeras suara dari dana pribadi ya,expense,,v5-e108,a2_synthetic_v1,synthetic_ai,pembayaran,train
+E108-5,rek ku sudah berkurang karena beli pengeras suara kmrn deh,expense,,v5-e108,a2_synthetic_v1,synthetic_ai,pembayaran,train
+E109-1,Aku telah membayar filter air dan biaya pemasangan sendiri,expense,,v5-e109,a2_synthetic_v1,synthetic_ai,pembayaran,train
+E109-2,Dana sendiri keluar untuk filter air yang telah dipasang,expense,,v5-e109,a2_synthetic_v1,synthetic_ai,pembayaran,train
+E109-3,Tadi aku bayar tunai filter air kepada penjual,expense,,v5-e109,a2_synthetic_v1,synthetic_ai,pembayaran,train
+E109-4,Aku telah bayar filter air dan ongkos pemasangan sendiri deh,expense,,v5-e109,a2_synthetic_v1,synthetic_ai,pembayaran,train
+E109-5,Dana sendiri kluar buat filter air yang telah dipasang ya,expense,,v5-e109,a2_synthetic_v1,synthetic_ai,pembayaran,train
 E110-1,Aku baru mengeluarkan Rp90rb dari uang sendiri beli jas hujan,expense,,v5-e110,a2_synthetic_v1,synthetic_ai,pembayaran,train
 E110-2,jas hujan sudah dibayar kontan olehku sore tadi,expense,,v5-e110,a2_synthetic_v1,synthetic_ai,pembayaran,train
 E110-3,Tagihan jas hujan lunas di toko memakai dompet pribadi,expense,,v5-e110,a2_synthetic_v1,synthetic_ai,pembayaran,train
@@ -1139,11 +1139,11 @@ C008-2,"Temanku kepincut promo jaket denim, cerita panjang banget",clarify,tanya
 C008-3,"Ada livestream jual jaket denim, jadwal acaranya kapan?",clarify,tanya_informasi,v5-c008,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
 C008-4,"iya, live sale jaket denim lg berlangsung, pembawa acaranya siapa?",clarify,tanya_informasi,v5-c008,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
 C008-5,"oh, temanku kepincut promo jaket denim, cerita panjang banget",clarify,tanya_informasi,v5-c008,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
-C009-1,Katanya sepatu kanvas warna langka jadi rebutan kolektor,clarify,tanya_informasi,v5-c009,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
-C009-2,Harga sepatu kanvas edisi terbatas ramai dibahas di forum,clarify,tanya_informasi,v5-c009,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
-C009-3,Apa beda sepatu kanvas edisi langka dengan versi reguler?,clarify,tanya_informasi,v5-c009,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
-C009-4,"oh, katanya sepatu kanvas warna langka jadi rebutan kolektor",clarify,tanya_informasi,v5-c009,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
-C009-5,"iya, hrg sepatu kanvas edisi terbatas ramai dibahas di forum",clarify,tanya_informasi,v5-c009,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
+C009-1,Katanya sepatu kanvas warna langka jadi rebutan kolektor,clarify,tanya_informasi,v5-c009,a2_synthetic_v1,synthetic_ai,promo/FOMO,dev
+C009-2,Harga sepatu kanvas edisi terbatas ramai dibahas di forum,clarify,tanya_informasi,v5-c009,a2_synthetic_v1,synthetic_ai,promo/FOMO,dev
+C009-3,Apa beda sepatu kanvas edisi langka dengan versi reguler?,clarify,tanya_informasi,v5-c009,a2_synthetic_v1,synthetic_ai,promo/FOMO,dev
+C009-4,"oh, katanya sepatu kanvas warna langka jadi rebutan kolektor",clarify,tanya_informasi,v5-c009,a2_synthetic_v1,synthetic_ai,promo/FOMO,dev
+C009-5,"iya, hrg sepatu kanvas edisi terbatas ramai dibahas di forum",clarify,tanya_informasi,v5-c009,a2_synthetic_v1,synthetic_ai,promo/FOMO,dev
 C010-1,Mengapa penjual lampu meja suka bundling bonus kecil?,clarify,tanya_informasi,v5-c010,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
 C010-2,Promosi lampu meja dengan aksesoris itu strategi pemasaran apa?,clarify,tanya_informasi,v5-c010,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
 C010-3,Studi contoh bundling lampu meja untuk tugas bisnis,clarify,tanya_informasi,v5-c010,a2_synthetic_v1,synthetic_ai,promo/FOMO,train
@@ -1164,11 +1164,11 @@ C013-2,"kulkas kecil sudah dikredit, pembayaran pertama belum dilakukan",clarify
 C013-3,Ada tagihan kulkas kecil yang menunggu pembayaran,clarify,ambigu,v5-c013,a2_synthetic_v1,synthetic_ai,paylater/cicilan,train
 C013-4,"iya, tagihan cicilan kulkas kecil Rp300rb jatuh tempo, blm bayar",clarify,ambigu,v5-c013,a2_synthetic_v1,synthetic_ai,paylater/cicilan,train
 C013-5,"oh, kulkas kecil udah dikredit, byran pertama belum dilakukan",clarify,ambigu,v5-c013,a2_synthetic_v1,synthetic_ai,paylater/cicilan,train
-C014-1,"Kurir antar telepon genggam COD, belum kubayar",clarify,ambigu,v5-c014,a2_synthetic_v1,synthetic_ai,paylater/cicilan,train
-C014-2,telepon genggam dipesan COD dan sedang diantar,clarify,ambigu,v5-c014,a2_synthetic_v1,synthetic_ai,paylater/cicilan,train
-C014-3,"Sudah klik checkout telepon genggam metode COD, belum keluar uang",clarify,ambigu,v5-c014,a2_synthetic_v1,synthetic_ai,paylater/cicilan,train
-C014-4,"Kurir antar telepon genggam COD, blm kubayar sih",clarify,ambigu,v5-c014,a2_synthetic_v1,synthetic_ai,paylater/cicilan,train
-C014-5,telepon genggam dipesan COD dan lg diantar kok,clarify,ambigu,v5-c014,a2_synthetic_v1,synthetic_ai,paylater/cicilan,train
+C014-1,"Kurir antar telepon genggam COD, belum kubayar",clarify,ambigu,v5-c014,a2_synthetic_v1,synthetic_ai,paylater/cicilan,dev
+C014-2,telepon genggam dipesan COD dan sedang diantar,clarify,ambigu,v5-c014,a2_synthetic_v1,synthetic_ai,paylater/cicilan,dev
+C014-3,"Sudah klik checkout telepon genggam metode COD, belum keluar uang",clarify,ambigu,v5-c014,a2_synthetic_v1,synthetic_ai,paylater/cicilan,dev
+C014-4,"Kurir antar telepon genggam COD, blm kubayar sih",clarify,ambigu,v5-c014,a2_synthetic_v1,synthetic_ai,paylater/cicilan,dev
+C014-5,telepon genggam dipesan COD dan lg diantar kok,clarify,ambigu,v5-c014,a2_synthetic_v1,synthetic_ai,paylater/cicilan,dev
 C015-1,"DP kamera digital 400rb tertulis di invoice, masih belum dibayar",clarify,ambigu,v5-c015,a2_synthetic_v1,synthetic_ai,paylater/cicilan,train
 C015-2,"Cicilan kamera digital pertama muncul di aplikasi, saldo belum berubah",clarify,ambigu,v5-c015,a2_synthetic_v1,synthetic_ai,paylater/cicilan,train
 C015-3,kamera digital sudah diterima tapi pembayaran lewat kredit belum ada,clarify,ambigu,v5-c015,a2_synthetic_v1,synthetic_ai,paylater/cicilan,train
@@ -1199,11 +1199,11 @@ C020-2,Apa bedanya pokok dan bunga untuk contoh kredit sepeda listrik?,clarify,t
 C020-3,Apakah uang muka sepeda listrik mengurangi pokok pinjaman secara matematis?,clarify,tanya_informasi,v5-c020,a2_synthetic_v1,synthetic_ai,paylater/cicilan,train
 C020-4,gmn cara hitung total bunga sepeda listrik tenor 1 tahun kok?,clarify,tanya_informasi,v5-c020,a2_synthetic_v1,synthetic_ai,paylater/cicilan,train
 C020-5,Apa bedanya pokok dan bunga buat contoh kredit sepeda listrik sih?,clarify,tanya_informasi,v5-c020,a2_synthetic_v1,synthetic_ai,paylater/cicilan,train
-C021-1,Tidak mau beli panci stainless dan tidak bayar,clarify,ambigu,v5-c021,a2_synthetic_v1,synthetic_ai,negasi,train
-C021-2,"Aku batal kepengin panci stainless, uang belum keluar",clarify,ambigu,v5-c021,a2_synthetic_v1,synthetic_ai,negasi,train
-C021-3,panci stainless tidak aku incar lagi,clarify,ambigu,v5-c021,a2_synthetic_v1,synthetic_ai,negasi,train
-C021-4,gak mw beli panci stainless dan tidak bayar ya,clarify,ambigu,v5-c021,a2_synthetic_v1,synthetic_ai,negasi,train
-C021-5,"gw batal kepengin panci stainless, uang blm keluar deh",clarify,ambigu,v5-c021,a2_synthetic_v1,synthetic_ai,negasi,train
+C021-1,Tidak mau beli panci stainless dan tidak bayar,clarify,ambigu,v5-c021,a2_synthetic_v1,synthetic_ai,negasi,dev
+C021-2,"Aku batal kepengin panci stainless, uang belum keluar",clarify,ambigu,v5-c021,a2_synthetic_v1,synthetic_ai,negasi,dev
+C021-3,panci stainless tidak aku incar lagi,clarify,ambigu,v5-c021,a2_synthetic_v1,synthetic_ai,negasi,dev
+C021-4,gak mw beli panci stainless dan tidak bayar ya,clarify,ambigu,v5-c021,a2_synthetic_v1,synthetic_ai,negasi,dev
+C021-5,"gw batal kepengin panci stainless, uang blm keluar deh",clarify,ambigu,v5-c021,a2_synthetic_v1,synthetic_ai,negasi,dev
 C022-1,Aku nggak jadi order dompet kulit; belum ada uang yang keluar,clarify,ambigu,v5-c022,a2_synthetic_v1,synthetic_ai,negasi,train
 C022-2,Tidak ingin punya dompet kulit sekarang dan bukan transaksi,clarify,ambigu,v5-c022,a2_synthetic_v1,synthetic_ai,negasi,train
 C022-3,"dompet kulit bukan pembelian, cuma contoh cerita",clarify,ambigu,v5-c022,a2_synthetic_v1,synthetic_ai,negasi,train
@@ -1249,11 +1249,11 @@ C030-2,"jam dinding cuma lihat-lihat karena bosan, bukan rencana",clarify,ambigu
 C030-3,"Tidak ada transaksi jam dinding, tidak sedang ingin beli",clarify,ambigu,v5-c030,a2_synthetic_v1,synthetic_ai,negasi,train
 C030-4,"oke, gw nggak mw beli jam dinding dari siapa pun",clarify,ambigu,v5-c030,a2_synthetic_v1,synthetic_ai,negasi,train
 C030-5,"jam dinding cuma lihat-lihat krn bosan, bukan plan nih",clarify,ambigu,v5-c030,a2_synthetic_v1,synthetic_ai,negasi,train
-C031-1,tws 180k doang? harga brp sih sebenernya,clarify,tanya_informasi,v5-c031,a2_synthetic_v1,synthetic_ai,slang/typo,train
-C031-2,Info tws yg paling murah di kota apa ya buat tugas,clarify,tanya_informasi,v5-c031,a2_synthetic_v1,synthetic_ai,slang/typo,train
-C031-3,tws yg bassnya dalem tuh maksudnya gmn?,clarify,tanya_informasi,v5-c031,a2_synthetic_v1,synthetic_ai,slang/typo,train
-C031-4,tws 180k doang? hrg brp sih sebenernya nih,clarify,tanya_informasi,v5-c031,a2_synthetic_v1,synthetic_ai,slang/typo,train
-C031-5,"oke, info tws yg paling murah di kota apa ya buat tugas",clarify,tanya_informasi,v5-c031,a2_synthetic_v1,synthetic_ai,slang/typo,train
+C031-1,tws 180k doang? harga brp sih sebenernya,clarify,tanya_informasi,v5-c031,a2_synthetic_v1,synthetic_ai,slang/typo,dev
+C031-2,Info tws yg paling murah di kota apa ya buat tugas,clarify,tanya_informasi,v5-c031,a2_synthetic_v1,synthetic_ai,slang/typo,dev
+C031-3,tws yg bassnya dalem tuh maksudnya gmn?,clarify,tanya_informasi,v5-c031,a2_synthetic_v1,synthetic_ai,slang/typo,dev
+C031-4,tws 180k doang? hrg brp sih sebenernya nih,clarify,tanya_informasi,v5-c031,a2_synthetic_v1,synthetic_ai,slang/typo,dev
+C031-5,"oke, info tws yg paling murah di kota apa ya buat tugas",clarify,tanya_informasi,v5-c031,a2_synthetic_v1,synthetic_ai,slang/typo,dev
 C032-1,"celana kargo 90k katanya, blm jelas siapa yg beli",clarify,ambigu,v5-c032,a2_synthetic_v1,synthetic_ai,slang/typo,train
 C032-2,"Geng gw ngomong celana kargo, cm info harga",clarify,ambigu,v5-c032,a2_synthetic_v1,synthetic_ai,slang/typo,train
 C032-3,"celana kargo harga 90k, itu list punya temen",clarify,ambigu,v5-c032,a2_synthetic_v1,synthetic_ai,slang/typo,train
@@ -1304,11 +1304,11 @@ C041-2,Harga senter isi ulang di rak 85rb,clarify,ambigu,v5-c041,a2_synthetic_v1
 C041-3,"senter isi ulang, 85000, warna hitam",clarify,ambigu,v5-c041,a2_synthetic_v1,synthetic_ai,tanpa_kata_kerja,train
 C041-4,"btw, senter isi ulang Rp85rb",clarify,ambigu,v5-c041,a2_synthetic_v1,synthetic_ai,tanpa_kata_kerja,train
 C041-5,"eh, hrg senter isi ulang di rak 85rb",clarify,ambigu,v5-c041,a2_synthetic_v1,synthetic_ai,tanpa_kata_kerja,train
-C051-1,"Ibu tadi beli karpet pakai uang beliau, bukan aku",clarify,ambigu,v5-c051,a2_synthetic_v1,synthetic_ai,pihak_ketiga,train
-C051-2,"karpet dihadiahi ibu, aku tidak bayar",clarify,ambigu,v5-c051,a2_synthetic_v1,synthetic_ai,pihak_ketiga,train
-C051-3,"Kakak bayar karpet, uangku tidak keluar",clarify,ambigu,v5-c051,a2_synthetic_v1,synthetic_ai,pihak_ketiga,train
-C051-4,"eh, ibu tadi beli karpet pakai uang beliau, bkn gw",clarify,ambigu,v5-c051,a2_synthetic_v1,synthetic_ai,pihak_ketiga,train
-C051-5,"btw, karpet dihadiahi ibu, gw gak bayar",clarify,ambigu,v5-c051,a2_synthetic_v1,synthetic_ai,pihak_ketiga,train
+C051-1,"Ibu tadi beli karpet pakai uang beliau, bukan aku",clarify,ambigu,v5-c051,a2_synthetic_v1,synthetic_ai,pihak_ketiga,dev
+C051-2,"karpet dihadiahi ibu, aku tidak bayar",clarify,ambigu,v5-c051,a2_synthetic_v1,synthetic_ai,pihak_ketiga,dev
+C051-3,"Kakak bayar karpet, uangku tidak keluar",clarify,ambigu,v5-c051,a2_synthetic_v1,synthetic_ai,pihak_ketiga,dev
+C051-4,"eh, ibu tadi beli karpet pakai uang beliau, bkn gw",clarify,ambigu,v5-c051,a2_synthetic_v1,synthetic_ai,pihak_ketiga,dev
+C051-5,"btw, karpet dihadiahi ibu, gw gak bayar",clarify,ambigu,v5-c051,a2_synthetic_v1,synthetic_ai,pihak_ketiga,dev
 C052-1,Bapakku baru beli pot tanaman untuk dirinya sendiri,clarify,ambigu,v5-c052,a2_synthetic_v1,synthetic_ai,pihak_ketiga,train
 C052-2,"pot tanaman tadi ditraktir tante, aku tidak mengeluarkan biaya",clarify,ambigu,v5-c052,a2_synthetic_v1,synthetic_ai,pihak_ketiga,train
 C052-3,Tetangga membayar pot tanaman dan tidak meminta uang dariku,clarify,ambigu,v5-c052,a2_synthetic_v1,synthetic_ai,pihak_ketiga,train
@@ -1394,21 +1394,21 @@ C068-2,"mikrofon order tidak jadi, dana kembali ke saldo",clarify,ambigu,v5-c068
 C068-3,Pembatalan mikrofon telah direfund penuh,clarify,ambigu,v5-c068,a2_synthetic_v1,synthetic_ai,pembayaran_gagal,train
 C068-4,"eh, gw ajukan refund mikrofon; uang pembelian dikembalikan utuh",clarify,ambigu,v5-c068,a2_synthetic_v1,synthetic_ai,pembayaran_gagal,train
 C068-5,"btw, mikrofon order gak jadi, dana kembali ke sld",clarify,ambigu,v5-c068,a2_synthetic_v1,synthetic_ai,pembayaran_gagal,train
-C069-1,"Mesin pembayaran alat jahit error, tidak ada potongan",clarify,ambigu,v5-c069,a2_synthetic_v1,synthetic_ai,pembayaran_gagal,train
-C069-2,Aku gagal scan pembayaran alat jahit di kasir,clarify,ambigu,v5-c069,a2_synthetic_v1,synthetic_ai,pembayaran_gagal,train
-C069-3,alat jahit tidak terbayar karena jaringan putus,clarify,ambigu,v5-c069,a2_synthetic_v1,synthetic_ai,pembayaran_gagal,train
-C069-4,"Mesin byran alat jahit error, gak ada potongan sih",clarify,ambigu,v5-c069,a2_synthetic_v1,synthetic_ai,pembayaran_gagal,train
-C069-5,gw gagal scan byran alat jahit di kasir kok,clarify,ambigu,v5-c069,a2_synthetic_v1,synthetic_ai,pembayaran_gagal,train
+C069-1,"Mesin pembayaran alat jahit error, tidak ada potongan",clarify,ambigu,v5-c069,a2_synthetic_v1,synthetic_ai,pembayaran_gagal,dev
+C069-2,Aku gagal scan pembayaran alat jahit di kasir,clarify,ambigu,v5-c069,a2_synthetic_v1,synthetic_ai,pembayaran_gagal,dev
+C069-3,alat jahit tidak terbayar karena jaringan putus,clarify,ambigu,v5-c069,a2_synthetic_v1,synthetic_ai,pembayaran_gagal,dev
+C069-4,"Mesin byran alat jahit error, gak ada potongan sih",clarify,ambigu,v5-c069,a2_synthetic_v1,synthetic_ai,pembayaran_gagal,dev
+C069-5,gw gagal scan byran alat jahit di kasir kok,clarify,ambigu,v5-c069,a2_synthetic_v1,synthetic_ai,pembayaran_gagal,dev
 C070-1,papan catur dibatalkan sebelum bayar karena tokonya tutup,clarify,ambigu,v5-c070,a2_synthetic_v1,synthetic_ai,pembayaran_gagal,train
 C070-2,"Order papan catur batal, pembayaran tidak pernah dilakukan",clarify,ambigu,v5-c070,a2_synthetic_v1,synthetic_ai,pembayaran_gagal,train
 C070-3,"Aku sudah membatalkan pesanan papan catur, saldo tetap",clarify,ambigu,v5-c070,a2_synthetic_v1,synthetic_ai,pembayaran_gagal,train
 C070-4,papan catur dibatalkan sebelum bayar krn tokonya tutup sih,clarify,ambigu,v5-c070,a2_synthetic_v1,synthetic_ai,pembayaran_gagal,train
 C070-5,"Order papan catur batal, byran gak pernah dilakukan kok",clarify,ambigu,v5-c070,a2_synthetic_v1,synthetic_ai,pembayaran_gagal,train
-C071-1,"Barusan isi saldo e-wallet dari rekening sendiri, saldonya pindah",clarify,di_luar_topik,v5-c071,a2_synthetic_v1,synthetic_ai,di_luar_topik,train
-C071-2,"Memindahkan uangku sendiri ke saldo e-wallet, bukan bayar barang",clarify,di_luar_topik,v5-c071,a2_synthetic_v1,synthetic_ai,di_luar_topik,train
-C071-3,"Isi saldo e-wallet buat nanti digunakan, transfer antar dompet sendiri",clarify,di_luar_topik,v5-c071,a2_synthetic_v1,synthetic_ai,di_luar_topik,train
-C071-4,"iya, brsn isi saldo e-wallet dari rekening sendiri, saldonya pindah",clarify,di_luar_topik,v5-c071,a2_synthetic_v1,synthetic_ai,di_luar_topik,train
-C071-5,"oh, memindahkan duitku sendiri ke saldo e-wallet, bkn bayar barang",clarify,di_luar_topik,v5-c071,a2_synthetic_v1,synthetic_ai,di_luar_topik,train
+C071-1,"Barusan isi saldo e-wallet dari rekening sendiri, saldonya pindah",clarify,di_luar_topik,v5-c071,a2_synthetic_v1,synthetic_ai,di_luar_topik,dev
+C071-2,"Memindahkan uangku sendiri ke saldo e-wallet, bukan bayar barang",clarify,di_luar_topik,v5-c071,a2_synthetic_v1,synthetic_ai,di_luar_topik,dev
+C071-3,"Isi saldo e-wallet buat nanti digunakan, transfer antar dompet sendiri",clarify,di_luar_topik,v5-c071,a2_synthetic_v1,synthetic_ai,di_luar_topik,dev
+C071-4,"iya, brsn isi saldo e-wallet dari rekening sendiri, saldonya pindah",clarify,di_luar_topik,v5-c071,a2_synthetic_v1,synthetic_ai,di_luar_topik,dev
+C071-5,"oh, memindahkan duitku sendiri ke saldo e-wallet, bkn bayar barang",clarify,di_luar_topik,v5-c071,a2_synthetic_v1,synthetic_ai,di_luar_topik,dev
 C072-1,Aku pindah saldo dari rekening gaji ke tabungan,clarify,di_luar_topik,v5-c072,a2_synthetic_v1,synthetic_ai,di_luar_topik,train
 C072-2,Dana dari tabungan sendiri digeser ke rekening lain milikku,clarify,di_luar_topik,v5-c072,a2_synthetic_v1,synthetic_ai,di_luar_topik,train
 C072-3,"Setoran ke tabungan milik sendiri, tidak beli barang",clarify,di_luar_topik,v5-c072,a2_synthetic_v1,synthetic_ai,di_luar_topik,train
@@ -1479,11 +1479,11 @@ C085-2,timer di aplikasi berhenti bekerja,clarify,di_luar_topik,v5-c085,a2_synth
 C085-3,Kenapa timer tidak berbunyi tadi?,clarify,di_luar_topik,v5-c085,a2_synthetic_v1,synthetic_ai,di_luar_topik,train
 C085-4,"btw, pasang timer latihan selama lima menit",clarify,di_luar_topik,v5-c085,a2_synthetic_v1,synthetic_ai,di_luar_topik,train
 C085-5,"eh, timer di aplikasi berhenti bekerja",clarify,di_luar_topik,v5-c085,a2_synthetic_v1,synthetic_ai,di_luar_topik,train
-C086-1,Apa definisi pajak pertambahan nilai?,clarify,tanya_informasi,v5-c086,a2_synthetic_v1,synthetic_ai,tanya_informasi,train
-C086-2,Bagaimana hitung pajak soal ekonomi?,clarify,tanya_informasi,v5-c086,a2_synthetic_v1,synthetic_ai,tanya_informasi,train
-C086-3,Contoh penggunaan rumus pajak buat latihan,clarify,tanya_informasi,v5-c086,a2_synthetic_v1,synthetic_ai,tanya_informasi,train
-C086-4,Apa definisi pajak pertambahan nilai deh?,clarify,tanya_informasi,v5-c086,a2_synthetic_v1,synthetic_ai,tanya_informasi,train
-C086-5,gmn hitung pajak soal ekonomi ya?,clarify,tanya_informasi,v5-c086,a2_synthetic_v1,synthetic_ai,tanya_informasi,train
+C086-1,Apa definisi pajak pertambahan nilai?,clarify,tanya_informasi,v5-c086,a2_synthetic_v1,synthetic_ai,tanya_informasi,dev
+C086-2,Bagaimana hitung pajak soal ekonomi?,clarify,tanya_informasi,v5-c086,a2_synthetic_v1,synthetic_ai,tanya_informasi,dev
+C086-3,Contoh penggunaan rumus pajak buat latihan,clarify,tanya_informasi,v5-c086,a2_synthetic_v1,synthetic_ai,tanya_informasi,dev
+C086-4,Apa definisi pajak pertambahan nilai deh?,clarify,tanya_informasi,v5-c086,a2_synthetic_v1,synthetic_ai,tanya_informasi,dev
+C086-5,gmn hitung pajak soal ekonomi ya?,clarify,tanya_informasi,v5-c086,a2_synthetic_v1,synthetic_ai,tanya_informasi,dev
 C087-1,suku bunga per bulan dan tahun bedanya apa?,clarify,tanya_informasi,v5-c087,a2_synthetic_v1,synthetic_ai,tanya_informasi,train
 C087-2,Apa yang memengaruhi suku bunga bank?,clarify,tanya_informasi,v5-c087,a2_synthetic_v1,synthetic_ai,tanya_informasi,train
 C087-3,Bantu memahami suku bunga efektif dalam pelajaran ekonomi,clarify,tanya_informasi,v5-c087,a2_synthetic_v1,synthetic_ai,tanya_informasi,train
@@ -1499,26 +1499,26 @@ C089-2,tanda terima kosong itu contoh dokumen seperti apa?,clarify,tanya_informa
 C089-3,Cara membaca tanda terima untuk materi administrasi,clarify,tanya_informasi,v5-c089,a2_synthetic_v1,synthetic_ai,tanya_informasi,train
 C089-4,"btw, apa saja informasi dalam tanda terima byran?",clarify,tanya_informasi,v5-c089,a2_synthetic_v1,synthetic_ai,tanya_informasi,train
 C089-5,"eh, tanda terima kosong itu contoh dokumen seperti apa?",clarify,tanya_informasi,v5-c089,a2_synthetic_v1,synthetic_ai,tanya_informasi,train
-C090-1,Apa hubungan paylater dan tenor dalam materi keuangan?,clarify,tanya_informasi,v5-c090,a2_synthetic_v1,synthetic_ai,tanya_informasi,dev
-C090-2,paylater bagaimana mekanismenya secara umum?,clarify,tanya_informasi,v5-c090,a2_synthetic_v1,synthetic_ai,tanya_informasi,dev
-C090-3,Bisakah jelaskan cara kerja paylater tanpa transaksi pribadi?,clarify,tanya_informasi,v5-c090,a2_synthetic_v1,synthetic_ai,tanya_informasi,dev
-C090-4,"oh, apa hubungan paylater dan tenor dalam materi keuangan?",clarify,tanya_informasi,v5-c090,a2_synthetic_v1,synthetic_ai,tanya_informasi,dev
-C090-5,"iya, paylater gmn mekanismenya secara umum?",clarify,tanya_informasi,v5-c090,a2_synthetic_v1,synthetic_ai,tanya_informasi,dev
-C091-1,"Aku baru lihat harga alat kebun, tadi juga ada biaya lain tapi gak tahu itu buat apa",clarify,transaksi_campuran,v5-c091,a2_synthetic_v1,synthetic_ai,transaksi_campuran,dev
-C091-2,"Catatan alat kebun campur transaksi orang rumah dan pribadiku, belum dipisah",clarify,transaksi_campuran,v5-c091,a2_synthetic_v1,synthetic_ai,transaksi_campuran,dev
-C091-3,"Ada nominal alat kebun dan tagihan lain di catatan, status masing-masing tidak diketahui",clarify,transaksi_campuran,v5-c091,a2_synthetic_v1,synthetic_ai,transaksi_campuran,dev
-C091-4,"eh, aku baru lihat hrg alat kebun, td juga ada biaya lain tapi gak tahu itu buat apa",clarify,transaksi_campuran,v5-c091,a2_synthetic_v1,synthetic_ai,transaksi_campuran,dev
-C091-5,"btw, catatan alat kebun campur trx orang rumah dan pribadiku, blm dipisah",clarify,transaksi_campuran,v5-c091,a2_synthetic_v1,synthetic_ai,transaksi_campuran,dev
-C092-1,"set cangkir total bersama 150rb, uang siapa yang membayar belum diketahui",clarify,transaksi_campuran,v5-c092,a2_synthetic_v1,synthetic_ai,transaksi_campuran,dev
-C092-2,"Catatan beli set cangkir dan hadiah teman bercampur, belum tahu bagian sendiri",clarify,transaksi_campuran,v5-c092,a2_synthetic_v1,synthetic_ai,transaksi_campuran,dev
-C092-3,"Tagihan set cangkir bersama, pembayaran yang mana belum jelas",clarify,transaksi_campuran,v5-c092,a2_synthetic_v1,synthetic_ai,transaksi_campuran,dev
-C092-4,"btw, set cangkir total bersama 150rb, uang siapa yang bayar blm diketahui",clarify,transaksi_campuran,v5-c092,a2_synthetic_v1,synthetic_ai,transaksi_campuran,dev
-C092-5,"eh, catatan beli set cangkir dan hadiah temen bercampur, blm tahu bagian sendiri",clarify,transaksi_campuran,v5-c092,a2_synthetic_v1,synthetic_ai,transaksi_campuran,dev
-C093-1,Ada layar proyektor dibayar panitia dan barang pribadiku di nota yang sama,clarify,transaksi_campuran,v5-c093,a2_synthetic_v1,synthetic_ai,transaksi_campuran,dev
-C093-2,"layar proyektor patungan, tidak jelas sudah bayar berapa untuk masing-masing orang",clarify,transaksi_campuran,v5-c093,a2_synthetic_v1,synthetic_ai,transaksi_campuran,dev
-C093-3,"Garis layar proyektor tercampur di nota kelompok, aku belum tahu bagianku",clarify,transaksi_campuran,v5-c093,a2_synthetic_v1,synthetic_ai,transaksi_campuran,dev
-C093-4,"eh, ada layar proyektor dibayar panitia dan barang pribadiku di nota yang sama",clarify,transaksi_campuran,v5-c093,a2_synthetic_v1,synthetic_ai,transaksi_campuran,dev
-C093-5,"btw, layar proyektor patungan, tidak jelas udah bayar berapa buat masing-masing orang",clarify,transaksi_campuran,v5-c093,a2_synthetic_v1,synthetic_ai,transaksi_campuran,dev
+C090-1,Apa hubungan paylater dan tenor dalam materi keuangan?,clarify,tanya_informasi,v5-c090,a2_synthetic_v1,synthetic_ai,tanya_informasi,train
+C090-2,paylater bagaimana mekanismenya secara umum?,clarify,tanya_informasi,v5-c090,a2_synthetic_v1,synthetic_ai,tanya_informasi,train
+C090-3,Bisakah jelaskan cara kerja paylater tanpa transaksi pribadi?,clarify,tanya_informasi,v5-c090,a2_synthetic_v1,synthetic_ai,tanya_informasi,train
+C090-4,"oh, apa hubungan paylater dan tenor dalam materi keuangan?",clarify,tanya_informasi,v5-c090,a2_synthetic_v1,synthetic_ai,tanya_informasi,train
+C090-5,"iya, paylater gmn mekanismenya secara umum?",clarify,tanya_informasi,v5-c090,a2_synthetic_v1,synthetic_ai,tanya_informasi,train
+C091-1,"Aku baru lihat harga alat kebun, tadi juga ada biaya lain tapi gak tahu itu buat apa",clarify,transaksi_campuran,v5-c091,a2_synthetic_v1,synthetic_ai,transaksi_campuran,train
+C091-2,"Catatan alat kebun campur transaksi orang rumah dan pribadiku, belum dipisah",clarify,transaksi_campuran,v5-c091,a2_synthetic_v1,synthetic_ai,transaksi_campuran,train
+C091-3,"Ada nominal alat kebun dan tagihan lain di catatan, status masing-masing tidak diketahui",clarify,transaksi_campuran,v5-c091,a2_synthetic_v1,synthetic_ai,transaksi_campuran,train
+C091-4,"eh, aku baru lihat hrg alat kebun, td juga ada biaya lain tapi gak tahu itu buat apa",clarify,transaksi_campuran,v5-c091,a2_synthetic_v1,synthetic_ai,transaksi_campuran,train
+C091-5,"btw, catatan alat kebun campur trx orang rumah dan pribadiku, blm dipisah",clarify,transaksi_campuran,v5-c091,a2_synthetic_v1,synthetic_ai,transaksi_campuran,train
+C092-1,"set cangkir total bersama 150rb, uang siapa yang membayar belum diketahui",clarify,transaksi_campuran,v5-c092,a2_synthetic_v1,synthetic_ai,transaksi_campuran,train
+C092-2,"Catatan beli set cangkir dan hadiah teman bercampur, belum tahu bagian sendiri",clarify,transaksi_campuran,v5-c092,a2_synthetic_v1,synthetic_ai,transaksi_campuran,train
+C092-3,"Tagihan set cangkir bersama, pembayaran yang mana belum jelas",clarify,transaksi_campuran,v5-c092,a2_synthetic_v1,synthetic_ai,transaksi_campuran,train
+C092-4,"btw, set cangkir total bersama 150rb, uang siapa yang bayar blm diketahui",clarify,transaksi_campuran,v5-c092,a2_synthetic_v1,synthetic_ai,transaksi_campuran,train
+C092-5,"eh, catatan beli set cangkir dan hadiah temen bercampur, blm tahu bagian sendiri",clarify,transaksi_campuran,v5-c092,a2_synthetic_v1,synthetic_ai,transaksi_campuran,train
+C093-1,Ada layar proyektor dibayar panitia dan barang pribadiku di nota yang sama,clarify,transaksi_campuran,v5-c093,a2_synthetic_v1,synthetic_ai,transaksi_campuran,train
+C093-2,"layar proyektor patungan, tidak jelas sudah bayar berapa untuk masing-masing orang",clarify,transaksi_campuran,v5-c093,a2_synthetic_v1,synthetic_ai,transaksi_campuran,train
+C093-3,"Garis layar proyektor tercampur di nota kelompok, aku belum tahu bagianku",clarify,transaksi_campuran,v5-c093,a2_synthetic_v1,synthetic_ai,transaksi_campuran,train
+C093-4,"eh, ada layar proyektor dibayar panitia dan barang pribadiku di nota yang sama",clarify,transaksi_campuran,v5-c093,a2_synthetic_v1,synthetic_ai,transaksi_campuran,train
+C093-5,"btw, layar proyektor patungan, tidak jelas udah bayar berapa buat masing-masing orang",clarify,transaksi_campuran,v5-c093,a2_synthetic_v1,synthetic_ai,transaksi_campuran,train
 C094-1,"Uang selimut dicampur sama uang hadiah dan transfer tabungan, belum dipisah",clarify,transaksi_campuran,v5-c094,a2_synthetic_v1,synthetic_ai,transaksi_campuran,train
 C094-2,"Ada tagihan selimut dan cicilan keluarga, mana yang dari saldo sendiri tidak tahu",clarify,transaksi_campuran,v5-c094,a2_synthetic_v1,synthetic_ai,transaksi_campuran,train
 C094-3,"Catatan selimut gabungan beberapa pembelian, bagian masing-masing belum jelas",clarify,transaksi_campuran,v5-c094,a2_synthetic_v1,synthetic_ai,transaksi_campuran,train
@@ -1599,31 +1599,31 @@ C109-2,peta perjalanan garis merah artinya rute apa?,clarify,di_luar_topik,v5-c1
 C109-3,Bantu baca legenda peta perjalanan untuk latihan geografi,clarify,di_luar_topik,v5-c109,a2_synthetic_v1,synthetic_ai,di_luar_topik,train
 C109-4,Tolong cari simpul transit di peta perjalanan yang tersedia kok,clarify,di_luar_topik,v5-c109,a2_synthetic_v1,synthetic_ai,di_luar_topik,train
 C109-5,peta perjalanan garis merah artinya rute apa sih?,clarify,di_luar_topik,v5-c109,a2_synthetic_v1,synthetic_ai,di_luar_topik,train
-C114-1,Kenapa masa berlaku voucher perjalanan berbeda antara penyedia?,clarify,tanya_informasi,v5-c114,a2_synthetic_v1,synthetic_ai,tanya_informasi,dev
-C114-2,Apa artinya jika voucher perjalanan tidak dapat diuangkan?,clarify,tanya_informasi,v5-c114,a2_synthetic_v1,synthetic_ai,tanya_informasi,dev
-C114-3,Jelaskan konsep diskon voucher perjalanan dalam contoh pemasaran,clarify,tanya_informasi,v5-c114,a2_synthetic_v1,synthetic_ai,tanya_informasi,dev
-C114-4,knp masa berlaku voucher perjalanan berbeda antara penyedia deh?,clarify,tanya_informasi,v5-c114,a2_synthetic_v1,synthetic_ai,tanya_informasi,dev
-C114-5,Apa artinya jika voucher perjalanan gak dapat diuangkan ya?,clarify,tanya_informasi,v5-c114,a2_synthetic_v1,synthetic_ai,tanya_informasi,dev
-C115-1,Apa arti saldo minimum dalam rekening bank untuk tugas?,clarify,tanya_informasi,v5-c115,a2_synthetic_v1,synthetic_ai,tanya_informasi,dev
-C115-2,Jelaskan beda biaya administrasi dan saldo minimum,clarify,tanya_informasi,v5-c115,a2_synthetic_v1,synthetic_ai,tanya_informasi,dev
-C115-3,Bagaimana contoh saldo minimum ditulis di kebijakan rekening?,clarify,tanya_informasi,v5-c115,a2_synthetic_v1,synthetic_ai,tanya_informasi,dev
-C115-4,"oh, apa arti saldo minimum dalam rekening bank buat tugas?",clarify,tanya_informasi,v5-c115,a2_synthetic_v1,synthetic_ai,tanya_informasi,dev
-C115-5,"iya, jelaskan beda ongkos administrasi dan saldo minimum",clarify,tanya_informasi,v5-c115,a2_synthetic_v1,synthetic_ai,tanya_informasi,dev
-C116-1,Apa guna kode transaksi pada bukti pembayaran?,clarify,tanya_informasi,v5-c116,a2_synthetic_v1,synthetic_ai,tanya_informasi,dev
-C116-2,"kode transaksi terlihat di contoh struk, formatnya ada aturan?",clarify,tanya_informasi,v5-c116,a2_synthetic_v1,synthetic_ai,tanya_informasi,dev
-C116-3,Bagaimana cara membedakan kode transaksi dan nomor referensi?,clarify,tanya_informasi,v5-c116,a2_synthetic_v1,synthetic_ai,tanya_informasi,dev
-C116-4,Apa guna kode transaksi pada bukti byran kok?,clarify,tanya_informasi,v5-c116,a2_synthetic_v1,synthetic_ai,tanya_informasi,dev
-C116-5,"kode transaksi terlihat di contoh struk, formatnya ada aturan sih?",clarify,tanya_informasi,v5-c116,a2_synthetic_v1,synthetic_ai,tanya_informasi,dev
-C117-1,periode cicilan 12 bulan itu berarti apa dalam soal latihan?,clarify,tanya_informasi,v5-c117,a2_synthetic_v1,synthetic_ai,tanya_informasi,dev
-C117-2,Bedanya periode cicilan dengan tanggal jatuh tempo ada di mana?,clarify,tanya_informasi,v5-c117,a2_synthetic_v1,synthetic_ai,tanya_informasi,dev
-C117-3,Tolong jelaskan konsep periode cicilan secara teoritis,clarify,tanya_informasi,v5-c117,a2_synthetic_v1,synthetic_ai,tanya_informasi,dev
-C117-4,"oke, periode cicilan 12 bln itu berarti apa dalam soal latihan?",clarify,tanya_informasi,v5-c117,a2_synthetic_v1,synthetic_ai,tanya_informasi,dev
-C117-5,Bedanya periode cicilan pake tanggal jatuh tempo ada di mana nih?,clarify,tanya_informasi,v5-c117,a2_synthetic_v1,synthetic_ai,tanya_informasi,dev
-C118-1,"Nota makanan bazar untuk teman termasuk beberapa ongkir, aku tak tahu bagianku",clarify,transaksi_campuran,v5-c118,a2_synthetic_v1,synthetic_ai,transaksi_campuran,dev
-C118-2,"Aku memegang total makanan bazar satu kelompok, status patungan belum lengkap",clarify,transaksi_campuran,v5-c118,a2_synthetic_v1,synthetic_ai,transaksi_campuran,dev
-C118-3,Daftar makanan bazar mencampur yang masih rencana dan yang dibayar peserta lain,clarify,transaksi_campuran,v5-c118,a2_synthetic_v1,synthetic_ai,transaksi_campuran,dev
-C118-4,"Nota makanan bazar buat teman termasuk beberapa ongkir, gw tak tahu bagianku nih",clarify,transaksi_campuran,v5-c118,a2_synthetic_v1,synthetic_ai,transaksi_campuran,dev
-C118-5,"oke, gw memegang total makanan bazar 1 kelompok, status patungan belum lengkap",clarify,transaksi_campuran,v5-c118,a2_synthetic_v1,synthetic_ai,transaksi_campuran,dev
+C114-1,Kenapa masa berlaku voucher perjalanan berbeda antara penyedia?,clarify,tanya_informasi,v5-c114,a2_synthetic_v1,synthetic_ai,tanya_informasi,train
+C114-2,Apa artinya jika voucher perjalanan tidak dapat diuangkan?,clarify,tanya_informasi,v5-c114,a2_synthetic_v1,synthetic_ai,tanya_informasi,train
+C114-3,Jelaskan konsep diskon voucher perjalanan dalam contoh pemasaran,clarify,tanya_informasi,v5-c114,a2_synthetic_v1,synthetic_ai,tanya_informasi,train
+C114-4,knp masa berlaku voucher perjalanan berbeda antara penyedia deh?,clarify,tanya_informasi,v5-c114,a2_synthetic_v1,synthetic_ai,tanya_informasi,train
+C114-5,Apa artinya jika voucher perjalanan gak dapat diuangkan ya?,clarify,tanya_informasi,v5-c114,a2_synthetic_v1,synthetic_ai,tanya_informasi,train
+C115-1,Apa arti saldo minimum dalam rekening bank untuk tugas?,clarify,tanya_informasi,v5-c115,a2_synthetic_v1,synthetic_ai,tanya_informasi,train
+C115-2,Jelaskan beda biaya administrasi dan saldo minimum,clarify,tanya_informasi,v5-c115,a2_synthetic_v1,synthetic_ai,tanya_informasi,train
+C115-3,Bagaimana contoh saldo minimum ditulis di kebijakan rekening?,clarify,tanya_informasi,v5-c115,a2_synthetic_v1,synthetic_ai,tanya_informasi,train
+C115-4,"oh, apa arti saldo minimum dalam rekening bank buat tugas?",clarify,tanya_informasi,v5-c115,a2_synthetic_v1,synthetic_ai,tanya_informasi,train
+C115-5,"iya, jelaskan beda ongkos administrasi dan saldo minimum",clarify,tanya_informasi,v5-c115,a2_synthetic_v1,synthetic_ai,tanya_informasi,train
+C116-1,Apa guna kode transaksi pada bukti pembayaran?,clarify,tanya_informasi,v5-c116,a2_synthetic_v1,synthetic_ai,tanya_informasi,train
+C116-2,"kode transaksi terlihat di contoh struk, formatnya ada aturan?",clarify,tanya_informasi,v5-c116,a2_synthetic_v1,synthetic_ai,tanya_informasi,train
+C116-3,Bagaimana cara membedakan kode transaksi dan nomor referensi?,clarify,tanya_informasi,v5-c116,a2_synthetic_v1,synthetic_ai,tanya_informasi,train
+C116-4,Apa guna kode transaksi pada bukti byran kok?,clarify,tanya_informasi,v5-c116,a2_synthetic_v1,synthetic_ai,tanya_informasi,train
+C116-5,"kode transaksi terlihat di contoh struk, formatnya ada aturan sih?",clarify,tanya_informasi,v5-c116,a2_synthetic_v1,synthetic_ai,tanya_informasi,train
+C117-1,periode cicilan 12 bulan itu berarti apa dalam soal latihan?,clarify,tanya_informasi,v5-c117,a2_synthetic_v1,synthetic_ai,tanya_informasi,train
+C117-2,Bedanya periode cicilan dengan tanggal jatuh tempo ada di mana?,clarify,tanya_informasi,v5-c117,a2_synthetic_v1,synthetic_ai,tanya_informasi,train
+C117-3,Tolong jelaskan konsep periode cicilan secara teoritis,clarify,tanya_informasi,v5-c117,a2_synthetic_v1,synthetic_ai,tanya_informasi,train
+C117-4,"oke, periode cicilan 12 bln itu berarti apa dalam soal latihan?",clarify,tanya_informasi,v5-c117,a2_synthetic_v1,synthetic_ai,tanya_informasi,train
+C117-5,Bedanya periode cicilan pake tanggal jatuh tempo ada di mana nih?,clarify,tanya_informasi,v5-c117,a2_synthetic_v1,synthetic_ai,tanya_informasi,train
+C118-1,"Nota makanan bazar untuk teman termasuk beberapa ongkir, aku tak tahu bagianku",clarify,transaksi_campuran,v5-c118,a2_synthetic_v1,synthetic_ai,transaksi_campuran,train
+C118-2,"Aku memegang total makanan bazar satu kelompok, status patungan belum lengkap",clarify,transaksi_campuran,v5-c118,a2_synthetic_v1,synthetic_ai,transaksi_campuran,train
+C118-3,Daftar makanan bazar mencampur yang masih rencana dan yang dibayar peserta lain,clarify,transaksi_campuran,v5-c118,a2_synthetic_v1,synthetic_ai,transaksi_campuran,train
+C118-4,"Nota makanan bazar buat teman termasuk beberapa ongkir, gw tak tahu bagianku nih",clarify,transaksi_campuran,v5-c118,a2_synthetic_v1,synthetic_ai,transaksi_campuran,train
+C118-5,"oke, gw memegang total makanan bazar 1 kelompok, status patungan belum lengkap",clarify,transaksi_campuran,v5-c118,a2_synthetic_v1,synthetic_ai,transaksi_campuran,train
 C119-1,"perlengkapan acara ada ongkos milik panitia dan peserta, porsi pribadi belum dihitung",clarify,transaksi_campuran,v5-c119,a2_synthetic_v1,synthetic_ai,transaksi_campuran,dev
 C119-2,Anggaran perlengkapan acara punya beberapa pembayaran dari rekening berbeda,clarify,transaksi_campuran,v5-c119,a2_synthetic_v1,synthetic_ai,transaksi_campuran,dev
 C119-3,Aku belum tahu total pribadi perlengkapan acara karena catatan kolektif,clarify,transaksi_campuran,v5-c119,a2_synthetic_v1,synthetic_ai,transaksi_campuran,dev
@@ -1644,8 +1644,8 @@ C122-2,"Nominal voucher makan seratus ribu, syarat pemakaian",clarify,ambigu,v5-
 C122-3,"Katalog voucher makan untuk dua orang, harga 100rb",clarify,ambigu,v5-c122,a2_synthetic_v1,synthetic_ai,tanpa_kata_kerja,train
 C122-4,"oke, voucher makan, hrg seratus ribu, valid tiga bln",clarify,ambigu,v5-c122,a2_synthetic_v1,synthetic_ai,tanpa_kata_kerja,train
 C122-5,"Nominal voucher makan seratus ribu, syarat pemakaian nih",clarify,ambigu,v5-c122,a2_synthetic_v1,synthetic_ai,tanpa_kata_kerja,train
-C123-1,"jas kursus ukuran L, harga promo, keterangan toko",clarify,ambigu,v5-c123,a2_synthetic_v1,synthetic_ai,tanpa_kata_kerja,train
-C123-2,"jas kursus, harga akhir 220 ribu setelah diskon",clarify,ambigu,v5-c123,a2_synthetic_v1,synthetic_ai,tanpa_kata_kerja,train
-C123-3,Foto label harga jas kursus 220rb tanpa nota pembelian,clarify,ambigu,v5-c123,a2_synthetic_v1,synthetic_ai,tanpa_kata_kerja,train
-C123-4,"jas kursus ukuran L, hrg promo, keterangan toko nih",clarify,ambigu,v5-c123,a2_synthetic_v1,synthetic_ai,tanpa_kata_kerja,train
-C123-5,"oke, jas kursus, hrg akhir 220 ribu setelah diskon",clarify,ambigu,v5-c123,a2_synthetic_v1,synthetic_ai,tanpa_kata_kerja,train
+C123-1,"jas kursus ukuran L, harga promo, keterangan toko",clarify,ambigu,v5-c123,a2_synthetic_v1,synthetic_ai,tanpa_kata_kerja,dev
+C123-2,"jas kursus, harga akhir 220 ribu setelah diskon",clarify,ambigu,v5-c123,a2_synthetic_v1,synthetic_ai,tanpa_kata_kerja,dev
+C123-3,Foto label harga jas kursus 220rb tanpa nota pembelian,clarify,ambigu,v5-c123,a2_synthetic_v1,synthetic_ai,tanpa_kata_kerja,dev
+C123-4,"jas kursus ukuran L, hrg promo, keterangan toko nih",clarify,ambigu,v5-c123,a2_synthetic_v1,synthetic_ai,tanpa_kata_kerja,dev
+C123-5,"oke, jas kursus, hrg akhir 220 ribu setelah diskon",clarify,ambigu,v5-c123,a2_synthetic_v1,synthetic_ai,tanpa_kata_kerja,dev

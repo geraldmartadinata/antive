@@ -49,6 +49,7 @@
   },
   "notes": [
     "source IDs are class initial plus 1-based TSV line",
-    "corrected masked cross-family E041-3/E043-1 (previous Jaccard 5/6), re-authored E043-1 with bookshop debit context; final audit zero"
+    "corrected masked cross-family E041-3/E043-1 (previous Jaccard 5/6), re-authored E043-1 with bookshop debit context; final audit zero",
+    "A6 seed1216 98/100 before edits: strengthen E025-2 own money and P066-1 explicit purchase; derivatives E025-5/P066-4 change. All IDs and gold same. FNV dev skew revised to SHA-256 grouped slice representatives before training."
   ]
 }

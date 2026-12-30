@@ -90,8 +90,20 @@ def build(sources, excluded):
     fm=[]
     items={}
     for label in LABELS:
-        group=sorted((f for f in families if f["label"]==label),key=lambda f:(fnv(f"{SEED}|split|{f['fid']}"),f["fid"]))
-        dev={f["fid"] for f in group[:10]}
+        # SHA-256 ranking avoids correlated neighboring FNV identifiers. Reserve slice diversity
+        # within each label first; mandatory slices take precedence, then fill from all families.
+        def rank(f):
+            return (hashlib.sha256(f"{SEED}|split|{f['fid']}".encode()).digest(),f["fid"])
+        group=sorted((f for f in families if f["label"]==label),key=rank)
+        by_slice=defaultdict(list)
+        for f in group:
+            by_slice[f["slice"]].append(f)
+        representatives=[v[0] for v in by_slice.values()]
+        representatives.sort(key=lambda f:(f["slice"] not in REQUIRED,rank(f)))
+        dev={f["fid"] for f in representatives[:10]}
+        for f in group:
+            if len(dev)>=10: break
+            dev.add(f["fid"])
         for f in (f for f in families if f["label"]==label):
             fid=f["fid"]; family_id="v5-"+fid.lower(); split="dev" if fid in dev else "train"
             items[family_id]=f["item"]
@@ -113,6 +125,7 @@ def build(sources, excluded):
     assert Counter(r["label"] for r in train)=={label:500 for label in LABELS}
     assert Counter(r["label"] for r in dev)=={label:50 for label in LABELS}
     assert REQUIRED<={r["slice"] for r in rows}
+    assert REQUIRED<={r["slice"] for r in dev}
     assert all(1<=len(r["text"])<=500 for r in rows)
     assert not any(re.search(r"@|\b(?:\+?62|08)\d{8,}\b|\b\d{10,}\b",r["text"]) for r in rows)
     masks=[token_mask(r,items[r["family_id"]]) for r in rows]
@@ -144,6 +157,10 @@ def build(sources, excluded):
                   review_sample_rows=len(sample),labels=dict(Counter(r["label"] for r in rows)),
                   split_labels={split:dict(Counter(r["label"] for r in rows if r["split"]==split)) for split in ("train","dev")},
                   slices=dict(sorted(Counter(r["slice"] for r in rows).items())),
+                  dev_slices=dict(sorted(Counter(r["slice"] for r in dev).items())),
+                  train_slices=dict(sorted(Counter(r["slice"] for r in train).items())),
+                  dev_slices_by_label={label:dict(sorted(Counter(r["slice"] for r in dev if r["label"]==label).items())) for label in LABELS},
+                  split_algorithm="SHA256 seed ranking per label with prioritized unique-slice representatives then fill",
                   clarify_subreasons=dict(sorted(Counter(r["sub_reason"] for r in rows if r["label"]=="clarify").items())),
                   sha256={name:hashlib.sha256(data).hexdigest() for name,data in artifacts.items()},
                   source_sha256={label:hashlib.sha256(src.encode()).hexdigest() for label,src in sources.items()},

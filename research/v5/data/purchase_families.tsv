@@ -63,7 +63,7 @@ pembayaran_gagal	rice cooker	Order sebelumnya gagal; niat baru beli {item} masih
 pembayaran_gagal	lampu tidur	Pesanan {item} sempat gagal dan aku mau mempertimbangkan toko berbeda	Pembatalan kemarin sudah selesai, aku masih niat beli {item} baru	Karena checkout tadi gagal, rencana ambil {item} lain bulan depan
 pembayaran_gagal	sapu lantai	Sudah dikembalikan uang lama; sekarang pengin beli {item} versi lain	Transaksi gagal dulu, kini mau cari {item} buat rumah	Pesanan gagal, aku mempertimbangkan pembelian {item} baru yang belum dipesan
 perencanaan	tenda	Sedang cari {item} yang cocok buat acara alam nanti	Aku pengin punya {item}, baca spesifikasi tahan hujan	Kemah bulan depan, rencana invest beli {item} bukan sewa
-perencanaan	karung tidur	Mau siapkan {item} untuk perjalanan ke gunung	{item} rencana beli setelah cek temperatur minimum	Sedang timbang beli {item}, kebutuhan tidur semalam di luar
+perencanaan	karung tidur	Mau beli {item} untuk perjalanan ke gunung	{item} rencana beli setelah cek temperatur minimum	Sedang timbang beli {item}, kebutuhan tidur semalam di luar
 perencanaan	solder	Ingin punya {item} untuk proyek perbaikan kecil	Rencana beli {item} supaya bisa servis barang sendiri	{item} lagi dicari, pengen belajar rakit elektronik
 perencanaan	mikrofon	Mau bikin podcast dan sedang pertimbangkan beli {item}	Untuk podcast pertama, pengin pesan {item} kalau suaranya cocok	{item} masuk rencana persiapan konten, belum ada pembayaran
 perencanaan	alat jahit	Lagi cari {item} untuk kursus menjahit yang akan datang	Niat mulai hobi baru, mau beli {item} sederhana	{item} pengin kuorder untuk belajar tambal baju

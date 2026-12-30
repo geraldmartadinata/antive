@@ -22,7 +22,7 @@ negasi	panci stainless	Bukan baru wacana, {item} telah aku bayar dari dompet sen
 negasi	dompet kulit	Tidak ada orang lain yang bayar {item}; uangku sudah keluar	Aku bukan mau beli saja, {item} tadi telah kubayar	Bukan pakai uang kakak, {item} lunas dari saldo sendiri
 negasi	sandal rumah	Nggak nyicil, aku sudah beli {item} pakai uang kontan sendiri	Belum lama ini {item} kubayar, bukan sekadar niat	Aku tidak memakai voucher saja, uang asli keluar untuk {item}
 negasi	setrika	{item} bukan masih keranjang, sudah kubayar tadi	Aku nggak menunggu gajian, barusan mengeluarkan biaya buat {item}	Tidak pakai kredit, {item} tadi kubeli tunai sendiri
-negasi	set sarung bantal	Bukan checkout belum bayar, {item} sudah kutunaikan dari uangku	Aku bukan bertanya harga; pembayaran {item} telah berhasil	Enggak pakai uang orang, aku baru bayar {item}
+negasi	set sarung bantal	Bukan checkout belum bayar, {item} sudah kutunaikan dari uangku	Aku bukan bertanya harga; aku sudah bayar {item} dari uangku	Enggak pakai uang orang, aku baru bayar {item}
 negasi	alat potong kuku	Tidak sekadar nyari, {item} barusan kubayar via rekening pribadi	Belum aku pakai, tapi {item} sudah lunas dibayar sendiri	Aku enggak berencana lagi, uangku sudah keluar buat {item}
 negasi	papan tulis	Tidak ada paylater, aku bayar penuh {item} kemarin	{item} enggak gratis; aku benar-benar mengeluarkan uang	Aku tak menunda pembayaran, {item} tadi kubayar cash
 negasi	pemanggang roti	Aku bukan mau cek harga {item}; tadi sudah bayar	Belum diantar tapi {item} lunas pakai rekeningku	Tidak dibayari teman, aku melunasi {item} dari dana sendiri
