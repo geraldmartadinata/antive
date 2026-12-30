@@ -157,3 +157,5 @@ A1 B0/B1/B2/L1, A2 L2/L3 + 10 ablations and learning curves, A3 fold-local calib
 - A6 exact remote final L2 calibration and negative open regression audit: all row/interval/latency/SHAP/size checks reproduce, release safety FALSE. Both candidate failures immutable. Strict clean replay running. Source 82ee24a679273f9aaf846beb7fb8f0945e075c40.
 
 - A1 final L2 technical card marks REJECTED, operational and open regression exact, full train and calibration artifacts, no release/retune. Source 3cc1d7d200e685b922fa2773ca8ab922dcb795a0.
+
+- L2 actual educational example source 06e715b5e273d6f0ed86d0056a7f7641ec1079f5: fictional Sepatu, active feature counts 0/0/7/10/55=72, logits [-1.675948,-.956140,2.632088] labels clarify,expense,purchase; softmax [.0129285,.0265557,.9605158], purchase threshold.60 all guard pass; SHAP base .316399 + situation1.733732 + sequence1.538096 =3.588228 margin additive error0. This example explains math, not accuracy; both candidates fail release safety.
