@@ -92,3 +92,7 @@ A2 LC10 outer fold 3: COMPLETE, inner-selected C=5, raw macro-F1=0.890434, false
 A2 LC10 outer fold 4: COMPLETE, inner-selected C=0.1, raw macro-F1=0.860045, false-expense=11/200. Archive LC10-outer_4.zip SHA256 cb3915b9a252d9c23be446189ee7394479f2d1b87da8195428b64d002b4ad4db (146543 B); exact raw members/marker verified. Resume next uncompleted fold using PREFIT command, restore-all first on a clean checkout.
 
 A2 LC10 outer fold 5: COMPLETE, inner-selected C=0.1, raw macro-F1=0.846677, false-expense=7/200. Archive LC10-outer_5.zip SHA256 a91ee714a50834a0ff6759bbacdc713d90b1da6ee553edad8570d7c1eefc8393 (150867 B); exact raw members/marker verified. Resume next uncompleted fold using PREFIT command, restore-all first on a clean checkout.
+
+A2 LC25-outer_1: COMPLETE, C=1, raw macro-F1=0.794204, false-expense=16/200, archive SHA256 9ebf769c63405653a3505bc0afc6823d870521c759c5fd24c3ea734b3ebbbb8c (329674 B), exact raw members and blob checked.
+A2 LC50-outer_1: COMPLETE, C=5, raw macro-F1=0.863397, false-expense=6/200, archive SHA256 d7e7bbb6457645168a1bb4bee4f077808e1cba473fbc75157b6e8c4527116c8e (560346 B), exact raw members and blob checked.
+Continue next outer fold (both independent LC25/LC50 fits), restore-all before resuming a new checkout.
