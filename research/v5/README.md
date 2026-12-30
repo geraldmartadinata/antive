@@ -30,7 +30,7 @@ python -m research.v5.src.train --input research/v5/data/intent_corpus.csv \
   --gate1-commit 710dc60a674f278e93ad538f01f9c7760bdea774 \
   --output research/v5/results/oof --systems B2,L1 --outer-fold 1
 ```
-A3 calibration uses selected inner OOF, not outer. A5 full HTTP stage evaluator uses scoped development calibration artifacts only. Exact one-command end-to-end reproduction and final freeze instructions will be provided once measured systems/ablations finish. No final RESULTS report yet.
+A3 calibration uses selected inner OOF, not outer. A5 full HTTP stage evaluator uses scoped development calibration artifacts only. All experiments now archived; [RESULTS](../../docs/ai/RESULTS.md), [full refit guide](wip/FULL_REFIT_GUIDE.md) and strict replay below. Research-only L2 candidate rejected for release and frozen at exact commit a8e31058; never deploy.
 
 ## Verified archived replay and separate full refit
 ```sh
