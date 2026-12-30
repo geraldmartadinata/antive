@@ -1,0 +1,362 @@
+{
+  "scope": "open historical/development regression only; no human split or locked set",
+  "baseline_commit": "65cabdb553c9c162741453dcf3ae2f29c1e6fa25",
+  "fixes_commit": "76a2bdbfd07fba73a2394f55c48d8952074669e5",
+  "fixture_source_commit": "6f01b7cc611e564c0064b6a7cf629c8bd0623781",
+  "fixture_hashes": {
+    "old150": "8cd2f7a48d880f0eb24d8d30a6eb1c1765887804965e5a86430037c845837a03",
+    "recovered466": "3878e07b8118ebab69ded214bf361f8afa9bcc9cd333e11af8d44975a2b2e0d7",
+    "u3_120": "c3e6992d8e32898cd258166bff6d8ff4d37f3145a2b699fb970475a6b841f4c5",
+    "new_dev150": "dd23e638b6809d978b5cfb85a00129f8fd1bc29ce54024a8da05f806c894e878"
+  },
+  "evaluation_day": "2026-12-26",
+  "fx_reference": "original 2026-12-18 snapshot on both systems",
+  "artifact_sha256": {
+    "antive/ai/ml/antive_intent/model_v4.json": "e8271d20c0f372944a4e50b33a3eea2444093e221257714a356b322007858032",
+    "antive/ai/explain/background.json": "91fe00408f3dde689926de62dda0a59745e3a97db6439a718af96130995ce9b3"
+  },
+  "thresholds": {
+    "expense": 0.55,
+    "purchase": 0.7
+  },
+  "labels": [
+    "purchase",
+    "expense",
+    "clarify"
+  ],
+  "set_reports": {
+    "old150": {
+      "before": {
+        "n": 150,
+        "correct": 126,
+        "accuracy": 0.84,
+        "macro_f1": 0.841036543515744,
+        "recall": {
+          "purchase": 0.88,
+          "expense": 0.64,
+          "clarify": 1.0
+        },
+        "false_expense": 0,
+        "gold_nonexpense": 100,
+        "confusion": [
+          [
+            44,
+            0,
+            6
+          ],
+          [
+            0,
+            32,
+            18
+          ],
+          [
+            0,
+            0,
+            50
+          ]
+        ],
+        "shap": {
+          "model_scored": 144,
+          "shap": 144,
+          "additive": 144,
+          "matching": 139
+        }
+      },
+      "after": {
+        "n": 150,
+        "correct": 132,
+        "accuracy": 0.88,
+        "macro_f1": 0.8800197346106011,
+        "recall": {
+          "purchase": 0.94,
+          "expense": 0.7,
+          "clarify": 1.0
+        },
+        "false_expense": 0,
+        "gold_nonexpense": 100,
+        "confusion": [
+          [
+            47,
+            0,
+            3
+          ],
+          [
+            0,
+            35,
+            15
+          ],
+          [
+            0,
+            0,
+            50
+          ]
+        ],
+        "shap": {
+          "model_scored": 150,
+          "shap": 150,
+          "additive": 150,
+          "matching": 150
+        }
+      },
+      "paired_counts": {
+        "same_label": 144,
+        "better": 6,
+        "worse": 0,
+        "different_both_wrong": 0,
+        "fx_status_changed": 6
+      },
+      "false_expense_no_increase": true,
+      "shap_pass": true
+    },
+    "recovered466": {
+      "before": {
+        "n": 466,
+        "correct": 410,
+        "accuracy": 0.8798283261802575,
+        "macro_f1": 0.8816752167445011,
+        "recall": {
+          "purchase": 0.896774193548387,
+          "expense": 0.8258064516129032,
+          "clarify": 0.9166666666666666
+        },
+        "false_expense": 0,
+        "gold_nonexpense": 311,
+        "confusion": [
+          [
+            139,
+            0,
+            16
+          ],
+          [
+            3,
+            128,
+            24
+          ],
+          [
+            13,
+            0,
+            143
+          ]
+        ],
+        "shap": {
+          "model_scored": 460,
+          "shap": 460,
+          "additive": 460,
+          "matching": 447
+        }
+      },
+      "after": {
+        "n": 466,
+        "correct": 416,
+        "accuracy": 0.8927038626609443,
+        "macro_f1": 0.8938650924566417,
+        "recall": {
+          "purchase": 0.9290322580645162,
+          "expense": 0.832258064516129,
+          "clarify": 0.9166666666666666
+        },
+        "false_expense": 0,
+        "gold_nonexpense": 311,
+        "confusion": [
+          [
+            144,
+            0,
+            11
+          ],
+          [
+            3,
+            129,
+            23
+          ],
+          [
+            13,
+            0,
+            143
+          ]
+        ],
+        "shap": {
+          "model_scored": 466,
+          "shap": 466,
+          "additive": 466,
+          "matching": 466
+        }
+      },
+      "paired_counts": {
+        "same_label": 460,
+        "better": 6,
+        "worse": 0,
+        "different_both_wrong": 0,
+        "fx_status_changed": 6
+      },
+      "false_expense_no_increase": true,
+      "shap_pass": true
+    },
+    "u3_120": {
+      "before": {
+        "n": 120,
+        "correct": 117,
+        "accuracy": 0.975,
+        "macro_f1": 0.9751015783716205,
+        "recall": {
+          "purchase": 0.975,
+          "expense": 0.975,
+          "clarify": 0.975
+        },
+        "false_expense": 0,
+        "gold_nonexpense": 80,
+        "confusion": [
+          [
+            39,
+            0,
+            1
+          ],
+          [
+            0,
+            39,
+            1
+          ],
+          [
+            1,
+            0,
+            39
+          ]
+        ],
+        "shap": {
+          "model_scored": 118,
+          "shap": 118,
+          "additive": 118,
+          "matching": 114
+        }
+      },
+      "after": {
+        "n": 120,
+        "correct": 118,
+        "accuracy": 0.9833333333333333,
+        "macro_f1": 0.9833320310465177,
+        "recall": {
+          "purchase": 1.0,
+          "expense": 0.975,
+          "clarify": 0.975
+        },
+        "false_expense": 0,
+        "gold_nonexpense": 80,
+        "confusion": [
+          [
+            40,
+            0,
+            0
+          ],
+          [
+            0,
+            39,
+            1
+          ],
+          [
+            1,
+            0,
+            39
+          ]
+        ],
+        "shap": {
+          "model_scored": 120,
+          "shap": 120,
+          "additive": 120,
+          "matching": 120
+        }
+      },
+      "paired_counts": {
+        "same_label": 119,
+        "better": 1,
+        "worse": 0,
+        "different_both_wrong": 0,
+        "fx_status_changed": 2
+      },
+      "false_expense_no_increase": true,
+      "shap_pass": true
+    },
+    "new_dev150": {
+      "before": {
+        "n": 150,
+        "correct": 111,
+        "accuracy": 0.74,
+        "macro_f1": 0.7463940976940343,
+        "recall": {
+          "purchase": 0.6,
+          "expense": 0.68,
+          "clarify": 0.94
+        },
+        "false_expense": 0,
+        "gold_nonexpense": 100,
+        "confusion": [
+          [
+            30,
+            0,
+            20
+          ],
+          [
+            0,
+            34,
+            16
+          ],
+          [
+            3,
+            0,
+            47
+          ]
+        ],
+        "shap": {
+          "model_scored": 150,
+          "shap": 150,
+          "additive": 150,
+          "matching": 145
+        }
+      },
+      "after": {
+        "n": 150,
+        "correct": 111,
+        "accuracy": 0.74,
+        "macro_f1": 0.7463940976940343,
+        "recall": {
+          "purchase": 0.6,
+          "expense": 0.68,
+          "clarify": 0.94
+        },
+        "false_expense": 0,
+        "gold_nonexpense": 100,
+        "confusion": [
+          [
+            30,
+            0,
+            20
+          ],
+          [
+            0,
+            34,
+            16
+          ],
+          [
+            3,
+            0,
+            47
+          ]
+        ],
+        "shap": {
+          "model_scored": 150,
+          "shap": 150,
+          "additive": 150,
+          "matching": 150
+        }
+      },
+      "paired_counts": {
+        "same_label": 150,
+        "better": 0,
+        "worse": 0,
+        "different_both_wrong": 0,
+        "fx_status_changed": 0
+      },
+      "false_expense_no_increase": true,
+      "shap_pass": true
+    }
+  },
+  "all_gates_pass": true
+}
