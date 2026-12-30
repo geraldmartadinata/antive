@@ -81,3 +81,5 @@ A1 B0/B1/B2/L1, A2 L2/L3 + 10 ablations and learning curves, A3 fold-local calib
 - A6 clean restore B0/B1/B2/L1 fold2 exact hashes, metrics checked; 300 each. Raw/threshold distinct. Source 433d58a9f53835961a975f34f183cc3c1632c619.
 
 - Independent A6 restored L2 folds2–5 all SHA exact; all five raw L2 evidence now in integration. Source 860c807f5138b0080b0fa767a045952e7598d7d4.
+
+- A6 independent raw member & scaled artifact restoration; 200 threshold-grid cells, 300 posterior rows, 21 paired intervals per fold. B2/L1 folds1–2, L2 folds1–4. Some outer NLL worsens and pre-guard false expense nonzero; retain negatives. Source be687280b3bbde61065b67892a8a4eac506fdd41.
