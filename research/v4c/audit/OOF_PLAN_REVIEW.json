@@ -1,0 +1,96 @@
+{
+  "checks": {
+    "all_labels_each_fold": true,
+    "fit_hash_matches": true,
+    "full_plan_exact_bytes": true,
+    "full_plan_hash_exact": true,
+    "legacy_all_fold0": true,
+    "manifest_hash_exact": true,
+    "new_family_one_fold": true,
+    "no_raw_validation_files": true,
+    "protocol_hash_exact": true,
+    "runner_hash_exact": true,
+    "runtime_background_hash": true,
+    "runtime_core_hash": true,
+    "runtime_model_hash": true,
+    "runtime_pin": true,
+    "runtime_signals_hash": true,
+    "selection_exact_bytes": true,
+    "selection_hash_exact": true,
+    "source_hash_exact_all": true,
+    "unique_all_ids": true
+  },
+  "families_new": 240,
+  "fit_n_by_fold": {
+    "1": 4656,
+    "2": 4655,
+    "3": 4653,
+    "4": 4656,
+    "5": 4653
+  },
+  "fit_sha256": "95d8727e34e20eac6b28aa45d3766cc78571b1bbbd78cde9d3d7ceb13af56252",
+  "held_fold_label_counts": {
+    "1": {
+      "clarify": 47,
+      "expense": 45,
+      "purchase": 48
+    },
+    "2": {
+      "clarify": 47,
+      "expense": 47,
+      "purchase": 47
+    },
+    "3": {
+      "clarify": 48,
+      "expense": 49,
+      "purchase": 46
+    },
+    "4": {
+      "clarify": 48,
+      "expense": 45,
+      "purchase": 47
+    },
+    "5": {
+      "clarify": 48,
+      "expense": 48,
+      "purchase": 47
+    }
+  },
+  "manifest_recipe": {
+    "C": 2,
+    "fold_scope": "legacy V4 fit fixed; only new augmentation families held out",
+    "group_folds": 5,
+    "max_iter": 500,
+    "min_document_frequency": 2,
+    "sample_weight_original_ID_prefix": 3,
+    "sample_weight_other": 1,
+    "scales": [
+      0.7,
+      0.95,
+      1.3,
+      1.05,
+      1.15
+    ],
+    "schema": "antive-id-v4.0",
+    "seed": 1216,
+    "tfidf": "sublinear_tf=True; L2 per block; fit only on fold training",
+    "thresholds": {
+      "expense": 0.55,
+      "purchase": 0.7
+    },
+    "tol": 0.00001
+  },
+  "manifest_sha256": "a74a0547770921b344ef463798d5c682cefe83dd900096c6d0e0bbc7300f2c6b",
+  "n": 4796,
+  "n_new": 707,
+  "plan_sha256": "4764a69abfa79b49f3f49e927d1a9ea87635e92b00648d25d4c6c9336aed8a75",
+  "runtime_commit": "c359c31559994da42b400b2b0e9afc6de024addc",
+  "selection_plan_sha256": "e6d4bbbb2a2723a61d749f0c134f2614224b357c8aabe9d07f9af9bf72df4b4b",
+  "source_hashes": {
+    "research/v4c/data/colloquial_train.csv": "e317539405374e62242ff8e8cac0d028a43550bd7c67a74899b9d802234b8569",
+    "research/v4c/data/human_dev.csv": "5edac08e83d4fb96f165e3d20c5139ee61d1f73d35b35bae09e8f13379af04ee",
+    "research/v5/wip/archive/v4/training/fit.csv": "4bb6b006edffe3438d9aa69301d69fdc8af752b368c9987caaab48d0e580823b"
+  },
+  "status": "PASS_PREFIT_OOF_PLAN",
+  "scope": "Private aggregate-only prefit audit: no plan rows or human source text emitted; no human_val read, no fit, no evaluation."
+}

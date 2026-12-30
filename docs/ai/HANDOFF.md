@@ -47,3 +47,5 @@ A2 synthetic-only corpus fdb4c6b, 647 AI rows/239 families, 216P216E215C, sha e3
 A6 d4035e3: final protocol 2 exact edits; PR c359c315 clean suite 109 pass+1 skip, Node22, independent 1,772 paired HTTP requests exact aggregates; corpus16/16 independent mechanical checks, 7.56M historical comparisons, val exclusion A2 aggregate. A1 private plan 4764a69 (707 new, 240 families) awaits fold audit. No raw CSVs. E1 private fit only after QA.
 
 A1 prefit aggregate cf0e263: 4,796 fit rows; legacy 4,089 fixed, 707 new/240 families across holds 140/141/143/140/143; plan SHA 4764a69, selection SHA e6d4bbb. A6 independent fold QA underway. No fit, no row IDs or human CSV.
+
+A6 17e6630 OOF prefit 19/19 PASS: independent reconstruction exact plan/pins, all 240 new families single fold, legacy fixed, no human_val in training checkout. Coordinator approved E1 private fit at 20:43 WIB. Per-fold aggregate/hash public; model/row-level data encrypted owner-private until disclosure clearance. A5 E0 OOF on same 707 new held rows; no re-run of validation.
