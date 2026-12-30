@@ -1,0 +1,57 @@
+{
+  "eligible_gold_total_price": 98,
+  "excluded_gold_by_reason": {
+    "missing_or_nonscalar": 2
+  },
+  "gt_parse_key_counts": {
+    "menu": 100,
+    "sub_total": 67,
+    "total": 100
+  },
+  "normalization_selftest_examples": 16,
+  "pyarrow": "25.0.1",
+  "root_key_counts": {
+    "dontcare": 100,
+    "gt_parse": 100,
+    "meta": 100,
+    "repeating_symbol": 100,
+    "roi": 100,
+    "valid_line": 100
+  },
+  "rowgroups": 1,
+  "rows": 100,
+  "schema": "image: struct<bytes: binary, path: string>\n  child 0, bytes: binary\n  child 1, path: string\nground_truth: string",
+  "scope": "Validation only, ground_truth column. No individual values, rows, images, IDs, or labels output. Gold is gt_parse.total.total_price positive whole IDR only, never derived from cashprice/changeprice/subtotal.",
+  "source_sha256": "0d0f6dac11fdcc549de2746aa9f53136a3bc22a2a1aff2b0b847f7622ad60c15",
+  "source_size": 242080800,
+  "test_access": "none by A2",
+  "total_key_counts": {
+    "cashprice": 64,
+    "changeprice": 64,
+    "creditcardprice": 14,
+    "emoneyprice": 4,
+    "menuqty_cnt": 26,
+    "menutype_cnt": 3,
+    "total_etc": 4,
+    "total_price": 98
+  },
+  "total_price_format_masks": {
+    "D,DDD": 3,
+    "D,DDD,DDD": 1,
+    "D.DDD": 1,
+    "DD,DDD": 46,
+    "DD.DDD": 22,
+    "DDD,DDD": 14,
+    "DDD.DDD": 4,
+    "DDDDD.DD": 1,
+    "NoneType": 2,
+    "Rp DD.DDD": 2,
+    "Rp DDD,DDD": 1,
+    "Rp DDDDD.DD": 1,
+    "Rp. DD.DDD": 2
+  },
+  "train_count": 0,
+  "train_note": "Validation 100 (98 scorable annotated totals) adequate for current development; defer downloading ~1.83 GB train and extra OCR compute unless needed before test gate.",
+  "train_sample_cap": 200,
+  "train_sampling_seed_if_used": 20261230
+}

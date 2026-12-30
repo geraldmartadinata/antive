@@ -1,0 +1,5 @@
+*.parquet
+rows.jsonl
+started.jsonl
+private*/
+__pycache__/

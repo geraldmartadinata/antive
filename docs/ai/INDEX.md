@@ -17,3 +17,7 @@
 - [PR #8 V4-fixes](https://github.com/geraldmartadinata/antive/pull/8) owner merge only. [Patch parser terpisah](../../research/v4c/parser_fixes/README.md) bukan bagian eksperimen.
 - [Final restore/reaggregation audit](../../research/v4c/audit/FINAL_RESTORE_REVIEW.md): 13 ZIP, 39 exact members, 8/8 aggregate hashes, 20 confusion matrices terverifikasi; tidak ada rerun human_val.
 - [Analisis tahap recall pengeluaran human_val dari hasil tersimpan](../../research/v4c/audit/HUMAN_VAL_EXPENSE_STAGE.md) · [JSON agregat](../../research/v4c/audit/HUMAN_VAL_EXPENSE_STAGE.json). Tidak ada evaluasi ulang.
+
+## OCR CORD-v2 (evaluasi eksternal baru, protokol terkunci)
+- [Protokol dan gate](../../research/v5/ocr_cord/PROTOCOL.md) · [reproduksi](../../research/v5/ocr_cord/README.md) · [manifest dataset pin](../../research/v5/ocr_cord/dataset_manifest.json) · [audit skema validation-only](../../research/v5/ocr_cord/source_audit/validation_schema.json).
+- Local freeze sebelum akses test `9f11a6b73c076a5101cb62a4d546292526d36e82`, parent exact main `176eb533`, SHA256 `6fc56d563382f5b1cd43c526c18b64d2b32428daba933ef439d11ade8389df5d`. Stage publik source-only; belum ada hasil OCR CORD dalam checkpoint ini. Dataset/struk/teks mentah tidak dipublikasikan. Benchmark sintetis lama 40×5 tetap belum dipulihkan.
