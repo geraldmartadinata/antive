@@ -62,3 +62,6 @@ A6 E1 aggregate arithmetic 604/604 PASS but release gates FAIL (human44/60 F1.72
 
 
 A6 E2 checkpoint: artifact privacy126/126 PASS (215971 vocab,zero recognized PII),6/6 canonical fit SHA lineage,18 synthetic math parity max2.22e-16, final4,644,412B. E2 dev604/604 and OOF218/218 aggregate checks pass but E2 release FAIL (human44/60 F1 .724691 FE3/42 vs E0 2, expense9/18 unchanged). All old FE zero; OOF707/240 F1 .840006 FE6/473 expense174/234, E1 175 so predeclared E3 parent E1. Evidence research/v4c/audit/E2_PORTABLE_REVIEW.{json,md}, E2_DERIVED_METRICS_REVIEW.{json,md}. No val/cache/row prediction access; await E3 grid/direct HTTP parity, final once-only A5 assessment; no fifth experiment.
+
+
+A6 E3 final audit: grid441/441 stats/rank exact, feasible441, selected E1 .60/.50, OOF FE6/473 F1 .849017; direct parity receipts707/707 matched. Strict model+bg structural/byte inverse/ZIP privacy14/14 PASS, fit reused, 36870 vocab unchanged. E3 dev604/604 aggregate checks PASS but numeric release FAIL human46/60 F1 .754656 (delta+.031093 CI includes0), FE3/42 vs2, expense9/18 unchanged, new150 FE1>0. All E1/E2/E3 rejected; STOP, no V4c release freeze, no Claude final locked, no fifth experiment. Evidence research/v4c/audit/E3_FINAL_REVIEW.{json,md}, audit_e3_grid.py. Await restore-only safe archive audit and final documentation integration; never rerun val.
