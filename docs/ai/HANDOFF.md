@@ -145,3 +145,5 @@ A1 B0/B1/B2/L1, A2 L2/L3 + 10 ablations and learning curves, A3 fold-local calib
 - A6 41-check clean partial replay exit0, all L1 negative, slot/OCR/Regret, raw/cal/ablations verified; L2 final QA pending strict. No gate relaxation. Source 21bd880c4163a797cb0a4f6ff417c8db46b3762b.
 
 - A4 exact pinned diff main unchanged, 117 ZIP 631 safe hashed members, 125250 repeated synthetic prediction rows, 13870 text fields screened no recognized PII/secret patterns, two fictional demo assets regenerated identical, max changed2.85MB; inherited history not scanned. Incremental fallback audit next. Source 7124d47ae3872d4627f3a5b9b254652a12f4f903.
+
+- L2 technical card draft + wrapper independent review merged A1 ba04cbcea2127a093cf3eacc4a508498084b1bba; 2060 IDFs unchanged, 6180 coeff+3 intercept exactly raw/T, means alignment exact, 252555 B. Train OOF pre-guard threshold F1 .867793 FE5/1000; dev pre-guard .88→.848507, FE2/100. Actual fallback regression and operational QA pending A5. No deployment claim.
