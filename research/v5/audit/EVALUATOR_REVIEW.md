@@ -11,3 +11,5 @@ Version checked: `dc7f30e3cdc9abf728b7ede22143fc8ff7bd9e61` in `ml-v5-a3`. Fresh
 2. Input digest should be computed from the exact bytes parsed rather than rereading after evaluation; avoids mismatched hash if file changes during run.
 
 M4.3 independent document review at `573f87cb`: target per opportunity, independent outcome, consent, participant-level split, separated randomized intervention, no model or collection: accepted. Recomputed normal sample formula 293.154415/group →294; 20% attrition 368/group=736. Precision half-width p=.3 n323 =.04997634. Preregister numeric false-alarm/calibration release criterion and missing outcome bounds before collecting.
+
+Updated reviewer checks: de91ea96aca371dafc9dfcc21f7b7828e1276a4b, exact checkout 11/11 passed; final 8a520d1e9fbbabe7324af6c94412706dbb170a7a, exact checkout 12/12 test_v5_eval passed (12.662 s), including clean detached candidate worktree, input single-byte snapshot against mutation, and distinct hashed tracked model/background manifest. Both previous hardening findings addressed. No locked evaluation or model fit.
