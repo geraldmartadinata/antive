@@ -45,3 +45,7 @@ Three first-fold reports B2, L1, L2 PASS, JSON evidence `calibration_fold1_*.jso
 | L2 | .760177 | .65/.85 | .856822 | .368488→.384527 |
 
 These are single-fold development results, not final release evidence. Real full-path comparison and later folds remain pending.
+
+## Final primary local/remote raw and calibration review
+
+A1 b4bf2fed and A2 8497cd0: 30 raw archives restored byte exact against producing folders, complete markers/plan/family checks and independent metrics all pass. A1 pooled summary 5b6495fb exact paired family bootstrap and per-class intervals; see both raw aggregate review JSON files. A3 00f5183e: twenty calibrated archives restored, all 100+100 per-fold threshold grid, independent inverse-temperature solution, 300 posterior rows, 21 paired interval checks, scaled hashes; four pooled 1,500-row reports independently reconstructed including 100 grid cells and CIs, see PRIMARY_CAL_ALL_REVIEW.json. NLL did not always improve. Local A5 25 SHA-marked reports all 1,500 IDs/300 families per system exact gold; D06 selection independent L1, C2. Final HTTP branch verification separately pending. No development rows or locked data used.

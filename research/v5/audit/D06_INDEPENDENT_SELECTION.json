@@ -1,0 +1,222 @@
+{
+  "D06_ranking": [
+    "L1",
+    "L2",
+    "L3",
+    "B2"
+  ],
+  "L1_inner_grids": {
+    "0.1": {
+      "cost_total": 2203,
+      "mean_fold_macro_f1": 0.8841596359243333
+    },
+    "0.5": {
+      "cost_total": 2034,
+      "mean_fold_macro_f1": 0.8950617943689976
+    },
+    "1.0": {
+      "cost_total": 1983,
+      "mean_fold_macro_f1": 0.8983325481271557
+    },
+    "2.0": {
+      "cost_total": 1963,
+      "mean_fold_macro_f1": 0.8996549977774485
+    },
+    "5.0": {
+      "cost_total": 1986,
+      "mean_fold_macro_f1": 0.9004190977141955
+    },
+    "10.0": {
+      "cost_total": 2002,
+      "mean_fold_macro_f1": 0.9010509615020406
+    }
+  },
+  "corpus_sha256": "dd23e638b6809d978b5cfb85a00129f8fd1bc29ce54024a8da05f806c894e878",
+  "http_report_hashes": {
+    "B1/outer_1.json": "2e4ef4add76fd515c3f0a99003fdad7c53b8feeff22cdc0ef3618c75895e80c2",
+    "B1/outer_2.json": "c3f15fd9ff6fec40c4a66c160d201538697a50b8b615b7829dc0937d86d84c6f",
+    "B1/outer_3.json": "831758552b08cde93fef1b0f2c04ddecbf1dbea7e8c85b2ea8d95aa6a6724da7",
+    "B1/outer_4.json": "d0562e098ec338d0e9c480c25beaa42040a2188a69d25198fc424c3e31f53c19",
+    "B1/outer_5.json": "b8446f5518374f8107996df9de872f82d5aa34e3a243a1a0e765f1ba6c24bec9",
+    "B2/outer_1.json": "3de3c9567ee1f5332c1021ba4a4e8e2fcaebde289298400e1ab14ce445551dce",
+    "B2/outer_2.json": "38f2cfdcd08de1f04323874f80a02395843b88a39413b7ad45cfe89f41b5c8b0",
+    "B2/outer_3.json": "f92c0222cb364743109ed4c61c3c53350a5839103398a8c5f88a32c168acdaa4",
+    "B2/outer_4.json": "0050f88a3327f54e8b8aea526954663cf50b1b59c738d195749f73e49d55ffb4",
+    "B2/outer_5.json": "4e5c66a263a9dbc101713a69e0dd77f026b4d9b9be5b25ce20874b077e826997",
+    "L1/outer_1.json": "622294df5279f8ba3226c9f9beb911e38499565d6e02d6a9d02bfcd231952b80",
+    "L1/outer_2.json": "9f6a661b0effad207ca8369ec1df593211449fc1ef8c42d66e184ca077dedb36",
+    "L1/outer_3.json": "862b49e2353d2843f04763ce025067423760f7f52245c8b0bea39286ef56ccf7",
+    "L1/outer_4.json": "1ea5b4b93becbc6d87127b927031f7c414f7f5d6aac54abb7905eee610e29add",
+    "L1/outer_5.json": "b06f13f5040a41c0650b0c8e55c7e48ecf2bb8ac64d48781dfd5c015c893dea3",
+    "L2/outer_1.json": "d859ff90784a17bb72f6959919e76a745fcf61b22be7dbf71d95d41552293030",
+    "L2/outer_2.json": "7fc9f89156750136989ed7e4a0da2300dab70f6d6b64f915eb9e574a5ec4cfd0",
+    "L2/outer_3.json": "e05ddba138dfb09d467f8bfd1c6ee7c85f3b7cb84581004c8c3f0e42191061fa",
+    "L2/outer_4.json": "5c323dfcf29a9bae4eb5f3a13d8b39480a404199b0e9095edeaecea40411787e",
+    "L2/outer_5.json": "6e0c0aad3ea2b2b166c3dc7d91ae2523aca478845c4552ee513fc75877a2f293",
+    "L3/outer_1.json": "1748a8c56a26d9da1f68784c75c0834db83246d4ba247b909b97daa79beb54e7",
+    "L3/outer_2.json": "5f856a9fcc3a985697198e97fbf675c6cd451deb7e827930f28fa426045ae4af",
+    "L3/outer_3.json": "fcef75395c6d90ccbb6c18adf33d091c0462f5817bb1595a0c0b684199939862",
+    "L3/outer_4.json": "5cc94c26dce6acd5c8f5d69a332eeb07b71da3af16c76235f3ebf594c998f5d7",
+    "L3/outer_5.json": "e7785ef1130c7463af842baade558913279523dca25e9831d871ca73a97e5860"
+  },
+  "plan_sha256": "5357b97d6dbfa350b9b0181e335b1cbd24894126ebaa8c6aa5e78f36d958294f",
+  "recommended_refit_C": 2.0,
+  "scope": "Complete 25 local reports: SHA-verified, all 1500 IDs per system, exact labels/families, calibration raw/threshold parity, point metrics recount. Development selection only, no locked access. Remote verification follows.",
+  "systems": {
+    "B1": {
+      "confusion": [
+        [
+          338,
+          1,
+          161
+        ],
+        [
+          2,
+          326,
+          172
+        ],
+        [
+          13,
+          0,
+          487
+        ]
+      ],
+      "correct": 1151,
+      "cost_total": 375,
+      "coverage": 0.4533333333333333,
+      "false_expense": 1,
+      "false_expense_rate": 0.001,
+      "gold_non_expense": 1000,
+      "macro_f1": 0.7729225448518334,
+      "mean_cost": 0.25,
+      "n": 1500,
+      "risk": 0.023529411764705882,
+      "shap_final_matches": 1473,
+      "shap_scored": 1498
+    },
+    "B2": {
+      "confusion": [
+        [
+          391,
+          0,
+          109
+        ],
+        [
+          0,
+          294,
+          206
+        ],
+        [
+          14,
+          2,
+          484
+        ]
+      ],
+      "correct": 1169,
+      "cost_total": 363,
+      "coverage": 0.4673333333333333,
+      "false_expense": 2,
+      "false_expense_rate": 0.002,
+      "gold_non_expense": 1000,
+      "macro_f1": 0.7826568239157385,
+      "mean_cost": 0.242,
+      "n": 1500,
+      "risk": 0.02282453637660485,
+      "shap_final_matches": 1500,
+      "shap_scored": 1500
+    },
+    "L1": {
+      "confusion": [
+        [
+          406,
+          0,
+          94
+        ],
+        [
+          1,
+          330,
+          169
+        ],
+        [
+          19,
+          0,
+          481
+        ]
+      ],
+      "correct": 1217,
+      "cost_total": 304,
+      "coverage": 0.504,
+      "false_expense": 0,
+      "false_expense_rate": 0.0,
+      "gold_non_expense": 1000,
+      "macro_f1": 0.815127489603257,
+      "mean_cost": 0.20266666666666666,
+      "n": 1500,
+      "risk": 0.026455026455026454,
+      "shap_final_matches": 1500,
+      "shap_scored": 1500
+    },
+    "L2": {
+      "confusion": [
+        [
+          397,
+          0,
+          103
+        ],
+        [
+          2,
+          324,
+          174
+        ],
+        [
+          24,
+          0,
+          476
+        ]
+      ],
+      "correct": 1197,
+      "cost_total": 331,
+      "coverage": 0.498,
+      "false_expense": 0,
+      "false_expense_rate": 0.0,
+      "gold_non_expense": 1000,
+      "macro_f1": 0.8021408854997466,
+      "mean_cost": 0.22066666666666668,
+      "n": 1500,
+      "risk": 0.03480589022757698,
+      "shap_final_matches": 1500,
+      "shap_scored": 1500
+    },
+    "L3": {
+      "confusion": [
+        [
+          418,
+          0,
+          82
+        ],
+        [
+          2,
+          331,
+          167
+        ],
+        [
+          16,
+          2,
+          482
+        ]
+      ],
+      "correct": 1231,
+      "cost_total": 307,
+      "coverage": 0.5126666666666667,
+      "false_expense": 2,
+      "false_expense_rate": 0.002,
+      "gold_non_expense": 1000,
+      "macro_f1": 0.8236611494910754,
+      "mean_cost": 0.20466666666666666,
+      "n": 1500,
+      "risk": 0.02600780234070221,
+      "shap_final_matches": 1500,
+      "shap_scored": 1500
+    }
+  }
+}

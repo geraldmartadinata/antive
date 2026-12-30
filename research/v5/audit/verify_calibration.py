@@ -123,7 +123,21 @@ def audit(path,raw,plan):
     for k in a:
         r=ci['metrics'][k];assert_eq(bounds(a[k]),r['before_ci95']);assert_eq(bounds(b[k]),r['after_ci95']);assert_eq(bounds(b[k]-a[k]),r['paired_delta_ci95'])
     for name in ('reliability','risk_coverage'):assert report['csv_sha256'][name]==sha(path.with_name(path.stem+f'.{name}.csv'))
-    return dict(system=report['system'],fold=report['outer_fold'],report_sha256=sha(path),temperature_reported=t,temperature_derivative_bisection=t2,thresholds={'purchase':p,'expense':e},metric_grid_rows_checked=200,per_row_probabilities_checked=len(outer),family_bootstrap_ci_checked=7*3,outer_hard=report['outer_eval_hard']['threshold']['macro_f1'],outer_false_expense=report['outer_eval_hard']['threshold']['false_expense'],outer_nll_before=report['outer_eval_probability']['before']['nll'],outer_nll_after=report['outer_eval_probability']['after']['nll'],status='PASS')
+    # Independently reproduce scaled portable artifacts (not trained), preserving exact order.
+    ex=json.loads(path.with_name(path.stem+'.export.json').read_bytes());raw_model=raw/'model_raw.json';raw_bg=raw/'background_raw.json'
+    assert ex['source_checkpoint_sha256']==sha(raw/'complete.json') and ex['calibration_report_sha256']==sha(path)
+    assert ex['raw_model_sha256']==sha(raw_model) and ex['raw_background_sha256']==sha(raw_bg)
+    model=json.loads(raw_model.read_bytes());bg=json.loads(raw_bg.read_bytes());assert bg['model_sha256']==sha(raw_model)
+    assert len(model['blocks'])==len(bg['means'])==5
+    model['intercept']=[value/t for value in model['intercept']]
+    for block,means in zip(model['blocks'],bg['means'],strict=True):
+        assert len(block['vocab'])==len(means)
+        for key,row in block['vocab'].items():block['vocab'][key]=[row[0],row[1]/t,row[2]/t,row[3]/t]
+    model['thresholds']={'purchase':p,'expense':e};model['calibration']={'temperature':t,'original_logits_scaled':True,'exact_tie_order':list(TIES)}
+    encode=lambda d:(json.dumps(d,ensure_ascii=False,separators=(',',':'),allow_nan=False)+'\n').encode('utf8')
+    data=encode(model);model_hash=hashlib.sha256(data).hexdigest();assert model_hash==ex['scaled_model_sha256'] and len(data)==ex['model_bytes']
+    bg['model_sha256']=model_hash;data=encode(bg);bg_hash=hashlib.sha256(data).hexdigest();assert bg_hash==ex['scaled_background_sha256'] and len(data)==ex['background_bytes']
+    return dict(scaled_model_sha256=model_hash,scaled_background_sha256=bg_hash,system=report['system'],fold=report['outer_fold'],report_sha256=sha(path),temperature_reported=t,temperature_derivative_bisection=t2,thresholds={'purchase':p,'expense':e},metric_grid_rows_checked=200,per_row_probabilities_checked=len(outer),family_bootstrap_ci_checked=7*3,outer_hard=report['outer_eval_hard']['threshold']['macro_f1'],outer_false_expense=report['outer_eval_hard']['threshold']['false_expense'],outer_nll_before=report['outer_eval_probability']['before']['nll'],outer_nll_after=report['outer_eval_probability']['after']['nll'],status='PASS')
 
 def main():
     p=ArgumentParser(description=__doc__);p.add_argument('--plan',type=Path,required=True);p.add_argument('--report',type=Path,required=True);p.add_argument('--raw',type=Path,required=True);args=p.parse_args();print(json.dumps(audit(args.report,args.raw,args.plan),indent=2))

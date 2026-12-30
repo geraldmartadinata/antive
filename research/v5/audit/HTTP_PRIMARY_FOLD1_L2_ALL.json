@@ -1,0 +1,3920 @@
+{
+  "checked_common_code_digests": 6,
+  "fold_reports": [
+    {
+      "fold": 1,
+      "n": 300,
+      "oof_parity": {
+        "drift_ids": [],
+        "max_confidence_delta": 1.1102230246251565e-16,
+        "n_bypassed": 0,
+        "n_comparable": 300,
+        "n_fx_transformed": 0
+      },
+      "report_sha256": "2e4ef4add76fd515c3f0a99003fdad7c53b8feeff22cdc0ef3618c75895e80c2",
+      "shap_counts": {
+        "max_additive_error": 8.881784197001252e-16,
+        "mismatch_ids": [
+          "E035-1",
+          "E035-4",
+          "E077-1",
+          "E077-4",
+          "E082-4"
+        ],
+        "n_additive": 300,
+        "n_final_matches_http": 295,
+        "n_model_scored": 300,
+        "n_present": 300
+      },
+      "stage_metrics": {
+        "draft": {
+          "confusion": [
+            [
+              61,
+              0,
+              39
+            ],
+            [
+              0,
+              68,
+              32
+            ],
+            [
+              7,
+              0,
+              93
+            ]
+          ],
+          "correct": 222,
+          "cost_total": 85,
+          "coverage": 0.4533333333333333,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.7467532467532467,
+          "mean_cost": 0.2833333333333333,
+          "n": 300,
+          "risk": 0.051470588235294115
+        },
+        "extract": {
+          "confusion": [
+            [
+              61,
+              0,
+              39
+            ],
+            [
+              0,
+              68,
+              32
+            ],
+            [
+              7,
+              0,
+              93
+            ]
+          ],
+          "correct": 222,
+          "cost_total": 85,
+          "coverage": 0.4533333333333333,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.7467532467532467,
+          "mean_cost": 0.2833333333333333,
+          "n": 300,
+          "risk": 0.051470588235294115
+        },
+        "http": {
+          "confusion": [
+            [
+              61,
+              0,
+              39
+            ],
+            [
+              0,
+              68,
+              32
+            ],
+            [
+              7,
+              0,
+              93
+            ]
+          ],
+          "correct": 222,
+          "cost_total": 85,
+          "coverage": 0.4533333333333333,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.7467532467532467,
+          "mean_cost": 0.2833333333333333,
+          "n": 300,
+          "risk": 0.051470588235294115
+        },
+        "raw": {
+          "confusion": [
+            [
+              64,
+              1,
+              35
+            ],
+            [
+              0,
+              84,
+              16
+            ],
+            [
+              9,
+              0,
+              91
+            ]
+          ],
+          "correct": 239,
+          "cost_total": 79,
+          "coverage": 0.5266666666666666,
+          "false_expense": 1,
+          "false_expense_rate": 0.005,
+          "gold_non_expense": 200,
+          "macro_f1": 0.8000195389580571,
+          "mean_cost": 0.2633333333333333,
+          "n": 300,
+          "risk": 0.06329113924050633
+        },
+        "threshold": {
+          "confusion": [
+            [
+              59,
+              1,
+              40
+            ],
+            [
+              0,
+              82,
+              18
+            ],
+            [
+              8,
+              0,
+              92
+            ]
+          ],
+          "correct": 233,
+          "cost_total": 84,
+          "coverage": 0.5,
+          "false_expense": 1,
+          "false_expense_rate": 0.005,
+          "gold_non_expense": 200,
+          "macro_f1": 0.7795872299117613,
+          "mean_cost": 0.28,
+          "n": 300,
+          "risk": 0.06
+        },
+        "u1": {
+          "confusion": [
+            [
+              61,
+              0,
+              39
+            ],
+            [
+              0,
+              73,
+              27
+            ],
+            [
+              7,
+              0,
+              93
+            ]
+          ],
+          "correct": 227,
+          "cost_total": 80,
+          "coverage": 0.47,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.7627559433917815,
+          "mean_cost": 0.26666666666666666,
+          "n": 300,
+          "risk": 0.04964539007092199
+        },
+        "u2": {
+          "confusion": [
+            [
+              61,
+              0,
+              39
+            ],
+            [
+              0,
+              73,
+              27
+            ],
+            [
+              7,
+              0,
+              93
+            ]
+          ],
+          "correct": 227,
+          "cost_total": 80,
+          "coverage": 0.47,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.7627559433917815,
+          "mean_cost": 0.26666666666666666,
+          "n": 300,
+          "risk": 0.04964539007092199
+        },
+        "u3": {
+          "confusion": [
+            [
+              61,
+              0,
+              39
+            ],
+            [
+              0,
+              73,
+              27
+            ],
+            [
+              7,
+              0,
+              93
+            ]
+          ],
+          "correct": 227,
+          "cost_total": 80,
+          "coverage": 0.47,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.7627559433917815,
+          "mean_cost": 0.26666666666666666,
+          "n": 300,
+          "risk": 0.04964539007092199
+        },
+        "v4_guard": {
+          "confusion": [
+            [
+              59,
+              0,
+              41
+            ],
+            [
+              0,
+              72,
+              28
+            ],
+            [
+              8,
+              0,
+              92
+            ]
+          ],
+          "correct": 223,
+          "cost_total": 85,
+          "coverage": 0.4633333333333333,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.749592323861588,
+          "mean_cost": 0.2833333333333333,
+          "n": 300,
+          "risk": 0.05755395683453238
+        }
+      },
+      "system": "B1",
+      "transitions": {
+        "draft->http": {
+          "correct_to_wrong": 0,
+          "n_changed": 0,
+          "n_comparable": 300,
+          "wrong_to_correct": 0
+        },
+        "extract->draft": {
+          "correct_to_wrong": 0,
+          "n_changed": 0,
+          "n_comparable": 300,
+          "wrong_to_correct": 0
+        },
+        "raw->threshold": {
+          "correct_to_wrong": 7,
+          "n_changed": 8,
+          "n_comparable": 300,
+          "wrong_to_correct": 1
+        },
+        "threshold->v4_guard": {
+          "correct_to_wrong": 10,
+          "n_changed": 11,
+          "n_comparable": 300,
+          "wrong_to_correct": 0
+        },
+        "u1->u2": {
+          "correct_to_wrong": 0,
+          "n_changed": 0,
+          "n_comparable": 300,
+          "wrong_to_correct": 0
+        },
+        "u2->u3": {
+          "correct_to_wrong": 0,
+          "n_changed": 0,
+          "n_comparable": 300,
+          "wrong_to_correct": 0
+        },
+        "u3->extract": {
+          "correct_to_wrong": 5,
+          "n_changed": 5,
+          "n_comparable": 300,
+          "wrong_to_correct": 0
+        },
+        "v4_guard->u1": {
+          "correct_to_wrong": 0,
+          "n_changed": 4,
+          "n_comparable": 300,
+          "wrong_to_correct": 4
+        }
+      }
+    },
+    {
+      "fold": 1,
+      "n": 300,
+      "oof_parity": {
+        "drift_ids": [],
+        "max_confidence_delta": 9.992007221626409e-16,
+        "n_bypassed": 0,
+        "n_comparable": 300,
+        "n_fx_transformed": 0
+      },
+      "report_sha256": "3de3c9567ee1f5332c1021ba4a4e8e2fcaebde289298400e1ab14ce445551dce",
+      "shap_counts": {
+        "max_additive_error": 1.7763568394002505e-15,
+        "mismatch_ids": [],
+        "n_additive": 300,
+        "n_final_matches_http": 300,
+        "n_model_scored": 300,
+        "n_present": 300
+      },
+      "stage_metrics": {
+        "draft": {
+          "confusion": [
+            [
+              72,
+              0,
+              28
+            ],
+            [
+              0,
+              52,
+              48
+            ],
+            [
+              5,
+              0,
+              95
+            ]
+          ],
+          "correct": 219,
+          "cost_total": 86,
+          "coverage": 0.43,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.7329589531399329,
+          "mean_cost": 0.2866666666666667,
+          "n": 300,
+          "risk": 0.03875968992248062
+        },
+        "extract": {
+          "confusion": [
+            [
+              72,
+              0,
+              28
+            ],
+            [
+              0,
+              52,
+              48
+            ],
+            [
+              5,
+              0,
+              95
+            ]
+          ],
+          "correct": 219,
+          "cost_total": 86,
+          "coverage": 0.43,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.7329589531399329,
+          "mean_cost": 0.2866666666666667,
+          "n": 300,
+          "risk": 0.03875968992248062
+        },
+        "http": {
+          "confusion": [
+            [
+              72,
+              0,
+              28
+            ],
+            [
+              0,
+              52,
+              48
+            ],
+            [
+              5,
+              0,
+              95
+            ]
+          ],
+          "correct": 219,
+          "cost_total": 86,
+          "coverage": 0.43,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.7329589531399329,
+          "mean_cost": 0.2866666666666667,
+          "n": 300,
+          "risk": 0.03875968992248062
+        },
+        "raw": {
+          "confusion": [
+            [
+              84,
+              1,
+              15
+            ],
+            [
+              0,
+              94,
+              6
+            ],
+            [
+              20,
+              13,
+              67
+            ]
+          ],
+          "correct": 245,
+          "cost_total": 201,
+          "coverage": 0.7066666666666667,
+          "false_expense": 14,
+          "false_expense_rate": 0.07,
+          "gold_non_expense": 200,
+          "macro_f1": 0.8133805076858894,
+          "mean_cost": 0.67,
+          "n": 300,
+          "risk": 0.16037735849056603
+        },
+        "threshold": {
+          "confusion": [
+            [
+              77,
+              0,
+              23
+            ],
+            [
+              0,
+              69,
+              31
+            ],
+            [
+              10,
+              0,
+              90
+            ]
+          ],
+          "correct": 236,
+          "cost_total": 74,
+          "coverage": 0.52,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.792600792378257,
+          "mean_cost": 0.24666666666666667,
+          "n": 300,
+          "risk": 0.0641025641025641
+        },
+        "u1": {
+          "confusion": [
+            [
+              74,
+              0,
+              26
+            ],
+            [
+              0,
+              56,
+              44
+            ],
+            [
+              7,
+              0,
+              93
+            ]
+          ],
+          "correct": 223,
+          "cost_total": 84,
+          "coverage": 0.45666666666666667,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.7476175368535095,
+          "mean_cost": 0.28,
+          "n": 300,
+          "risk": 0.051094890510948905
+        },
+        "u2": {
+          "confusion": [
+            [
+              73,
+              0,
+              27
+            ],
+            [
+              0,
+              56,
+              44
+            ],
+            [
+              5,
+              0,
+              95
+            ]
+          ],
+          "correct": 224,
+          "cost_total": 81,
+          "coverage": 0.44666666666666666,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.750819717111852,
+          "mean_cost": 0.27,
+          "n": 300,
+          "risk": 0.03731343283582089
+        },
+        "u3": {
+          "confusion": [
+            [
+              73,
+              0,
+              27
+            ],
+            [
+              0,
+              55,
+              45
+            ],
+            [
+              5,
+              0,
+              95
+            ]
+          ],
+          "correct": 223,
+          "cost_total": 82,
+          "coverage": 0.44333333333333336,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.7471708751157827,
+          "mean_cost": 0.2733333333333333,
+          "n": 300,
+          "risk": 0.03759398496240601
+        },
+        "v4_guard": {
+          "confusion": [
+            [
+              73,
+              0,
+              27
+            ],
+            [
+              0,
+              53,
+              47
+            ],
+            [
+              7,
+              0,
+              93
+            ]
+          ],
+          "correct": 219,
+          "cost_total": 88,
+          "coverage": 0.44333333333333336,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.733516927370199,
+          "mean_cost": 0.29333333333333333,
+          "n": 300,
+          "risk": 0.05263157894736842
+        }
+      },
+      "system": "B2",
+      "transitions": {
+        "draft->http": {
+          "correct_to_wrong": 0,
+          "n_changed": 0,
+          "n_comparable": 300,
+          "wrong_to_correct": 0
+        },
+        "extract->draft": {
+          "correct_to_wrong": 0,
+          "n_changed": 0,
+          "n_comparable": 300,
+          "wrong_to_correct": 0
+        },
+        "raw->threshold": {
+          "correct_to_wrong": 32,
+          "n_changed": 56,
+          "n_comparable": 300,
+          "wrong_to_correct": 23
+        },
+        "threshold->v4_guard": {
+          "correct_to_wrong": 20,
+          "n_changed": 23,
+          "n_comparable": 300,
+          "wrong_to_correct": 3
+        },
+        "u1->u2": {
+          "correct_to_wrong": 1,
+          "n_changed": 3,
+          "n_comparable": 300,
+          "wrong_to_correct": 2
+        },
+        "u2->u3": {
+          "correct_to_wrong": 1,
+          "n_changed": 1,
+          "n_comparable": 300,
+          "wrong_to_correct": 0
+        },
+        "u3->extract": {
+          "correct_to_wrong": 4,
+          "n_changed": 4,
+          "n_comparable": 300,
+          "wrong_to_correct": 0
+        },
+        "v4_guard->u1": {
+          "correct_to_wrong": 0,
+          "n_changed": 4,
+          "n_comparable": 300,
+          "wrong_to_correct": 4
+        }
+      }
+    },
+    {
+      "fold": 1,
+      "n": 300,
+      "oof_parity": {
+        "drift_ids": [],
+        "max_confidence_delta": 1.1102230246251565e-15,
+        "n_bypassed": 0,
+        "n_comparable": 300,
+        "n_fx_transformed": 0
+      },
+      "report_sha256": "622294df5279f8ba3226c9f9beb911e38499565d6e02d6a9d02bfcd231952b80",
+      "shap_counts": {
+        "max_additive_error": 1.7763568394002505e-15,
+        "mismatch_ids": [],
+        "n_additive": 300,
+        "n_final_matches_http": 300,
+        "n_model_scored": 300,
+        "n_present": 300
+      },
+      "stage_metrics": {
+        "draft": {
+          "confusion": [
+            [
+              77,
+              0,
+              23
+            ],
+            [
+              0,
+              69,
+              31
+            ],
+            [
+              6,
+              0,
+              94
+            ]
+          ],
+          "correct": 240,
+          "cost_total": 66,
+          "coverage": 0.5066666666666667,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.805387539370373,
+          "mean_cost": 0.22,
+          "n": 300,
+          "risk": 0.039473684210526314
+        },
+        "extract": {
+          "confusion": [
+            [
+              77,
+              0,
+              23
+            ],
+            [
+              0,
+              69,
+              31
+            ],
+            [
+              6,
+              0,
+              94
+            ]
+          ],
+          "correct": 240,
+          "cost_total": 66,
+          "coverage": 0.5066666666666667,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.805387539370373,
+          "mean_cost": 0.22,
+          "n": 300,
+          "risk": 0.039473684210526314
+        },
+        "http": {
+          "confusion": [
+            [
+              77,
+              0,
+              23
+            ],
+            [
+              0,
+              69,
+              31
+            ],
+            [
+              6,
+              0,
+              94
+            ]
+          ],
+          "correct": 240,
+          "cost_total": 66,
+          "coverage": 0.5066666666666667,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.805387539370373,
+          "mean_cost": 0.22,
+          "n": 300,
+          "risk": 0.039473684210526314
+        },
+        "raw": {
+          "confusion": [
+            [
+              83,
+              2,
+              15
+            ],
+            [
+              0,
+              94,
+              6
+            ],
+            [
+              11,
+              2,
+              87
+            ]
+          ],
+          "correct": 264,
+          "cost_total": 83,
+          "coverage": 0.64,
+          "false_expense": 4,
+          "false_expense_rate": 0.02,
+          "gold_non_expense": 200,
+          "macro_f1": 0.8805678380420648,
+          "mean_cost": 0.27666666666666667,
+          "n": 300,
+          "risk": 0.078125
+        },
+        "threshold": {
+          "confusion": [
+            [
+              80,
+              0,
+              20
+            ],
+            [
+              0,
+              91,
+              9
+            ],
+            [
+              9,
+              0,
+              91
+            ]
+          ],
+          "correct": 262,
+          "cost_total": 47,
+          "coverage": 0.6,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.8755710516618022,
+          "mean_cost": 0.15666666666666668,
+          "n": 300,
+          "risk": 0.05
+        },
+        "u1": {
+          "confusion": [
+            [
+              79,
+              0,
+              21
+            ],
+            [
+              0,
+              75,
+              25
+            ],
+            [
+              9,
+              0,
+              91
+            ]
+          ],
+          "correct": 245,
+          "cost_total": 64,
+          "coverage": 0.5433333333333333,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.8218336261697425,
+          "mean_cost": 0.21333333333333335,
+          "n": 300,
+          "risk": 0.05521472392638037
+        },
+        "u2": {
+          "confusion": [
+            [
+              78,
+              0,
+              22
+            ],
+            [
+              0,
+              75,
+              25
+            ],
+            [
+              6,
+              0,
+              94
+            ]
+          ],
+          "correct": 247,
+          "cost_total": 59,
+          "coverage": 0.53,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.8283506438837486,
+          "mean_cost": 0.19666666666666666,
+          "n": 300,
+          "risk": 0.03773584905660377
+        },
+        "u3": {
+          "confusion": [
+            [
+              78,
+              0,
+              22
+            ],
+            [
+              0,
+              74,
+              26
+            ],
+            [
+              6,
+              0,
+              94
+            ]
+          ],
+          "correct": 246,
+          "cost_total": 60,
+          "coverage": 0.5266666666666666,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.8250867679108104,
+          "mean_cost": 0.2,
+          "n": 300,
+          "risk": 0.0379746835443038
+        },
+        "v4_guard": {
+          "confusion": [
+            [
+              79,
+              0,
+              21
+            ],
+            [
+              0,
+              75,
+              25
+            ],
+            [
+              9,
+              0,
+              91
+            ]
+          ],
+          "correct": 245,
+          "cost_total": 64,
+          "coverage": 0.5433333333333333,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.8218336261697425,
+          "mean_cost": 0.21333333333333335,
+          "n": 300,
+          "risk": 0.05521472392638037
+        }
+      },
+      "system": "L1",
+      "transitions": {
+        "draft->http": {
+          "correct_to_wrong": 0,
+          "n_changed": 0,
+          "n_comparable": 300,
+          "wrong_to_correct": 0
+        },
+        "extract->draft": {
+          "correct_to_wrong": 0,
+          "n_changed": 0,
+          "n_comparable": 300,
+          "wrong_to_correct": 0
+        },
+        "raw->threshold": {
+          "correct_to_wrong": 6,
+          "n_changed": 12,
+          "n_comparable": 300,
+          "wrong_to_correct": 4
+        },
+        "threshold->v4_guard": {
+          "correct_to_wrong": 17,
+          "n_changed": 17,
+          "n_comparable": 300,
+          "wrong_to_correct": 0
+        },
+        "u1->u2": {
+          "correct_to_wrong": 1,
+          "n_changed": 4,
+          "n_comparable": 300,
+          "wrong_to_correct": 3
+        },
+        "u2->u3": {
+          "correct_to_wrong": 1,
+          "n_changed": 1,
+          "n_comparable": 300,
+          "wrong_to_correct": 0
+        },
+        "u3->extract": {
+          "correct_to_wrong": 6,
+          "n_changed": 6,
+          "n_comparable": 300,
+          "wrong_to_correct": 0
+        },
+        "v4_guard->u1": {
+          "correct_to_wrong": 0,
+          "n_changed": 0,
+          "n_comparable": 300,
+          "wrong_to_correct": 0
+        }
+      }
+    },
+    {
+      "fold": 1,
+      "n": 300,
+      "oof_parity": {
+        "drift_ids": [],
+        "max_confidence_delta": 3.3306690738754696e-16,
+        "n_bypassed": 0,
+        "n_comparable": 300,
+        "n_fx_transformed": 0
+      },
+      "report_sha256": "d859ff90784a17bb72f6959919e76a745fcf61b22be7dbf71d95d41552293030",
+      "shap_counts": {
+        "max_additive_error": 1.7763568394002505e-15,
+        "mismatch_ids": [],
+        "n_additive": 300,
+        "n_final_matches_http": 300,
+        "n_model_scored": 300,
+        "n_present": 300
+      },
+      "stage_metrics": {
+        "draft": {
+          "confusion": [
+            [
+              77,
+              0,
+              23
+            ],
+            [
+              0,
+              65,
+              35
+            ],
+            [
+              6,
+              0,
+              94
+            ]
+          ],
+          "correct": 236,
+          "cost_total": 70,
+          "coverage": 0.49333333333333335,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.7918135295184475,
+          "mean_cost": 0.23333333333333334,
+          "n": 300,
+          "risk": 0.04054054054054054
+        },
+        "extract": {
+          "confusion": [
+            [
+              77,
+              0,
+              23
+            ],
+            [
+              0,
+              65,
+              35
+            ],
+            [
+              6,
+              0,
+              94
+            ]
+          ],
+          "correct": 236,
+          "cost_total": 70,
+          "coverage": 0.49333333333333335,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.7918135295184475,
+          "mean_cost": 0.23333333333333334,
+          "n": 300,
+          "risk": 0.04054054054054054
+        },
+        "http": {
+          "confusion": [
+            [
+              77,
+              0,
+              23
+            ],
+            [
+              0,
+              65,
+              35
+            ],
+            [
+              6,
+              0,
+              94
+            ]
+          ],
+          "correct": 236,
+          "cost_total": 70,
+          "coverage": 0.49333333333333335,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.7918135295184475,
+          "mean_cost": 0.23333333333333334,
+          "n": 300,
+          "risk": 0.04054054054054054
+        },
+        "raw": {
+          "confusion": [
+            [
+              83,
+              4,
+              13
+            ],
+            [
+              0,
+              93,
+              7
+            ],
+            [
+              13,
+              3,
+              84
+            ]
+          ],
+          "correct": 260,
+          "cost_total": 116,
+          "coverage": 0.6533333333333333,
+          "false_expense": 7,
+          "false_expense_rate": 0.035,
+          "gold_non_expense": 200,
+          "macro_f1": 0.8668227290916367,
+          "mean_cost": 0.38666666666666666,
+          "n": 300,
+          "risk": 0.10204081632653061
+        },
+        "threshold": {
+          "confusion": [
+            [
+              79,
+              0,
+              21
+            ],
+            [
+              0,
+              86,
+              14
+            ],
+            [
+              9,
+              0,
+              91
+            ]
+          ],
+          "correct": 256,
+          "cost_total": 53,
+          "coverage": 0.58,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.856822149741289,
+          "mean_cost": 0.17666666666666667,
+          "n": 300,
+          "risk": 0.05172413793103448
+        },
+        "u1": {
+          "confusion": [
+            [
+              79,
+              0,
+              21
+            ],
+            [
+              0,
+              71,
+              29
+            ],
+            [
+              9,
+              0,
+              91
+            ]
+          ],
+          "correct": 241,
+          "cost_total": 68,
+          "coverage": 0.53,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.8086738702105803,
+          "mean_cost": 0.22666666666666666,
+          "n": 300,
+          "risk": 0.05660377358490566
+        },
+        "u2": {
+          "confusion": [
+            [
+              78,
+              0,
+              22
+            ],
+            [
+              0,
+              71,
+              29
+            ],
+            [
+              6,
+              0,
+              94
+            ]
+          ],
+          "correct": 243,
+          "cost_total": 63,
+          "coverage": 0.5166666666666667,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.815194127485726,
+          "mean_cost": 0.21,
+          "n": 300,
+          "risk": 0.03870967741935484
+        },
+        "u3": {
+          "confusion": [
+            [
+              78,
+              0,
+              22
+            ],
+            [
+              0,
+              70,
+              30
+            ],
+            [
+              6,
+              0,
+              94
+            ]
+          ],
+          "correct": 242,
+          "cost_total": 64,
+          "coverage": 0.5133333333333333,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.8118610469992168,
+          "mean_cost": 0.21333333333333335,
+          "n": 300,
+          "risk": 0.03896103896103896
+        },
+        "v4_guard": {
+          "confusion": [
+            [
+              79,
+              0,
+              21
+            ],
+            [
+              0,
+              71,
+              29
+            ],
+            [
+              9,
+              0,
+              91
+            ]
+          ],
+          "correct": 241,
+          "cost_total": 68,
+          "coverage": 0.53,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.8086738702105803,
+          "mean_cost": 0.22666666666666666,
+          "n": 300,
+          "risk": 0.05660377358490566
+        }
+      },
+      "system": "L2",
+      "transitions": {
+        "draft->http": {
+          "correct_to_wrong": 0,
+          "n_changed": 0,
+          "n_comparable": 300,
+          "wrong_to_correct": 0
+        },
+        "extract->draft": {
+          "correct_to_wrong": 0,
+          "n_changed": 0,
+          "n_comparable": 300,
+          "wrong_to_correct": 0
+        },
+        "raw->threshold": {
+          "correct_to_wrong": 11,
+          "n_changed": 22,
+          "n_comparable": 300,
+          "wrong_to_correct": 7
+        },
+        "threshold->v4_guard": {
+          "correct_to_wrong": 15,
+          "n_changed": 15,
+          "n_comparable": 300,
+          "wrong_to_correct": 0
+        },
+        "u1->u2": {
+          "correct_to_wrong": 1,
+          "n_changed": 4,
+          "n_comparable": 300,
+          "wrong_to_correct": 3
+        },
+        "u2->u3": {
+          "correct_to_wrong": 1,
+          "n_changed": 1,
+          "n_comparable": 300,
+          "wrong_to_correct": 0
+        },
+        "u3->extract": {
+          "correct_to_wrong": 6,
+          "n_changed": 6,
+          "n_comparable": 300,
+          "wrong_to_correct": 0
+        },
+        "v4_guard->u1": {
+          "correct_to_wrong": 0,
+          "n_changed": 0,
+          "n_comparable": 300,
+          "wrong_to_correct": 0
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "n": 300,
+      "oof_parity": {
+        "drift_ids": [],
+        "max_confidence_delta": 3.3306690738754696e-16,
+        "n_bypassed": 0,
+        "n_comparable": 300,
+        "n_fx_transformed": 0
+      },
+      "report_sha256": "7fc9f89156750136989ed7e4a0da2300dab70f6d6b64f915eb9e574a5ec4cfd0",
+      "shap_counts": {
+        "max_additive_error": 1.7763568394002505e-15,
+        "mismatch_ids": [],
+        "n_additive": 300,
+        "n_final_matches_http": 300,
+        "n_model_scored": 300,
+        "n_present": 300
+      },
+      "stage_metrics": {
+        "draft": {
+          "confusion": [
+            [
+              86,
+              0,
+              14
+            ],
+            [
+              0,
+              62,
+              38
+            ],
+            [
+              3,
+              0,
+              97
+            ]
+          ],
+          "correct": 245,
+          "cost_total": 58,
+          "coverage": 0.5033333333333333,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.8182004915605986,
+          "mean_cost": 0.19333333333333333,
+          "n": 300,
+          "risk": 0.019867549668874173
+        },
+        "extract": {
+          "confusion": [
+            [
+              86,
+              0,
+              14
+            ],
+            [
+              0,
+              62,
+              38
+            ],
+            [
+              3,
+              0,
+              97
+            ]
+          ],
+          "correct": 245,
+          "cost_total": 58,
+          "coverage": 0.5033333333333333,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.8182004915605986,
+          "mean_cost": 0.19333333333333333,
+          "n": 300,
+          "risk": 0.019867549668874173
+        },
+        "http": {
+          "confusion": [
+            [
+              86,
+              0,
+              14
+            ],
+            [
+              0,
+              62,
+              38
+            ],
+            [
+              3,
+              0,
+              97
+            ]
+          ],
+          "correct": 245,
+          "cost_total": 58,
+          "coverage": 0.5033333333333333,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.8182004915605986,
+          "mean_cost": 0.19333333333333333,
+          "n": 300,
+          "risk": 0.019867549668874173
+        },
+        "raw": {
+          "confusion": [
+            [
+              89,
+              1,
+              10
+            ],
+            [
+              2,
+              95,
+              3
+            ],
+            [
+              7,
+              2,
+              91
+            ]
+          ],
+          "correct": 275,
+          "cost_total": 63,
+          "coverage": 0.6533333333333333,
+          "false_expense": 3,
+          "false_expense_rate": 0.015,
+          "gold_non_expense": 200,
+          "macro_f1": 0.9169142404436522,
+          "mean_cost": 0.21,
+          "n": 300,
+          "risk": 0.061224489795918366
+        },
+        "threshold": {
+          "confusion": [
+            [
+              87,
+              0,
+              13
+            ],
+            [
+              0,
+              81,
+              19
+            ],
+            [
+              4,
+              0,
+              96
+            ]
+          ],
+          "correct": 264,
+          "cost_total": 40,
+          "coverage": 0.5733333333333334,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.8827092172883976,
+          "mean_cost": 0.13333333333333333,
+          "n": 300,
+          "risk": 0.023255813953488372
+        },
+        "u1": {
+          "confusion": [
+            [
+              87,
+              0,
+              13
+            ],
+            [
+              0,
+              68,
+              32
+            ],
+            [
+              3,
+              0,
+              97
+            ]
+          ],
+          "correct": 252,
+          "cost_total": 51,
+          "coverage": 0.5266666666666666,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.8423220585900012,
+          "mean_cost": 0.17,
+          "n": 300,
+          "risk": 0.0189873417721519
+        },
+        "u2": {
+          "confusion": [
+            [
+              87,
+              0,
+              13
+            ],
+            [
+              0,
+              68,
+              32
+            ],
+            [
+              3,
+              0,
+              97
+            ]
+          ],
+          "correct": 252,
+          "cost_total": 51,
+          "coverage": 0.5266666666666666,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.8423220585900012,
+          "mean_cost": 0.17,
+          "n": 300,
+          "risk": 0.0189873417721519
+        },
+        "u3": {
+          "confusion": [
+            [
+              87,
+              0,
+              13
+            ],
+            [
+              0,
+              67,
+              33
+            ],
+            [
+              3,
+              0,
+              97
+            ]
+          ],
+          "correct": 251,
+          "cost_total": 52,
+          "coverage": 0.5233333333333333,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.8388461975766899,
+          "mean_cost": 0.17333333333333334,
+          "n": 300,
+          "risk": 0.01910828025477707
+        },
+        "v4_guard": {
+          "confusion": [
+            [
+              85,
+              0,
+              15
+            ],
+            [
+              0,
+              68,
+              32
+            ],
+            [
+              3,
+              0,
+              97
+            ]
+          ],
+          "correct": 250,
+          "cost_total": 53,
+          "coverage": 0.52,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.8362870319619535,
+          "mean_cost": 0.17666666666666667,
+          "n": 300,
+          "risk": 0.019230769230769232
+        }
+      },
+      "system": "L2",
+      "transitions": {
+        "draft->http": {
+          "correct_to_wrong": 0,
+          "n_changed": 0,
+          "n_comparable": 300,
+          "wrong_to_correct": 0
+        },
+        "extract->draft": {
+          "correct_to_wrong": 0,
+          "n_changed": 0,
+          "n_comparable": 300,
+          "wrong_to_correct": 0
+        },
+        "raw->threshold": {
+          "correct_to_wrong": 16,
+          "n_changed": 24,
+          "n_comparable": 300,
+          "wrong_to_correct": 5
+        },
+        "threshold->v4_guard": {
+          "correct_to_wrong": 15,
+          "n_changed": 16,
+          "n_comparable": 300,
+          "wrong_to_correct": 1
+        },
+        "u1->u2": {
+          "correct_to_wrong": 0,
+          "n_changed": 0,
+          "n_comparable": 300,
+          "wrong_to_correct": 0
+        },
+        "u2->u3": {
+          "correct_to_wrong": 1,
+          "n_changed": 1,
+          "n_comparable": 300,
+          "wrong_to_correct": 0
+        },
+        "u3->extract": {
+          "correct_to_wrong": 6,
+          "n_changed": 6,
+          "n_comparable": 300,
+          "wrong_to_correct": 0
+        },
+        "v4_guard->u1": {
+          "correct_to_wrong": 0,
+          "n_changed": 2,
+          "n_comparable": 300,
+          "wrong_to_correct": 2
+        }
+      }
+    },
+    {
+      "fold": 3,
+      "n": 300,
+      "oof_parity": {
+        "drift_ids": [],
+        "max_confidence_delta": 4.440892098500626e-16,
+        "n_bypassed": 0,
+        "n_comparable": 300,
+        "n_fx_transformed": 0
+      },
+      "report_sha256": "e05ddba138dfb09d467f8bfd1c6ee7c85f3b7cb84581004c8c3f0e42191061fa",
+      "shap_counts": {
+        "max_additive_error": 1.7763568394002505e-15,
+        "mismatch_ids": [],
+        "n_additive": 300,
+        "n_final_matches_http": 300,
+        "n_model_scored": 300,
+        "n_present": 300
+      },
+      "stage_metrics": {
+        "draft": {
+          "confusion": [
+            [
+              79,
+              0,
+              21
+            ],
+            [
+              1,
+              67,
+              32
+            ],
+            [
+              4,
+              0,
+              96
+            ]
+          ],
+          "correct": 242,
+          "cost_total": 64,
+          "coverage": 0.5033333333333333,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.8107250663680498,
+          "mean_cost": 0.21333333333333335,
+          "n": 300,
+          "risk": 0.033112582781456956
+        },
+        "extract": {
+          "confusion": [
+            [
+              79,
+              0,
+              21
+            ],
+            [
+              1,
+              67,
+              32
+            ],
+            [
+              4,
+              0,
+              96
+            ]
+          ],
+          "correct": 242,
+          "cost_total": 64,
+          "coverage": 0.5033333333333333,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.8107250663680498,
+          "mean_cost": 0.21333333333333335,
+          "n": 300,
+          "risk": 0.033112582781456956
+        },
+        "http": {
+          "confusion": [
+            [
+              79,
+              0,
+              21
+            ],
+            [
+              1,
+              67,
+              32
+            ],
+            [
+              4,
+              0,
+              96
+            ]
+          ],
+          "correct": 242,
+          "cost_total": 64,
+          "coverage": 0.5033333333333333,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.8107250663680498,
+          "mean_cost": 0.21333333333333335,
+          "n": 300,
+          "risk": 0.033112582781456956
+        },
+        "raw": {
+          "confusion": [
+            [
+              90,
+              0,
+              10
+            ],
+            [
+              1,
+              94,
+              5
+            ],
+            [
+              7,
+              9,
+              84
+            ]
+          ],
+          "correct": 268,
+          "cost_total": 122,
+          "coverage": 0.67,
+          "false_expense": 9,
+          "false_expense_rate": 0.045,
+          "gold_non_expense": 200,
+          "macro_f1": 0.8931401296675946,
+          "mean_cost": 0.4066666666666667,
+          "n": 300,
+          "risk": 0.0845771144278607
+        },
+        "threshold": {
+          "confusion": [
+            [
+              81,
+              0,
+              19
+            ],
+            [
+              1,
+              84,
+              15
+            ],
+            [
+              4,
+              2,
+              94
+            ]
+          ],
+          "correct": 259,
+          "cost_total": 65,
+          "coverage": 0.5733333333333334,
+          "false_expense": 2,
+          "false_expense_rate": 0.01,
+          "gold_non_expense": 200,
+          "macro_f1": 0.8662516506319563,
+          "mean_cost": 0.21666666666666667,
+          "n": 300,
+          "risk": 0.040697674418604654
+        },
+        "u1": {
+          "confusion": [
+            [
+              79,
+              0,
+              21
+            ],
+            [
+              1,
+              74,
+              25
+            ],
+            [
+              4,
+              0,
+              96
+            ]
+          ],
+          "correct": 249,
+          "cost_total": 57,
+          "coverage": 0.5266666666666666,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.8342195981898858,
+          "mean_cost": 0.19,
+          "n": 300,
+          "risk": 0.03164556962025317
+        },
+        "u2": {
+          "confusion": [
+            [
+              79,
+              0,
+              21
+            ],
+            [
+              1,
+              74,
+              25
+            ],
+            [
+              4,
+              0,
+              96
+            ]
+          ],
+          "correct": 249,
+          "cost_total": 57,
+          "coverage": 0.5266666666666666,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.8342195981898858,
+          "mean_cost": 0.19,
+          "n": 300,
+          "risk": 0.03164556962025317
+        },
+        "u3": {
+          "confusion": [
+            [
+              79,
+              0,
+              21
+            ],
+            [
+              1,
+              71,
+              28
+            ],
+            [
+              4,
+              0,
+              96
+            ]
+          ],
+          "correct": 246,
+          "cost_total": 60,
+          "coverage": 0.5166666666666667,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.8242594927622715,
+          "mean_cost": 0.2,
+          "n": 300,
+          "risk": 0.03225806451612903
+        },
+        "v4_guard": {
+          "confusion": [
+            [
+              79,
+              0,
+              21
+            ],
+            [
+              1,
+              74,
+              25
+            ],
+            [
+              4,
+              0,
+              96
+            ]
+          ],
+          "correct": 249,
+          "cost_total": 57,
+          "coverage": 0.5266666666666666,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.8342195981898858,
+          "mean_cost": 0.19,
+          "n": 300,
+          "risk": 0.03164556962025317
+        }
+      },
+      "system": "L2",
+      "transitions": {
+        "draft->http": {
+          "correct_to_wrong": 0,
+          "n_changed": 0,
+          "n_comparable": 300,
+          "wrong_to_correct": 0
+        },
+        "extract->draft": {
+          "correct_to_wrong": 0,
+          "n_changed": 0,
+          "n_comparable": 300,
+          "wrong_to_correct": 0
+        },
+        "raw->threshold": {
+          "correct_to_wrong": 19,
+          "n_changed": 29,
+          "n_comparable": 300,
+          "wrong_to_correct": 10
+        },
+        "threshold->v4_guard": {
+          "correct_to_wrong": 12,
+          "n_changed": 14,
+          "n_comparable": 300,
+          "wrong_to_correct": 2
+        },
+        "u1->u2": {
+          "correct_to_wrong": 0,
+          "n_changed": 0,
+          "n_comparable": 300,
+          "wrong_to_correct": 0
+        },
+        "u2->u3": {
+          "correct_to_wrong": 3,
+          "n_changed": 3,
+          "n_comparable": 300,
+          "wrong_to_correct": 0
+        },
+        "u3->extract": {
+          "correct_to_wrong": 4,
+          "n_changed": 4,
+          "n_comparable": 300,
+          "wrong_to_correct": 0
+        },
+        "v4_guard->u1": {
+          "correct_to_wrong": 0,
+          "n_changed": 0,
+          "n_comparable": 300,
+          "wrong_to_correct": 0
+        }
+      }
+    },
+    {
+      "fold": 4,
+      "n": 300,
+      "oof_parity": {
+        "drift_ids": [],
+        "max_confidence_delta": 3.3306690738754696e-16,
+        "n_bypassed": 0,
+        "n_comparable": 300,
+        "n_fx_transformed": 0
+      },
+      "report_sha256": "5c323dfcf29a9bae4eb5f3a13d8b39480a404199b0e9095edeaecea40411787e",
+      "shap_counts": {
+        "max_additive_error": 1.7763568394002505e-15,
+        "mismatch_ids": [],
+        "n_additive": 300,
+        "n_final_matches_http": 300,
+        "n_model_scored": 300,
+        "n_present": 300
+      },
+      "stage_metrics": {
+        "draft": {
+          "confusion": [
+            [
+              75,
+              0,
+              25
+            ],
+            [
+              0,
+              72,
+              28
+            ],
+            [
+              4,
+              0,
+              96
+            ]
+          ],
+          "correct": 243,
+          "cost_total": 61,
+          "coverage": 0.5033333333333333,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.8154274888302071,
+          "mean_cost": 0.20333333333333334,
+          "n": 300,
+          "risk": 0.026490066225165563
+        },
+        "extract": {
+          "confusion": [
+            [
+              75,
+              0,
+              25
+            ],
+            [
+              0,
+              72,
+              28
+            ],
+            [
+              4,
+              0,
+              96
+            ]
+          ],
+          "correct": 243,
+          "cost_total": 61,
+          "coverage": 0.5033333333333333,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.8154274888302071,
+          "mean_cost": 0.20333333333333334,
+          "n": 300,
+          "risk": 0.026490066225165563
+        },
+        "http": {
+          "confusion": [
+            [
+              75,
+              0,
+              25
+            ],
+            [
+              0,
+              72,
+              28
+            ],
+            [
+              4,
+              0,
+              96
+            ]
+          ],
+          "correct": 243,
+          "cost_total": 61,
+          "coverage": 0.5033333333333333,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.8154274888302071,
+          "mean_cost": 0.20333333333333334,
+          "n": 300,
+          "risk": 0.026490066225165563
+        },
+        "raw": {
+          "confusion": [
+            [
+              78,
+              3,
+              19
+            ],
+            [
+              0,
+              92,
+              8
+            ],
+            [
+              5,
+              5,
+              90
+            ]
+          ],
+          "correct": 260,
+          "cost_total": 117,
+          "coverage": 0.61,
+          "false_expense": 8,
+          "false_expense_rate": 0.04,
+          "gold_non_expense": 200,
+          "macro_f1": 0.8673173679836821,
+          "mean_cost": 0.39,
+          "n": 300,
+          "risk": 0.07103825136612021
+        },
+        "threshold": {
+          "confusion": [
+            [
+              78,
+              0,
+              22
+            ],
+            [
+              0,
+              86,
+              14
+            ],
+            [
+              4,
+              3,
+              93
+            ]
+          ],
+          "correct": 257,
+          "cost_total": 74,
+          "coverage": 0.57,
+          "false_expense": 3,
+          "false_expense_rate": 0.015,
+          "gold_non_expense": 200,
+          "macro_f1": 0.859807613810525,
+          "mean_cost": 0.24666666666666667,
+          "n": 300,
+          "risk": 0.04093567251461988
+        },
+        "u1": {
+          "confusion": [
+            [
+              76,
+              0,
+              24
+            ],
+            [
+              0,
+              76,
+              24
+            ],
+            [
+              4,
+              0,
+              96
+            ]
+          ],
+          "correct": 248,
+          "cost_total": 56,
+          "coverage": 0.52,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.8316553513274826,
+          "mean_cost": 0.18666666666666668,
+          "n": 300,
+          "risk": 0.02564102564102564
+        },
+        "u2": {
+          "confusion": [
+            [
+              76,
+              0,
+              24
+            ],
+            [
+              0,
+              74,
+              26
+            ],
+            [
+              4,
+              0,
+              96
+            ]
+          ],
+          "correct": 246,
+          "cost_total": 58,
+          "coverage": 0.5133333333333333,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.8251689873220571,
+          "mean_cost": 0.19333333333333333,
+          "n": 300,
+          "risk": 0.025974025974025976
+        },
+        "u3": {
+          "confusion": [
+            [
+              76,
+              0,
+              24
+            ],
+            [
+              0,
+              73,
+              27
+            ],
+            [
+              4,
+              0,
+              96
+            ]
+          ],
+          "correct": 245,
+          "cost_total": 59,
+          "coverage": 0.51,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.8219010051684222,
+          "mean_cost": 0.19666666666666666,
+          "n": 300,
+          "risk": 0.026143790849673203
+        },
+        "v4_guard": {
+          "confusion": [
+            [
+              76,
+              0,
+              24
+            ],
+            [
+              0,
+              76,
+              24
+            ],
+            [
+              4,
+              1,
+              95
+            ]
+          ],
+          "correct": 247,
+          "cost_total": 66,
+          "coverage": 0.5233333333333333,
+          "false_expense": 1,
+          "false_expense_rate": 0.005,
+          "gold_non_expense": 200,
+          "macro_f1": 0.8283648369021878,
+          "mean_cost": 0.22,
+          "n": 300,
+          "risk": 0.03184713375796178
+        }
+      },
+      "system": "L2",
+      "transitions": {
+        "draft->http": {
+          "correct_to_wrong": 0,
+          "n_changed": 0,
+          "n_comparable": 300,
+          "wrong_to_correct": 0
+        },
+        "extract->draft": {
+          "correct_to_wrong": 0,
+          "n_changed": 0,
+          "n_comparable": 300,
+          "wrong_to_correct": 0
+        },
+        "raw->threshold": {
+          "correct_to_wrong": 6,
+          "n_changed": 12,
+          "n_comparable": 300,
+          "wrong_to_correct": 3
+        },
+        "threshold->v4_guard": {
+          "correct_to_wrong": 12,
+          "n_changed": 14,
+          "n_comparable": 300,
+          "wrong_to_correct": 2
+        },
+        "u1->u2": {
+          "correct_to_wrong": 2,
+          "n_changed": 2,
+          "n_comparable": 300,
+          "wrong_to_correct": 0
+        },
+        "u2->u3": {
+          "correct_to_wrong": 1,
+          "n_changed": 1,
+          "n_comparable": 300,
+          "wrong_to_correct": 0
+        },
+        "u3->extract": {
+          "correct_to_wrong": 2,
+          "n_changed": 2,
+          "n_comparable": 300,
+          "wrong_to_correct": 0
+        },
+        "v4_guard->u1": {
+          "correct_to_wrong": 0,
+          "n_changed": 1,
+          "n_comparable": 300,
+          "wrong_to_correct": 1
+        }
+      }
+    },
+    {
+      "fold": 5,
+      "n": 300,
+      "oof_parity": {
+        "drift_ids": [],
+        "max_confidence_delta": 3.3306690738754696e-16,
+        "n_bypassed": 0,
+        "n_comparable": 300,
+        "n_fx_transformed": 0
+      },
+      "report_sha256": "6e0c0aad3ea2b2b166c3dc7d91ae2523aca478845c4552ee513fc75877a2f293",
+      "shap_counts": {
+        "max_additive_error": 8.881784197001252e-16,
+        "mismatch_ids": [],
+        "n_additive": 300,
+        "n_final_matches_http": 300,
+        "n_model_scored": 300,
+        "n_present": 300
+      },
+      "stage_metrics": {
+        "draft": {
+          "confusion": [
+            [
+              80,
+              0,
+              20
+            ],
+            [
+              1,
+              58,
+              41
+            ],
+            [
+              7,
+              0,
+              93
+            ]
+          ],
+          "correct": 231,
+          "cost_total": 78,
+          "coverage": 0.4866666666666667,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.7725081698480123,
+          "mean_cost": 0.26,
+          "n": 300,
+          "risk": 0.0547945205479452
+        },
+        "extract": {
+          "confusion": [
+            [
+              80,
+              0,
+              20
+            ],
+            [
+              1,
+              58,
+              41
+            ],
+            [
+              7,
+              0,
+              93
+            ]
+          ],
+          "correct": 231,
+          "cost_total": 78,
+          "coverage": 0.4866666666666667,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.7725081698480123,
+          "mean_cost": 0.26,
+          "n": 300,
+          "risk": 0.0547945205479452
+        },
+        "http": {
+          "confusion": [
+            [
+              80,
+              0,
+              20
+            ],
+            [
+              1,
+              58,
+              41
+            ],
+            [
+              7,
+              0,
+              93
+            ]
+          ],
+          "correct": 231,
+          "cost_total": 78,
+          "coverage": 0.4866666666666667,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.7725081698480123,
+          "mean_cost": 0.26,
+          "n": 300,
+          "risk": 0.0547945205479452
+        },
+        "raw": {
+          "confusion": [
+            [
+              87,
+              0,
+              13
+            ],
+            [
+              1,
+              90,
+              9
+            ],
+            [
+              8,
+              2,
+              90
+            ]
+          ],
+          "correct": 267,
+          "cost_total": 61,
+          "coverage": 0.6266666666666667,
+          "false_expense": 2,
+          "false_expense_rate": 0.01,
+          "gold_non_expense": 200,
+          "macro_f1": 0.891437235271467,
+          "mean_cost": 0.20333333333333334,
+          "n": 300,
+          "risk": 0.05851063829787234
+        },
+        "threshold": {
+          "confusion": [
+            [
+              85,
+              0,
+              15
+            ],
+            [
+              1,
+              76,
+              23
+            ],
+            [
+              7,
+              0,
+              93
+            ]
+          ],
+          "correct": 254,
+          "cost_total": 55,
+          "coverage": 0.5633333333333334,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.8498867281250702,
+          "mean_cost": 0.18333333333333332,
+          "n": 300,
+          "risk": 0.047337278106508875
+        },
+        "u1": {
+          "confusion": [
+            [
+              80,
+              0,
+              20
+            ],
+            [
+              1,
+              62,
+              37
+            ],
+            [
+              7,
+              0,
+              93
+            ]
+          ],
+          "correct": 235,
+          "cost_total": 74,
+          "coverage": 0.5,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.7868319761842221,
+          "mean_cost": 0.24666666666666667,
+          "n": 300,
+          "risk": 0.05333333333333334
+        },
+        "u2": {
+          "confusion": [
+            [
+              80,
+              0,
+              20
+            ],
+            [
+              1,
+              62,
+              37
+            ],
+            [
+              7,
+              0,
+              93
+            ]
+          ],
+          "correct": 235,
+          "cost_total": 74,
+          "coverage": 0.5,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.7868319761842221,
+          "mean_cost": 0.24666666666666667,
+          "n": 300,
+          "risk": 0.05333333333333334
+        },
+        "u3": {
+          "confusion": [
+            [
+              80,
+              0,
+              20
+            ],
+            [
+              1,
+              62,
+              37
+            ],
+            [
+              7,
+              0,
+              93
+            ]
+          ],
+          "correct": 235,
+          "cost_total": 74,
+          "coverage": 0.5,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.7868319761842221,
+          "mean_cost": 0.24666666666666667,
+          "n": 300,
+          "risk": 0.05333333333333334
+        },
+        "v4_guard": {
+          "confusion": [
+            [
+              80,
+              0,
+              20
+            ],
+            [
+              1,
+              62,
+              37
+            ],
+            [
+              7,
+              0,
+              93
+            ]
+          ],
+          "correct": 235,
+          "cost_total": 74,
+          "coverage": 0.5,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.7868319761842221,
+          "mean_cost": 0.24666666666666667,
+          "n": 300,
+          "risk": 0.05333333333333334
+        }
+      },
+      "system": "L2",
+      "transitions": {
+        "draft->http": {
+          "correct_to_wrong": 0,
+          "n_changed": 0,
+          "n_comparable": 300,
+          "wrong_to_correct": 0
+        },
+        "extract->draft": {
+          "correct_to_wrong": 0,
+          "n_changed": 0,
+          "n_comparable": 300,
+          "wrong_to_correct": 0
+        },
+        "raw->threshold": {
+          "correct_to_wrong": 16,
+          "n_changed": 19,
+          "n_comparable": 300,
+          "wrong_to_correct": 3
+        },
+        "threshold->v4_guard": {
+          "correct_to_wrong": 19,
+          "n_changed": 19,
+          "n_comparable": 300,
+          "wrong_to_correct": 0
+        },
+        "u1->u2": {
+          "correct_to_wrong": 0,
+          "n_changed": 0,
+          "n_comparable": 300,
+          "wrong_to_correct": 0
+        },
+        "u2->u3": {
+          "correct_to_wrong": 0,
+          "n_changed": 0,
+          "n_comparable": 300,
+          "wrong_to_correct": 0
+        },
+        "u3->extract": {
+          "correct_to_wrong": 4,
+          "n_changed": 4,
+          "n_comparable": 300,
+          "wrong_to_correct": 0
+        },
+        "v4_guard->u1": {
+          "correct_to_wrong": 0,
+          "n_changed": 0,
+          "n_comparable": 300,
+          "wrong_to_correct": 0
+        }
+      }
+    }
+  ],
+  "plan_sha256": "5357b97d6dbfa350b9b0181e335b1cbd24894126ebaa8c6aa5e78f36d958294f",
+  "pooled": {
+    "B1": {
+      "complete_five_folds": false,
+      "http_macro_f1_ci95": [
+        0.6664327906628631,
+        0.8141014096614516
+      ],
+      "n": 300,
+      "n_families": 60,
+      "shap_final_matches": 295,
+      "shap_model_scored": 300,
+      "stages": {
+        "draft": {
+          "confusion": [
+            [
+              61,
+              0,
+              39
+            ],
+            [
+              0,
+              68,
+              32
+            ],
+            [
+              7,
+              0,
+              93
+            ]
+          ],
+          "correct": 222,
+          "cost_total": 85,
+          "coverage": 0.4533333333333333,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.7467532467532467,
+          "mean_cost": 0.2833333333333333,
+          "n": 300,
+          "risk": 0.051470588235294115
+        },
+        "extract": {
+          "confusion": [
+            [
+              61,
+              0,
+              39
+            ],
+            [
+              0,
+              68,
+              32
+            ],
+            [
+              7,
+              0,
+              93
+            ]
+          ],
+          "correct": 222,
+          "cost_total": 85,
+          "coverage": 0.4533333333333333,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.7467532467532467,
+          "mean_cost": 0.2833333333333333,
+          "n": 300,
+          "risk": 0.051470588235294115
+        },
+        "http": {
+          "confusion": [
+            [
+              61,
+              0,
+              39
+            ],
+            [
+              0,
+              68,
+              32
+            ],
+            [
+              7,
+              0,
+              93
+            ]
+          ],
+          "correct": 222,
+          "cost_total": 85,
+          "coverage": 0.4533333333333333,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.7467532467532467,
+          "mean_cost": 0.2833333333333333,
+          "n": 300,
+          "risk": 0.051470588235294115
+        },
+        "raw": {
+          "confusion": [
+            [
+              64,
+              1,
+              35
+            ],
+            [
+              0,
+              84,
+              16
+            ],
+            [
+              9,
+              0,
+              91
+            ]
+          ],
+          "correct": 239,
+          "cost_total": 79,
+          "coverage": 0.5266666666666666,
+          "false_expense": 1,
+          "false_expense_rate": 0.005,
+          "gold_non_expense": 200,
+          "macro_f1": 0.8000195389580571,
+          "mean_cost": 0.2633333333333333,
+          "n": 300,
+          "risk": 0.06329113924050633
+        },
+        "threshold": {
+          "confusion": [
+            [
+              59,
+              1,
+              40
+            ],
+            [
+              0,
+              82,
+              18
+            ],
+            [
+              8,
+              0,
+              92
+            ]
+          ],
+          "correct": 233,
+          "cost_total": 84,
+          "coverage": 0.5,
+          "false_expense": 1,
+          "false_expense_rate": 0.005,
+          "gold_non_expense": 200,
+          "macro_f1": 0.7795872299117613,
+          "mean_cost": 0.28,
+          "n": 300,
+          "risk": 0.06
+        },
+        "u1": {
+          "confusion": [
+            [
+              61,
+              0,
+              39
+            ],
+            [
+              0,
+              73,
+              27
+            ],
+            [
+              7,
+              0,
+              93
+            ]
+          ],
+          "correct": 227,
+          "cost_total": 80,
+          "coverage": 0.47,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.7627559433917815,
+          "mean_cost": 0.26666666666666666,
+          "n": 300,
+          "risk": 0.04964539007092199
+        },
+        "u2": {
+          "confusion": [
+            [
+              61,
+              0,
+              39
+            ],
+            [
+              0,
+              73,
+              27
+            ],
+            [
+              7,
+              0,
+              93
+            ]
+          ],
+          "correct": 227,
+          "cost_total": 80,
+          "coverage": 0.47,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.7627559433917815,
+          "mean_cost": 0.26666666666666666,
+          "n": 300,
+          "risk": 0.04964539007092199
+        },
+        "u3": {
+          "confusion": [
+            [
+              61,
+              0,
+              39
+            ],
+            [
+              0,
+              73,
+              27
+            ],
+            [
+              7,
+              0,
+              93
+            ]
+          ],
+          "correct": 227,
+          "cost_total": 80,
+          "coverage": 0.47,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.7627559433917815,
+          "mean_cost": 0.26666666666666666,
+          "n": 300,
+          "risk": 0.04964539007092199
+        },
+        "v4_guard": {
+          "confusion": [
+            [
+              59,
+              0,
+              41
+            ],
+            [
+              0,
+              72,
+              28
+            ],
+            [
+              8,
+              0,
+              92
+            ]
+          ],
+          "correct": 223,
+          "cost_total": 85,
+          "coverage": 0.4633333333333333,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.749592323861588,
+          "mean_cost": 0.2833333333333333,
+          "n": 300,
+          "risk": 0.05755395683453238
+        }
+      },
+      "transitions": {
+        "draft->http": {
+          "correct_to_wrong": 0,
+          "wrong_to_correct": 0
+        },
+        "extract->draft": {
+          "correct_to_wrong": 0,
+          "wrong_to_correct": 0
+        },
+        "raw->threshold": {
+          "correct_to_wrong": 7,
+          "wrong_to_correct": 1
+        },
+        "threshold->v4_guard": {
+          "correct_to_wrong": 10,
+          "wrong_to_correct": 0
+        },
+        "u1->u2": {
+          "correct_to_wrong": 0,
+          "wrong_to_correct": 0
+        },
+        "u2->u3": {
+          "correct_to_wrong": 0,
+          "wrong_to_correct": 0
+        },
+        "u3->extract": {
+          "correct_to_wrong": 5,
+          "wrong_to_correct": 0
+        },
+        "v4_guard->u1": {
+          "correct_to_wrong": 0,
+          "wrong_to_correct": 4
+        }
+      }
+    },
+    "B2": {
+      "complete_five_folds": false,
+      "http_macro_f1_ci95": [
+        0.6533013257466028,
+        0.8006299912603043
+      ],
+      "n": 300,
+      "n_families": 60,
+      "shap_final_matches": 300,
+      "shap_model_scored": 300,
+      "stages": {
+        "draft": {
+          "confusion": [
+            [
+              72,
+              0,
+              28
+            ],
+            [
+              0,
+              52,
+              48
+            ],
+            [
+              5,
+              0,
+              95
+            ]
+          ],
+          "correct": 219,
+          "cost_total": 86,
+          "coverage": 0.43,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.7329589531399329,
+          "mean_cost": 0.2866666666666667,
+          "n": 300,
+          "risk": 0.03875968992248062
+        },
+        "extract": {
+          "confusion": [
+            [
+              72,
+              0,
+              28
+            ],
+            [
+              0,
+              52,
+              48
+            ],
+            [
+              5,
+              0,
+              95
+            ]
+          ],
+          "correct": 219,
+          "cost_total": 86,
+          "coverage": 0.43,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.7329589531399329,
+          "mean_cost": 0.2866666666666667,
+          "n": 300,
+          "risk": 0.03875968992248062
+        },
+        "http": {
+          "confusion": [
+            [
+              72,
+              0,
+              28
+            ],
+            [
+              0,
+              52,
+              48
+            ],
+            [
+              5,
+              0,
+              95
+            ]
+          ],
+          "correct": 219,
+          "cost_total": 86,
+          "coverage": 0.43,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.7329589531399329,
+          "mean_cost": 0.2866666666666667,
+          "n": 300,
+          "risk": 0.03875968992248062
+        },
+        "raw": {
+          "confusion": [
+            [
+              84,
+              1,
+              15
+            ],
+            [
+              0,
+              94,
+              6
+            ],
+            [
+              20,
+              13,
+              67
+            ]
+          ],
+          "correct": 245,
+          "cost_total": 201,
+          "coverage": 0.7066666666666667,
+          "false_expense": 14,
+          "false_expense_rate": 0.07,
+          "gold_non_expense": 200,
+          "macro_f1": 0.8133805076858894,
+          "mean_cost": 0.67,
+          "n": 300,
+          "risk": 0.16037735849056603
+        },
+        "threshold": {
+          "confusion": [
+            [
+              77,
+              0,
+              23
+            ],
+            [
+              0,
+              69,
+              31
+            ],
+            [
+              10,
+              0,
+              90
+            ]
+          ],
+          "correct": 236,
+          "cost_total": 74,
+          "coverage": 0.52,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.792600792378257,
+          "mean_cost": 0.24666666666666667,
+          "n": 300,
+          "risk": 0.0641025641025641
+        },
+        "u1": {
+          "confusion": [
+            [
+              74,
+              0,
+              26
+            ],
+            [
+              0,
+              56,
+              44
+            ],
+            [
+              7,
+              0,
+              93
+            ]
+          ],
+          "correct": 223,
+          "cost_total": 84,
+          "coverage": 0.45666666666666667,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.7476175368535095,
+          "mean_cost": 0.28,
+          "n": 300,
+          "risk": 0.051094890510948905
+        },
+        "u2": {
+          "confusion": [
+            [
+              73,
+              0,
+              27
+            ],
+            [
+              0,
+              56,
+              44
+            ],
+            [
+              5,
+              0,
+              95
+            ]
+          ],
+          "correct": 224,
+          "cost_total": 81,
+          "coverage": 0.44666666666666666,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.750819717111852,
+          "mean_cost": 0.27,
+          "n": 300,
+          "risk": 0.03731343283582089
+        },
+        "u3": {
+          "confusion": [
+            [
+              73,
+              0,
+              27
+            ],
+            [
+              0,
+              55,
+              45
+            ],
+            [
+              5,
+              0,
+              95
+            ]
+          ],
+          "correct": 223,
+          "cost_total": 82,
+          "coverage": 0.44333333333333336,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.7471708751157827,
+          "mean_cost": 0.2733333333333333,
+          "n": 300,
+          "risk": 0.03759398496240601
+        },
+        "v4_guard": {
+          "confusion": [
+            [
+              73,
+              0,
+              27
+            ],
+            [
+              0,
+              53,
+              47
+            ],
+            [
+              7,
+              0,
+              93
+            ]
+          ],
+          "correct": 219,
+          "cost_total": 88,
+          "coverage": 0.44333333333333336,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.733516927370199,
+          "mean_cost": 0.29333333333333333,
+          "n": 300,
+          "risk": 0.05263157894736842
+        }
+      },
+      "transitions": {
+        "draft->http": {
+          "correct_to_wrong": 0,
+          "wrong_to_correct": 0
+        },
+        "extract->draft": {
+          "correct_to_wrong": 0,
+          "wrong_to_correct": 0
+        },
+        "raw->threshold": {
+          "correct_to_wrong": 32,
+          "wrong_to_correct": 23
+        },
+        "threshold->v4_guard": {
+          "correct_to_wrong": 20,
+          "wrong_to_correct": 3
+        },
+        "u1->u2": {
+          "correct_to_wrong": 1,
+          "wrong_to_correct": 2
+        },
+        "u2->u3": {
+          "correct_to_wrong": 1,
+          "wrong_to_correct": 0
+        },
+        "u3->extract": {
+          "correct_to_wrong": 4,
+          "wrong_to_correct": 0
+        },
+        "v4_guard->u1": {
+          "correct_to_wrong": 0,
+          "wrong_to_correct": 4
+        }
+      }
+    },
+    "L1": {
+      "complete_five_folds": false,
+      "http_macro_f1_ci95": [
+        0.7375984420192182,
+        0.8606165509869541
+      ],
+      "n": 300,
+      "n_families": 60,
+      "shap_final_matches": 300,
+      "shap_model_scored": 300,
+      "stages": {
+        "draft": {
+          "confusion": [
+            [
+              77,
+              0,
+              23
+            ],
+            [
+              0,
+              69,
+              31
+            ],
+            [
+              6,
+              0,
+              94
+            ]
+          ],
+          "correct": 240,
+          "cost_total": 66,
+          "coverage": 0.5066666666666667,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.805387539370373,
+          "mean_cost": 0.22,
+          "n": 300,
+          "risk": 0.039473684210526314
+        },
+        "extract": {
+          "confusion": [
+            [
+              77,
+              0,
+              23
+            ],
+            [
+              0,
+              69,
+              31
+            ],
+            [
+              6,
+              0,
+              94
+            ]
+          ],
+          "correct": 240,
+          "cost_total": 66,
+          "coverage": 0.5066666666666667,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.805387539370373,
+          "mean_cost": 0.22,
+          "n": 300,
+          "risk": 0.039473684210526314
+        },
+        "http": {
+          "confusion": [
+            [
+              77,
+              0,
+              23
+            ],
+            [
+              0,
+              69,
+              31
+            ],
+            [
+              6,
+              0,
+              94
+            ]
+          ],
+          "correct": 240,
+          "cost_total": 66,
+          "coverage": 0.5066666666666667,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.805387539370373,
+          "mean_cost": 0.22,
+          "n": 300,
+          "risk": 0.039473684210526314
+        },
+        "raw": {
+          "confusion": [
+            [
+              83,
+              2,
+              15
+            ],
+            [
+              0,
+              94,
+              6
+            ],
+            [
+              11,
+              2,
+              87
+            ]
+          ],
+          "correct": 264,
+          "cost_total": 83,
+          "coverage": 0.64,
+          "false_expense": 4,
+          "false_expense_rate": 0.02,
+          "gold_non_expense": 200,
+          "macro_f1": 0.8805678380420648,
+          "mean_cost": 0.27666666666666667,
+          "n": 300,
+          "risk": 0.078125
+        },
+        "threshold": {
+          "confusion": [
+            [
+              80,
+              0,
+              20
+            ],
+            [
+              0,
+              91,
+              9
+            ],
+            [
+              9,
+              0,
+              91
+            ]
+          ],
+          "correct": 262,
+          "cost_total": 47,
+          "coverage": 0.6,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.8755710516618022,
+          "mean_cost": 0.15666666666666668,
+          "n": 300,
+          "risk": 0.05
+        },
+        "u1": {
+          "confusion": [
+            [
+              79,
+              0,
+              21
+            ],
+            [
+              0,
+              75,
+              25
+            ],
+            [
+              9,
+              0,
+              91
+            ]
+          ],
+          "correct": 245,
+          "cost_total": 64,
+          "coverage": 0.5433333333333333,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.8218336261697425,
+          "mean_cost": 0.21333333333333335,
+          "n": 300,
+          "risk": 0.05521472392638037
+        },
+        "u2": {
+          "confusion": [
+            [
+              78,
+              0,
+              22
+            ],
+            [
+              0,
+              75,
+              25
+            ],
+            [
+              6,
+              0,
+              94
+            ]
+          ],
+          "correct": 247,
+          "cost_total": 59,
+          "coverage": 0.53,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.8283506438837486,
+          "mean_cost": 0.19666666666666666,
+          "n": 300,
+          "risk": 0.03773584905660377
+        },
+        "u3": {
+          "confusion": [
+            [
+              78,
+              0,
+              22
+            ],
+            [
+              0,
+              74,
+              26
+            ],
+            [
+              6,
+              0,
+              94
+            ]
+          ],
+          "correct": 246,
+          "cost_total": 60,
+          "coverage": 0.5266666666666666,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.8250867679108104,
+          "mean_cost": 0.2,
+          "n": 300,
+          "risk": 0.0379746835443038
+        },
+        "v4_guard": {
+          "confusion": [
+            [
+              79,
+              0,
+              21
+            ],
+            [
+              0,
+              75,
+              25
+            ],
+            [
+              9,
+              0,
+              91
+            ]
+          ],
+          "correct": 245,
+          "cost_total": 64,
+          "coverage": 0.5433333333333333,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 200,
+          "macro_f1": 0.8218336261697425,
+          "mean_cost": 0.21333333333333335,
+          "n": 300,
+          "risk": 0.05521472392638037
+        }
+      },
+      "transitions": {
+        "draft->http": {
+          "correct_to_wrong": 0,
+          "wrong_to_correct": 0
+        },
+        "extract->draft": {
+          "correct_to_wrong": 0,
+          "wrong_to_correct": 0
+        },
+        "raw->threshold": {
+          "correct_to_wrong": 6,
+          "wrong_to_correct": 4
+        },
+        "threshold->v4_guard": {
+          "correct_to_wrong": 17,
+          "wrong_to_correct": 0
+        },
+        "u1->u2": {
+          "correct_to_wrong": 1,
+          "wrong_to_correct": 3
+        },
+        "u2->u3": {
+          "correct_to_wrong": 1,
+          "wrong_to_correct": 0
+        },
+        "u3->extract": {
+          "correct_to_wrong": 6,
+          "wrong_to_correct": 0
+        },
+        "v4_guard->u1": {
+          "correct_to_wrong": 0,
+          "wrong_to_correct": 0
+        }
+      }
+    },
+    "L2": {
+      "complete_five_folds": true,
+      "http_macro_f1_ci95": [
+        0.7738388649508817,
+        0.8281362365635182
+      ],
+      "n": 1500,
+      "n_families": 300,
+      "shap_final_matches": 1500,
+      "shap_model_scored": 1500,
+      "stages": {
+        "draft": {
+          "confusion": [
+            [
+              397,
+              0,
+              103
+            ],
+            [
+              2,
+              324,
+              174
+            ],
+            [
+              24,
+              0,
+              476
+            ]
+          ],
+          "correct": 1197,
+          "cost_total": 331,
+          "coverage": 0.498,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 1000,
+          "macro_f1": 0.8021408854997466,
+          "mean_cost": 0.22066666666666668,
+          "n": 1500,
+          "risk": 0.03480589022757698
+        },
+        "extract": {
+          "confusion": [
+            [
+              397,
+              0,
+              103
+            ],
+            [
+              2,
+              324,
+              174
+            ],
+            [
+              24,
+              0,
+              476
+            ]
+          ],
+          "correct": 1197,
+          "cost_total": 331,
+          "coverage": 0.498,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 1000,
+          "macro_f1": 0.8021408854997466,
+          "mean_cost": 0.22066666666666668,
+          "n": 1500,
+          "risk": 0.03480589022757698
+        },
+        "http": {
+          "confusion": [
+            [
+              397,
+              0,
+              103
+            ],
+            [
+              2,
+              324,
+              174
+            ],
+            [
+              24,
+              0,
+              476
+            ]
+          ],
+          "correct": 1197,
+          "cost_total": 331,
+          "coverage": 0.498,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 1000,
+          "macro_f1": 0.8021408854997466,
+          "mean_cost": 0.22066666666666668,
+          "n": 1500,
+          "risk": 0.03480589022757698
+        },
+        "raw": {
+          "confusion": [
+            [
+              427,
+              8,
+              65
+            ],
+            [
+              4,
+              464,
+              32
+            ],
+            [
+              40,
+              21,
+              439
+            ]
+          ],
+          "correct": 1330,
+          "cost_total": 479,
+          "coverage": 0.6426666666666667,
+          "false_expense": 29,
+          "false_expense_rate": 0.029,
+          "gold_non_expense": 1000,
+          "macro_f1": 0.8871792681006093,
+          "mean_cost": 0.31933333333333336,
+          "n": 1500,
+          "risk": 0.07572614107883817
+        },
+        "threshold": {
+          "confusion": [
+            [
+              410,
+              0,
+              90
+            ],
+            [
+              2,
+              413,
+              85
+            ],
+            [
+              28,
+              5,
+              467
+            ]
+          ],
+          "correct": 1290,
+          "cost_total": 287,
+          "coverage": 0.572,
+          "false_expense": 5,
+          "false_expense_rate": 0.005,
+          "gold_non_expense": 1000,
+          "macro_f1": 0.8633286527187763,
+          "mean_cost": 0.19133333333333333,
+          "n": 1500,
+          "risk": 0.04079254079254079
+        },
+        "u1": {
+          "confusion": [
+            [
+              401,
+              0,
+              99
+            ],
+            [
+              2,
+              351,
+              147
+            ],
+            [
+              27,
+              0,
+              473
+            ]
+          ],
+          "correct": 1225,
+          "cost_total": 306,
+          "coverage": 0.5206666666666667,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 1000,
+          "macro_f1": 0.8211077996941608,
+          "mean_cost": 0.204,
+          "n": 1500,
+          "risk": 0.03713188220230474
+        },
+        "u2": {
+          "confusion": [
+            [
+              400,
+              0,
+              100
+            ],
+            [
+              2,
+              349,
+              149
+            ],
+            [
+              24,
+              0,
+              476
+            ]
+          ],
+          "correct": 1225,
+          "cost_total": 303,
+          "coverage": 0.5166666666666667,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 1000,
+          "macro_f1": 0.8210724803802671,
+          "mean_cost": 0.202,
+          "n": 1500,
+          "risk": 0.03354838709677419
+        },
+        "u3": {
+          "confusion": [
+            [
+              400,
+              0,
+              100
+            ],
+            [
+              2,
+              343,
+              155
+            ],
+            [
+              24,
+              0,
+              476
+            ]
+          ],
+          "correct": 1219,
+          "cost_total": 309,
+          "coverage": 0.5126666666666667,
+          "false_expense": 0,
+          "false_expense_rate": 0.0,
+          "gold_non_expense": 1000,
+          "macro_f1": 0.8170154203546992,
+          "mean_cost": 0.206,
+          "n": 1500,
+          "risk": 0.033810143042912875
+        },
+        "v4_guard": {
+          "confusion": [
+            [
+              399,
+              0,
+              101
+            ],
+            [
+              2,
+              351,
+              147
+            ],
+            [
+              27,
+              1,
+              472
+            ]
+          ],
+          "correct": 1222,
+          "cost_total": 318,
+          "coverage": 0.52,
+          "false_expense": 1,
+          "false_expense_rate": 0.001,
+          "gold_non_expense": 1000,
+          "macro_f1": 0.819209315626186,
+          "mean_cost": 0.212,
+          "n": 1500,
+          "risk": 0.038461538461538464
+        }
+      },
+      "transitions": {
+        "draft->http": {
+          "correct_to_wrong": 0,
+          "wrong_to_correct": 0
+        },
+        "extract->draft": {
+          "correct_to_wrong": 0,
+          "wrong_to_correct": 0
+        },
+        "raw->threshold": {
+          "correct_to_wrong": 68,
+          "wrong_to_correct": 28
+        },
+        "threshold->v4_guard": {
+          "correct_to_wrong": 73,
+          "wrong_to_correct": 5
+        },
+        "u1->u2": {
+          "correct_to_wrong": 3,
+          "wrong_to_correct": 3
+        },
+        "u2->u3": {
+          "correct_to_wrong": 6,
+          "wrong_to_correct": 0
+        },
+        "u3->extract": {
+          "correct_to_wrong": 22,
+          "wrong_to_correct": 0
+        },
+        "v4_guard->u1": {
+          "correct_to_wrong": 0,
+          "wrong_to_correct": 3
+        }
+      }
+    }
+  },
+  "scope": "Independent recount of recorded HTTP row evidence; no fresh inference and no locked data. SHAP error/label check values from reported rows, not recomputed from absent contributions.",
+  "status": "PASS"
+}
