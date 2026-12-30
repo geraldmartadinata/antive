@@ -90,3 +90,5 @@ A2 LC10 outer fold 2: COMPLETE, inner-selected C=0.1, raw macro-F1=0.906285, fal
 A2 LC10 outer fold 3: COMPLETE, inner-selected C=5, raw macro-F1=0.890434, false-expense=3/200. Archive LC10-outer_3.zip SHA256 0878a61e3bed60cabc94ece66acfb78bfbb2a6bcadb1e13a6e0a0d14352a6143 (153026 B); exact raw members/marker verified. Resume next uncompleted fold using PREFIT command, restore-all first on a clean checkout.
 
 A2 LC10 outer fold 4: COMPLETE, inner-selected C=0.1, raw macro-F1=0.860045, false-expense=11/200. Archive LC10-outer_4.zip SHA256 cb3915b9a252d9c23be446189ee7394479f2d1b87da8195428b64d002b4ad4db (146543 B); exact raw members/marker verified. Resume next uncompleted fold using PREFIT command, restore-all first on a clean checkout.
+
+A2 LC10 outer fold 5: COMPLETE, inner-selected C=0.1, raw macro-F1=0.846677, false-expense=7/200. Archive LC10-outer_5.zip SHA256 a91ee714a50834a0ff6759bbacdc713d90b1da6ee553edad8570d7c1eefc8393 (150867 B); exact raw members/marker verified. Resume next uncompleted fold using PREFIT command, restore-all first on a clean checkout.
