@@ -33,3 +33,8 @@ Regret audit: `node research/v5/regret/simulate.cjs /tmp/regret-audit`,
 one set and 30/121 multi-candidate nodes. Efficiency gate fails, use
 "urutan pertanyaan berbasis perolehan informasi"; sensitivity CSV/JSON and
 compressed raw-session evidence. No app changes to Regret, no training.
+
+A5 next: frozen V4 perturbation audit, preregistered
+`research/v5/shap/PERTURBATION_PROTOCOL.md`. Fifty fictional pairs each
+item / amount / negation / time, 50 faithfulness deletion comparisons.
+No fit or locked-test access. Separate candidate V5 audit after G1/M2.
