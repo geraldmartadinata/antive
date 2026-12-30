@@ -90,3 +90,11 @@ parity and SHAP additivity/final-label parity. First-fold differences
 versus B1 are descriptive only. All rows/digests under folds/.
 Next additional completed calibrations B2/L1 outer_2, B1 outer_2/3,
 L2 outer_2..5. Remaining folds follow completion markers.
+
+M2 HTTP batch: B1 fold2 .787414 false1/200, fold3 .794417 false0;
+B2 fold2 .823743 false0; L1 fold2 .821361 false0. L2 all five completed:
+F1 .791814/.818200/.810725/.815427/.772508, each false0/200, pooled
+1500 rows F1 .802141, false0/1000; 1500/1500 exact and final SHAP parity
+and no comparable OOF drift. B1 historical mismatches preserved.
+A4 slice analysis and A6 independent verification have local paths.
+Next B2/L1 fold3, B1 fold4, L3 fold1 and remaining marker-ready folds.
