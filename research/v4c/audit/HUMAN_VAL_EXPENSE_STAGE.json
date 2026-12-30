@@ -1,0 +1,467 @@
+{
+  "schema": 1,
+  "scope": "Post-hoc audit of already saved HUMAN_VAL inference; no new model call/training/validation access",
+  "data": {
+    "n": 60,
+    "label_counts": {
+      "purchase": 19,
+      "expense": 18,
+      "clarify": 23
+    },
+    "gold_expense_denominator": 18,
+    "input_sha256": "74a2305b4c113720d4ce7ca0148b7f226257735baaf7fa6aeff47ee2808fe045",
+    "protocol_sha256": "42975a1329a0190bcad4f7f071547e06fcd2c6e0af8b93b80f6cae15a5005b12"
+  },
+  "evidence": {
+    "ref": "7ae5ba5b62ac5fe3c727550c1b03ddea16fcbd4a",
+    "public_aggregates": {
+      "E0": {
+        "path": "research/v4c/results/E0/aggregate.json",
+        "candidate_sha": "c359c31559994da42b400b2b0e9afc6de024addc",
+        "aggregate_stage_keys": [
+          "http"
+        ],
+        "contains_rows": false
+      },
+      "E1": {
+        "path": "research/v4c/results/E1/evaluation/development.aggregate.json",
+        "candidate_sha": "cfb637c17415a7bcf24ca70e8eed2cb49ffb3a61",
+        "aggregate_stage_keys": [
+          "http"
+        ],
+        "contains_rows": false
+      },
+      "E2": {
+        "path": "research/v4c/results/E2/evaluation/development.aggregate.json",
+        "candidate_sha": "2d9e8dc9e19cfb2a79b30021f99e29d086fbeacc",
+        "aggregate_stage_keys": [
+          "http"
+        ],
+        "contains_rows": false
+      },
+      "E3": {
+        "path": "research/v4c/results/E3/evaluation/development.aggregate.json",
+        "candidate_sha": "5b1a848cae23a3a848c3a1496ab486c8d4a91e2c",
+        "aggregate_stage_keys": [
+          "http"
+        ],
+        "contains_rows": false
+      }
+    },
+    "e0_private_cache": {
+      "sha256": "d8d65b5eb6fae97909ad276e95fd7b0ee029de92b8763a1671e695698c99a046",
+      "verification": "Authenticated encrypted backup restored and plaintext hash matched receipt; decrypted in memory, processed gold/stage labels only, no source text or identifiers released"
+    },
+    "serialization_code": [
+      {
+        "path": "research/v4c/evaluate_locked.py",
+        "lines": "391,394–406",
+        "finding": "row diagnostics returned via captured worker stdout in memory"
+      },
+      {
+        "path": "research/v4c/evaluate_development.py",
+        "lines": "55–61",
+        "finding": "summary excludes rows and persists metrics.http only"
+      },
+      {
+        "path": "research/v4c/evaluate_development.py",
+        "lines": "163–185",
+        "finding": "one-shot worker results aggregated and paired; private cache written only when baseline is None (E0); E1–E3 cache not written"
+      }
+    ],
+    "encrypted_candidate_archive_metadata": [
+      {
+        "ciphertext_sha256": "d4e9c3217942860c041c0710eced35c41e22842a6e1cc19703c2fb41695a6c45",
+        "member_count": 5,
+        "member_categories": "Exact local runtime bundle(s), manifests, held-new TRAINING OOF tables/provenance only",
+        "candidate_validation_trace_member": false,
+        "verification": "Authenticated tar directory metadata only; extracted/opened no members"
+      },
+      {
+        "ciphertext_sha256": "e1b9fdc56ce4cb0fd9e916d5e218b60e30af2c8fa99ae1c1ba06cd0d4f7fd563",
+        "member_count": 6,
+        "member_categories": "Exact local runtime bundle(s), manifests, held-new TRAINING OOF tables/provenance only",
+        "candidate_validation_trace_member": false,
+        "verification": "Authenticated tar directory metadata only; extracted/opened no members"
+      }
+    ]
+  },
+  "experiments": {
+    "E0": {
+      "all_model_scored": 60,
+      "gold_expense_model_scored": 18,
+      "stages": {
+        "raw": {
+          "gold_expense": 18,
+          "expense": 12,
+          "purchase": 2,
+          "clarify": 4,
+          "missing_or_bypass": 0,
+          "available": 18,
+          "status": "retained_exact"
+        },
+        "threshold": {
+          "gold_expense": 18,
+          "expense": 11,
+          "purchase": 2,
+          "clarify": 5,
+          "missing_or_bypass": 0,
+          "available": 18,
+          "status": "retained_exact"
+        },
+        "v4_guard": {
+          "gold_expense": 18,
+          "expense": 9,
+          "purchase": 2,
+          "clarify": 7,
+          "missing_or_bypass": 0,
+          "available": 18,
+          "status": "retained_exact"
+        },
+        "u1": {
+          "gold_expense": 18,
+          "expense": 9,
+          "purchase": 2,
+          "clarify": 7,
+          "missing_or_bypass": 0,
+          "available": 18,
+          "status": "retained_exact"
+        },
+        "u2": {
+          "gold_expense": 18,
+          "expense": 9,
+          "purchase": 2,
+          "clarify": 7,
+          "missing_or_bypass": 0,
+          "available": 18,
+          "status": "retained_exact"
+        },
+        "u3": {
+          "gold_expense": 18,
+          "expense": 9,
+          "purchase": 2,
+          "clarify": 7,
+          "missing_or_bypass": 0,
+          "available": 18,
+          "status": "retained_exact"
+        },
+        "extract": {
+          "gold_expense": 18,
+          "expense": 9,
+          "purchase": 2,
+          "clarify": 7,
+          "missing_or_bypass": 0,
+          "available": 18,
+          "status": "retained_exact"
+        },
+        "http": {
+          "gold_expense": 18,
+          "expense": 9,
+          "purchase": 2,
+          "clarify": 7,
+          "missing_or_bypass": 0,
+          "available": 18,
+          "status": "retained_exact"
+        }
+      },
+      "transitions": {
+        "raw->threshold": {
+          "paired": 18,
+          "expense_to_other": 1,
+          "other_to_expense": 0,
+          "changed": 1,
+          "unavailable_pairs": 0
+        },
+        "threshold->v4_guard": {
+          "paired": 18,
+          "expense_to_other": 2,
+          "other_to_expense": 0,
+          "changed": 2,
+          "unavailable_pairs": 0
+        },
+        "v4_guard->u1": {
+          "paired": 18,
+          "expense_to_other": 0,
+          "other_to_expense": 0,
+          "changed": 0,
+          "unavailable_pairs": 0
+        },
+        "u1->u2": {
+          "paired": 18,
+          "expense_to_other": 0,
+          "other_to_expense": 0,
+          "changed": 0,
+          "unavailable_pairs": 0
+        },
+        "u2->u3": {
+          "paired": 18,
+          "expense_to_other": 0,
+          "other_to_expense": 0,
+          "changed": 0,
+          "unavailable_pairs": 0
+        },
+        "u3->extract": {
+          "paired": 18,
+          "expense_to_other": 0,
+          "other_to_expense": 0,
+          "changed": 0,
+          "unavailable_pairs": 0
+        },
+        "extract->http": {
+          "paired": 18,
+          "expense_to_other": 0,
+          "other_to_expense": 0,
+          "changed": 0,
+          "unavailable_pairs": 0
+        }
+      },
+      "transitions_status": "retained_exact"
+    },
+    "E1": {
+      "all_model_scored": 60,
+      "gold_expense_model_scored": 18,
+      "stages": {
+        "raw": {
+          "gold_expense": 18,
+          "expense": null,
+          "purchase": null,
+          "clarify": null,
+          "missing_or_bypass": null,
+          "available": null,
+          "status": "not_retained"
+        },
+        "threshold": {
+          "gold_expense": 18,
+          "expense": null,
+          "purchase": null,
+          "clarify": null,
+          "missing_or_bypass": null,
+          "available": null,
+          "status": "not_retained"
+        },
+        "v4_guard": {
+          "gold_expense": 18,
+          "expense": null,
+          "purchase": null,
+          "clarify": null,
+          "missing_or_bypass": null,
+          "available": null,
+          "status": "not_retained"
+        },
+        "u1": {
+          "gold_expense": 18,
+          "expense": null,
+          "purchase": null,
+          "clarify": null,
+          "missing_or_bypass": null,
+          "available": null,
+          "status": "not_retained"
+        },
+        "u2": {
+          "gold_expense": 18,
+          "expense": null,
+          "purchase": null,
+          "clarify": null,
+          "missing_or_bypass": null,
+          "available": null,
+          "status": "not_retained"
+        },
+        "u3": {
+          "gold_expense": 18,
+          "expense": null,
+          "purchase": null,
+          "clarify": null,
+          "missing_or_bypass": null,
+          "available": null,
+          "status": "not_retained"
+        },
+        "extract": {
+          "gold_expense": 18,
+          "expense": null,
+          "purchase": null,
+          "clarify": null,
+          "missing_or_bypass": null,
+          "available": null,
+          "status": "not_retained"
+        },
+        "http": {
+          "gold_expense": 18,
+          "purchase": 2,
+          "expense": 9,
+          "clarify": 7,
+          "missing_or_bypass": 0,
+          "available": 18,
+          "status": "retained_exact_http_confusion"
+        }
+      },
+      "transitions": null,
+      "transitions_status": "not_retained"
+    },
+    "E2": {
+      "all_model_scored": 60,
+      "gold_expense_model_scored": 18,
+      "stages": {
+        "raw": {
+          "gold_expense": 18,
+          "expense": null,
+          "purchase": null,
+          "clarify": null,
+          "missing_or_bypass": null,
+          "available": null,
+          "status": "not_retained"
+        },
+        "threshold": {
+          "gold_expense": 18,
+          "expense": null,
+          "purchase": null,
+          "clarify": null,
+          "missing_or_bypass": null,
+          "available": null,
+          "status": "not_retained"
+        },
+        "v4_guard": {
+          "gold_expense": 18,
+          "expense": null,
+          "purchase": null,
+          "clarify": null,
+          "missing_or_bypass": null,
+          "available": null,
+          "status": "not_retained"
+        },
+        "u1": {
+          "gold_expense": 18,
+          "expense": null,
+          "purchase": null,
+          "clarify": null,
+          "missing_or_bypass": null,
+          "available": null,
+          "status": "not_retained"
+        },
+        "u2": {
+          "gold_expense": 18,
+          "expense": null,
+          "purchase": null,
+          "clarify": null,
+          "missing_or_bypass": null,
+          "available": null,
+          "status": "not_retained"
+        },
+        "u3": {
+          "gold_expense": 18,
+          "expense": null,
+          "purchase": null,
+          "clarify": null,
+          "missing_or_bypass": null,
+          "available": null,
+          "status": "not_retained"
+        },
+        "extract": {
+          "gold_expense": 18,
+          "expense": null,
+          "purchase": null,
+          "clarify": null,
+          "missing_or_bypass": null,
+          "available": null,
+          "status": "not_retained"
+        },
+        "http": {
+          "gold_expense": 18,
+          "purchase": 2,
+          "expense": 9,
+          "clarify": 7,
+          "missing_or_bypass": 0,
+          "available": 18,
+          "status": "retained_exact_http_confusion"
+        }
+      },
+      "transitions": null,
+      "transitions_status": "not_retained"
+    },
+    "E3": {
+      "all_model_scored": 60,
+      "gold_expense_model_scored": 18,
+      "stages": {
+        "raw": {
+          "gold_expense": 18,
+          "expense": null,
+          "purchase": null,
+          "clarify": null,
+          "missing_or_bypass": null,
+          "available": null,
+          "status": "not_retained"
+        },
+        "threshold": {
+          "gold_expense": 18,
+          "expense": null,
+          "purchase": null,
+          "clarify": null,
+          "missing_or_bypass": null,
+          "available": null,
+          "status": "not_retained"
+        },
+        "v4_guard": {
+          "gold_expense": 18,
+          "expense": null,
+          "purchase": null,
+          "clarify": null,
+          "missing_or_bypass": null,
+          "available": null,
+          "status": "not_retained"
+        },
+        "u1": {
+          "gold_expense": 18,
+          "expense": null,
+          "purchase": null,
+          "clarify": null,
+          "missing_or_bypass": null,
+          "available": null,
+          "status": "not_retained"
+        },
+        "u2": {
+          "gold_expense": 18,
+          "expense": null,
+          "purchase": null,
+          "clarify": null,
+          "missing_or_bypass": null,
+          "available": null,
+          "status": "not_retained"
+        },
+        "u3": {
+          "gold_expense": 18,
+          "expense": null,
+          "purchase": null,
+          "clarify": null,
+          "missing_or_bypass": null,
+          "available": null,
+          "status": "not_retained"
+        },
+        "extract": {
+          "gold_expense": 18,
+          "expense": null,
+          "purchase": null,
+          "clarify": null,
+          "missing_or_bypass": null,
+          "available": null,
+          "status": "not_retained"
+        },
+        "http": {
+          "gold_expense": 18,
+          "purchase": 2,
+          "expense": 9,
+          "clarify": 7,
+          "missing_or_bypass": 0,
+          "available": 18,
+          "status": "retained_exact_http_confusion"
+        }
+      },
+      "transitions": null,
+      "transitions_status": "not_retained"
+    }
+  },
+  "observations": [
+    "All four final HTTP gold-expense marginals are exactly 9 expense, 7 clarify and 2 purchase; marginal equality does not establish same cases.",
+    "E0 raw missed 6/18 (4 clarify, 2 purchase), threshold additionally changed 1 expense to clarify and V4 guard changed 2 expense to clarify; no subsequent stage label changes. This is descriptive attribution of stage transitions only, not proof of semantic root cause.",
+    "E1–E3 intermediate stage traces not retained; no inference on missing counts. All 60 model-scored, so absence of intermediate evidence is archive omission rather than observed model bypass.",
+    "Do not substitute training OOF or old regression results for HUMAN_VAL. No repeat evaluation, no training, no locked test."
+  ]
+}
