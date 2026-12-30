@@ -1,0 +1,900 @@
+{
+  "status": "PASS",
+  "row_slot_checks": 16524,
+  "reports": {
+    "baseline.json": {
+      "sha256": "3339d55919dd666786e75fa7b3ed6684d35a36f957f12192394494ecc784f6d8",
+      "http": {
+        "item": {
+          "n": 162,
+          "positive_n": 156,
+          "exact": 138,
+          "correct_empty": 5,
+          "empty": 16,
+          "wrong": 3,
+          "positive_exact_rate": 0.884615,
+          "positive_exact_ci95": [
+            0.824988,
+            0.925756
+          ],
+          "wrong_rate": 0.018519,
+          "wrong_ci95": [
+            0.006318,
+            0.053025
+          ]
+        },
+        "price": {
+          "n": 162,
+          "positive_n": 143,
+          "exact": 132,
+          "correct_empty": 17,
+          "empty": 11,
+          "wrong": 2,
+          "positive_exact_rate": 0.923077,
+          "positive_exact_ci95": [
+            0.867511,
+            0.956507
+          ],
+          "wrong_rate": 0.012346,
+          "wrong_ci95": [
+            0.003392,
+            0.043891
+          ]
+        },
+        "method": {
+          "n": 162,
+          "positive_n": 136,
+          "exact": 128,
+          "correct_empty": 26,
+          "empty": 8,
+          "wrong": 0,
+          "positive_exact_rate": 0.941176,
+          "positive_exact_ci95": [
+            0.88822,
+            0.969895
+          ],
+          "wrong_rate": 0.0,
+          "wrong_ci95": [
+            0.0,
+            0.023163
+          ]
+        },
+        "months": {
+          "n": 162,
+          "positive_n": 74,
+          "exact": 56,
+          "correct_empty": 87,
+          "empty": 18,
+          "wrong": 1,
+          "positive_exact_rate": 0.756757,
+          "positive_exact_ci95": [
+            0.647937,
+            0.840235
+          ],
+          "wrong_rate": 0.006173,
+          "wrong_ci95": [
+            0.00109,
+            0.034133
+          ]
+        },
+        "dp": {
+          "n": 162,
+          "positive_n": 65,
+          "exact": 64,
+          "correct_empty": 97,
+          "empty": 1,
+          "wrong": 0,
+          "positive_exact_rate": 0.984615,
+          "positive_exact_ci95": [
+            0.917867,
+            0.997279
+          ],
+          "wrong_rate": 0.0,
+          "wrong_ci95": [
+            0.0,
+            0.023163
+          ]
+        },
+        "fees": {
+          "n": 162,
+          "positive_n": 74,
+          "exact": 73,
+          "correct_empty": 88,
+          "empty": 1,
+          "wrong": 0,
+          "positive_exact_rate": 0.986486,
+          "positive_exact_ci95": [
+            0.927346,
+            0.997611
+          ],
+          "wrong_rate": 0.0,
+          "wrong_ci95": [
+            0.0,
+            0.023163
+          ]
+        },
+        "payment": {
+          "n": 162,
+          "positive_n": 4,
+          "exact": 3,
+          "correct_empty": 158,
+          "empty": 1,
+          "wrong": 0,
+          "positive_exact_rate": 0.75,
+          "positive_exact_ci95": [
+            0.300642,
+            0.954413
+          ],
+          "wrong_rate": 0.0,
+          "wrong_ci95": [
+            0.0,
+            0.023163
+          ]
+        },
+        "recurring": {
+          "n": 162,
+          "positive_n": 1,
+          "exact": 1,
+          "correct_empty": 161,
+          "empty": 0,
+          "wrong": 0,
+          "positive_exact_rate": 1.0,
+          "positive_exact_ci95": [
+            0.206549,
+            1
+          ],
+          "wrong_rate": 0.0,
+          "wrong_ci95": [
+            0.0,
+            0.023163
+          ]
+        }
+      }
+    },
+    "step_dong.json": {
+      "sha256": "d1d4c8bd3578d47aa7ee92e5f7245a21b6820330e2388e3164666c8f6a9c733a",
+      "http": {
+        "item": {
+          "n": 162,
+          "positive_n": 156,
+          "exact": 144,
+          "correct_empty": 5,
+          "empty": 10,
+          "wrong": 3,
+          "positive_exact_rate": 0.923077,
+          "positive_exact_ci95": [
+            0.870367,
+            0.955452
+          ],
+          "wrong_rate": 0.018519,
+          "wrong_ci95": [
+            0.006318,
+            0.053025
+          ]
+        },
+        "price": {
+          "n": 162,
+          "positive_n": 143,
+          "exact": 138,
+          "correct_empty": 17,
+          "empty": 5,
+          "wrong": 2,
+          "positive_exact_rate": 0.965035,
+          "positive_exact_ci95": [
+            0.920764,
+            0.984974
+          ],
+          "wrong_rate": 0.012346,
+          "wrong_ci95": [
+            0.003392,
+            0.043891
+          ]
+        },
+        "method": {
+          "n": 162,
+          "positive_n": 136,
+          "exact": 132,
+          "correct_empty": 26,
+          "empty": 4,
+          "wrong": 0,
+          "positive_exact_rate": 0.970588,
+          "positive_exact_ci95": [
+            0.926818,
+            0.988504
+          ],
+          "wrong_rate": 0.0,
+          "wrong_ci95": [
+            0.0,
+            0.023163
+          ]
+        },
+        "months": {
+          "n": 162,
+          "positive_n": 74,
+          "exact": 56,
+          "correct_empty": 87,
+          "empty": 18,
+          "wrong": 1,
+          "positive_exact_rate": 0.756757,
+          "positive_exact_ci95": [
+            0.647937,
+            0.840235
+          ],
+          "wrong_rate": 0.006173,
+          "wrong_ci95": [
+            0.00109,
+            0.034133
+          ]
+        },
+        "dp": {
+          "n": 162,
+          "positive_n": 65,
+          "exact": 64,
+          "correct_empty": 97,
+          "empty": 1,
+          "wrong": 0,
+          "positive_exact_rate": 0.984615,
+          "positive_exact_ci95": [
+            0.917867,
+            0.997279
+          ],
+          "wrong_rate": 0.0,
+          "wrong_ci95": [
+            0.0,
+            0.023163
+          ]
+        },
+        "fees": {
+          "n": 162,
+          "positive_n": 74,
+          "exact": 73,
+          "correct_empty": 88,
+          "empty": 1,
+          "wrong": 0,
+          "positive_exact_rate": 0.986486,
+          "positive_exact_ci95": [
+            0.927346,
+            0.997611
+          ],
+          "wrong_rate": 0.0,
+          "wrong_ci95": [
+            0.0,
+            0.023163
+          ]
+        },
+        "payment": {
+          "n": 162,
+          "positive_n": 4,
+          "exact": 3,
+          "correct_empty": 158,
+          "empty": 1,
+          "wrong": 0,
+          "positive_exact_rate": 0.75,
+          "positive_exact_ci95": [
+            0.300642,
+            0.954413
+          ],
+          "wrong_rate": 0.0,
+          "wrong_ci95": [
+            0.0,
+            0.023163
+          ]
+        },
+        "recurring": {
+          "n": 162,
+          "positive_n": 1,
+          "exact": 1,
+          "correct_empty": 161,
+          "empty": 0,
+          "wrong": 0,
+          "positive_exact_rate": 1.0,
+          "positive_exact_ci95": [
+            0.206549,
+            1
+          ],
+          "wrong_rate": 0.0,
+          "wrong_ci95": [
+            0.0,
+            0.023163
+          ]
+        }
+      }
+    },
+    "step_fx_item.json": {
+      "sha256": "d1e21f7157ad13d1b6a18458a3bc3dd739b8924a575c719d00b9299e3440a28c",
+      "http": {
+        "item": {
+          "n": 162,
+          "positive_n": 156,
+          "exact": 151,
+          "correct_empty": 5,
+          "empty": 3,
+          "wrong": 3,
+          "positive_exact_rate": 0.967949,
+          "positive_exact_ci95": [
+            0.927172,
+            0.986233
+          ],
+          "wrong_rate": 0.018519,
+          "wrong_ci95": [
+            0.006318,
+            0.053025
+          ]
+        },
+        "price": {
+          "n": 162,
+          "positive_n": 143,
+          "exact": 138,
+          "correct_empty": 17,
+          "empty": 5,
+          "wrong": 2,
+          "positive_exact_rate": 0.965035,
+          "positive_exact_ci95": [
+            0.920764,
+            0.984974
+          ],
+          "wrong_rate": 0.012346,
+          "wrong_ci95": [
+            0.003392,
+            0.043891
+          ]
+        },
+        "method": {
+          "n": 162,
+          "positive_n": 136,
+          "exact": 132,
+          "correct_empty": 26,
+          "empty": 4,
+          "wrong": 0,
+          "positive_exact_rate": 0.970588,
+          "positive_exact_ci95": [
+            0.926818,
+            0.988504
+          ],
+          "wrong_rate": 0.0,
+          "wrong_ci95": [
+            0.0,
+            0.023163
+          ]
+        },
+        "months": {
+          "n": 162,
+          "positive_n": 74,
+          "exact": 56,
+          "correct_empty": 87,
+          "empty": 18,
+          "wrong": 1,
+          "positive_exact_rate": 0.756757,
+          "positive_exact_ci95": [
+            0.647937,
+            0.840235
+          ],
+          "wrong_rate": 0.006173,
+          "wrong_ci95": [
+            0.00109,
+            0.034133
+          ]
+        },
+        "dp": {
+          "n": 162,
+          "positive_n": 65,
+          "exact": 64,
+          "correct_empty": 97,
+          "empty": 1,
+          "wrong": 0,
+          "positive_exact_rate": 0.984615,
+          "positive_exact_ci95": [
+            0.917867,
+            0.997279
+          ],
+          "wrong_rate": 0.0,
+          "wrong_ci95": [
+            0.0,
+            0.023163
+          ]
+        },
+        "fees": {
+          "n": 162,
+          "positive_n": 74,
+          "exact": 73,
+          "correct_empty": 88,
+          "empty": 1,
+          "wrong": 0,
+          "positive_exact_rate": 0.986486,
+          "positive_exact_ci95": [
+            0.927346,
+            0.997611
+          ],
+          "wrong_rate": 0.0,
+          "wrong_ci95": [
+            0.0,
+            0.023163
+          ]
+        },
+        "payment": {
+          "n": 162,
+          "positive_n": 4,
+          "exact": 3,
+          "correct_empty": 158,
+          "empty": 1,
+          "wrong": 0,
+          "positive_exact_rate": 0.75,
+          "positive_exact_ci95": [
+            0.300642,
+            0.954413
+          ],
+          "wrong_rate": 0.0,
+          "wrong_ci95": [
+            0.0,
+            0.023163
+          ]
+        },
+        "recurring": {
+          "n": 162,
+          "positive_n": 1,
+          "exact": 1,
+          "correct_empty": 161,
+          "empty": 0,
+          "wrong": 0,
+          "positive_exact_rate": 1.0,
+          "positive_exact_ci95": [
+            0.206549,
+            1
+          ],
+          "wrong_rate": 0.0,
+          "wrong_ci95": [
+            0.0,
+            0.023163
+          ]
+        }
+      }
+    },
+    "step_tenor.json": {
+      "sha256": "d11ca55c201fcc24bf3fb2713570551f64fd76ba02b8bbc48c854c1a52c8d3b8",
+      "http": {
+        "item": {
+          "n": 162,
+          "positive_n": 156,
+          "exact": 151,
+          "correct_empty": 5,
+          "empty": 3,
+          "wrong": 3,
+          "positive_exact_rate": 0.967949,
+          "positive_exact_ci95": [
+            0.927172,
+            0.986233
+          ],
+          "wrong_rate": 0.018519,
+          "wrong_ci95": [
+            0.006318,
+            0.053025
+          ]
+        },
+        "price": {
+          "n": 162,
+          "positive_n": 143,
+          "exact": 139,
+          "correct_empty": 17,
+          "empty": 4,
+          "wrong": 2,
+          "positive_exact_rate": 0.972028,
+          "positive_exact_ci95": [
+            0.930289,
+            0.98907
+          ],
+          "wrong_rate": 0.012346,
+          "wrong_ci95": [
+            0.003392,
+            0.043891
+          ]
+        },
+        "method": {
+          "n": 162,
+          "positive_n": 136,
+          "exact": 132,
+          "correct_empty": 26,
+          "empty": 4,
+          "wrong": 0,
+          "positive_exact_rate": 0.970588,
+          "positive_exact_ci95": [
+            0.926818,
+            0.988504
+          ],
+          "wrong_rate": 0.0,
+          "wrong_ci95": [
+            0.0,
+            0.023163
+          ]
+        },
+        "months": {
+          "n": 162,
+          "positive_n": 74,
+          "exact": 74,
+          "correct_empty": 88,
+          "empty": 0,
+          "wrong": 0,
+          "positive_exact_rate": 1.0,
+          "positive_exact_ci95": [
+            0.95065,
+            1
+          ],
+          "wrong_rate": 0.0,
+          "wrong_ci95": [
+            0.0,
+            0.023163
+          ]
+        },
+        "dp": {
+          "n": 162,
+          "positive_n": 65,
+          "exact": 64,
+          "correct_empty": 97,
+          "empty": 1,
+          "wrong": 0,
+          "positive_exact_rate": 0.984615,
+          "positive_exact_ci95": [
+            0.917867,
+            0.997279
+          ],
+          "wrong_rate": 0.0,
+          "wrong_ci95": [
+            0.0,
+            0.023163
+          ]
+        },
+        "fees": {
+          "n": 162,
+          "positive_n": 74,
+          "exact": 73,
+          "correct_empty": 88,
+          "empty": 1,
+          "wrong": 0,
+          "positive_exact_rate": 0.986486,
+          "positive_exact_ci95": [
+            0.927346,
+            0.997611
+          ],
+          "wrong_rate": 0.0,
+          "wrong_ci95": [
+            0.0,
+            0.023163
+          ]
+        },
+        "payment": {
+          "n": 162,
+          "positive_n": 4,
+          "exact": 4,
+          "correct_empty": 158,
+          "empty": 0,
+          "wrong": 0,
+          "positive_exact_rate": 1.0,
+          "positive_exact_ci95": [
+            0.510109,
+            1
+          ],
+          "wrong_rate": 0.0,
+          "wrong_ci95": [
+            0.0,
+            0.023163
+          ]
+        },
+        "recurring": {
+          "n": 162,
+          "positive_n": 1,
+          "exact": 1,
+          "correct_empty": 161,
+          "empty": 0,
+          "wrong": 0,
+          "positive_exact_rate": 1.0,
+          "positive_exact_ci95": [
+            0.206549,
+            1
+          ],
+          "wrong_rate": 0.0,
+          "wrong_ci95": [
+            0.0,
+            0.023163
+          ]
+        }
+      }
+    },
+    "step_item.json": {
+      "sha256": "dde11593667602b912c12114c9929152b6e739c621e95bfdcc8e8da0573c8a6f",
+      "http": {
+        "item": {
+          "n": 162,
+          "positive_n": 156,
+          "exact": 154,
+          "correct_empty": 5,
+          "empty": 2,
+          "wrong": 1,
+          "positive_exact_rate": 0.987179,
+          "positive_exact_ci95": [
+            0.954465,
+            0.996477
+          ],
+          "wrong_rate": 0.006173,
+          "wrong_ci95": [
+            0.00109,
+            0.034133
+          ]
+        },
+        "price": {
+          "n": 162,
+          "positive_n": 143,
+          "exact": 139,
+          "correct_empty": 17,
+          "empty": 4,
+          "wrong": 2,
+          "positive_exact_rate": 0.972028,
+          "positive_exact_ci95": [
+            0.930289,
+            0.98907
+          ],
+          "wrong_rate": 0.012346,
+          "wrong_ci95": [
+            0.003392,
+            0.043891
+          ]
+        },
+        "method": {
+          "n": 162,
+          "positive_n": 136,
+          "exact": 132,
+          "correct_empty": 26,
+          "empty": 4,
+          "wrong": 0,
+          "positive_exact_rate": 0.970588,
+          "positive_exact_ci95": [
+            0.926818,
+            0.988504
+          ],
+          "wrong_rate": 0.0,
+          "wrong_ci95": [
+            0.0,
+            0.023163
+          ]
+        },
+        "months": {
+          "n": 162,
+          "positive_n": 74,
+          "exact": 74,
+          "correct_empty": 88,
+          "empty": 0,
+          "wrong": 0,
+          "positive_exact_rate": 1.0,
+          "positive_exact_ci95": [
+            0.95065,
+            1
+          ],
+          "wrong_rate": 0.0,
+          "wrong_ci95": [
+            0.0,
+            0.023163
+          ]
+        },
+        "dp": {
+          "n": 162,
+          "positive_n": 65,
+          "exact": 64,
+          "correct_empty": 97,
+          "empty": 1,
+          "wrong": 0,
+          "positive_exact_rate": 0.984615,
+          "positive_exact_ci95": [
+            0.917867,
+            0.997279
+          ],
+          "wrong_rate": 0.0,
+          "wrong_ci95": [
+            0.0,
+            0.023163
+          ]
+        },
+        "fees": {
+          "n": 162,
+          "positive_n": 74,
+          "exact": 73,
+          "correct_empty": 88,
+          "empty": 1,
+          "wrong": 0,
+          "positive_exact_rate": 0.986486,
+          "positive_exact_ci95": [
+            0.927346,
+            0.997611
+          ],
+          "wrong_rate": 0.0,
+          "wrong_ci95": [
+            0.0,
+            0.023163
+          ]
+        },
+        "payment": {
+          "n": 162,
+          "positive_n": 4,
+          "exact": 4,
+          "correct_empty": 158,
+          "empty": 0,
+          "wrong": 0,
+          "positive_exact_rate": 1.0,
+          "positive_exact_ci95": [
+            0.510109,
+            1
+          ],
+          "wrong_rate": 0.0,
+          "wrong_ci95": [
+            0.0,
+            0.023163
+          ]
+        },
+        "recurring": {
+          "n": 162,
+          "positive_n": 1,
+          "exact": 1,
+          "correct_empty": 161,
+          "empty": 0,
+          "wrong": 0,
+          "positive_exact_rate": 1.0,
+          "positive_exact_ci95": [
+            0.206549,
+            1
+          ],
+          "wrong_rate": 0.0,
+          "wrong_ci95": [
+            0.0,
+            0.023163
+          ]
+        }
+      }
+    },
+    "final.json": {
+      "sha256": "e4cc88078cf1da5c7924031e1651f7db68704541a3559730b5b5422f5814e8da",
+      "http": {
+        "item": {
+          "n": 162,
+          "positive_n": 156,
+          "exact": 154,
+          "correct_empty": 5,
+          "empty": 2,
+          "wrong": 1,
+          "positive_exact_rate": 0.987179,
+          "positive_exact_ci95": [
+            0.954465,
+            0.996477
+          ],
+          "wrong_rate": 0.006173,
+          "wrong_ci95": [
+            0.00109,
+            0.034133
+          ]
+        },
+        "price": {
+          "n": 162,
+          "positive_n": 143,
+          "exact": 139,
+          "correct_empty": 17,
+          "empty": 4,
+          "wrong": 2,
+          "positive_exact_rate": 0.972028,
+          "positive_exact_ci95": [
+            0.930289,
+            0.98907
+          ],
+          "wrong_rate": 0.012346,
+          "wrong_ci95": [
+            0.003392,
+            0.043891
+          ]
+        },
+        "method": {
+          "n": 162,
+          "positive_n": 136,
+          "exact": 132,
+          "correct_empty": 26,
+          "empty": 4,
+          "wrong": 0,
+          "positive_exact_rate": 0.970588,
+          "positive_exact_ci95": [
+            0.926818,
+            0.988504
+          ],
+          "wrong_rate": 0.0,
+          "wrong_ci95": [
+            0.0,
+            0.023163
+          ]
+        },
+        "months": {
+          "n": 162,
+          "positive_n": 74,
+          "exact": 74,
+          "correct_empty": 88,
+          "empty": 0,
+          "wrong": 0,
+          "positive_exact_rate": 1.0,
+          "positive_exact_ci95": [
+            0.95065,
+            1
+          ],
+          "wrong_rate": 0.0,
+          "wrong_ci95": [
+            0.0,
+            0.023163
+          ]
+        },
+        "dp": {
+          "n": 162,
+          "positive_n": 65,
+          "exact": 64,
+          "correct_empty": 97,
+          "empty": 1,
+          "wrong": 0,
+          "positive_exact_rate": 0.984615,
+          "positive_exact_ci95": [
+            0.917867,
+            0.997279
+          ],
+          "wrong_rate": 0.0,
+          "wrong_ci95": [
+            0.0,
+            0.023163
+          ]
+        },
+        "fees": {
+          "n": 162,
+          "positive_n": 74,
+          "exact": 73,
+          "correct_empty": 88,
+          "empty": 1,
+          "wrong": 0,
+          "positive_exact_rate": 0.986486,
+          "positive_exact_ci95": [
+            0.927346,
+            0.997611
+          ],
+          "wrong_rate": 0.0,
+          "wrong_ci95": [
+            0.0,
+            0.023163
+          ]
+        },
+        "payment": {
+          "n": 162,
+          "positive_n": 4,
+          "exact": 4,
+          "correct_empty": 158,
+          "empty": 0,
+          "wrong": 0,
+          "positive_exact_rate": 1.0,
+          "positive_exact_ci95": [
+            0.510109,
+            1
+          ],
+          "wrong_rate": 0.0,
+          "wrong_ci95": [
+            0.0,
+            0.023163
+          ]
+        },
+        "recurring": {
+          "n": 162,
+          "positive_n": 1,
+          "exact": 1,
+          "correct_empty": 161,
+          "empty": 0,
+          "wrong": 0,
+          "positive_exact_rate": 1.0,
+          "positive_exact_ci95": [
+            0.206549,
+            1
+          ],
+          "wrong_rate": 0.0,
+          "wrong_ci95": [
+            0.0,
+            0.023163
+          ]
+        }
+      }
+    }
+  }
+}
