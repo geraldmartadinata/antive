@@ -4,7 +4,7 @@ Status: WAITING/READY/RUNNING/REVIEW/DONE/BLOCKED. Setiap tugas satu pemilik, se
 
 | ID | Tugas | Bergantung pada | Status | Agent | Mulai WIB | Percobaan | File milik | Syarat selesai | Bukti |
 |---|---|---|---|---|---|---|---|---|---|
-| M0.1 | Inventaris artefak V4, sejarah, model card, asal data | - | RUNNING | A1 | 17.26 | 1 | docs/ai/MODEL_CARD_V4.md, TRAINING_HISTORY.md; research/v5/wip/archive/ | Hash, lokasi/hilang; setiap fakta status | - |
+| M0.1 | Inventaris artefak V4, sejarah, model card, asal data | - | REVIEW | A1 | 17.26 | 1 | docs/ai/MODEL_CARD_V4.md, TRAINING_HISTORY.md; research/v5/wip/archive/ | 11 byte hashes A3 verified, model card/history; final archive companion pending | e8451f4 |
 | M1.1 | Panduan label, korpus sintetis ≥1500/300 keluarga, pemeriksaan duplikat | - | RUNNING | A2 | 17.26 | 1 | docs/ai/LABEL_GUIDE.md, DATA_CARD.md; research/v5/data/, src/data* | Distribusi, split, duplikat, laporan pasangan mirip dan hash | - |
 | M1.2 | Protokol dan evaluator HTTP terkunci | - | RUNNING | A3 | 17.26 | 1 | docs/ai/EVAL_PROTOCOL.md; research/v5/evaluate_locked.py, src/eval*, tests/test_v5_eval* | Uji contoh dari clone bersih, interval, tahapan, biaya dan rilis | - |
 | M3.1 | Set slot 150+, regresi dan perbaikan ekstraksi T10 | - | RUNNING | A4 | 17.26 | 1 | antive/ai/currency_fx.py, extract.py, drafts.py, english_drafts.py, tests/test_v5_slots*, research/v5/slots/ | Baseline/after per slot; bug regressions; suite lama | - |
