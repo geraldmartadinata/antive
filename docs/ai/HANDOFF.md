@@ -53,3 +53,6 @@ A6 private E1 plan QA PASS19/19: independent SGKF seed1216 byte-identical full p
 
 
 A6 E0 aggregate audit PASS323/323, 4 exact hash pins incl aggregate and receipt; four open PR matrices exact, human_val44/60 F1 .723563 FE2/42 expense9/18 (development). Annotated slots only, SHAP946/946. E0 p95 val56.117ms baseline not candidate gate; candidate still <50ms each set. Clean detached integration ad5d1f5=ls-remote at verification, protocol/E0 hash exact, no raw CSV tree at that commit, main unchanged. Integration later advanced; own safe audit tree used, no human source carried. Evidence research/v4c/audit/E0_REVIEW.{json,md}. No human_val re-eval/cache access; candidate requires A5 paired + acceptance, A6 audit. Await E1 fold evidence.
+
+
+A6 E1 portable artifact audit PASS126/126, 214175 vocab keys+metadata zero recognized sensitive patterns, six model/bg/manifest hashes and shapes exact, 6/6 reconstructed fit SHA and label counts, 18 synthetic manual formula/runtime score checks max2.22e-16. Final model330ec584/bg9bdaf0f7/manifestd653c5c7, 4597197B. No val/predictions read. Only approved model/bg/manifest members may be pushed; omit fold predictions, preserve their hash refs with explicit exclusion. Evidence research/v4c/audit/E1_PORTABLE_REVIEW.{json,md}, audit_portable.py. Await A5 E1 HTTP aggregate and E2 preparation; no candidate decision.
