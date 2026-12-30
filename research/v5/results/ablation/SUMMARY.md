@@ -72,3 +72,5 @@ Data grafik: `research/v5/figures/ablation_summary.csv`, `learning_curve.csv`, `
 ## Durabilitas remote dan verifikasi independen
 
 Verifikasi Git blob exact 150/150 (75 ZIP dan 75 manifest), berdasarkan tiga head sebelum agregasi: A1 only_* `dcedc1de8a979df8656a8347243201f9c5903306` (50/50), A2 L2/L3/LC `1095848d22088ade1b5d977fa96b81294a219e0c` (50/50), A4 drop_* `9c0aa1da93a1682d58936eec14e12851492dbed3` (50/50). [remote_archive_audit.json](remote_archive_audit.json) memuat SHA-1 Git blob exact semua berkas; pemulihan arsip juga memverifikasi SHA-256 original dan complete marker. Tidak ada raw checkpoint yang hanya tersimpan lokal. A1 melaporkan PASS independent numerical aggregate (17 systems ×48 scalar cells =816, 7 layer ×48=336) tanpa perbedaan. A6 memeriksa clean replay secara terpisah sebelum Gate2.
+
+Independent evidence pinned: [A1 audit, commit 4b50ffc](https://github.com/geraldmartadinata/antive/blob/4b50ffc063c89f76e2773e50d137e22f5e7022a2/research/v5/wip/ABLATION_AUDIT_A1.md), 1152 scalar values exact.

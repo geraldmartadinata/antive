@@ -115,3 +115,5 @@ Continue next outer fold (both independent LC25/LC50 fits), restore-all before r
 
 ## A2 M2.2 aggregate COMPLETE (raw OOF)
 25 A2 +25 A1 only_* +25 A4 drop_* exact archives durable, all 150 ZIP+manifest Git blob hashes verified against remote branches. 75 ablation/curve folds +5 L1 reference restored and identity checked, 1500 OOF IDs/300 families, 5000 paired label-stratified cluster bootstrap. A1 independently matched 816+336 scalar metric cells exactly, A6 clean replay pending. Results `research/v5/results/ablation/SUMMARY.md`, JSON and CSV figures; raw L1 macroF1 .908911 vs rules .365705, Δ+.543206 CI[.518298,.567326], L2 .887179, L3 .909466. Raw data only (not calibrated or HTTP). LC .861853/.859064/.885474/.908911. Full reproducibility commands in SUMMARY. No locked access or release change.
+
+Pinned A1 independent numerical audit: 4b50ffc063c89f76e2773e50d137e22f5e7022a2 `research/v5/wip/ABLATION_AUDIT_A1.md`, 1152 estimates/CI cells exact. Aggregate previous c1e85f9; no result bytes modified.

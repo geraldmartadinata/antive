@@ -185,6 +185,6 @@
   "independent_A1": {
     "status": "PASS",
     "scope": "95 ZIPs (75 ablations+20 primary); 17 systems 816 scalar cells plus 7 baseline layer systems 336 scalar cells; zero discrepancy in confusion, estimates, paired CI/delta; same IDs/family/gold.",
-    "evidence": "A1 independent audit report to coordinator; exact repo artifact path pending A1 confirmation."
+    "evidence": "research/v5/wip/ABLATION_AUDIT_A1.md, ml-v5-a1 commit 4b50ffc063c89f76e2773e50d137e22f5e7022a2; 1,152 cells exact."
   }
 }
