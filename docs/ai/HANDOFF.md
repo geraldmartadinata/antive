@@ -91,3 +91,5 @@ A1 B0/B1/B2/L1, A2 L2/L3 + 10 ablations and learning curves, A3 fold-local calib
 - D06 independent complete 25 HTTP OOF selection: L1 five-block LR C=2 chosen (FE0, cost .20266667, F1 .81512749); L2 FE0 cost .22066667; L3 & B2 FE2. A6 verified same 1500 IDs/300 and calibration parity, final C pooled inner. A3 authorized final raw crossfit + T/threshold+refit in own branch (not freeze/no locked); A1 final checkpoint implementation while only_* ablations. Final M2 ablation/curve and M3 candidate acceptance pending.
 
 - D06 selection artifact research/v5/configs/final_selection.json pinned to 85a6ff9 rationale; A3 final_fit requires this commit with exact bytes as ancestor. Do not alter file for tuning; final candidate freeze separate.
+
+- Final fit module selectively integrated from c59b9ea0bfcc7fbcdb1e52907c49dfb68ce38fc0 (only source/test, single-block archives pending independent verification). Source structure1/1 pass; exact D06 selection ancestor 9de9da3, no final training yet. A3 final five full-train grouped crossfit checkpoints and assemble on fresh integrated checkout; frozen candidate later.
