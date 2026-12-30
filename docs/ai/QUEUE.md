@@ -5,12 +5,12 @@ Status: WAITING/READY/RUNNING/REVIEW/DONE/BLOCKED. Setiap tugas satu pemilik, se
 | ID | Tugas | Bergantung pada | Status | Agent | Mulai WIB | Percobaan | File milik | Syarat selesai | Bukti |
 |---|---|---|---|---|---|---|---|---|---|
 | M0.1 | Inventaris artefak V4, sejarah, model card, asal data | - | DONE | A1 | 17.26 | 1 | docs/ai/MODEL_CARD_V4.md, TRAINING_HISTORY.md; research/v5/wip/archive/ | 11 hashes A3, original runtime/CLI, root historical replay --check PASS | e960264 |
-| M1.1 | Panduan label, korpus sintetis ≥1500/300 keluarga, pemeriksaan duplikat | - | RUNNING | A2 | 17.26 | 1 | docs/ai/LABEL_GUIDE.md, DATA_CARD.md; research/v5/data/, src/data* | Distribusi, split, duplikat, laporan pasangan mirip dan hash | - |
+| M1.1 | Panduan label, korpus sintetis ≥1500/300 keluarga, pemeriksaan duplikat | - | REVIEW | A2 | 17.26 | 1 | docs/ai/LABEL_GUIDE.md, DATA_CARD.md; research/v5/data/, src/data* | Root clean clone data_build --check PASS; A6 after corrections pending | caac0de |
 | M1.2 | Protokol dan evaluator HTTP terkunci | - | DONE | A3 | 17.26 | 1 | docs/ai/EVAL_PROTOCOL.md; research/v5/evaluate_locked.py, src/eval*, tests/test_v5_eval* | A6 11/11, exact detached commit, hash input snapshot, fail closed | de91ea9 |
 | M3.1 | Set slot 150+, regresi dan perbaikan ekstraksi T10 | - | DONE | A4 | 17.26 | 1 | antive/ai/currency_fx.py, extract.py, drafts.py, english_drafts.py, tests/test_v5_slots*, research/v5/slots/ | Root 8/8 targeted, dev data hash & all evaluation JSON identical; integration pending | 19f7ef6 |
 | M3.2 | Konsistensi panel SHAP dan desain simulasi Regret Lab | - | DONE | A5 | 17.26 | 1 | antive/ai/explain/contrast.py; tests/test_v5_shap*, research/v5/shap/, regret/ | 144/144 panel tersedia sama; 6 FX bypass, test 5/5 root | 9a7a540 |
 | M0.2 | Audit awal independen T1–T10 dan baseline | - | DONE | A6 | 17.26 | 1 | research/v5/audit/ | Root replay stages/150 rows/Regret metrics sama | a3165e4 |
-| M1.3 | Review 100 baris, family overlap, near dup, hash, clean clone evaluator | M1.1,M1.2 | WAITING | A6 | - | 1 | research/v5/audit/ | Audit terpisah; perbaiki melalui A2/A3 | - |
+| M1.3 | Review 100 baris, family overlap, near dup, hash, clean clone evaluator | M1.1,M1.2 | RUNNING | A6 | 17.42 | 1 | research/v5/audit/ | Audit terpisah; perbaiki melalui A2/A3 | - |
 | M0.3 | Finalisasi DATA_CARD asal V4, status klaim lama, keputusan | M0.1,M0.2 | REVIEW | Koordinator | 17.43 | 1 | docs/ai/CLAIMS.csv, DECISIONS.md, INDEX.md | Semua T1–T10 ditanggapi, status sumber | - |
 | G1 | Gerbang 1 | M0.1,M0.2,M0.3,M1.1,M1.2,M1.3 | WAITING | Koordinator | - | 1 | docs/ai/HANDOFF.md | M0 dan M1 lulus, hash korpus dan protokol committed | - |
 | M2.1 | B0/B1/B2/L1, nested family folds dan checkpoints | G1 | WAITING | A1 | - | 1 | research/v5/src/train*, configs/, results/baselines/ | Satu command, fold artefak, interval | - |

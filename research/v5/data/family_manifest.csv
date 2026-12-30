@@ -1,0 +1,331 @@
+family_id,label,sub_reason,slice,masked_item,split,authored_rows,augmented_rows,source_file,source_line
+v5-p001,purchase,,promo/FOMO,sepatu lari,train,3,2,research/v5/data/purchase_families.tsv,1
+v5-p002,purchase,,promo/FOMO,tas selempang,train,3,2,research/v5/data/purchase_families.tsv,2
+v5-p003,purchase,,promo/FOMO,serum wajah,train,3,2,research/v5/data/purchase_families.tsv,3
+v5-p004,purchase,,promo/FOMO,headset nirkabel,train,3,2,research/v5/data/purchase_families.tsv,4
+v5-p005,purchase,,promo/FOMO,kacamata hitam,train,3,2,research/v5/data/purchase_families.tsv,5
+v5-p006,purchase,,promo/FOMO,baju olahraga,dev,3,2,research/v5/data/purchase_families.tsv,6
+v5-p007,purchase,,promo/FOMO,botol minum,train,3,2,research/v5/data/purchase_families.tsv,7
+v5-p008,purchase,,promo/FOMO,jaket denim,train,3,2,research/v5/data/purchase_families.tsv,8
+v5-p009,purchase,,promo/FOMO,sepatu kanvas,train,3,2,research/v5/data/purchase_families.tsv,9
+v5-p010,purchase,,promo/FOMO,lampu meja,train,3,2,research/v5/data/purchase_families.tsv,10
+v5-p011,purchase,,paylater/cicilan,motor bekas,train,3,2,research/v5/data/purchase_families.tsv,11
+v5-p012,purchase,,paylater/cicilan,laptop belajar,train,3,2,research/v5/data/purchase_families.tsv,12
+v5-p013,purchase,,paylater/cicilan,kulkas kecil,train,3,2,research/v5/data/purchase_families.tsv,13
+v5-p014,purchase,,paylater/cicilan,telepon genggam,train,3,2,research/v5/data/purchase_families.tsv,14
+v5-p015,purchase,,paylater/cicilan,kamera digital,dev,3,2,research/v5/data/purchase_families.tsv,15
+v5-p016,purchase,,paylater/cicilan,mesin cuci,train,3,2,research/v5/data/purchase_families.tsv,16
+v5-p017,purchase,,paylater/cicilan,meja kantor,train,3,2,research/v5/data/purchase_families.tsv,17
+v5-p018,purchase,,paylater/cicilan,kursi ergonomis,dev,3,2,research/v5/data/purchase_families.tsv,18
+v5-p019,purchase,,paylater/cicilan,televisi,train,3,2,research/v5/data/purchase_families.tsv,19
+v5-p020,purchase,,paylater/cicilan,sepeda listrik,dev,3,2,research/v5/data/purchase_families.tsv,20
+v5-p021,purchase,,negasi,panci stainless,train,3,2,research/v5/data/purchase_families.tsv,21
+v5-p022,purchase,,negasi,dompet kulit,train,3,2,research/v5/data/purchase_families.tsv,22
+v5-p023,purchase,,negasi,sandal rumah,train,3,2,research/v5/data/purchase_families.tsv,23
+v5-p024,purchase,,negasi,setrika,train,3,2,research/v5/data/purchase_families.tsv,24
+v5-p025,purchase,,negasi,set sarung bantal,train,3,2,research/v5/data/purchase_families.tsv,25
+v5-p026,purchase,,negasi,alat potong kuku,train,3,2,research/v5/data/purchase_families.tsv,26
+v5-p027,purchase,,negasi,papan tulis,dev,3,2,research/v5/data/purchase_families.tsv,27
+v5-p028,purchase,,negasi,pemanggang roti,train,3,2,research/v5/data/purchase_families.tsv,28
+v5-p029,purchase,,negasi,ember lipat,train,3,2,research/v5/data/purchase_families.tsv,29
+v5-p030,purchase,,negasi,jam dinding,train,3,2,research/v5/data/purchase_families.tsv,30
+v5-p031,purchase,,slang/typo,tws,train,3,2,research/v5/data/purchase_families.tsv,31
+v5-p032,purchase,,slang/typo,celana kargo,train,3,2,research/v5/data/purchase_families.tsv,32
+v5-p033,purchase,,slang/typo,baterai kamera,dev,3,2,research/v5/data/purchase_families.tsv,33
+v5-p034,purchase,,slang/typo,tas ransel,train,3,2,research/v5/data/purchase_families.tsv,34
+v5-p035,purchase,,slang/typo,gitar akustik,train,3,2,research/v5/data/purchase_families.tsv,35
+v5-p036,purchase,,slang/typo,piring keramik,train,3,2,research/v5/data/purchase_families.tsv,36
+v5-p037,purchase,,slang/typo,pemutar musik,train,3,2,research/v5/data/purchase_families.tsv,37
+v5-p038,purchase,,slang/typo,rak sepatu,train,3,2,research/v5/data/purchase_families.tsv,38
+v5-p039,purchase,,slang/typo,kipas angin,train,3,2,research/v5/data/purchase_families.tsv,39
+v5-p040,purchase,,slang/typo,kaus kaki,train,3,2,research/v5/data/purchase_families.tsv,40
+v5-p041,purchase,,tanpa_kata_kerja,senter isi ulang,train,3,2,research/v5/data/purchase_families.tsv,41
+v5-p042,purchase,,tanpa_kata_kerja,kursus ilustrasi,train,3,2,research/v5/data/purchase_families.tsv,42
+v5-p043,purchase,,tanpa_kata_kerja,buku resep,train,3,2,research/v5/data/purchase_families.tsv,43
+v5-p044,purchase,,tanpa_kata_kerja,sikat listrik,train,3,2,research/v5/data/purchase_families.tsv,44
+v5-p045,purchase,,tanpa_kata_kerja,earphone kabel,train,3,2,research/v5/data/purchase_families.tsv,45
+v5-p046,purchase,,tanpa_kata_kerja,printer,train,3,2,research/v5/data/purchase_families.tsv,46
+v5-p047,purchase,,tanpa_kata_kerja,kertas foto,train,3,2,research/v5/data/purchase_families.tsv,47
+v5-p048,purchase,,tanpa_kata_kerja,jaket hujan,train,3,2,research/v5/data/purchase_families.tsv,48
+v5-p049,purchase,,tanpa_kata_kerja,tiket museum,train,3,2,research/v5/data/purchase_families.tsv,49
+v5-p050,purchase,,tanpa_kata_kerja,kotak bekal,dev,3,2,research/v5/data/purchase_families.tsv,50
+v5-p051,purchase,,pihak_ketiga,karpet,dev,3,2,research/v5/data/purchase_families.tsv,51
+v5-p052,purchase,,pihak_ketiga,pot tanaman,train,3,2,research/v5/data/purchase_families.tsv,52
+v5-p053,purchase,,pihak_ketiga,paket data,train,3,2,research/v5/data/purchase_families.tsv,53
+v5-p054,purchase,,pihak_ketiga,komik,train,3,2,research/v5/data/purchase_families.tsv,54
+v5-p056,purchase,,pihak_ketiga,cokelat,train,3,2,research/v5/data/purchase_families.tsv,56
+v5-p057,purchase,,pihak_ketiga,kaus polos,train,3,2,research/v5/data/purchase_families.tsv,57
+v5-p058,purchase,,pihak_ketiga,tiket bioskop,train,3,2,research/v5/data/purchase_families.tsv,58
+v5-p059,purchase,,pihak_ketiga,set teh,train,3,2,research/v5/data/purchase_families.tsv,59
+v5-p060,purchase,,pihak_ketiga,powerbank,train,3,2,research/v5/data/purchase_families.tsv,60
+v5-p065,purchase,,perencanaan,tenda,train,3,2,research/v5/data/purchase_families.tsv,65
+v5-p066,purchase,,perencanaan,karung tidur,train,3,2,research/v5/data/purchase_families.tsv,66
+v5-p067,purchase,,perencanaan,solder,train,3,2,research/v5/data/purchase_families.tsv,67
+v5-p068,purchase,,perencanaan,mikrofon,train,3,2,research/v5/data/purchase_families.tsv,68
+v5-p069,purchase,,perencanaan,alat jahit,train,3,2,research/v5/data/purchase_families.tsv,69
+v5-p070,purchase,,perencanaan,papan catur,train,3,2,research/v5/data/purchase_families.tsv,70
+v5-p071,purchase,,perencanaan,sepatu kerja,train,3,2,research/v5/data/purchase_families.tsv,71
+v5-p072,purchase,,perencanaan,helm sepeda,train,3,2,research/v5/data/purchase_families.tsv,72
+v5-p073,purchase,,perencanaan,tongkat selfie,train,3,2,research/v5/data/purchase_families.tsv,73
+v5-p074,purchase,,perencanaan,bantal leher,train,3,2,research/v5/data/purchase_families.tsv,74
+v5-p075,purchase,,perencanaan,obeng,train,3,2,research/v5/data/purchase_families.tsv,75
+v5-p076,purchase,,perencanaan,penggaris,train,3,2,research/v5/data/purchase_families.tsv,76
+v5-p077,purchase,,perencanaan,pelatihan renang,train,3,2,research/v5/data/purchase_families.tsv,77
+v5-p078,purchase,,perencanaan,penginapan,train,3,2,research/v5/data/purchase_families.tsv,78
+v5-p079,purchase,,perencanaan,alat kebun,train,3,2,research/v5/data/purchase_families.tsv,79
+v5-p080,purchase,,perencanaan,set cangkir,train,3,2,research/v5/data/purchase_families.tsv,80
+v5-p081,purchase,,perencanaan,keyboard,train,3,2,research/v5/data/purchase_families.tsv,81
+v5-p082,purchase,,perencanaan,mouse,train,3,2,research/v5/data/purchase_families.tsv,82
+v5-p083,purchase,,perencanaan,kabel monitor,train,3,2,research/v5/data/purchase_families.tsv,83
+v5-p084,purchase,,perencanaan,lensa kamera,train,3,2,research/v5/data/purchase_families.tsv,84
+v5-p085,purchase,,perencanaan,celana tidur,train,3,2,research/v5/data/purchase_families.tsv,85
+v5-p086,purchase,,perencanaan,dispenser,train,3,2,research/v5/data/purchase_families.tsv,86
+v5-p087,purchase,,perencanaan,talenan,train,3,2,research/v5/data/purchase_families.tsv,87
+v5-p088,purchase,,perencanaan,buku catatan,train,3,2,research/v5/data/purchase_families.tsv,88
+v5-p089,purchase,,perencanaan,rak buku,train,3,2,research/v5/data/purchase_families.tsv,89
+v5-p090,purchase,,perencanaan,kotak penyimpanan,train,3,2,research/v5/data/purchase_families.tsv,90
+v5-p091,purchase,,perencanaan,alat penyeduh kopi,train,3,2,research/v5/data/purchase_families.tsv,91
+v5-p092,purchase,,perencanaan,gelas ukur,train,3,2,research/v5/data/purchase_families.tsv,92
+v5-p093,purchase,,perencanaan,baterai isi ulang,train,3,2,research/v5/data/purchase_families.tsv,93
+v5-p094,purchase,,perencanaan,pengeras suara,train,3,2,research/v5/data/purchase_families.tsv,94
+v5-p095,purchase,,perencanaan,filter air,train,3,2,research/v5/data/purchase_families.tsv,95
+v5-p096,purchase,,perencanaan,jas hujan,train,3,2,research/v5/data/purchase_families.tsv,96
+v5-p097,purchase,,perencanaan,pelindung layar,train,3,2,research/v5/data/purchase_families.tsv,97
+v5-p098,purchase,,perencanaan,pelayanan reparasi,train,3,2,research/v5/data/purchase_families.tsv,98
+v5-p099,purchase,,perencanaan,tiket kereta,train,3,2,research/v5/data/purchase_families.tsv,99
+v5-p100,purchase,,perencanaan,lampu baca,train,3,2,research/v5/data/purchase_families.tsv,100
+v5-p101,purchase,,perencanaan,topi,train,3,2,research/v5/data/purchase_families.tsv,101
+v5-p102,purchase,,perencanaan,penutup mata,train,3,2,research/v5/data/purchase_families.tsv,102
+v5-p103,purchase,,perencanaan,baki makanan,train,3,2,research/v5/data/purchase_families.tsv,103
+v5-p104,purchase,,perencanaan,set mangkuk,train,3,2,research/v5/data/purchase_families.tsv,104
+v5-p105,purchase,,perencanaan,penyaring teh,train,3,2,research/v5/data/purchase_families.tsv,105
+v5-p106,purchase,,perencanaan,termometer,train,3,2,research/v5/data/purchase_families.tsv,106
+v5-p107,purchase,,perencanaan,tiket konser,train,3,2,research/v5/data/purchase_families.tsv,107
+v5-p108,purchase,,perencanaan,buku komedi,train,3,2,research/v5/data/purchase_families.tsv,108
+v5-p109,purchase,,perencanaan,langganan musik,train,3,2,research/v5/data/purchase_families.tsv,109
+v5-p110,purchase,,perencanaan,langganan jurnal,dev,3,2,research/v5/data/purchase_families.tsv,110
+v5-p111,purchase,,perencanaan,kelas fotografi,train,3,2,research/v5/data/purchase_families.tsv,111
+v5-p112,purchase,,perencanaan,karpet yoga,dev,3,2,research/v5/data/purchase_families.tsv,112
+v5-p113,purchase,,perencanaan,tali sepatu,train,3,2,research/v5/data/purchase_families.tsv,113
+v5-p114,purchase,,perencanaan,aksesoris sepeda,train,3,2,research/v5/data/purchase_families.tsv,114
+v5-p115,purchase,,perencanaan,layar proyektor,train,3,2,research/v5/data/purchase_families.tsv,115
+v5-e001,expense,,promo/FOMO,sepatu lari,train,3,2,research/v5/data/expense_families.tsv,1
+v5-e002,expense,,promo/FOMO,tas selempang,train,3,2,research/v5/data/expense_families.tsv,2
+v5-e003,expense,,promo/FOMO,serum wajah,train,3,2,research/v5/data/expense_families.tsv,3
+v5-e004,expense,,promo/FOMO,headset nirkabel,train,3,2,research/v5/data/expense_families.tsv,4
+v5-e005,expense,,promo/FOMO,kacamata hitam,dev,3,2,research/v5/data/expense_families.tsv,5
+v5-e006,expense,,promo/FOMO,baju olahraga,train,3,2,research/v5/data/expense_families.tsv,6
+v5-e007,expense,,promo/FOMO,botol minum,train,3,2,research/v5/data/expense_families.tsv,7
+v5-e008,expense,,promo/FOMO,jaket denim,dev,3,2,research/v5/data/expense_families.tsv,8
+v5-e009,expense,,promo/FOMO,sepatu kanvas,train,3,2,research/v5/data/expense_families.tsv,9
+v5-e010,expense,,promo/FOMO,lampu meja,train,3,2,research/v5/data/expense_families.tsv,10
+v5-e011,expense,,paylater/cicilan,motor bekas,train,3,2,research/v5/data/expense_families.tsv,11
+v5-e012,expense,,paylater/cicilan,laptop belajar,train,3,2,research/v5/data/expense_families.tsv,12
+v5-e013,expense,,paylater/cicilan,kulkas kecil,train,3,2,research/v5/data/expense_families.tsv,13
+v5-e014,expense,,paylater/cicilan,telepon genggam,train,3,2,research/v5/data/expense_families.tsv,14
+v5-e015,expense,,paylater/cicilan,kamera digital,train,3,2,research/v5/data/expense_families.tsv,15
+v5-e016,expense,,paylater/cicilan,mesin cuci,train,3,2,research/v5/data/expense_families.tsv,16
+v5-e017,expense,,paylater/cicilan,meja kantor,train,3,2,research/v5/data/expense_families.tsv,17
+v5-e018,expense,,paylater/cicilan,kursi ergonomis,train,3,2,research/v5/data/expense_families.tsv,18
+v5-e019,expense,,paylater/cicilan,televisi,dev,3,2,research/v5/data/expense_families.tsv,19
+v5-e020,expense,,paylater/cicilan,sepeda listrik,train,3,2,research/v5/data/expense_families.tsv,20
+v5-e021,expense,,negasi,panci stainless,train,3,2,research/v5/data/expense_families.tsv,21
+v5-e022,expense,,negasi,dompet kulit,dev,3,2,research/v5/data/expense_families.tsv,22
+v5-e023,expense,,negasi,sandal rumah,train,3,2,research/v5/data/expense_families.tsv,23
+v5-e024,expense,,negasi,setrika,train,3,2,research/v5/data/expense_families.tsv,24
+v5-e025,expense,,negasi,set sarung bantal,train,3,2,research/v5/data/expense_families.tsv,25
+v5-e026,expense,,negasi,alat potong kuku,train,3,2,research/v5/data/expense_families.tsv,26
+v5-e027,expense,,negasi,papan tulis,train,3,2,research/v5/data/expense_families.tsv,27
+v5-e028,expense,,negasi,pemanggang roti,train,3,2,research/v5/data/expense_families.tsv,28
+v5-e029,expense,,negasi,ember lipat,train,3,2,research/v5/data/expense_families.tsv,29
+v5-e030,expense,,negasi,jam dinding,train,3,2,research/v5/data/expense_families.tsv,30
+v5-e031,expense,,slang/typo,tws,train,3,2,research/v5/data/expense_families.tsv,31
+v5-e032,expense,,slang/typo,celana kargo,train,3,2,research/v5/data/expense_families.tsv,32
+v5-e033,expense,,slang/typo,baterai kamera,train,3,2,research/v5/data/expense_families.tsv,33
+v5-e034,expense,,slang/typo,tas ransel,train,3,2,research/v5/data/expense_families.tsv,34
+v5-e035,expense,,slang/typo,gitar akustik,train,3,2,research/v5/data/expense_families.tsv,35
+v5-e036,expense,,slang/typo,piring keramik,train,3,2,research/v5/data/expense_families.tsv,36
+v5-e037,expense,,slang/typo,pemutar musik,train,3,2,research/v5/data/expense_families.tsv,37
+v5-e038,expense,,slang/typo,rak sepatu,train,3,2,research/v5/data/expense_families.tsv,38
+v5-e039,expense,,slang/typo,kipas angin,train,3,2,research/v5/data/expense_families.tsv,39
+v5-e040,expense,,slang/typo,kaus kaki,dev,3,2,research/v5/data/expense_families.tsv,40
+v5-e041,expense,,tanpa_kata_kerja,senter isi ulang,train,3,2,research/v5/data/expense_families.tsv,41
+v5-e042,expense,,tanpa_kata_kerja,kursus ilustrasi,train,3,2,research/v5/data/expense_families.tsv,42
+v5-e043,expense,,tanpa_kata_kerja,buku resep,train,3,2,research/v5/data/expense_families.tsv,43
+v5-e044,expense,,tanpa_kata_kerja,sikat listrik,train,3,2,research/v5/data/expense_families.tsv,44
+v5-e045,expense,,tanpa_kata_kerja,earphone kabel,train,3,2,research/v5/data/expense_families.tsv,45
+v5-e046,expense,,tanpa_kata_kerja,printer,train,3,2,research/v5/data/expense_families.tsv,46
+v5-e047,expense,,tanpa_kata_kerja,kertas foto,train,3,2,research/v5/data/expense_families.tsv,47
+v5-e048,expense,,tanpa_kata_kerja,jaket hujan,dev,3,2,research/v5/data/expense_families.tsv,48
+v5-e049,expense,,tanpa_kata_kerja,tiket museum,train,3,2,research/v5/data/expense_families.tsv,49
+v5-e050,expense,,tanpa_kata_kerja,kotak bekal,train,3,2,research/v5/data/expense_families.tsv,50
+v5-e051,expense,,pihak_ketiga,karpet,train,3,2,research/v5/data/expense_families.tsv,51
+v5-e052,expense,,pihak_ketiga,pot tanaman,train,3,2,research/v5/data/expense_families.tsv,52
+v5-e053,expense,,pihak_ketiga,paket data,train,3,2,research/v5/data/expense_families.tsv,53
+v5-e054,expense,,pihak_ketiga,komik,train,3,2,research/v5/data/expense_families.tsv,54
+v5-e055,expense,,pihak_ketiga,set alat gambar,train,3,2,research/v5/data/expense_families.tsv,55
+v5-e056,expense,,pihak_ketiga,cokelat,train,3,2,research/v5/data/expense_families.tsv,56
+v5-e057,expense,,pihak_ketiga,kaus polos,train,3,2,research/v5/data/expense_families.tsv,57
+v5-e058,expense,,pihak_ketiga,tiket bioskop,train,3,2,research/v5/data/expense_families.tsv,58
+v5-e059,expense,,pihak_ketiga,set teh,train,3,2,research/v5/data/expense_families.tsv,59
+v5-e060,expense,,pihak_ketiga,powerbank,dev,3,2,research/v5/data/expense_families.tsv,60
+v5-e064,expense,,biaya_jasa,pelatihan renang,train,3,2,research/v5/data/expense_families.tsv,64
+v5-e065,expense,,biaya_jasa,penginapan,dev,3,2,research/v5/data/expense_families.tsv,65
+v5-e066,expense,,biaya_jasa,pelayanan reparasi,train,3,2,research/v5/data/expense_families.tsv,66
+v5-e067,expense,,biaya_jasa,tiket kereta,train,3,2,research/v5/data/expense_families.tsv,67
+v5-e068,expense,,biaya_jasa,kelas fotografi,train,3,2,research/v5/data/expense_families.tsv,68
+v5-e069,expense,,biaya_jasa,langganan musik,train,3,2,research/v5/data/expense_families.tsv,69
+v5-e070,expense,,biaya_jasa,langganan jurnal,train,3,2,research/v5/data/expense_families.tsv,70
+v5-e071,expense,,biaya_jasa,tiket konser,train,3,2,research/v5/data/expense_families.tsv,71
+v5-e072,expense,,biaya_jasa,tiket pameran,train,3,2,research/v5/data/expense_families.tsv,72
+v5-e073,expense,,biaya_jasa,perjalanan bus,train,3,2,research/v5/data/expense_families.tsv,73
+v5-e074,expense,,pembayaran,tenda,train,3,2,research/v5/data/expense_families.tsv,74
+v5-e075,expense,,pembayaran,karung tidur,train,3,2,research/v5/data/expense_families.tsv,75
+v5-e076,expense,,pembayaran,solder,train,3,2,research/v5/data/expense_families.tsv,76
+v5-e077,expense,,pembayaran,mikrofon,train,3,2,research/v5/data/expense_families.tsv,77
+v5-e078,expense,,pembayaran,alat jahit,train,3,2,research/v5/data/expense_families.tsv,78
+v5-e079,expense,,pembayaran,papan catur,train,3,2,research/v5/data/expense_families.tsv,79
+v5-e080,expense,,pembayaran,sepatu kerja,train,3,2,research/v5/data/expense_families.tsv,80
+v5-e081,expense,,pembayaran,helm sepeda,train,3,2,research/v5/data/expense_families.tsv,81
+v5-e082,expense,,pembayaran,tongkat selfie,train,3,2,research/v5/data/expense_families.tsv,82
+v5-e083,expense,,pembayaran,bantal leher,train,3,2,research/v5/data/expense_families.tsv,83
+v5-e084,expense,,pembayaran,obeng,train,3,2,research/v5/data/expense_families.tsv,84
+v5-e085,expense,,pembayaran,penggaris,train,3,2,research/v5/data/expense_families.tsv,85
+v5-e086,expense,,pembayaran,lampu baca,train,3,2,research/v5/data/expense_families.tsv,86
+v5-e087,expense,,pembayaran,topi,train,3,2,research/v5/data/expense_families.tsv,87
+v5-e088,expense,,pembayaran,penutup mata,train,3,2,research/v5/data/expense_families.tsv,88
+v5-e089,expense,,pembayaran,baki makanan,train,3,2,research/v5/data/expense_families.tsv,89
+v5-e090,expense,,pembayaran,set mangkuk,train,3,2,research/v5/data/expense_families.tsv,90
+v5-e091,expense,,pembayaran,penyaring teh,train,3,2,research/v5/data/expense_families.tsv,91
+v5-e092,expense,,pembayaran,termometer,train,3,2,research/v5/data/expense_families.tsv,92
+v5-e093,expense,,pembayaran,buku komedi,train,3,2,research/v5/data/expense_families.tsv,93
+v5-e094,expense,,pembayaran,karpet yoga,train,3,2,research/v5/data/expense_families.tsv,94
+v5-e095,expense,,pembayaran,tali sepatu,train,3,2,research/v5/data/expense_families.tsv,95
+v5-e096,expense,,pembayaran,aksesoris sepeda,train,3,2,research/v5/data/expense_families.tsv,96
+v5-e097,expense,,pembayaran,layar proyektor,train,3,2,research/v5/data/expense_families.tsv,97
+v5-e098,expense,,pembayaran,selimut,train,3,2,research/v5/data/expense_families.tsv,98
+v5-e099,expense,,pembayaran,sikat gigi,train,3,2,research/v5/data/expense_families.tsv,99
+v5-e100,expense,,pembayaran,dispenser,train,3,2,research/v5/data/expense_families.tsv,100
+v5-e101,expense,,pembayaran,talenan,train,3,2,research/v5/data/expense_families.tsv,101
+v5-e102,expense,,pembayaran,buku catatan,train,3,2,research/v5/data/expense_families.tsv,102
+v5-e103,expense,,pembayaran,rak buku,dev,3,2,research/v5/data/expense_families.tsv,103
+v5-e104,expense,,pembayaran,kotak penyimpanan,train,3,2,research/v5/data/expense_families.tsv,104
+v5-e105,expense,,pembayaran,alat penyeduh kopi,dev,3,2,research/v5/data/expense_families.tsv,105
+v5-e106,expense,,pembayaran,gelas ukur,train,3,2,research/v5/data/expense_families.tsv,106
+v5-e107,expense,,pembayaran,baterai isi ulang,train,3,2,research/v5/data/expense_families.tsv,107
+v5-e108,expense,,pembayaran,pengeras suara,train,3,2,research/v5/data/expense_families.tsv,108
+v5-e109,expense,,pembayaran,filter air,train,3,2,research/v5/data/expense_families.tsv,109
+v5-e110,expense,,pembayaran,jas hujan,train,3,2,research/v5/data/expense_families.tsv,110
+v5-e111,expense,,pembayaran,pelindung layar,train,3,2,research/v5/data/expense_families.tsv,111
+v5-e112,expense,,pembayaran,jepit rambut,train,3,2,research/v5/data/expense_families.tsv,112
+v5-e113,expense,,pembayaran,payung,train,3,2,research/v5/data/expense_families.tsv,113
+v5-c001,clarify,tanya_informasi,promo/FOMO,sepatu lari,train,3,2,research/v5/data/clarify_families.tsv,1
+v5-c002,clarify,tanya_informasi,promo/FOMO,tas selempang,train,3,2,research/v5/data/clarify_families.tsv,2
+v5-c003,clarify,tanya_informasi,promo/FOMO,serum wajah,train,3,2,research/v5/data/clarify_families.tsv,3
+v5-c004,clarify,tanya_informasi,promo/FOMO,headset nirkabel,train,3,2,research/v5/data/clarify_families.tsv,4
+v5-c005,clarify,tanya_informasi,promo/FOMO,kacamata hitam,train,3,2,research/v5/data/clarify_families.tsv,5
+v5-c006,clarify,di_luar_topik,promo/FOMO,baju olahraga,train,3,2,research/v5/data/clarify_families.tsv,6
+v5-c007,clarify,tanya_informasi,promo/FOMO,botol minum,train,3,2,research/v5/data/clarify_families.tsv,7
+v5-c008,clarify,tanya_informasi,promo/FOMO,jaket denim,train,3,2,research/v5/data/clarify_families.tsv,8
+v5-c009,clarify,tanya_informasi,promo/FOMO,sepatu kanvas,dev,3,2,research/v5/data/clarify_families.tsv,9
+v5-c010,clarify,tanya_informasi,promo/FOMO,lampu meja,train,3,2,research/v5/data/clarify_families.tsv,10
+v5-c011,clarify,ambigu,paylater/cicilan,motor bekas,train,3,2,research/v5/data/clarify_families.tsv,11
+v5-c012,clarify,ambigu,paylater/cicilan,laptop belajar,train,3,2,research/v5/data/clarify_families.tsv,12
+v5-c013,clarify,ambigu,paylater/cicilan,kulkas kecil,train,3,2,research/v5/data/clarify_families.tsv,13
+v5-c014,clarify,ambigu,paylater/cicilan,telepon genggam,dev,3,2,research/v5/data/clarify_families.tsv,14
+v5-c015,clarify,ambigu,paylater/cicilan,kamera digital,train,3,2,research/v5/data/clarify_families.tsv,15
+v5-c016,clarify,ambigu,paylater/cicilan,mesin cuci,train,3,2,research/v5/data/clarify_families.tsv,16
+v5-c017,clarify,ambigu,paylater/cicilan,meja kantor,train,3,2,research/v5/data/clarify_families.tsv,17
+v5-c018,clarify,ambigu,paylater/cicilan,kursi ergonomis,train,3,2,research/v5/data/clarify_families.tsv,18
+v5-c019,clarify,ambigu,paylater/cicilan,televisi,train,3,2,research/v5/data/clarify_families.tsv,19
+v5-c020,clarify,tanya_informasi,paylater/cicilan,sepeda listrik,train,3,2,research/v5/data/clarify_families.tsv,20
+v5-c021,clarify,ambigu,negasi,panci stainless,dev,3,2,research/v5/data/clarify_families.tsv,21
+v5-c022,clarify,ambigu,negasi,dompet kulit,train,3,2,research/v5/data/clarify_families.tsv,22
+v5-c023,clarify,ambigu,negasi,sandal rumah,train,3,2,research/v5/data/clarify_families.tsv,23
+v5-c024,clarify,ambigu,negasi,setrika,train,3,2,research/v5/data/clarify_families.tsv,24
+v5-c025,clarify,ambigu,negasi,set sarung bantal,train,3,2,research/v5/data/clarify_families.tsv,25
+v5-c026,clarify,ambigu,negasi,alat potong kuku,train,3,2,research/v5/data/clarify_families.tsv,26
+v5-c027,clarify,di_luar_topik,negasi,papan tulis,train,3,2,research/v5/data/clarify_families.tsv,27
+v5-c028,clarify,ambigu,negasi,pemanggang roti,train,3,2,research/v5/data/clarify_families.tsv,28
+v5-c029,clarify,ambigu,negasi,ember lipat,train,3,2,research/v5/data/clarify_families.tsv,29
+v5-c030,clarify,ambigu,negasi,jam dinding,train,3,2,research/v5/data/clarify_families.tsv,30
+v5-c031,clarify,tanya_informasi,slang/typo,tws,dev,3,2,research/v5/data/clarify_families.tsv,31
+v5-c032,clarify,ambigu,slang/typo,celana kargo,train,3,2,research/v5/data/clarify_families.tsv,32
+v5-c033,clarify,ambigu,slang/typo,baterai kamera,train,3,2,research/v5/data/clarify_families.tsv,33
+v5-c034,clarify,ambigu,slang/typo,tas ransel,train,3,2,research/v5/data/clarify_families.tsv,34
+v5-c035,clarify,di_luar_topik,slang/typo,gitar akustik,train,3,2,research/v5/data/clarify_families.tsv,35
+v5-c036,clarify,tanya_informasi,slang/typo,piring keramik,train,3,2,research/v5/data/clarify_families.tsv,36
+v5-c037,clarify,ambigu,slang/typo,pemutar musik,train,3,2,research/v5/data/clarify_families.tsv,37
+v5-c038,clarify,ambigu,slang/typo,rak sepatu,train,3,2,research/v5/data/clarify_families.tsv,38
+v5-c039,clarify,tanya_informasi,slang/typo,kipas angin,train,3,2,research/v5/data/clarify_families.tsv,39
+v5-c040,clarify,ambigu,slang/typo,kaus kaki,train,3,2,research/v5/data/clarify_families.tsv,40
+v5-c041,clarify,ambigu,tanpa_kata_kerja,senter isi ulang,train,3,2,research/v5/data/clarify_families.tsv,41
+v5-c051,clarify,ambigu,pihak_ketiga,karpet,dev,3,2,research/v5/data/clarify_families.tsv,51
+v5-c052,clarify,ambigu,pihak_ketiga,pot tanaman,train,3,2,research/v5/data/clarify_families.tsv,52
+v5-c053,clarify,ambigu,pihak_ketiga,paket data,train,3,2,research/v5/data/clarify_families.tsv,53
+v5-c054,clarify,ambigu,pihak_ketiga,komik,train,3,2,research/v5/data/clarify_families.tsv,54
+v5-c055,clarify,transaksi_campuran,pihak_ketiga,set alat gambar,train,3,2,research/v5/data/clarify_families.tsv,55
+v5-c056,clarify,ambigu,pihak_ketiga,cokelat,train,3,2,research/v5/data/clarify_families.tsv,56
+v5-c057,clarify,ambigu,pihak_ketiga,kaus polos,train,3,2,research/v5/data/clarify_families.tsv,57
+v5-c058,clarify,transaksi_campuran,pihak_ketiga,tiket bioskop,train,3,2,research/v5/data/clarify_families.tsv,58
+v5-c059,clarify,ambigu,pihak_ketiga,set teh,train,3,2,research/v5/data/clarify_families.tsv,59
+v5-c060,clarify,ambigu,pihak_ketiga,powerbank,train,3,2,research/v5/data/clarify_families.tsv,60
+v5-c061,clarify,ambigu,pembayaran_gagal,timbangan dapur,train,3,2,research/v5/data/clarify_families.tsv,61
+v5-c062,clarify,ambigu,pembayaran_gagal,rice cooker,train,3,2,research/v5/data/clarify_families.tsv,62
+v5-c063,clarify,ambigu,pembayaran_gagal,lampu tidur,train,3,2,research/v5/data/clarify_families.tsv,63
+v5-c064,clarify,ambigu,pembayaran_gagal,sapu lantai,train,3,2,research/v5/data/clarify_families.tsv,64
+v5-c065,clarify,ambigu,pembayaran_gagal,tenda,train,3,2,research/v5/data/clarify_families.tsv,65
+v5-c066,clarify,ambigu,pembayaran_gagal,karung tidur,train,3,2,research/v5/data/clarify_families.tsv,66
+v5-c067,clarify,ambigu,pembayaran_gagal,solder,train,3,2,research/v5/data/clarify_families.tsv,67
+v5-c068,clarify,ambigu,pembayaran_gagal,mikrofon,train,3,2,research/v5/data/clarify_families.tsv,68
+v5-c069,clarify,ambigu,pembayaran_gagal,alat jahit,dev,3,2,research/v5/data/clarify_families.tsv,69
+v5-c070,clarify,ambigu,pembayaran_gagal,papan catur,train,3,2,research/v5/data/clarify_families.tsv,70
+v5-c071,clarify,di_luar_topik,di_luar_topik,saldo e-wallet,dev,3,2,research/v5/data/clarify_families.tsv,71
+v5-c072,clarify,di_luar_topik,di_luar_topik,tabungan,train,3,2,research/v5/data/clarify_families.tsv,72
+v5-c073,clarify,di_luar_topik,di_luar_topik,gaji,train,3,2,research/v5/data/clarify_families.tsv,73
+v5-c074,clarify,di_luar_topik,di_luar_topik,uang saku,train,3,2,research/v5/data/clarify_families.tsv,74
+v5-c075,clarify,di_luar_topik,di_luar_topik,bonus kerja,train,3,2,research/v5/data/clarify_families.tsv,75
+v5-c076,clarify,di_luar_topik,di_luar_topik,jurnal harian,train,3,2,research/v5/data/clarify_families.tsv,76
+v5-c077,clarify,di_luar_topik,di_luar_topik,jadwal kuliah,train,3,2,research/v5/data/clarify_families.tsv,77
+v5-c078,clarify,di_luar_topik,di_luar_topik,prakiraan cuaca,train,3,2,research/v5/data/clarify_families.tsv,78
+v5-c079,clarify,di_luar_topik,di_luar_topik,olahraga pagi,train,3,2,research/v5/data/clarify_families.tsv,79
+v5-c080,clarify,di_luar_topik,di_luar_topik,tugas matematika,train,3,2,research/v5/data/clarify_families.tsv,80
+v5-c081,clarify,di_luar_topik,di_luar_topik,dokumen kuliah,train,3,2,research/v5/data/clarify_families.tsv,81
+v5-c082,clarify,di_luar_topik,di_luar_topik,resep masak,train,3,2,research/v5/data/clarify_families.tsv,82
+v5-c083,clarify,di_luar_topik,di_luar_topik,pemeliharaan alat,train,3,2,research/v5/data/clarify_families.tsv,83
+v5-c084,clarify,di_luar_topik,di_luar_topik,rak buku,train,3,2,research/v5/data/clarify_families.tsv,84
+v5-c085,clarify,di_luar_topik,di_luar_topik,timer,train,3,2,research/v5/data/clarify_families.tsv,85
+v5-c086,clarify,tanya_informasi,tanya_informasi,pajak,dev,3,2,research/v5/data/clarify_families.tsv,86
+v5-c087,clarify,tanya_informasi,tanya_informasi,suku bunga,train,3,2,research/v5/data/clarify_families.tsv,87
+v5-c088,clarify,tanya_informasi,tanya_informasi,garansi,train,3,2,research/v5/data/clarify_families.tsv,88
+v5-c089,clarify,tanya_informasi,tanya_informasi,tanda terima,train,3,2,research/v5/data/clarify_families.tsv,89
+v5-c090,clarify,tanya_informasi,tanya_informasi,paylater,train,3,2,research/v5/data/clarify_families.tsv,90
+v5-c091,clarify,transaksi_campuran,transaksi_campuran,alat kebun,train,3,2,research/v5/data/clarify_families.tsv,91
+v5-c092,clarify,transaksi_campuran,transaksi_campuran,set cangkir,train,3,2,research/v5/data/clarify_families.tsv,92
+v5-c093,clarify,transaksi_campuran,transaksi_campuran,layar proyektor,train,3,2,research/v5/data/clarify_families.tsv,93
+v5-c094,clarify,transaksi_campuran,transaksi_campuran,selimut,train,3,2,research/v5/data/clarify_families.tsv,94
+v5-c095,clarify,transaksi_campuran,transaksi_campuran,set mangkuk,train,3,2,research/v5/data/clarify_families.tsv,95
+v5-c096,clarify,transaksi_campuran,transaksi_campuran,koper,train,3,2,research/v5/data/clarify_families.tsv,96
+v5-c097,clarify,transaksi_campuran,transaksi_campuran,tiket kereta,train,3,2,research/v5/data/clarify_families.tsv,97
+v5-c098,clarify,transaksi_campuran,transaksi_campuran,penginapan,train,3,2,research/v5/data/clarify_families.tsv,98
+v5-c099,clarify,transaksi_campuran,transaksi_campuran,tiket konser,train,3,2,research/v5/data/clarify_families.tsv,99
+v5-c100,clarify,transaksi_campuran,transaksi_campuran,pengiriman paket,train,3,2,research/v5/data/clarify_families.tsv,100
+v5-c101,clarify,ambigu,ambigu,buku komedi,train,3,2,research/v5/data/clarify_families.tsv,101
+v5-c102,clarify,ambigu,ambigu,karpet yoga,train,3,2,research/v5/data/clarify_families.tsv,102
+v5-c103,clarify,ambigu,ambigu,tali sepatu,train,3,2,research/v5/data/clarify_families.tsv,103
+v5-c104,clarify,ambigu,ambigu,batu permata,train,3,2,research/v5/data/clarify_families.tsv,104
+v5-c105,clarify,ambigu,ambigu,rental kamera,train,3,2,research/v5/data/clarify_families.tsv,105
+v5-c106,clarify,ambigu,ambigu,sprei,train,3,2,research/v5/data/clarify_families.tsv,106
+v5-c107,clarify,ambigu,ambigu,tiket kapal,train,3,2,research/v5/data/clarify_families.tsv,107
+v5-c108,clarify,ambigu,ambigu,layanan cuci sepatu,train,3,2,research/v5/data/clarify_families.tsv,108
+v5-c109,clarify,di_luar_topik,di_luar_topik,peta perjalanan,train,3,2,research/v5/data/clarify_families.tsv,109
+v5-c114,clarify,tanya_informasi,tanya_informasi,voucher perjalanan,train,3,2,research/v5/data/clarify_families.tsv,114
+v5-c115,clarify,tanya_informasi,tanya_informasi,saldo minimum,train,3,2,research/v5/data/clarify_families.tsv,115
+v5-c116,clarify,tanya_informasi,tanya_informasi,kode transaksi,train,3,2,research/v5/data/clarify_families.tsv,116
+v5-c117,clarify,tanya_informasi,tanya_informasi,periode cicilan,train,3,2,research/v5/data/clarify_families.tsv,117
+v5-c118,clarify,transaksi_campuran,transaksi_campuran,makanan bazar,train,3,2,research/v5/data/clarify_families.tsv,118
+v5-c119,clarify,transaksi_campuran,transaksi_campuran,perlengkapan acara,dev,3,2,research/v5/data/clarify_families.tsv,119
+v5-c120,clarify,ambigu,pembayaran_gagal,pemesanan katering,train,3,2,research/v5/data/clarify_families.tsv,120
+v5-c121,clarify,ambigu,pembayaran_gagal,kursus bahasa,train,3,2,research/v5/data/clarify_families.tsv,121
+v5-c122,clarify,ambigu,tanpa_kata_kerja,voucher makan,train,3,2,research/v5/data/clarify_families.tsv,122
+v5-c123,clarify,ambigu,tanpa_kata_kerja,jas kursus,dev,3,2,research/v5/data/clarify_families.tsv,123
