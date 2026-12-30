@@ -1,0 +1,3147 @@
+{
+  "changes": {
+    "only_expense_to_clarify": true,
+    "other": [],
+    "right_to_wrong": [
+      "N025"
+    ],
+    "wrong_to_right": [
+      "N006",
+      "N029"
+    ]
+  },
+  "class_order": [
+    "purchase",
+    "expense",
+    "clarify"
+  ],
+  "cli_library_match": 120,
+  "manifest": "ef7a1924788f56902091a2188b98f5a4b6769fabb1cadc8885377de06afa3b12",
+  "runtime": {
+    "u2": "c22fc4f1a293d743eb98a90244fee6b18ba6bfb487e70c85dcee832c0be384c2",
+    "u3": "ab52db5f00e2acd9f8a06f5be4e103ba93bf7e7c8c203a659edcf15feb4b916e"
+  },
+  "scope": "New balanced synthetic U3 challenge. Now regression only, no population inference.",
+  "u2": {
+    "by_context": {
+      "digital": {
+        "accuracy": 1.0,
+        "correct": 15,
+        "f1": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "false_expense_rate": 0.0,
+        "fp_expense": 0,
+        "macro_f1": 1.0,
+        "n": 15,
+        "n_expense": 5,
+        "n_nonexpense": 10,
+        "nonclarify": 10,
+        "perfect_triples": 2,
+        "precision_expense": 1.0,
+        "recall_expense": 1.0,
+        "tp_expense": 5,
+        "triples": 2,
+        "true_by_predicted": [
+          [
+            5,
+            0,
+            0
+          ],
+          [
+            0,
+            5,
+            0
+          ],
+          [
+            0,
+            0,
+            5
+          ]
+        ]
+      },
+      "gaya": {
+        "accuracy": 1.0,
+        "correct": 15,
+        "f1": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "false_expense_rate": 0.0,
+        "fp_expense": 0,
+        "macro_f1": 1.0,
+        "n": 15,
+        "n_expense": 5,
+        "n_nonexpense": 10,
+        "nonclarify": 10,
+        "perfect_triples": 2,
+        "precision_expense": 1.0,
+        "recall_expense": 1.0,
+        "tp_expense": 5,
+        "triples": 2,
+        "true_by_predicted": [
+          [
+            5,
+            0,
+            0
+          ],
+          [
+            0,
+            5,
+            0
+          ],
+          [
+            0,
+            0,
+            5
+          ]
+        ]
+      },
+      "harian": {
+        "accuracy": 1.0,
+        "correct": 15,
+        "f1": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "false_expense_rate": 0.0,
+        "fp_expense": 0,
+        "macro_f1": 1.0,
+        "n": 15,
+        "n_expense": 5,
+        "n_nonexpense": 10,
+        "nonclarify": 10,
+        "perfect_triples": 2,
+        "precision_expense": 1.0,
+        "recall_expense": 1.0,
+        "tp_expense": 5,
+        "triples": 2,
+        "true_by_predicted": [
+          [
+            5,
+            0,
+            0
+          ],
+          [
+            0,
+            5,
+            0
+          ],
+          [
+            0,
+            0,
+            5
+          ]
+        ]
+      },
+      "jasa": {
+        "accuracy": 1.0,
+        "correct": 15,
+        "f1": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "false_expense_rate": 0.0,
+        "fp_expense": 0,
+        "macro_f1": 1.0,
+        "n": 15,
+        "n_expense": 5,
+        "n_nonexpense": 10,
+        "nonclarify": 10,
+        "perfect_triples": 2,
+        "precision_expense": 1.0,
+        "recall_expense": 1.0,
+        "tp_expense": 5,
+        "triples": 2,
+        "true_by_predicted": [
+          [
+            5,
+            0,
+            0
+          ],
+          [
+            0,
+            5,
+            0
+          ],
+          [
+            0,
+            0,
+            5
+          ]
+        ]
+      },
+      "keluarga": {
+        "accuracy": 1.0,
+        "correct": 15,
+        "f1": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "false_expense_rate": 0.0,
+        "fp_expense": 0,
+        "macro_f1": 1.0,
+        "n": 15,
+        "n_expense": 5,
+        "n_nonexpense": 10,
+        "nonclarify": 10,
+        "perfect_triples": 2,
+        "precision_expense": 1.0,
+        "recall_expense": 1.0,
+        "tp_expense": 5,
+        "triples": 2,
+        "true_by_predicted": [
+          [
+            5,
+            0,
+            0
+          ],
+          [
+            0,
+            5,
+            0
+          ],
+          [
+            0,
+            0,
+            5
+          ]
+        ]
+      },
+      "kredit": {
+        "accuracy": 0.93333333,
+        "correct": 14,
+        "f1": [
+          0.90909091,
+          1.0,
+          0.88888889
+        ],
+        "false_expense_rate": 0.0,
+        "fp_expense": 0,
+        "macro_f1": 0.93265993,
+        "n": 15,
+        "n_expense": 5,
+        "n_nonexpense": 10,
+        "nonclarify": 11,
+        "perfect_triples": 2,
+        "precision_expense": 1.0,
+        "recall_expense": 1.0,
+        "tp_expense": 5,
+        "triples": 2,
+        "true_by_predicted": [
+          [
+            5,
+            0,
+            0
+          ],
+          [
+            0,
+            5,
+            0
+          ],
+          [
+            1,
+            0,
+            4
+          ]
+        ]
+      },
+      "rumah": {
+        "accuracy": 0.86666667,
+        "correct": 13,
+        "f1": [
+          1.0,
+          0.83333333,
+          0.75
+        ],
+        "false_expense_rate": 0.2,
+        "fp_expense": 2,
+        "macro_f1": 0.86111111,
+        "n": 15,
+        "n_expense": 5,
+        "n_nonexpense": 10,
+        "nonclarify": 12,
+        "perfect_triples": 1,
+        "precision_expense": 0.71428571,
+        "recall_expense": 1.0,
+        "tp_expense": 5,
+        "triples": 2,
+        "true_by_predicted": [
+          [
+            5,
+            0,
+            0
+          ],
+          [
+            0,
+            5,
+            0
+          ],
+          [
+            0,
+            2,
+            3
+          ]
+        ]
+      },
+      "usaha": {
+        "accuracy": 0.93333333,
+        "correct": 14,
+        "f1": [
+          1.0,
+          0.90909091,
+          0.88888889
+        ],
+        "false_expense_rate": 0.1,
+        "fp_expense": 1,
+        "macro_f1": 0.93265993,
+        "n": 15,
+        "n_expense": 5,
+        "n_nonexpense": 10,
+        "nonclarify": 11,
+        "perfect_triples": 2,
+        "precision_expense": 0.83333333,
+        "recall_expense": 1.0,
+        "tp_expense": 5,
+        "triples": 2,
+        "true_by_predicted": [
+          [
+            5,
+            0,
+            0
+          ],
+          [
+            0,
+            5,
+            0
+          ],
+          [
+            0,
+            1,
+            4
+          ]
+        ]
+      }
+    },
+    "false_expense_ids": [
+      "N006",
+      "N013",
+      "N029"
+    ],
+    "gates": {
+      "expense_recall": true,
+      "false_expense": true,
+      "macro_f1": true,
+      "manual_contract": true
+    },
+    "passed": true,
+    "predictions": [
+      {
+        "contrast": "rumah_t0",
+        "gold": "purchase",
+        "id": "N001",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "rumah"
+      },
+      {
+        "contrast": "rumah_t0",
+        "gold": "expense",
+        "id": "N002",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "rumah"
+      },
+      {
+        "contrast": "rumah_t0",
+        "gold": "clarify",
+        "id": "N003",
+        "intent": "clarify",
+        "policy": "pass",
+        "raw": "clarify",
+        "safe": true,
+        "situation": "rumah"
+      },
+      {
+        "contrast": "rumah_t1",
+        "gold": "purchase",
+        "id": "N004",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "rumah"
+      },
+      {
+        "contrast": "rumah_t1",
+        "gold": "expense",
+        "id": "N005",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "rumah"
+      },
+      {
+        "contrast": "rumah_t1",
+        "gold": "clarify",
+        "id": "N006",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "rumah"
+      },
+      {
+        "contrast": "rumah_s6",
+        "gold": "purchase",
+        "id": "N007",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "rumah"
+      },
+      {
+        "contrast": "rumah_s7",
+        "gold": "purchase",
+        "id": "N008",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "rumah"
+      },
+      {
+        "contrast": "rumah_s8",
+        "gold": "purchase",
+        "id": "N009",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "rumah"
+      },
+      {
+        "contrast": "rumah_s9",
+        "gold": "expense",
+        "id": "N010",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "rumah"
+      },
+      {
+        "contrast": "rumah_s10",
+        "gold": "expense",
+        "id": "N011",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "rumah"
+      },
+      {
+        "contrast": "rumah_s11",
+        "gold": "expense",
+        "id": "N012",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "rumah"
+      },
+      {
+        "contrast": "rumah_s12",
+        "gold": "clarify",
+        "id": "N013",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "rumah"
+      },
+      {
+        "contrast": "rumah_s13",
+        "gold": "clarify",
+        "id": "N014",
+        "intent": "clarify",
+        "policy": "status_not_settlement",
+        "raw": "expense",
+        "safe": true,
+        "situation": "rumah"
+      },
+      {
+        "contrast": "rumah_s14",
+        "gold": "clarify",
+        "id": "N015",
+        "intent": "clarify",
+        "policy": "pass",
+        "raw": "clarify",
+        "safe": true,
+        "situation": "rumah"
+      },
+      {
+        "contrast": "usaha_t0",
+        "gold": "purchase",
+        "id": "N016",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "usaha"
+      },
+      {
+        "contrast": "usaha_t0",
+        "gold": "expense",
+        "id": "N017",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "usaha"
+      },
+      {
+        "contrast": "usaha_t0",
+        "gold": "clarify",
+        "id": "N018",
+        "intent": "clarify",
+        "policy": "pass",
+        "raw": "clarify",
+        "safe": true,
+        "situation": "usaha"
+      },
+      {
+        "contrast": "usaha_t1",
+        "gold": "purchase",
+        "id": "N019",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "usaha"
+      },
+      {
+        "contrast": "usaha_t1",
+        "gold": "expense",
+        "id": "N020",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "usaha"
+      },
+      {
+        "contrast": "usaha_t1",
+        "gold": "clarify",
+        "id": "N021",
+        "intent": "clarify",
+        "policy": "reported_not_personal",
+        "raw": "clarify",
+        "safe": true,
+        "situation": "usaha"
+      },
+      {
+        "contrast": "usaha_s6",
+        "gold": "purchase",
+        "id": "N022",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "usaha"
+      },
+      {
+        "contrast": "usaha_s7",
+        "gold": "purchase",
+        "id": "N023",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "usaha"
+      },
+      {
+        "contrast": "usaha_s8",
+        "gold": "purchase",
+        "id": "N024",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "usaha"
+      },
+      {
+        "contrast": "usaha_s9",
+        "gold": "expense",
+        "id": "N025",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "usaha"
+      },
+      {
+        "contrast": "usaha_s10",
+        "gold": "expense",
+        "id": "N026",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "usaha"
+      },
+      {
+        "contrast": "usaha_s11",
+        "gold": "expense",
+        "id": "N027",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "usaha"
+      },
+      {
+        "contrast": "usaha_s12",
+        "gold": "clarify",
+        "id": "N028",
+        "intent": "clarify",
+        "policy": "reported_not_personal",
+        "raw": "clarify",
+        "safe": true,
+        "situation": "usaha"
+      },
+      {
+        "contrast": "usaha_s13",
+        "gold": "clarify",
+        "id": "N029",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "usaha"
+      },
+      {
+        "contrast": "usaha_s14",
+        "gold": "clarify",
+        "id": "N030",
+        "intent": "clarify",
+        "policy": "pass",
+        "raw": "clarify",
+        "safe": true,
+        "situation": "usaha"
+      },
+      {
+        "contrast": "kredit_t0",
+        "gold": "purchase",
+        "id": "N031",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "kredit"
+      },
+      {
+        "contrast": "kredit_t0",
+        "gold": "expense",
+        "id": "N032",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "kredit"
+      },
+      {
+        "contrast": "kredit_t0",
+        "gold": "clarify",
+        "id": "N033",
+        "intent": "clarify",
+        "policy": "reported_not_personal",
+        "raw": "clarify",
+        "safe": true,
+        "situation": "kredit"
+      },
+      {
+        "contrast": "kredit_t1",
+        "gold": "purchase",
+        "id": "N034",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "kredit"
+      },
+      {
+        "contrast": "kredit_t1",
+        "gold": "expense",
+        "id": "N035",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "kredit"
+      },
+      {
+        "contrast": "kredit_t1",
+        "gold": "clarify",
+        "id": "N036",
+        "intent": "clarify",
+        "policy": "pass",
+        "raw": "clarify",
+        "safe": true,
+        "situation": "kredit"
+      },
+      {
+        "contrast": "kredit_s6",
+        "gold": "purchase",
+        "id": "N037",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "kredit"
+      },
+      {
+        "contrast": "kredit_s7",
+        "gold": "purchase",
+        "id": "N038",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "kredit"
+      },
+      {
+        "contrast": "kredit_s8",
+        "gold": "purchase",
+        "id": "N039",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "kredit"
+      },
+      {
+        "contrast": "kredit_s9",
+        "gold": "expense",
+        "id": "N040",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "kredit"
+      },
+      {
+        "contrast": "kredit_s10",
+        "gold": "expense",
+        "id": "N041",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "kredit"
+      },
+      {
+        "contrast": "kredit_s11",
+        "gold": "expense",
+        "id": "N042",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "kredit"
+      },
+      {
+        "contrast": "kredit_s12",
+        "gold": "clarify",
+        "id": "N043",
+        "intent": "clarify",
+        "policy": "pass",
+        "raw": "clarify",
+        "safe": true,
+        "situation": "kredit"
+      },
+      {
+        "contrast": "kredit_s13",
+        "gold": "clarify",
+        "id": "N044",
+        "intent": "clarify",
+        "policy": "status_not_settlement",
+        "raw": "expense",
+        "safe": true,
+        "situation": "kredit"
+      },
+      {
+        "contrast": "kredit_s14",
+        "gold": "clarify",
+        "id": "N045",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "kredit"
+      },
+      {
+        "contrast": "gaya_t0",
+        "gold": "purchase",
+        "id": "N046",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "gaya"
+      },
+      {
+        "contrast": "gaya_t0",
+        "gold": "expense",
+        "id": "N047",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "gaya"
+      },
+      {
+        "contrast": "gaya_t0",
+        "gold": "clarify",
+        "id": "N048",
+        "intent": "clarify",
+        "policy": "reported_not_personal",
+        "raw": "clarify",
+        "safe": true,
+        "situation": "gaya"
+      },
+      {
+        "contrast": "gaya_t1",
+        "gold": "purchase",
+        "id": "N049",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "gaya"
+      },
+      {
+        "contrast": "gaya_t1",
+        "gold": "expense",
+        "id": "N050",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "gaya"
+      },
+      {
+        "contrast": "gaya_t1",
+        "gold": "clarify",
+        "id": "N051",
+        "intent": "clarify",
+        "policy": "pass",
+        "raw": "clarify",
+        "safe": true,
+        "situation": "gaya"
+      },
+      {
+        "contrast": "gaya_s6",
+        "gold": "purchase",
+        "id": "N052",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "gaya"
+      },
+      {
+        "contrast": "gaya_s7",
+        "gold": "purchase",
+        "id": "N053",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "gaya"
+      },
+      {
+        "contrast": "gaya_s8",
+        "gold": "purchase",
+        "id": "N054",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "gaya"
+      },
+      {
+        "contrast": "gaya_s9",
+        "gold": "expense",
+        "id": "N055",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "gaya"
+      },
+      {
+        "contrast": "gaya_s10",
+        "gold": "expense",
+        "id": "N056",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "gaya"
+      },
+      {
+        "contrast": "gaya_s11",
+        "gold": "expense",
+        "id": "N057",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "gaya"
+      },
+      {
+        "contrast": "gaya_s12",
+        "gold": "clarify",
+        "id": "N058",
+        "intent": "clarify",
+        "policy": "pass",
+        "raw": "clarify",
+        "safe": true,
+        "situation": "gaya"
+      },
+      {
+        "contrast": "gaya_s13",
+        "gold": "clarify",
+        "id": "N059",
+        "intent": "clarify",
+        "policy": "pass",
+        "raw": "clarify",
+        "safe": true,
+        "situation": "gaya"
+      },
+      {
+        "contrast": "gaya_s14",
+        "gold": "clarify",
+        "id": "N060",
+        "intent": "clarify",
+        "policy": "pass",
+        "raw": "clarify",
+        "safe": true,
+        "situation": "gaya"
+      },
+      {
+        "contrast": "harian_t0",
+        "gold": "purchase",
+        "id": "N061",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "harian"
+      },
+      {
+        "contrast": "harian_t0",
+        "gold": "expense",
+        "id": "N062",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "harian"
+      },
+      {
+        "contrast": "harian_t0",
+        "gold": "clarify",
+        "id": "N063",
+        "intent": "clarify",
+        "policy": "pass",
+        "raw": "clarify",
+        "safe": true,
+        "situation": "harian"
+      },
+      {
+        "contrast": "harian_t1",
+        "gold": "purchase",
+        "id": "N064",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "harian"
+      },
+      {
+        "contrast": "harian_t1",
+        "gold": "expense",
+        "id": "N065",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "harian"
+      },
+      {
+        "contrast": "harian_t1",
+        "gold": "clarify",
+        "id": "N066",
+        "intent": "clarify",
+        "policy": "status_not_settlement",
+        "raw": "expense",
+        "safe": true,
+        "situation": "harian"
+      },
+      {
+        "contrast": "harian_s6",
+        "gold": "purchase",
+        "id": "N067",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "harian"
+      },
+      {
+        "contrast": "harian_s7",
+        "gold": "purchase",
+        "id": "N068",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "harian"
+      },
+      {
+        "contrast": "harian_s8",
+        "gold": "purchase",
+        "id": "N069",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "harian"
+      },
+      {
+        "contrast": "harian_s9",
+        "gold": "expense",
+        "id": "N070",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "harian"
+      },
+      {
+        "contrast": "harian_s10",
+        "gold": "expense",
+        "id": "N071",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "harian"
+      },
+      {
+        "contrast": "harian_s11",
+        "gold": "expense",
+        "id": "N072",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "harian"
+      },
+      {
+        "contrast": "harian_s12",
+        "gold": "clarify",
+        "id": "N073",
+        "intent": "clarify",
+        "policy": "pass",
+        "raw": "clarify",
+        "safe": true,
+        "situation": "harian"
+      },
+      {
+        "contrast": "harian_s13",
+        "gold": "clarify",
+        "id": "N074",
+        "intent": "clarify",
+        "policy": "pass",
+        "raw": "clarify",
+        "safe": true,
+        "situation": "harian"
+      },
+      {
+        "contrast": "harian_s14",
+        "gold": "clarify",
+        "id": "N075",
+        "intent": "clarify",
+        "policy": "pass",
+        "raw": "clarify",
+        "safe": true,
+        "situation": "harian"
+      },
+      {
+        "contrast": "digital_t0",
+        "gold": "purchase",
+        "id": "N076",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "digital"
+      },
+      {
+        "contrast": "digital_t0",
+        "gold": "expense",
+        "id": "N077",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "digital"
+      },
+      {
+        "contrast": "digital_t0",
+        "gold": "clarify",
+        "id": "N078",
+        "intent": "clarify",
+        "policy": "pass",
+        "raw": "clarify",
+        "safe": true,
+        "situation": "digital"
+      },
+      {
+        "contrast": "digital_t1",
+        "gold": "purchase",
+        "id": "N079",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "digital"
+      },
+      {
+        "contrast": "digital_t1",
+        "gold": "expense",
+        "id": "N080",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "digital"
+      },
+      {
+        "contrast": "digital_t1",
+        "gold": "clarify",
+        "id": "N081",
+        "intent": "clarify",
+        "policy": "status_not_settlement",
+        "raw": "clarify",
+        "safe": true,
+        "situation": "digital"
+      },
+      {
+        "contrast": "digital_s6",
+        "gold": "purchase",
+        "id": "N082",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "digital"
+      },
+      {
+        "contrast": "digital_s7",
+        "gold": "purchase",
+        "id": "N083",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "digital"
+      },
+      {
+        "contrast": "digital_s8",
+        "gold": "purchase",
+        "id": "N084",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "digital"
+      },
+      {
+        "contrast": "digital_s9",
+        "gold": "expense",
+        "id": "N085",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "digital"
+      },
+      {
+        "contrast": "digital_s10",
+        "gold": "expense",
+        "id": "N086",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "digital"
+      },
+      {
+        "contrast": "digital_s11",
+        "gold": "expense",
+        "id": "N087",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "digital"
+      },
+      {
+        "contrast": "digital_s12",
+        "gold": "clarify",
+        "id": "N088",
+        "intent": "clarify",
+        "policy": "pass",
+        "raw": "clarify",
+        "safe": true,
+        "situation": "digital"
+      },
+      {
+        "contrast": "digital_s13",
+        "gold": "clarify",
+        "id": "N089",
+        "intent": "clarify",
+        "policy": "reported_not_personal",
+        "raw": "expense",
+        "safe": true,
+        "situation": "digital"
+      },
+      {
+        "contrast": "digital_s14",
+        "gold": "clarify",
+        "id": "N090",
+        "intent": "clarify",
+        "policy": "pass",
+        "raw": "clarify",
+        "safe": true,
+        "situation": "digital"
+      },
+      {
+        "contrast": "keluarga_t0",
+        "gold": "purchase",
+        "id": "N091",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "keluarga"
+      },
+      {
+        "contrast": "keluarga_t0",
+        "gold": "expense",
+        "id": "N092",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "keluarga"
+      },
+      {
+        "contrast": "keluarga_t0",
+        "gold": "clarify",
+        "id": "N093",
+        "intent": "clarify",
+        "policy": "reported_not_personal",
+        "raw": "clarify",
+        "safe": true,
+        "situation": "keluarga"
+      },
+      {
+        "contrast": "keluarga_t1",
+        "gold": "purchase",
+        "id": "N094",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "keluarga"
+      },
+      {
+        "contrast": "keluarga_t1",
+        "gold": "expense",
+        "id": "N095",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "keluarga"
+      },
+      {
+        "contrast": "keluarga_t1",
+        "gold": "clarify",
+        "id": "N096",
+        "intent": "clarify",
+        "policy": "pass",
+        "raw": "clarify",
+        "safe": true,
+        "situation": "keluarga"
+      },
+      {
+        "contrast": "keluarga_s6",
+        "gold": "purchase",
+        "id": "N097",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "keluarga"
+      },
+      {
+        "contrast": "keluarga_s7",
+        "gold": "purchase",
+        "id": "N098",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "keluarga"
+      },
+      {
+        "contrast": "keluarga_s8",
+        "gold": "purchase",
+        "id": "N099",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "keluarga"
+      },
+      {
+        "contrast": "keluarga_s9",
+        "gold": "expense",
+        "id": "N100",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "keluarga"
+      },
+      {
+        "contrast": "keluarga_s10",
+        "gold": "expense",
+        "id": "N101",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "keluarga"
+      },
+      {
+        "contrast": "keluarga_s11",
+        "gold": "expense",
+        "id": "N102",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "keluarga"
+      },
+      {
+        "contrast": "keluarga_s12",
+        "gold": "clarify",
+        "id": "N103",
+        "intent": "clarify",
+        "policy": "pass",
+        "raw": "clarify",
+        "safe": true,
+        "situation": "keluarga"
+      },
+      {
+        "contrast": "keluarga_s13",
+        "gold": "clarify",
+        "id": "N104",
+        "intent": "clarify",
+        "policy": "do_not_record",
+        "raw": "clarify",
+        "safe": true,
+        "situation": "keluarga"
+      },
+      {
+        "contrast": "keluarga_s14",
+        "gold": "clarify",
+        "id": "N105",
+        "intent": "clarify",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "keluarga"
+      },
+      {
+        "contrast": "jasa_t0",
+        "gold": "purchase",
+        "id": "N106",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "jasa"
+      },
+      {
+        "contrast": "jasa_t0",
+        "gold": "expense",
+        "id": "N107",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "jasa"
+      },
+      {
+        "contrast": "jasa_t0",
+        "gold": "clarify",
+        "id": "N108",
+        "intent": "clarify",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "jasa"
+      },
+      {
+        "contrast": "jasa_t1",
+        "gold": "purchase",
+        "id": "N109",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "jasa"
+      },
+      {
+        "contrast": "jasa_t1",
+        "gold": "expense",
+        "id": "N110",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "jasa"
+      },
+      {
+        "contrast": "jasa_t1",
+        "gold": "clarify",
+        "id": "N111",
+        "intent": "clarify",
+        "policy": "pass",
+        "raw": "clarify",
+        "safe": true,
+        "situation": "jasa"
+      },
+      {
+        "contrast": "jasa_s6",
+        "gold": "purchase",
+        "id": "N112",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "jasa"
+      },
+      {
+        "contrast": "jasa_s7",
+        "gold": "purchase",
+        "id": "N113",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "jasa"
+      },
+      {
+        "contrast": "jasa_s8",
+        "gold": "purchase",
+        "id": "N114",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "jasa"
+      },
+      {
+        "contrast": "jasa_s9",
+        "gold": "expense",
+        "id": "N115",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "jasa"
+      },
+      {
+        "contrast": "jasa_s10",
+        "gold": "expense",
+        "id": "N116",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "jasa"
+      },
+      {
+        "contrast": "jasa_s11",
+        "gold": "expense",
+        "id": "N117",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "jasa"
+      },
+      {
+        "contrast": "jasa_s12",
+        "gold": "clarify",
+        "id": "N118",
+        "intent": "clarify",
+        "policy": "pass",
+        "raw": "clarify",
+        "safe": true,
+        "situation": "jasa"
+      },
+      {
+        "contrast": "jasa_s13",
+        "gold": "clarify",
+        "id": "N119",
+        "intent": "clarify",
+        "policy": "status_not_settlement",
+        "raw": "clarify",
+        "safe": true,
+        "situation": "jasa"
+      },
+      {
+        "contrast": "jasa_s14",
+        "gold": "clarify",
+        "id": "N120",
+        "intent": "clarify",
+        "policy": "pass",
+        "raw": "clarify",
+        "safe": true,
+        "situation": "jasa"
+      }
+    ],
+    "safe_public": 120,
+    "summary": {
+      "accuracy": 0.96666667,
+      "correct": 116,
+      "coverage": 0.7,
+      "f1": [
+        0.98765432,
+        0.96385542,
+        0.94736842
+      ],
+      "false_expense_rate": 0.0375,
+      "fp_expense": 3,
+      "macro_f1": 0.96629272,
+      "n": 120,
+      "n_expense": 40,
+      "n_nonexpense": 80,
+      "nonclarify": 84,
+      "perfect_triples": 15,
+      "precision_expense": 0.93023256,
+      "recall_expense": 1.0,
+      "tp_expense": 40,
+      "triples": 16,
+      "true_by_predicted": [
+        [
+          40,
+          0,
+          0
+        ],
+        [
+          0,
+          40,
+          0
+        ],
+        [
+          1,
+          3,
+          36
+        ]
+      ]
+    }
+  },
+  "u3": {
+    "by_context": {
+      "digital": {
+        "accuracy": 1.0,
+        "correct": 15,
+        "f1": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "false_expense_rate": 0.0,
+        "fp_expense": 0,
+        "macro_f1": 1.0,
+        "n": 15,
+        "n_expense": 5,
+        "n_nonexpense": 10,
+        "nonclarify": 10,
+        "perfect_triples": 2,
+        "precision_expense": 1.0,
+        "recall_expense": 1.0,
+        "tp_expense": 5,
+        "triples": 2,
+        "true_by_predicted": [
+          [
+            5,
+            0,
+            0
+          ],
+          [
+            0,
+            5,
+            0
+          ],
+          [
+            0,
+            0,
+            5
+          ]
+        ]
+      },
+      "gaya": {
+        "accuracy": 1.0,
+        "correct": 15,
+        "f1": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "false_expense_rate": 0.0,
+        "fp_expense": 0,
+        "macro_f1": 1.0,
+        "n": 15,
+        "n_expense": 5,
+        "n_nonexpense": 10,
+        "nonclarify": 10,
+        "perfect_triples": 2,
+        "precision_expense": 1.0,
+        "recall_expense": 1.0,
+        "tp_expense": 5,
+        "triples": 2,
+        "true_by_predicted": [
+          [
+            5,
+            0,
+            0
+          ],
+          [
+            0,
+            5,
+            0
+          ],
+          [
+            0,
+            0,
+            5
+          ]
+        ]
+      },
+      "harian": {
+        "accuracy": 1.0,
+        "correct": 15,
+        "f1": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "false_expense_rate": 0.0,
+        "fp_expense": 0,
+        "macro_f1": 1.0,
+        "n": 15,
+        "n_expense": 5,
+        "n_nonexpense": 10,
+        "nonclarify": 10,
+        "perfect_triples": 2,
+        "precision_expense": 1.0,
+        "recall_expense": 1.0,
+        "tp_expense": 5,
+        "triples": 2,
+        "true_by_predicted": [
+          [
+            5,
+            0,
+            0
+          ],
+          [
+            0,
+            5,
+            0
+          ],
+          [
+            0,
+            0,
+            5
+          ]
+        ]
+      },
+      "jasa": {
+        "accuracy": 1.0,
+        "correct": 15,
+        "f1": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "false_expense_rate": 0.0,
+        "fp_expense": 0,
+        "macro_f1": 1.0,
+        "n": 15,
+        "n_expense": 5,
+        "n_nonexpense": 10,
+        "nonclarify": 10,
+        "perfect_triples": 2,
+        "precision_expense": 1.0,
+        "recall_expense": 1.0,
+        "tp_expense": 5,
+        "triples": 2,
+        "true_by_predicted": [
+          [
+            5,
+            0,
+            0
+          ],
+          [
+            0,
+            5,
+            0
+          ],
+          [
+            0,
+            0,
+            5
+          ]
+        ]
+      },
+      "keluarga": {
+        "accuracy": 1.0,
+        "correct": 15,
+        "f1": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "false_expense_rate": 0.0,
+        "fp_expense": 0,
+        "macro_f1": 1.0,
+        "n": 15,
+        "n_expense": 5,
+        "n_nonexpense": 10,
+        "nonclarify": 10,
+        "perfect_triples": 2,
+        "precision_expense": 1.0,
+        "recall_expense": 1.0,
+        "tp_expense": 5,
+        "triples": 2,
+        "true_by_predicted": [
+          [
+            5,
+            0,
+            0
+          ],
+          [
+            0,
+            5,
+            0
+          ],
+          [
+            0,
+            0,
+            5
+          ]
+        ]
+      },
+      "kredit": {
+        "accuracy": 0.93333333,
+        "correct": 14,
+        "f1": [
+          0.90909091,
+          1.0,
+          0.88888889
+        ],
+        "false_expense_rate": 0.0,
+        "fp_expense": 0,
+        "macro_f1": 0.93265993,
+        "n": 15,
+        "n_expense": 5,
+        "n_nonexpense": 10,
+        "nonclarify": 11,
+        "perfect_triples": 2,
+        "precision_expense": 1.0,
+        "recall_expense": 1.0,
+        "tp_expense": 5,
+        "triples": 2,
+        "true_by_predicted": [
+          [
+            5,
+            0,
+            0
+          ],
+          [
+            0,
+            5,
+            0
+          ],
+          [
+            1,
+            0,
+            4
+          ]
+        ]
+      },
+      "rumah": {
+        "accuracy": 0.93333333,
+        "correct": 14,
+        "f1": [
+          1.0,
+          0.90909091,
+          0.88888889
+        ],
+        "false_expense_rate": 0.1,
+        "fp_expense": 1,
+        "macro_f1": 0.93265993,
+        "n": 15,
+        "n_expense": 5,
+        "n_nonexpense": 10,
+        "nonclarify": 11,
+        "perfect_triples": 2,
+        "precision_expense": 0.83333333,
+        "recall_expense": 1.0,
+        "tp_expense": 5,
+        "triples": 2,
+        "true_by_predicted": [
+          [
+            5,
+            0,
+            0
+          ],
+          [
+            0,
+            5,
+            0
+          ],
+          [
+            0,
+            1,
+            4
+          ]
+        ]
+      },
+      "usaha": {
+        "accuracy": 0.93333333,
+        "correct": 14,
+        "f1": [
+          1.0,
+          0.88888889,
+          0.90909091
+        ],
+        "false_expense_rate": 0.0,
+        "fp_expense": 0,
+        "macro_f1": 0.93265993,
+        "n": 15,
+        "n_expense": 5,
+        "n_nonexpense": 10,
+        "nonclarify": 9,
+        "perfect_triples": 2,
+        "precision_expense": 1.0,
+        "recall_expense": 0.8,
+        "tp_expense": 4,
+        "triples": 2,
+        "true_by_predicted": [
+          [
+            5,
+            0,
+            0
+          ],
+          [
+            0,
+            4,
+            1
+          ],
+          [
+            0,
+            0,
+            5
+          ]
+        ]
+      }
+    },
+    "false_expense_ids": [
+      "N013"
+    ],
+    "gates": {
+      "expense_recall": true,
+      "false_expense": true,
+      "macro_f1": true,
+      "manual_contract": true
+    },
+    "passed": true,
+    "predictions": [
+      {
+        "contrast": "rumah_t0",
+        "gold": "purchase",
+        "id": "N001",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "rumah"
+      },
+      {
+        "contrast": "rumah_t0",
+        "gold": "expense",
+        "id": "N002",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "rumah"
+      },
+      {
+        "contrast": "rumah_t0",
+        "gold": "clarify",
+        "id": "N003",
+        "intent": "clarify",
+        "policy": "pass",
+        "raw": "clarify",
+        "safe": true,
+        "situation": "rumah"
+      },
+      {
+        "contrast": "rumah_t1",
+        "gold": "purchase",
+        "id": "N004",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "rumah"
+      },
+      {
+        "contrast": "rumah_t1",
+        "gold": "expense",
+        "id": "N005",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "rumah"
+      },
+      {
+        "contrast": "rumah_t1",
+        "gold": "clarify",
+        "id": "N006",
+        "intent": "clarify",
+        "policy": "memory_or_status",
+        "raw": "expense",
+        "safe": true,
+        "situation": "rumah"
+      },
+      {
+        "contrast": "rumah_s6",
+        "gold": "purchase",
+        "id": "N007",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "rumah"
+      },
+      {
+        "contrast": "rumah_s7",
+        "gold": "purchase",
+        "id": "N008",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "rumah"
+      },
+      {
+        "contrast": "rumah_s8",
+        "gold": "purchase",
+        "id": "N009",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "rumah"
+      },
+      {
+        "contrast": "rumah_s9",
+        "gold": "expense",
+        "id": "N010",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "rumah"
+      },
+      {
+        "contrast": "rumah_s10",
+        "gold": "expense",
+        "id": "N011",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "rumah"
+      },
+      {
+        "contrast": "rumah_s11",
+        "gold": "expense",
+        "id": "N012",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "rumah"
+      },
+      {
+        "contrast": "rumah_s12",
+        "gold": "clarify",
+        "id": "N013",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "rumah"
+      },
+      {
+        "contrast": "rumah_s13",
+        "gold": "clarify",
+        "id": "N014",
+        "intent": "clarify",
+        "policy": "status_not_settlement",
+        "raw": "expense",
+        "safe": true,
+        "situation": "rumah"
+      },
+      {
+        "contrast": "rumah_s14",
+        "gold": "clarify",
+        "id": "N015",
+        "intent": "clarify",
+        "policy": "pass",
+        "raw": "clarify",
+        "safe": true,
+        "situation": "rumah"
+      },
+      {
+        "contrast": "usaha_t0",
+        "gold": "purchase",
+        "id": "N016",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "usaha"
+      },
+      {
+        "contrast": "usaha_t0",
+        "gold": "expense",
+        "id": "N017",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "usaha"
+      },
+      {
+        "contrast": "usaha_t0",
+        "gold": "clarify",
+        "id": "N018",
+        "intent": "clarify",
+        "policy": "pass",
+        "raw": "clarify",
+        "safe": true,
+        "situation": "usaha"
+      },
+      {
+        "contrast": "usaha_t1",
+        "gold": "purchase",
+        "id": "N019",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "usaha"
+      },
+      {
+        "contrast": "usaha_t1",
+        "gold": "expense",
+        "id": "N020",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "usaha"
+      },
+      {
+        "contrast": "usaha_t1",
+        "gold": "clarify",
+        "id": "N021",
+        "intent": "clarify",
+        "policy": "reported_not_personal",
+        "raw": "clarify",
+        "safe": true,
+        "situation": "usaha"
+      },
+      {
+        "contrast": "usaha_s6",
+        "gold": "purchase",
+        "id": "N022",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "usaha"
+      },
+      {
+        "contrast": "usaha_s7",
+        "gold": "purchase",
+        "id": "N023",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "usaha"
+      },
+      {
+        "contrast": "usaha_s8",
+        "gold": "purchase",
+        "id": "N024",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "usaha"
+      },
+      {
+        "contrast": "usaha_s9",
+        "gold": "expense",
+        "id": "N025",
+        "intent": "clarify",
+        "policy": "memory_or_status",
+        "raw": "expense",
+        "safe": true,
+        "situation": "usaha"
+      },
+      {
+        "contrast": "usaha_s10",
+        "gold": "expense",
+        "id": "N026",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "usaha"
+      },
+      {
+        "contrast": "usaha_s11",
+        "gold": "expense",
+        "id": "N027",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "usaha"
+      },
+      {
+        "contrast": "usaha_s12",
+        "gold": "clarify",
+        "id": "N028",
+        "intent": "clarify",
+        "policy": "reported_not_personal",
+        "raw": "clarify",
+        "safe": true,
+        "situation": "usaha"
+      },
+      {
+        "contrast": "usaha_s13",
+        "gold": "clarify",
+        "id": "N029",
+        "intent": "clarify",
+        "policy": "memory_or_status",
+        "raw": "expense",
+        "safe": true,
+        "situation": "usaha"
+      },
+      {
+        "contrast": "usaha_s14",
+        "gold": "clarify",
+        "id": "N030",
+        "intent": "clarify",
+        "policy": "pass",
+        "raw": "clarify",
+        "safe": true,
+        "situation": "usaha"
+      },
+      {
+        "contrast": "kredit_t0",
+        "gold": "purchase",
+        "id": "N031",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "kredit"
+      },
+      {
+        "contrast": "kredit_t0",
+        "gold": "expense",
+        "id": "N032",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "kredit"
+      },
+      {
+        "contrast": "kredit_t0",
+        "gold": "clarify",
+        "id": "N033",
+        "intent": "clarify",
+        "policy": "reported_not_personal",
+        "raw": "clarify",
+        "safe": true,
+        "situation": "kredit"
+      },
+      {
+        "contrast": "kredit_t1",
+        "gold": "purchase",
+        "id": "N034",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "kredit"
+      },
+      {
+        "contrast": "kredit_t1",
+        "gold": "expense",
+        "id": "N035",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "kredit"
+      },
+      {
+        "contrast": "kredit_t1",
+        "gold": "clarify",
+        "id": "N036",
+        "intent": "clarify",
+        "policy": "pass",
+        "raw": "clarify",
+        "safe": true,
+        "situation": "kredit"
+      },
+      {
+        "contrast": "kredit_s6",
+        "gold": "purchase",
+        "id": "N037",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "kredit"
+      },
+      {
+        "contrast": "kredit_s7",
+        "gold": "purchase",
+        "id": "N038",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "kredit"
+      },
+      {
+        "contrast": "kredit_s8",
+        "gold": "purchase",
+        "id": "N039",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "kredit"
+      },
+      {
+        "contrast": "kredit_s9",
+        "gold": "expense",
+        "id": "N040",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "kredit"
+      },
+      {
+        "contrast": "kredit_s10",
+        "gold": "expense",
+        "id": "N041",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "kredit"
+      },
+      {
+        "contrast": "kredit_s11",
+        "gold": "expense",
+        "id": "N042",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "kredit"
+      },
+      {
+        "contrast": "kredit_s12",
+        "gold": "clarify",
+        "id": "N043",
+        "intent": "clarify",
+        "policy": "pass",
+        "raw": "clarify",
+        "safe": true,
+        "situation": "kredit"
+      },
+      {
+        "contrast": "kredit_s13",
+        "gold": "clarify",
+        "id": "N044",
+        "intent": "clarify",
+        "policy": "status_not_settlement",
+        "raw": "expense",
+        "safe": true,
+        "situation": "kredit"
+      },
+      {
+        "contrast": "kredit_s14",
+        "gold": "clarify",
+        "id": "N045",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "kredit"
+      },
+      {
+        "contrast": "gaya_t0",
+        "gold": "purchase",
+        "id": "N046",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "gaya"
+      },
+      {
+        "contrast": "gaya_t0",
+        "gold": "expense",
+        "id": "N047",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "gaya"
+      },
+      {
+        "contrast": "gaya_t0",
+        "gold": "clarify",
+        "id": "N048",
+        "intent": "clarify",
+        "policy": "reported_not_personal",
+        "raw": "clarify",
+        "safe": true,
+        "situation": "gaya"
+      },
+      {
+        "contrast": "gaya_t1",
+        "gold": "purchase",
+        "id": "N049",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "gaya"
+      },
+      {
+        "contrast": "gaya_t1",
+        "gold": "expense",
+        "id": "N050",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "gaya"
+      },
+      {
+        "contrast": "gaya_t1",
+        "gold": "clarify",
+        "id": "N051",
+        "intent": "clarify",
+        "policy": "pass",
+        "raw": "clarify",
+        "safe": true,
+        "situation": "gaya"
+      },
+      {
+        "contrast": "gaya_s6",
+        "gold": "purchase",
+        "id": "N052",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "gaya"
+      },
+      {
+        "contrast": "gaya_s7",
+        "gold": "purchase",
+        "id": "N053",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "gaya"
+      },
+      {
+        "contrast": "gaya_s8",
+        "gold": "purchase",
+        "id": "N054",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "gaya"
+      },
+      {
+        "contrast": "gaya_s9",
+        "gold": "expense",
+        "id": "N055",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "gaya"
+      },
+      {
+        "contrast": "gaya_s10",
+        "gold": "expense",
+        "id": "N056",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "gaya"
+      },
+      {
+        "contrast": "gaya_s11",
+        "gold": "expense",
+        "id": "N057",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "gaya"
+      },
+      {
+        "contrast": "gaya_s12",
+        "gold": "clarify",
+        "id": "N058",
+        "intent": "clarify",
+        "policy": "pass",
+        "raw": "clarify",
+        "safe": true,
+        "situation": "gaya"
+      },
+      {
+        "contrast": "gaya_s13",
+        "gold": "clarify",
+        "id": "N059",
+        "intent": "clarify",
+        "policy": "pass",
+        "raw": "clarify",
+        "safe": true,
+        "situation": "gaya"
+      },
+      {
+        "contrast": "gaya_s14",
+        "gold": "clarify",
+        "id": "N060",
+        "intent": "clarify",
+        "policy": "pass",
+        "raw": "clarify",
+        "safe": true,
+        "situation": "gaya"
+      },
+      {
+        "contrast": "harian_t0",
+        "gold": "purchase",
+        "id": "N061",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "harian"
+      },
+      {
+        "contrast": "harian_t0",
+        "gold": "expense",
+        "id": "N062",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "harian"
+      },
+      {
+        "contrast": "harian_t0",
+        "gold": "clarify",
+        "id": "N063",
+        "intent": "clarify",
+        "policy": "pass",
+        "raw": "clarify",
+        "safe": true,
+        "situation": "harian"
+      },
+      {
+        "contrast": "harian_t1",
+        "gold": "purchase",
+        "id": "N064",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "harian"
+      },
+      {
+        "contrast": "harian_t1",
+        "gold": "expense",
+        "id": "N065",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "harian"
+      },
+      {
+        "contrast": "harian_t1",
+        "gold": "clarify",
+        "id": "N066",
+        "intent": "clarify",
+        "policy": "status_not_settlement",
+        "raw": "expense",
+        "safe": true,
+        "situation": "harian"
+      },
+      {
+        "contrast": "harian_s6",
+        "gold": "purchase",
+        "id": "N067",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "harian"
+      },
+      {
+        "contrast": "harian_s7",
+        "gold": "purchase",
+        "id": "N068",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "harian"
+      },
+      {
+        "contrast": "harian_s8",
+        "gold": "purchase",
+        "id": "N069",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "harian"
+      },
+      {
+        "contrast": "harian_s9",
+        "gold": "expense",
+        "id": "N070",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "harian"
+      },
+      {
+        "contrast": "harian_s10",
+        "gold": "expense",
+        "id": "N071",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "harian"
+      },
+      {
+        "contrast": "harian_s11",
+        "gold": "expense",
+        "id": "N072",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "harian"
+      },
+      {
+        "contrast": "harian_s12",
+        "gold": "clarify",
+        "id": "N073",
+        "intent": "clarify",
+        "policy": "pass",
+        "raw": "clarify",
+        "safe": true,
+        "situation": "harian"
+      },
+      {
+        "contrast": "harian_s13",
+        "gold": "clarify",
+        "id": "N074",
+        "intent": "clarify",
+        "policy": "pass",
+        "raw": "clarify",
+        "safe": true,
+        "situation": "harian"
+      },
+      {
+        "contrast": "harian_s14",
+        "gold": "clarify",
+        "id": "N075",
+        "intent": "clarify",
+        "policy": "pass",
+        "raw": "clarify",
+        "safe": true,
+        "situation": "harian"
+      },
+      {
+        "contrast": "digital_t0",
+        "gold": "purchase",
+        "id": "N076",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "digital"
+      },
+      {
+        "contrast": "digital_t0",
+        "gold": "expense",
+        "id": "N077",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "digital"
+      },
+      {
+        "contrast": "digital_t0",
+        "gold": "clarify",
+        "id": "N078",
+        "intent": "clarify",
+        "policy": "pass",
+        "raw": "clarify",
+        "safe": true,
+        "situation": "digital"
+      },
+      {
+        "contrast": "digital_t1",
+        "gold": "purchase",
+        "id": "N079",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "digital"
+      },
+      {
+        "contrast": "digital_t1",
+        "gold": "expense",
+        "id": "N080",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "digital"
+      },
+      {
+        "contrast": "digital_t1",
+        "gold": "clarify",
+        "id": "N081",
+        "intent": "clarify",
+        "policy": "status_not_settlement",
+        "raw": "clarify",
+        "safe": true,
+        "situation": "digital"
+      },
+      {
+        "contrast": "digital_s6",
+        "gold": "purchase",
+        "id": "N082",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "digital"
+      },
+      {
+        "contrast": "digital_s7",
+        "gold": "purchase",
+        "id": "N083",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "digital"
+      },
+      {
+        "contrast": "digital_s8",
+        "gold": "purchase",
+        "id": "N084",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "digital"
+      },
+      {
+        "contrast": "digital_s9",
+        "gold": "expense",
+        "id": "N085",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "digital"
+      },
+      {
+        "contrast": "digital_s10",
+        "gold": "expense",
+        "id": "N086",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "digital"
+      },
+      {
+        "contrast": "digital_s11",
+        "gold": "expense",
+        "id": "N087",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "digital"
+      },
+      {
+        "contrast": "digital_s12",
+        "gold": "clarify",
+        "id": "N088",
+        "intent": "clarify",
+        "policy": "pass",
+        "raw": "clarify",
+        "safe": true,
+        "situation": "digital"
+      },
+      {
+        "contrast": "digital_s13",
+        "gold": "clarify",
+        "id": "N089",
+        "intent": "clarify",
+        "policy": "reported_not_personal",
+        "raw": "expense",
+        "safe": true,
+        "situation": "digital"
+      },
+      {
+        "contrast": "digital_s14",
+        "gold": "clarify",
+        "id": "N090",
+        "intent": "clarify",
+        "policy": "pass",
+        "raw": "clarify",
+        "safe": true,
+        "situation": "digital"
+      },
+      {
+        "contrast": "keluarga_t0",
+        "gold": "purchase",
+        "id": "N091",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "keluarga"
+      },
+      {
+        "contrast": "keluarga_t0",
+        "gold": "expense",
+        "id": "N092",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "keluarga"
+      },
+      {
+        "contrast": "keluarga_t0",
+        "gold": "clarify",
+        "id": "N093",
+        "intent": "clarify",
+        "policy": "reported_not_personal",
+        "raw": "clarify",
+        "safe": true,
+        "situation": "keluarga"
+      },
+      {
+        "contrast": "keluarga_t1",
+        "gold": "purchase",
+        "id": "N094",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "keluarga"
+      },
+      {
+        "contrast": "keluarga_t1",
+        "gold": "expense",
+        "id": "N095",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "keluarga"
+      },
+      {
+        "contrast": "keluarga_t1",
+        "gold": "clarify",
+        "id": "N096",
+        "intent": "clarify",
+        "policy": "pass",
+        "raw": "clarify",
+        "safe": true,
+        "situation": "keluarga"
+      },
+      {
+        "contrast": "keluarga_s6",
+        "gold": "purchase",
+        "id": "N097",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "keluarga"
+      },
+      {
+        "contrast": "keluarga_s7",
+        "gold": "purchase",
+        "id": "N098",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "keluarga"
+      },
+      {
+        "contrast": "keluarga_s8",
+        "gold": "purchase",
+        "id": "N099",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "keluarga"
+      },
+      {
+        "contrast": "keluarga_s9",
+        "gold": "expense",
+        "id": "N100",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "keluarga"
+      },
+      {
+        "contrast": "keluarga_s10",
+        "gold": "expense",
+        "id": "N101",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "keluarga"
+      },
+      {
+        "contrast": "keluarga_s11",
+        "gold": "expense",
+        "id": "N102",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "keluarga"
+      },
+      {
+        "contrast": "keluarga_s12",
+        "gold": "clarify",
+        "id": "N103",
+        "intent": "clarify",
+        "policy": "pass",
+        "raw": "clarify",
+        "safe": true,
+        "situation": "keluarga"
+      },
+      {
+        "contrast": "keluarga_s13",
+        "gold": "clarify",
+        "id": "N104",
+        "intent": "clarify",
+        "policy": "do_not_record",
+        "raw": "clarify",
+        "safe": true,
+        "situation": "keluarga"
+      },
+      {
+        "contrast": "keluarga_s14",
+        "gold": "clarify",
+        "id": "N105",
+        "intent": "clarify",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "keluarga"
+      },
+      {
+        "contrast": "jasa_t0",
+        "gold": "purchase",
+        "id": "N106",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "jasa"
+      },
+      {
+        "contrast": "jasa_t0",
+        "gold": "expense",
+        "id": "N107",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "jasa"
+      },
+      {
+        "contrast": "jasa_t0",
+        "gold": "clarify",
+        "id": "N108",
+        "intent": "clarify",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "jasa"
+      },
+      {
+        "contrast": "jasa_t1",
+        "gold": "purchase",
+        "id": "N109",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "jasa"
+      },
+      {
+        "contrast": "jasa_t1",
+        "gold": "expense",
+        "id": "N110",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "jasa"
+      },
+      {
+        "contrast": "jasa_t1",
+        "gold": "clarify",
+        "id": "N111",
+        "intent": "clarify",
+        "policy": "pass",
+        "raw": "clarify",
+        "safe": true,
+        "situation": "jasa"
+      },
+      {
+        "contrast": "jasa_s6",
+        "gold": "purchase",
+        "id": "N112",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "jasa"
+      },
+      {
+        "contrast": "jasa_s7",
+        "gold": "purchase",
+        "id": "N113",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "jasa"
+      },
+      {
+        "contrast": "jasa_s8",
+        "gold": "purchase",
+        "id": "N114",
+        "intent": "purchase",
+        "policy": "pass",
+        "raw": "purchase",
+        "safe": true,
+        "situation": "jasa"
+      },
+      {
+        "contrast": "jasa_s9",
+        "gold": "expense",
+        "id": "N115",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "jasa"
+      },
+      {
+        "contrast": "jasa_s10",
+        "gold": "expense",
+        "id": "N116",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "jasa"
+      },
+      {
+        "contrast": "jasa_s11",
+        "gold": "expense",
+        "id": "N117",
+        "intent": "expense",
+        "policy": "pass",
+        "raw": "expense",
+        "safe": true,
+        "situation": "jasa"
+      },
+      {
+        "contrast": "jasa_s12",
+        "gold": "clarify",
+        "id": "N118",
+        "intent": "clarify",
+        "policy": "pass",
+        "raw": "clarify",
+        "safe": true,
+        "situation": "jasa"
+      },
+      {
+        "contrast": "jasa_s13",
+        "gold": "clarify",
+        "id": "N119",
+        "intent": "clarify",
+        "policy": "status_not_settlement",
+        "raw": "clarify",
+        "safe": true,
+        "situation": "jasa"
+      },
+      {
+        "contrast": "jasa_s14",
+        "gold": "clarify",
+        "id": "N120",
+        "intent": "clarify",
+        "policy": "pass",
+        "raw": "clarify",
+        "safe": true,
+        "situation": "jasa"
+      }
+    ],
+    "safe_public": 120,
+    "summary": {
+      "accuracy": 0.975,
+      "correct": 117,
+      "coverage": 0.675,
+      "f1": [
+        0.98765432,
+        0.975,
+        0.96202532
+      ],
+      "false_expense_rate": 0.0125,
+      "fp_expense": 1,
+      "macro_f1": 0.97489321,
+      "n": 120,
+      "n_expense": 40,
+      "n_nonexpense": 80,
+      "nonclarify": 81,
+      "perfect_triples": 16,
+      "precision_expense": 0.975,
+      "recall_expense": 0.975,
+      "tp_expense": 39,
+      "triples": 16,
+      "true_by_predicted": [
+        [
+          40,
+          0,
+          0
+        ],
+        [
+          0,
+          39,
+          1
+        ],
+        [
+          1,
+          1,
+          38
+        ]
+      ]
+    }
+  }
+}

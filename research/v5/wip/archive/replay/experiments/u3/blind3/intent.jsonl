@@ -1,0 +1,120 @@
+{"id":"N001","situation":"rumah","intent":"purchase","contrast":"rumah_t0","text":"Kami mau beli lemari buat pindahan, harganya sejuta dua ratus."}
+{"id":"N002","situation":"rumah","intent":"expense","contrast":"rumah_t0","text":"Aku udah bayar lemari buat pindahan 1,2 jt, tinggal tunggu kiriman."}
+{"id":"N003","situation":"rumah","intent":"clarify","contrast":"rumah_t0","text":"Lemari pindahan 1,2 jt itu ayah yang beliin, aku nggak keluar uang."}
+{"id":"N004","situation":"rumah","intent":"purchase","contrast":"rumah_t1","text":"Pengin ganti kasur kamar anak 1,7 juta bulan depan."}
+{"id":"N005","situation":"rumah","intent":"expense","contrast":"rumah_t1","text":"Kasur anak barusan kubayar pakai debit, habis 1.700.000."}
+{"id":"N006","situation":"rumah","intent":"clarify","contrast":"rumah_t1","text":"Kasur anak yang satu koma tujuh itu kemarin beneran jadi kubayar apa baru kutanya"}
+{"id":"N007","situation":"rumah","intent":"purchase","contrast":"rumah_s6","text":"Boleh hitung dulu kalau aku beli kulkas dua pintu 3jt?"}
+{"id":"N008","situation":"rumah","intent":"purchase","contrast":"rumah_s7","text":"Niatnya aku mo beliin kompor ibu, ada yg 480rb"}
+{"id":"N009","situation":"rumah","intent":"purchase","contrast":"rumah_s8","text":"Kita berencana ambil mobil bekas buat keluarga meski duit belum kekumpul."}
+{"id":"N010","situation":"rumah","intent":"expense","contrast":"rumah_s9","text":"Udah gue transfer 760k buat servis toren di rumah"}
+{"id":"N011","situation":"rumah","intent":"expense","contrast":"rumah_s10","text":"Kemarin saya bayar uang kebersihan kompleks seratus ribu"}
+{"id":"N012","situation":"rumah","intent":"expense","contrast":"rumah_s11","text":"Dari dompetku keluar 68rb buat gas sama galon tadi."}
+{"id":"N013","situation":"rumah","intent":"clarify","contrast":"rumah_s12","text":"Tetangga sebelah habis beli pagar lipat 4 juta"}
+{"id":"N014","situation":"rumah","intent":"clarify","contrast":"rumah_s13","text":"Tolong liatin dong, kemarin aku udah lunasin sewa gudang apa blm ya"}
+{"id":"N015","situation":"rumah","intent":"clarify","contrast":"rumah_s14","text":"Tukang cat kirim rincian 970 ribu, belum kuputuskan pakai jasanya."}
+{"id":"N016","situation":"usaha","intent":"purchase","contrast":"usaha_t0","text":"Kalau dagangan laku, saya mau beli timbangan kemasan Rp318.000."}
+{"id":"N017","situation":"usaha","intent":"expense","contrast":"usaha_t0","text":"Saya sudah beli timbangan kemasan Rp318.000 pakai uang saya sendiri."}
+{"id":"N018","situation":"usaha","intent":"clarify","contrast":"usaha_t0","text":"Timbangan Rp318.000 dibayari pemasok karena unit lama rusak."}
+{"id":"N019","situation":"usaha","intent":"purchase","contrast":"usaha_t1","text":"Gue mau order stiker logo 125rb begitu fee cair"}
+{"id":"N020","situation":"usaha","intent":"expense","contrast":"usaha_t1","text":"Tadi gue transfer 125rb ke percetakan untuk stiker logo"}
+{"id":"N021","situation":"usaha","intent":"clarify","contrast":"usaha_t1","text":"Tadi percetakan transfer balik 125rb ke gue, stiker logo salah warna"}
+{"id":"N022","situation":"usaha","intent":"purchase","contrast":"usaha_s6","text":"Masih nunggu komisi, tapi pengin ambil mikrofon 1,8 juta buat kerja"}
+{"id":"N023","situation":"usaha","intent":"purchase","contrast":"usaha_s7","text":"Mau nyewa kios 950 ribu per bulan. Bisa cek dulu?"}
+{"id":"N024","situation":"usaha","intent":"purchase","contrast":"usaha_s8","text":"Kalo gua beli ring light 390k buat live sebelum honor masuk gimana"}
+{"id":"N025","situation":"usaha","intent":"expense","contrast":"usaha_s9","text":"Ongkos ke lokasi syuting 95rb udah aku talangin, katanya diganti besok"}
+{"id":"N026","situation":"usaha","intent":"expense","contrast":"usaha_s10","text":"Semalam aku bayar kursus sablon Rp650.000 walau omzet turun."}
+{"id":"N027","situation":"usaha","intent":"expense","contrast":"usaha_s11","text":"Udah keluar 27k dari sakuku buat bungkus dagangan tadi pagi"}
+{"id":"N028","situation":"usaha","intent":"clarify","contrast":"usaha_s12","text":"Klien lunasin sisa desain 410rb ke rekeningku"}
+{"id":"N029","situation":"usaha","intent":"clarify","contrast":"usaha_s13","text":"Kok rasanya tadi aku bayar sewa alat 180rb ya coba cek lagi"}
+{"id":"N030","situation":"usaha","intent":"clarify","contrast":"usaha_s14","text":"Yang bayar sound system kan tim acara, namaku cuma dipakai buat booking"}
+{"id":"N031","situation":"kredit","intent":"purchase","contrast":"kredit_t0","text":"Mau bawa pulang freezer 4 jutaan dengan angsuran dua tahun, cek dulu dong."}
+{"id":"N032","situation":"kredit","intent":"expense","contrast":"kredit_t0","text":"Sudah saya bayar angsuran freezer bulan kedua, Rp215.000."}
+{"id":"N033","situation":"kredit","intent":"clarify","contrast":"kredit_t0","text":"Angsuran freezer bulan kedua dibayar sama mertua langsung ke tokonya"}
+{"id":"N034","situation":"kredit","intent":"purchase","contrast":"kredit_t1","text":"Gimana kalau gue ambil kredit motor 28 juta bulan ini?"}
+{"id":"N035","situation":"kredit","intent":"expense","contrast":"kredit_t1","text":"Gue udah bayar DP motor 4 jt, sisanya lewat leasing"}
+{"id":"N036","situation":"kredit","intent":"clarify","contrast":"kredit_t1","text":"Pembayaran DP motor 4jt tadi gagal, belum kesedot dari saldoku."}
+{"id":"N037","situation":"kredit","intent":"purchase","contrast":"kredit_s6","text":"Sebelum klik, aku mau beli kursi kerja 2jt pakai paylater 6x"}
+{"id":"N038","situation":"kredit","intent":"purchase","contrast":"kredit_s7","text":"Lagi mikir buat nyicil kacamata 140rb sebulan selama 8 bulan."}
+{"id":"N039","situation":"kredit","intent":"purchase","contrast":"kredit_s8","text":"Saya berencana beli mesin obras kredit, cuma DP 700 ribu yang saya tahu."}
+{"id":"N040","situation":"kredit","intent":"expense","contrast":"kredit_s9","text":"Angsuran kontrakan 875K barusan saya bayar via m-banking."}
+{"id":"N041","situation":"kredit","intent":"expense","contrast":"kredit_s10","text":"Sisa tagihan kartu kredit 640rb sudah saya lunasi pagi ini"}
+{"id":"N042","situation":"kredit","intent":"expense","contrast":"kredit_s11","text":"Kemaren gue setor cicilan kamera 310 ribu ke loket, kuitansi di tangan"}
+{"id":"N043","situation":"kredit","intent":"clarify","contrast":"kredit_s12","text":"Tagihan motor lewat tempo 5 hari, sisa 2 juta."}
+{"id":"N044","situation":"kredit","intent":"clarify","contrast":"kredit_s13","text":"Perasaan udah aku bayar deh yang cicilan meja 185 ribu itu bener nggak"}
+{"id":"N045","situation":"kredit","intent":"clarify","contrast":"kredit_s14","text":"Kalau pakai paylater biasanya ada biaya apa aja"}
+{"id":"N046","situation":"gaya","intent":"purchase","contrast":"gaya_t0","text":"Lagi rame pada beli parfum niche, gue pengen coba beli yang 890k itu"}
+{"id":"N047","situation":"gaya","intent":"expense","contrast":"gaya_t0","text":"Gue ikut-ikutan beli parfum 890k tadi dan udah gue bayar cash."}
+{"id":"N048","situation":"gaya","intent":"clarify","contrast":"gaya_t0","text":"Parfum 890k yang dipamerin itu punya temen, dia baru checkout tadi"}
+{"id":"N049","situation":"gaya","intent":"purchase","contrast":"gaya_t1","text":"Satu geng pada nonton festival. Aku mau beli tiket harian Rp775.000."}
+{"id":"N050","situation":"gaya","intent":"expense","contrast":"gaya_t1","text":"Aku udah bayar 775rb buat tiket festival tanpa mikir panjang"}
+{"id":"N051","situation":"gaya","intent":"clarify","contrast":"gaya_t1","text":"Jadi kemarin tiket festival 775rb itu aku bayar atau kita batal ya"}
+{"id":"N052","situation":"gaya","intent":"purchase","contrast":"gaya_s6","text":"Gua mau ikutan pre-order jersey tandang baru, 550k"}
+{"id":"N053","situation":"gaya","intent":"purchase","contrast":"gaya_s7","text":"Malu pake barang lama, rencana beli tas kulit 2 jutaan"}
+{"id":"N054","situation":"gaya","intent":"purchase","contrast":"gaya_s8","text":"Mau checkout sepeda lipat buat ikutan rombongan minggu depan, 5,8 juta"}
+{"id":"N055","situation":"gaya","intent":"expense","contrast":"gaya_s9","text":"Demi nggak kalah dari yang lain, semalam aku udah beli jam 3jt pake duitku"}
+{"id":"N056","situation":"gaya","intent":"expense","contrast":"gaya_s10","text":"Rp117.000 tadi kubayar sendiri buat nyobain kafe viral."}
+{"id":"N057","situation":"gaya","intent":"expense","contrast":"gaya_s11","text":"Baru aja gw bayar pendaftaran lomba 290k gegara diajak anak-anak"}
+{"id":"N058","situation":"gaya","intent":"clarify","contrast":"gaya_s12","text":"Sepatu temanku dibeli pas diskon 45 persen katanya."}
+{"id":"N059","situation":"gaya","intent":"clarify","contrast":"gaya_s13","text":"Gak jadi ikut patungan nonton konser, tabunganku mepet"}
+{"id":"N060","situation":"gaya","intent":"clarify","contrast":"gaya_s14","text":"Kenapa gue sering pengen ikut tren padahal barangnya nggak kepake"}
+{"id":"N061","situation":"harian","intent":"purchase","contrast":"harian_t0","text":"Buat besok pagi pengen pesen bubur dua porsi 36k."}
+{"id":"N062","situation":"harian","intent":"expense","contrast":"harian_t0","text":"Abis sarapan aku bayar bubur 36k pakai QRIS."}
+{"id":"N063","situation":"harian","intent":"clarify","contrast":"harian_t0","text":"Aku makan bubur 36k tadi tapi ditraktir Bu Rina."}
+{"id":"N064","situation":"harian","intent":"purchase","contrast":"harian_t1","text":"Jam pulang nanti aku mau naik taksi 84 ribu, masih cukup?"}
+{"id":"N065","situation":"harian","intent":"expense","contrast":"harian_t1","text":"Tadi saya sudah membayar taksi Rp84.000 pakai kartu debit."}
+{"id":"N066","situation":"harian","intent":"clarify","contrast":"harian_t1","text":"Coba tolong cek apa aku udah bayar taksi 84 ribu tadi soalnya lupa"}
+{"id":"N067","situation":"harian","intent":"purchase","contrast":"harian_s6","text":"Aku mau beli sembako buat stok seminggu sekitar 410rb"}
+{"id":"N068","situation":"harian","intent":"purchase","contrast":"harian_s7","text":"Kalau gw pesen es teh 8k skrg oke ga"}
+{"id":"N069","situation":"harian","intent":"purchase","contrast":"harian_s8","text":"Pingin beli tiket kereta ekonomi mudik Rp245.000"}
+{"id":"N070","situation":"harian","intent":"expense","contrast":"harian_s9","text":"Udah aku bayar tagihan air Rp93.600 pagi tadi."}
+{"id":"N071","situation":"harian","intent":"expense","contrast":"harian_s10","text":"Habis 22rb buat parkir, tadi gua bayar tunai pas keluar"}
+{"id":"N072","situation":"harian","intent":"expense","contrast":"harian_s11","text":"Saya beli deterjen 31 ribu tadi sore, lunas pakai uang sendiri."}
+{"id":"N073","situation":"harian","intent":"clarify","contrast":"harian_s12","text":"Ada dana masuk 150rb dari kakak buat ongkos minggu ini"}
+{"id":"N074","situation":"harian","intent":"clarify","contrast":"harian_s13","text":"Tadi jajan di kantin, gak inget siapa yang akhirnya bayar"}
+{"id":"N075","situation":"harian","intent":"clarify","contrast":"harian_s14","text":"Bensin 70k"}
+{"id":"N076","situation":"digital","intent":"purchase","contrast":"digital_t0","text":"Pengen langganan aplikasi catatan 25ribu per bulan, cek boleh?"}
+{"id":"N077","situation":"digital","intent":"expense","contrast":"digital_t0","text":"Saya sudah bayar paket aplikasi catatan tahunan 240 ribu."}
+{"id":"N078","situation":"digital","intent":"clarify","contrast":"digital_t0","text":"Langganan aplikasi catatan 240 ribu itu belum aktif, status bayar tertunda."}
+{"id":"N079","situation":"digital","intent":"purchase","contrast":"digital_t1","text":"Mau beli paket data 88 ribu begitu ada pemasukan."}
+{"id":"N080","situation":"digital","intent":"expense","contrast":"digital_t1","text":"Aku sudah beli paket data 88 ribu, saldo dompet digitalku berkurang."}
+{"id":"N081","situation":"digital","intent":"clarify","contrast":"digital_t1","text":"Kan paket data 88 ribu tadi udah aku bayar tuh atau belum sih"}
+{"id":"N082","situation":"digital","intent":"purchase","contrast":"digital_s6","text":"Lagi pertimbangin buat beli kursus online senilai 750 ribu sebelum diskon berakhir"}
+{"id":"N083","situation":"digital","intent":"purchase","contrast":"digital_s7","text":"Coba hitung deh kalau gue beli voucher gim 330k"}
+{"id":"N084","situation":"digital","intent":"purchase","contrast":"digital_s8","text":"Besok mau beli domain baru buat toko daring Rp175.000"}
+{"id":"N085","situation":"digital","intent":"expense","contrast":"digital_s9","text":"Pagi ini auto debit laptop cloud saya berhasil Rp145.000, uangnya sudah terpotong"}
+{"id":"N086","situation":"digital","intent":"expense","contrast":"digital_s10","text":"Aku tadi bayar penyimpanan foto 29rb via pulsa"}
+{"id":"N087","situation":"digital","intent":"expense","contrast":"digital_s11","text":"Habis gue bayar sendiri Rp520.000 buat lisensi program desain"}
+{"id":"N088","situation":"digital","intent":"clarify","contrast":"digital_s12","text":"Saldo 600 ribu kupindahin dari rekeningku ke dompet digitalku sendiri"}
+{"id":"N089","situation":"digital","intent":"clarify","contrast":"digital_s13","text":"Notifikasi bilang Yuni sudah bayar internetnya 265rb"}
+{"id":"N090","situation":"digital","intent":"clarify","contrast":"digital_s14","text":"Akun saya terkunci, gimana supaya aksesnya balik?"}
+{"id":"N091","situation":"keluarga","intent":"purchase","contrast":"keluarga_t0","text":"Kakak mau melahirkan, aku rencana beli bingkisan 350 ribu."}
+{"id":"N092","situation":"keluarga","intent":"expense","contrast":"keluarga_t0","text":"Bingkisan kelahiran 350rb tadi udah aku bayar sendiri."}
+{"id":"N093","situation":"keluarga","intent":"clarify","contrast":"keluarga_t0","text":"Mama sudah bayar bingkisan kelahiran Rp350.000 pakai uang beliau."}
+{"id":"N094","situation":"keluarga","intent":"purchase","contrast":"keluarga_t1","text":"Aku mau ikut bayar sewa vila keluarga, bagianku 480 ribu"}
+{"id":"N095","situation":"keluarga","intent":"expense","contrast":"keluarga_t1","text":"Total vila 2,4 jt, bagianku 480rb udah gue transfer ke sepupu."}
+{"id":"N096","situation":"keluarga","intent":"clarify","contrast":"keluarga_t1","text":"Kita sekeluarga sewa vila 2,4 juta, aku belum tahu siapa yang sudah transfer"}
+{"id":"N097","situation":"keluarga","intent":"purchase","contrast":"keluarga_s6","text":"Aku kepikiran mau beli tongkat jalan buat kakek 155rb, kira kira gimana"}
+{"id":"N098","situation":"keluarga","intent":"purchase","contrast":"keluarga_s7","text":"Kami hendak membeli tiket kapal untuk liburan, 1,1 juta sekeluarga"}
+{"id":"N099","situation":"keluarga","intent":"purchase","contrast":"keluarga_s8","text":"Gaji belum naik tapi mau nyicil mobil buat anter jemput anak, 3,6jt per bulan"}
+{"id":"N100","situation":"keluarga","intent":"expense","contrast":"keluarga_s9","text":"Saya tadi bayar uang les adik Rp275.000 di tempat kursus."}
+{"id":"N101","situation":"keluarga","intent":"expense","contrast":"keluarga_s10","text":"Kemarin gue beliin ortu tiket pulang kampung 940k dari tabungan gue"}
+{"id":"N102","situation":"keluarga","intent":"expense","contrast":"keluarga_s11","text":"Iuran sekolah si kecil 260 ribu baru aja aku lunasin"}
+{"id":"N103","situation":"keluarga","intent":"clarify","contrast":"keluarga_s12","text":"Transferan uang jajan 600rb dari bapak udah sampai"}
+{"id":"N104","situation":"keluarga","intent":"clarify","contrast":"keluarga_s13","text":"Jangan catat, si kecil batal les piano sebelum uang pangkal dibayar"}
+{"id":"N105","situation":"keluarga","intent":"clarify","contrast":"keluarga_s14","text":"Itu yang aku bayar arisan sembilan puluh ribu jatuhnya minggu kemarin apa baru rencana"}
+{"id":"N106","situation":"jasa","intent":"purchase","contrast":"jasa_t0","text":"Mending aku ambil paket cuci sofa 230k nggak nih"}
+{"id":"N107","situation":"jasa","intent":"expense","contrast":"jasa_t0","text":"Saya tadi sudah bayar tukang cuci sofa Rp230.000 secara tunai."}
+{"id":"N108","situation":"jasa","intent":"clarify","contrast":"jasa_t0","text":"Tadi jadi bayar jasa cuci sofa 230k gak ya aku"}
+{"id":"N109","situation":"jasa","intent":"purchase","contrast":"jasa_t1","text":"Boleh bantu cek kalau aku booking penginapan Rp885.000?"}
+{"id":"N110","situation":"jasa","intent":"expense","contrast":"jasa_t1","text":"Saya sudah bayar uang muka penginapan Rp200.000, sisanya waktu check-in."}
+{"id":"N111","situation":"jasa","intent":"clarify","contrast":"jasa_t1","text":"DP penginapan 200 ribu belum berhasil, aku masih nunggu dari aplikasi."}
+{"id":"N112","situation":"jasa","intent":"purchase","contrast":"jasa_s6","text":"Mau daftar kelas renang privat 450 ribu untuk 4 pertemuan"}
+{"id":"N113","situation":"jasa","intent":"purchase","contrast":"jasa_s7","text":"Rencananya gua mau sewa kebaya 325rb buat kondangan"}
+{"id":"N114","situation":"jasa","intent":"purchase","contrast":"jasa_s8","text":"Ingin pesan jasa antar paket kilat seharga Rp48.500 sore nanti"}
+{"id":"N115","situation":"jasa","intent":"expense","contrast":"jasa_s9","text":"Biaya jahit celana barusan aku bayar lunas, 55rb"}
+{"id":"N116","situation":"jasa","intent":"expense","contrast":"jasa_s10","text":"tadi gw byr laundry 38rb tunai ke kasir"}
+{"id":"N117","situation":"jasa","intent":"expense","contrast":"jasa_s11","text":"Aku transfer 150k tadi buat potong rambut dan perawatan"}
+{"id":"N118","situation":"jasa","intent":"clarify","contrast":"jasa_s12","text":"Rental kamera 190 ribu udah dibayarin pelatih, aku yang ambil barangnya."}
+{"id":"N119","situation":"jasa","intent":"clarify","contrast":"jasa_s13","text":"Nggak inget pernah bayar iuran gym 340 ribu atau enggak"}
+{"id":"N120","situation":"jasa","intent":"clarify","contrast":"jasa_s14","text":"Gimana cara pilih tukang servis yang bagus?"}

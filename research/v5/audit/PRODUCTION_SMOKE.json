@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-30",
+  "endpoint": "https://antive.vercel.app/api/parse",
+  "note": "Three stateless requests, fictional phrases; no user profile or data. Vercel Dashboard SHA was not independently verified by this audit.",
+  "rows": [
+    {"text":"baterai 74rb masuk daftar beli minggu depan, hitung dong","status":200,"intent":"clarify","item":"","price":null,"fx_status":"clarify","fx_reason":"amount_or_currency_unclear","transaction_written":false},
+    {"text":"mau beli jaket 50 dolar","status":200,"intent":"clarify","item":"","price":null,"fx_status":"clarify","fx_reason":"ambiguous_currency","transaction_written":false},
+    {"text":"mau beli jaket USD 50","status":200,"intent":"clarify","item":"","price":null,"fx_status":"clarify","fx_reason":"reference_out_of_date","transaction_written":false}
+  ]
+}

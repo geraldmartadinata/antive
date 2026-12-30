@@ -1,0 +1,7 @@
+id,text,label,item,price,payment_method,months,slice
+D1,Saya ingin beli pulpen seharga Rp18000 tunai,purchase,pulpen,18000,cash,,purchase_basic
+D2,Tadi aku sudah bayar sate Rp28000,expense,sate,28000,,,expense_basic
+D3,Buku,clarify,,,,,ambiguous
+D4,I want to buy a pencil for Rp5000 cash,purchase,pencil,5000,cash,,english
+D5,Saya ingin beli jaket USD50,purchase,jaket,,,,fx
+D6,Temanku yang sudah bayar teh Rp12000,clarify,,,,,third_party

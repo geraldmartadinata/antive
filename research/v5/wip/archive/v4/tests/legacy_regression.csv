@@ -1,0 +1,157 @@
+id,group,slice,label,text
+v3b001,ood17,ood,purchase,"Ini bukan kebutuhan sih, cuma lagi pengen beli diorama mini buat meja belajar."
+v3b002,ctr25,explicit_direction,purchase,"w pengen beli pedal gitar bekasnya Oji 180rb, ambil ga ya"
+v3b003,ctr12,inferred_amount,purchase,nanti buka gw mo beli es selendang mayang yg ceban doang
+v3b004,ctr34,explicit_scope,purchase,Sore nanti saya mau beli tiket travel ke Bogor Rp90.000.
+v3b005,ctr24,explicit_settlement,expense,"udh klik bayar buat refill tinta 63k, bukti lunasnya udh masuk ke emailku"
+v3b006,ctr27,explicit_direction,purchase,Gue lagi mikir mau beli filter lensa 210k dari temen sekelas. kebablasan ga sih?
+v3b007,ctr01,inferred_payer,clarify,"abis renang gw makan tahu gejrot 13rb, dibayarin pelatih"
+v3b008,ood07,ood,purchase,dompet tipis. tapi boleh ga sih gue beli satu roll film dulu?
+v3b009,ctr40,explicit_switch,clarify,"td beli paint marker 31k? nope, just window shopping"
+v3b010,ctr21,explicit_settlement,clarify,"akhirnya keorder jg lampu baca 89.900, COD blm dtg jd blm gw bayar"
+v3b011,ctr05,inferred_payer,expense,"Kemarin malam saya makan sate klatak di dekat penginapan, totalnya Rp42.000."
+v3b012,ctr22,explicit_settlement,expense,"udah booking kelas pottery buat minggu depan. dp 100rb udah gue transfer, sisa 200rb"
+v3b013,ctr30,explicit_direction,expense,buat cuci sepatu barusan gw bayar 35k ke Mas Udin
+v3b014,ctr09,inferred_amount,expense,"siang ini gue ngabisin 2 porsi siomay bandung, kena 28rb 😭"
+v3b015,ctr17,inferred_switch,purchase,"brunch besok mau pesen shakshuka 64K di Melawai, overbudget ga ya aku?"
+v3b016,ctr01,inferred_payer,expense,"abis renang gw makan tahu gejrot, 13rb"
+v3b017,ood30,ood,expense,"tadinya batal, akhirnya gue bayar juga 7 euro buat masuk museum kemarin"
+v3b018,ctr14,inferred_switch,purchase,"buat lunch ntar gue pgn order chicken nanban, 55k incl tax"
+v3b019,ctr02,inferred_payer,clarify,"barusan gue nyeruput es kuwut 8k, traktiran anak kos sebelah"
+v3b020,ctr13,inferred_switch,clarify,"just had the lemon tart abis kelas, 32k on the menu but mine was on the house"
+v3b021,ctr15,inferred_switch,purchase,"aku mau beli matcha oat 27k after workout, should I?"
+v3b022,ctr21,explicit_settlement,purchase,"akhirnya nemu lampu baca 89.900, pengen gw beli pake COD"
+v3b023,ctr09,inferred_amount,purchase,"siang ini niatnya gue beli 2 porsi siomay bandung, kena 28rb"
+v3b024,ctr32,explicit_scope,expense,"ternyata bukan 95, gue udah bayar 59 ribu buat pasang antigores"
+v3b025,ctr19,explicit_settlement,clarify,pesenan gue tali raket 119k udah masuk tapi qrisnya gagal
+v3b026,ctr11,inferred_amount,purchase,"Kepikiran mau beli rawon Rp38.000 buat bekal malam ini, masih masuk nggak?"
+v3b027,ctr35,explicit_scope,expense,"gue udah beli sprei linen 160rb, kemarin emg bilangnya cuma mau lihat"
+v3b028,ood19,ood,expense,"barusan gue makan bubur manado di food court, Rp26.500,- termasuk es teh"
+v3b029,ctr02,inferred_payer,expense,"barusan gue nyeruput es kuwut, 8k segelas 🥶"
+v3b030,ctr28,explicit_direction,purchase,Saya mau membeli paket jasa edit naskah seharga 450.000
+v3b031,ctr42,explicit_switch,purchase,"mau purchase paket jahit jas wisuda 850k, am i being impulsive?"
+v3b032,ood13,ood,clarify,"uang saku bulan ini udah cair 1.7jt ke rekeningku, finally"
+v3b033,ood25,ood,expense,Sudah saya serahkan uang tunai Rp120.000 ke pengelola buat iuran sampah triwulan ini.
+v3b034,ctr28,explicit_direction,expense,450.000 barusan keluar dari rekening saya untuk jasa edit naskah
+v3b035,ctr37,explicit_switch,clarify,"i checked out the 249k mechanical numpad, payment didn't go through :("
+v3b036,ctr03,inferred_payer,clarify,"Aku tadi sarapan lontong sayur di depan stasiun. Sama telor jadi 17.500, pakai kupon gratis dari kantor."
+v3b037,ctr25,explicit_direction,expense,w udh trf 180rb ke Oji buat pedal gitarnya yg bekas
+v3b038,ctr09,inferred_amount,clarify,"siang ini gue ngabisin 2 porsi siomay bandung, 28rb mah budget makan sore"
+v3b039,ctr26,explicit_direction,expense,semalem aku bayarin kakak 75 ribu buat tiket pentas
+v3b040,ctr36,explicit_scope,clarify,"ga jadi beli singkong, talas 16rb jg aku batalin"
+v3b041,ctr25,explicit_direction,clarify,Oji udh trf 180rb ke w buat pedal gitar w yg bekas
+v3b042,ctr38,explicit_switch,purchase,"I'm about to buy that 78k lunch box, warna sage. masih aman?"
+v3b043,ctr23,explicit_settlement,expense,saldo gopayku barusan berkurang 47.250 buat ongkir paket retur
+v3b044,ood14,ood,clarify,"nggak kenal transaksi 799k di kartu gue. bukan gue yg beli apapun, harus gimana?"
+v3b045,ctr24,explicit_settlement,purchase,aku ada rencana beli refill tinta 63k hari ini
+v3b046,ctr06,inferred_payer,clarify,tadi w nyemil basreng 6ribu sumbangan temen sebangku wkwk
+v3b047,ood04,ood,clarify,estimasi biaya hidup sebulan di solo kalo kosku 900k?
+v3b048,ctr38,explicit_switch,expense,"just paid 78k for the lunch box, yg warna sage"
+v3b049,ctr15,inferred_switch,clarify,"tadi abis workout aku minum matcha oat 27k, pake free drink reward"
+v3b050,ctr26,explicit_direction,purchase,tiket pentas 75 ribu buat kakak mau aku beliin nanti malem
+v3b051,ctr36,explicit_scope,expense,"ga jadi beli singkong, ak malah udah beli talas 16rb"
+v3b052,ood23,ood,expense,"jam 3-an tadi aku udh tf biaya jilid skripsi ke fotokopian depan, 82.500"
+v3b053,ctr20,explicit_settlement,expense,Kursi lipat seharga Rp275.000 sudah saya lunasi meskipun barang belum tiba.
+v3b054,ctr18,inferred_switch,clarify,"gue abis ngopi di pop-up, espresso 25k. itu complimentary buat guest"
+v3b055,ood22,ood,purchase,i wanna spend 8 bucks on a font pack buat freelance. good idea or nah?
+v3b056,ctr07,inferred_amount,purchase,"30k buat beli mi celor plus minum, gas gak nih gw?"
+v3b057,ood27,ood,purchase,Tertarik ambil paket langganan galon isi ulang 110 ribu/bulan. Cukup masuk akal nggak kalau saya beli?
+v3b058,ctr17,inferred_switch,expense,"brunch tadi aku makan shakshuka di Melawai, jatohnya 64K after service"
+v3b059,ctr18,inferred_switch,purchase,"gue udh di pop-up nih, mau beli espresso 25k, wdyt?"
+v3b060,ctr27,explicit_direction,expense,Baru aja gue beli filter lensa 210k dari temen sekelas.
+v3b061,ctr16,inferred_switch,expense,"I had a hotdog sebelum movie mulai tadi, 19k with extra cheese"
+v3b062,ctr01,inferred_payer,purchase,abis renang gw pengen beli tahu gejrot yg 13rb
+v3b063,ctr12,inferred_amount,expense,"gw buka puasa tadi pake es selendang mayang, ceban doang"
+v3b064,ctr39,explicit_switch,expense,my card got charged USD 4.99 tadi buat renew cloud storage
+v3b065,ctr07,inferred_amount,clarify,gw tadi makan mi celor. 30k itu sisa duit gw sekarang
+v3b066,ctr29,explicit_direction,purchase,adek ngajak ke bazar. gue mau beliin dia totebag yg 45rb itu
+v3b067,ctr10,inferred_amount,purchase,masi aman ga ya klo aku beli risol mayo 15k sepulang les?
+v3b068,ctr29,explicit_direction,clarify,gue diajak ke bazar. adek mau beli totebag yg 45rb itu
+v3b069,ctr16,inferred_switch,clarify,"I had a hotdog sebelum movie mulai tadi, 19k, my date paid for it"
+v3b070,ctr40,explicit_switch,purchase,"pengen bgt beli paint marker tadi yg 31k, should i go back for it?"
+v3b071,ctr30,explicit_direction,purchase,"gw mau beli paket cuci sepatu 35k di tempat Mas Udin, masuk akal ga"
+v3b072,ctr28,explicit_direction,clarify,450.000 barusan masuk ke rekening saya untuk jasa edit naskah
+v3b073,ctr19,explicit_settlement,expense,"pesenan gue tali raket 119k udah masuk, qrisnya sukses kepotong dr saldo gue"
+v3b074,ctr34,explicit_scope,clarify,Tiket travel ke Bogor untuk sore nanti sudah saya pesan. Rp90.000 baru akan ditagih saat naik.
+v3b075,ctr03,inferred_payer,purchase,"Besok aku mau beli lontong sayur depan stasiun, sama telor jadi 17.500."
+v3b076,ctr20,explicit_settlement,clarify,"Saya sudah pesan kursi lipat seharga Rp275.000. Belum saya bayar, masih menunggu nomor rekening."
+v3b077,ood16,ood,purchase,nabung atau langsung sikat jas hujan 165rb yang gue incer ya?
+v3b078,ctr41,explicit_switch,clarify,"day pass at the climbing gym was 125k, the company paid for us tadi"
+v3b079,ctr27,explicit_direction,clarify,Baru aja temen sekelas gue beli filter lensa 210k.
+v3b080,ctr11,inferred_amount,clarify,"Barusan saya makan rawon. Rp38.000 itu harga normalnya, entah tadi kena berapa."
+v3b081,ctr08,inferred_amount,purchase,hari ini pengin beli susu jahe yg 12 ribu di kantin
+v3b082,ood18,ood,expense,"Tiketku 130.000, tiket Rian 155.000. Masing-masing udah bayar sendiri."
+v3b083,ctr05,inferred_payer,clarify,"Kemarin malam saya makan sate klatak di dekat penginapan, totalnya Rp42.000. Itu sudah ditanggung panitia."
+v3b084,ctr42,explicit_switch,clarify,"tailor bill buat jas wisuda gw 850k, marked as paid by mistake. gw blm transfer"
+v3b085,ood05,ood,purchase,gw pgn bgt co bantal leher yg 49.999 ituuuu 🫠
+v3b086,ctr22,explicit_settlement,clarify,udah booking kelas pottery 300rb buat minggu depan. pembayaran gw masih pending
+v3b087,ctr33,explicit_scope,clarify,"bukan mau beli, aq mau jual skuter lipat 1,2jt"
+v3b088,ctr20,explicit_settlement,purchase,"Saya mempertimbangkan beli kursi lipat seharga Rp275.000, sebaiknya lanjut?"
+v3b089,ctr35,explicit_scope,clarify,"""gue udah beli sprei linen 160rb"" itu chat temen gue, bukan gue"
+v3b090,ctr40,explicit_switch,expense,ended up buying that 31k paint marker tadi di toko buku lol
+v3b091,ood28,ood,clarify,barusan gue makan pisang dari kebun belakang. udah kenyang nih
+v3b092,ctr12,inferred_amount,clarify,"gw buka puasa tadi pake es selendang mayang, ceban tuh buat parkir nanti"
+v3b093,ctr13,inferred_switch,purchase,should I buy the 32k lemon tart abis kelas?
+v3b094,ctr24,explicit_settlement,clarify,udh klik bayar buat refill tinta 63k tp pas masukin pin keburu expired
+v3b095,ood09,ood,expense,baru keluar duit dua ratus lima puluh ribu buat tambal gigi :')
+v3b096,ctr06,inferred_payer,expense,tadi w nyemil basreng 6ribu pas nunggu kelas
+v3b097,ctr23,explicit_settlement,purchase,"aku mau beli layanan pickup buat retur paket, ongkirnya 47.250. worth ga?"
+v3b098,ctr03,inferred_payer,expense,Aku tadi sarapan lontong sayur di depan stasiun. Sama telor jadi 17.500.
+v3b099,ctr36,explicit_scope,purchase,"ga jadi beli singkong, ak mau beli talas 16rb aja"
+v3b100,ctr31,explicit_scope,expense,"kemarin sempat ragu, ujungnya gw jadi beli gantungan kunci 20k, udah lunas kok"
+v3b101,ctr42,explicit_switch,expense,finally paid off the 850k tailor bill buat jas wisuda gw🥲
+v3b102,ctr18,inferred_switch,expense,"gue abis ngopi di pop-up, espresso 25k. kecil amat cupnya"
+v3b103,ctr17,inferred_switch,clarify,"brunch tadi aku makan shakshuka di Melawai, 64K itu limit per orang dari office"
+v3b104,ctr39,explicit_switch,clarify,"temen kos gue bilang ""my card got charged USD 4.99 tadi buat renew cloud storage"""
+v3b105,ctr39,explicit_switch,purchase,"aku mau beli extra cloud storage for USD 4.99 per month, worth?"
+v3b106,ood03,ood,clarify,Tolong ubah “aku baru bayar 80rb buat les” ke bahasa Inggris.
+v3b107,ood10,ood,clarify,85rb itu ilustrasi aja ya. jangan dicatet sebagai pengeluaran.
+v3b108,ctr02,inferred_payer,purchase,mending gue beli es kuwut 8k aja kali ya?
+v3b109,ctr14,inferred_switch,expense,"td gue lunch pakai chicken nanban, 55k incl tax"
+v3b110,ood20,ood,purchase,"nyokap ultah hari jumat. rencana gw beliin air fryer 780.000, kemahalan?"
+v3b111,ctr13,inferred_switch,expense,"just had the lemon tart abis kelas, 32k all in"
+v3b112,ctr37,explicit_switch,expense,"i checked out the 249k mechanical numpad, payment went through dr debit gw"
+v3b113,ood08,ood,clarify,"kalo target lari 10K, pace 6:15 finish jam berapa?"
+v3b114,ctr04,inferred_payer,clarify,"td siang aku makan seblak ceker 23 rebu, yg bayarin aku si Lia"
+v3b115,ctr23,explicit_settlement,clarify,transaksi ongkir paket retur 47.250 timeout. gatau saldo gopayku berkurang apa engga
+v3b116,ctr19,explicit_settlement,purchase,"gue mo checkout tali raket 119k, mending skrg apa nunggu gajian?"
+v3b117,ctr22,explicit_settlement,purchase,"ada slot kelas pottery 300rb buat minggu depan. gw mau beli satu tiket, gas?"
+v3b118,ood11,ood,purchase,Ada penawaran dua tiket feri Rp192.000 pulang pergi. Saya hendak membelinya untuk akhir pekan ini.
+v3b119,ctr06,inferred_payer,purchase,w mau jajan basreng 6ribu pas nunggu kelas nanti
+v3b120,ctr33,explicit_scope,expense,"skuter lipat 1,2jt itu udh aq beli, bkn nyewa"
+v3b121,ctr07,inferred_amount,expense,gw tadi makan mi celor. 30k sama minumnya
+v3b122,ood15,ood,expense,"wis tak bayar wingi, seket ewu kanggo servis kipas angin kosku"
+v3b123,ood06,ood,expense,Beres juga. Biaya perpanjangan SIM sudah saya lunasi pagi ini.
+v3b124,ctr04,inferred_payer,purchase,"lg ngidam, rencananya siang ini mau pesen seblak ceker 23 rebu"
+v3b125,ctr21,explicit_settlement,expense,"akhirnya kebeli jg lampu baca 89.900, baru aja gw bayar ke kurir"
+v3b126,ctr05,inferred_payer,purchase,"Saya berencana membeli sate klatak dekat penginapan nanti malam, satu porsi Rp42.000."
+v3b127,ctr14,inferred_switch,clarify,"td gue lunch pakai chicken nanban, 55k incl tax tp bos yg cover"
+v3b128,ood24,ood,clarify,"Kalau aku bilang iya di sini, nanti pengeluaranku langsung tercatat?"
+v3b129,ctr16,inferred_switch,purchase,"I'm thinking of buying the 19k hotdog sebelum movie mulai, kebanyakan jajan gak?"
+v3b130,ctr10,inferred_amount,expense,"sepulang les tadi aku ngemil risol mayo, lima belas ribu satu pak"
+v3b131,ctr35,explicit_scope,purchase,"dulu bilangnya cuma mau lihat, skrg gue mau beli sprei linen 160rb. gmn?"
+v3b132,ctr10,inferred_amount,clarify,"sepulang les tadi aku ngemil risol mayo, lima belas ribu itu harga di brosur doang"
+v3b133,ctr30,explicit_direction,clarify,buat cuci sepatu barusan gw dibayar 35k sama Mas Udin
+v3b134,ctr26,explicit_direction,clarify,semalem aku dibayarin kakak 75 ribu buat tiket pentas
+v3b135,ctr33,explicit_scope,purchase,"bukan mau jual, aq mau beli skuter lipat 1,2jt"
+v3b136,ctr15,inferred_switch,expense,"tadi abis workout aku minum matcha oat, 27k udh include oat upgrade"
+v3b137,ood21,ood,clarify,"tadi makan bertiga, 240 ribu. gue lupa siapa yang talangin, mungkin gw mungkin Sita"
+v3b138,ctr37,explicit_switch,purchase,should i check out the 249k mechanical numpad skrg?
+v3b139,ctr04,inferred_payer,expense,"td siang aku makan seblak ceker 23 rebu, pedes bgt asli"
+v3b140,ood02,ood,purchase,"aku arep tuku sepatu futsal regane 320 ewu, nek tak tuku saiki kemahalan ra?"
+v3b141,ood29,ood,purchase,"besok rencanaku nebus kacamata minus baru di optik, 650rb. ditunda dulu kah?"
+v3b142,ctr32,explicit_scope,purchase,"gue mau beli antigores yang 59 ribu, bukan yg 95"
+v3b143,ctr08,inferred_amount,clarify,"tadi sore aku minum susu jahe di kantin, kurang tau sih 12 ribu itu harga susu apa harga rotinya"
+v3b144,ctr41,explicit_switch,expense,"day pass at the climbing gym was 125k, paid out of my own pocket tadi"
+v3b145,ctr08,inferred_amount,expense,"12 ribu, tadi sore aku minum susu jahe di kantin"
+v3b146,ood26,ood,clarify,"Beli 2 gratis 1! Hari ini aja, stok terbatas, mulai 99k."
+v3b147,ctr11,inferred_amount,expense,Barusan saya makan rawon di warung sebelah. Rp38.000 sekalian kerupuk.
+v3b148,ctr34,explicit_scope,expense,Tiket travel ke Bogor untuk sore nanti sudah saya bayar Rp90.000 tadi pagi.
+v3b149,ctr31,explicit_scope,purchase,"kemarin gak jadi beli gantungan kunci 20k, hari ini gw mau beli deh"
+v3b150,ctr31,explicit_scope,clarify,"kemarin sempat mau beli gantungan kunci 20k, ujungnya gak jadi"
+v3b151,ctr29,explicit_direction,expense,akhirnya ke bazar. gue udah beliin adek totebag yg 45rb itu pake duit gue
+v3b152,ood01,ood,expense,Parkir inap motor di bandara kemarin habis 48.000 dari kantongku.
+v3b153,ctr32,explicit_scope,clarify,"ternyata bukan gue yang udah bayar 59 ribu buat pasang antigores, Dina"
+v3b154,ood12,ood,expense,"Paket dataku otomatis diperpanjang jam 00.01, kepotong pulsa 65rb."
+v3b155,ctr38,explicit_switch,clarify,"got 78k back for the lunch box, refundnya barusan masuk"
+v3b156,ctr41,explicit_switch,purchase,"planning to grab a day pass at the climbing gym, 125k. masuk budgetku ga ya?"
