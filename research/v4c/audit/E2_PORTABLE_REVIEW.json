@@ -1,0 +1,509 @@
+{
+  "all_pass": true,
+  "reports": {
+    "final": {
+      "artifacts": {
+        "background_v4c.json": {
+          "bytes": 1087389,
+          "sha256": "79c39daed03e8db41c8182c835f1b7f32db4ed33506b5eab8c03d01ac9ca2372"
+        },
+        "model_v4c.json": {
+          "bytes": 3557023,
+          "sha256": "d4dd2c283990d0c1565dbf6c10e52401287b18b497bc358e5819bc02ef217a59"
+        }
+      },
+      "checks": {
+        "background_link": true,
+        "convergence_under_limit": true,
+        "experiment_fold_id": true,
+        "feature_counts": true,
+        "finite_values_and_positive_idf": true,
+        "fit_held_groups_partition": true,
+        "fit_held_shape": true,
+        "hashes_bytes_exact": true,
+        "manifest_artifact_allowlist": true,
+        "manifest_model_path_local": true,
+        "means_shape_finite": true,
+        "metadata_privacy_patterns_zero": true,
+        "model_bg_size": true,
+        "model_schema": true,
+        "only_expected_bg_fields": true,
+        "only_expected_model_fields": true,
+        "only_vocab_blocks": true,
+        "plan_protocol_runtime": true,
+        "portable_parity_reported": true,
+        "thresholds_unchanged": true,
+        "vocab_privacy_patterns_zero": true
+      },
+      "excluded_prediction_artifact": null,
+      "features_per_block": [
+        24823,
+        9445,
+        1875,
+        182,
+        849
+      ],
+      "fit_n": 4796,
+      "fit_sha256": "95d8727e34e20eac6b28aa45d3766cc78571b1bbbd78cde9d3d7ceb13af56252",
+      "held_n": 0,
+      "manifest_sha256": "e22df9feb2e2e633f75b15df20a040cb4c273dd2e4039e7fb00ec9d9f309c9cc",
+      "model_background_bytes": 4644412,
+      "portable_max_delta_reported": 9.992007221626409e-16,
+      "portable_parity_n": 4796,
+      "privacy_metadata_matches": {
+        "address": 0,
+        "auth_url": 0,
+        "card": 0,
+        "credential": 0,
+        "email": 0,
+        "labeled_identifier": 0,
+        "phone": 0,
+        "unlabeled_10digit": 0
+      },
+      "privacy_vocab_matches": {
+        "address": 0,
+        "auth_url": 0,
+        "card": 0,
+        "credential": 0,
+        "email": 0,
+        "labeled_identifier": 0,
+        "phone": 0,
+        "unlabeled_10digit": 0
+      },
+      "vocab_entries": 37174,
+      "vocab_max_key_length": 61
+    },
+    "fold-1": {
+      "artifacts": {
+        "background_v4c.json": {
+          "bytes": 1046877,
+          "sha256": "8f872baca0e2f59f637436872c7536cd2e5491cce6a09c270b01d80746522ddf"
+        },
+        "model_v4c.json": {
+          "bytes": 3427293,
+          "sha256": "47e9d4d843e201dd0832c43825c5c2549d8d214e85a0f353728f5a491226742a"
+        }
+      },
+      "checks": {
+        "background_link": true,
+        "convergence_under_limit": true,
+        "experiment_fold_id": true,
+        "feature_counts": true,
+        "finite_values_and_positive_idf": true,
+        "fit_held_groups_partition": true,
+        "fit_held_shape": true,
+        "hashes_bytes_exact": true,
+        "manifest_artifact_allowlist": true,
+        "manifest_model_path_local": true,
+        "means_shape_finite": true,
+        "metadata_privacy_patterns_zero": true,
+        "model_bg_size": true,
+        "model_schema": true,
+        "only_expected_bg_fields": true,
+        "only_expected_model_fields": true,
+        "only_vocab_blocks": true,
+        "plan_protocol_runtime": true,
+        "portable_parity_reported": true,
+        "thresholds_unchanged": true,
+        "vocab_privacy_patterns_zero": true
+      },
+      "excluded_prediction_artifact": {
+        "bytes": 21534,
+        "sha256": "58e3d0133568a16414f6e646480daec17a3a07502d015822ecee86b063db703d"
+      },
+      "features_per_block": [
+        23787,
+        9140,
+        1838,
+        182,
+        841
+      ],
+      "fit_n": 4656,
+      "fit_sha256": "dc5f2fb12a7c6e19dbdce3046d4b804dfc314b8d83f02d908c0800e1a466c1b9",
+      "held_n": 140,
+      "manifest_sha256": "941f7cafa5e6f7673b5a5f07d8ec73d58c45c17e423bf23477c848c03b7df840",
+      "model_background_bytes": 4474170,
+      "portable_max_delta_reported": 6.661338147750939e-16,
+      "portable_parity_n": 140,
+      "privacy_metadata_matches": {
+        "address": 0,
+        "auth_url": 0,
+        "card": 0,
+        "credential": 0,
+        "email": 0,
+        "labeled_identifier": 0,
+        "phone": 0,
+        "unlabeled_10digit": 0
+      },
+      "privacy_vocab_matches": {
+        "address": 0,
+        "auth_url": 0,
+        "card": 0,
+        "credential": 0,
+        "email": 0,
+        "labeled_identifier": 0,
+        "phone": 0,
+        "unlabeled_10digit": 0
+      },
+      "vocab_entries": 35788,
+      "vocab_max_key_length": 61
+    },
+    "fold-2": {
+      "artifacts": {
+        "background_v4c.json": {
+          "bytes": 1046869,
+          "sha256": "eed0bc5118e07fe1463613af8120a44dc69c1fba24a909b581967a67b19ed3fe"
+        },
+        "model_v4c.json": {
+          "bytes": 3424287,
+          "sha256": "c37c754bde65ab22898aeeaef82bf0f3c1243c5b1d53968322e8fa1569ee9a7d"
+        }
+      },
+      "checks": {
+        "background_link": true,
+        "convergence_under_limit": true,
+        "experiment_fold_id": true,
+        "feature_counts": true,
+        "finite_values_and_positive_idf": true,
+        "fit_held_groups_partition": true,
+        "fit_held_shape": true,
+        "hashes_bytes_exact": true,
+        "manifest_artifact_allowlist": true,
+        "manifest_model_path_local": true,
+        "means_shape_finite": true,
+        "metadata_privacy_patterns_zero": true,
+        "model_bg_size": true,
+        "model_schema": true,
+        "only_expected_bg_fields": true,
+        "only_expected_model_fields": true,
+        "only_vocab_blocks": true,
+        "plan_protocol_runtime": true,
+        "portable_parity_reported": true,
+        "thresholds_unchanged": true,
+        "vocab_privacy_patterns_zero": true
+      },
+      "excluded_prediction_artifact": {
+        "bytes": 21647,
+        "sha256": "5857718b8c7c4e639aebb6b7ee97f802668c1a34413afc437ca935bef0bb9af4"
+      },
+      "features_per_block": [
+        23776,
+        9154,
+        1834,
+        182,
+        845
+      ],
+      "fit_n": 4655,
+      "fit_sha256": "518026d2b8db5a768c050662c019fdbe784cf7a7c126508d49052829951578a0",
+      "held_n": 141,
+      "manifest_sha256": "1bb8afa99997fc38cbf0a34c0e66c34cc9a2cbf99b7890b97b5b1ab208804f9d",
+      "model_background_bytes": 4471156,
+      "portable_max_delta_reported": 5.828670879282072e-16,
+      "portable_parity_n": 141,
+      "privacy_metadata_matches": {
+        "address": 0,
+        "auth_url": 0,
+        "card": 0,
+        "credential": 0,
+        "email": 0,
+        "labeled_identifier": 0,
+        "phone": 0,
+        "unlabeled_10digit": 0
+      },
+      "privacy_vocab_matches": {
+        "address": 0,
+        "auth_url": 0,
+        "card": 0,
+        "credential": 0,
+        "email": 0,
+        "labeled_identifier": 0,
+        "phone": 0,
+        "unlabeled_10digit": 0
+      },
+      "vocab_entries": 35791,
+      "vocab_max_key_length": 61
+    },
+    "fold-3": {
+      "artifacts": {
+        "background_v4c.json": {
+          "bytes": 1042334,
+          "sha256": "eb4244209c6e08d54e0d71a562ee16031237f13667824d16da4b62dad330e241"
+        },
+        "model_v4c.json": {
+          "bytes": 3416362,
+          "sha256": "7557e2fd7b720c30e408c12701537c74c302ae3c9d55fd883ef496917ca686e3"
+        }
+      },
+      "checks": {
+        "background_link": true,
+        "convergence_under_limit": true,
+        "experiment_fold_id": true,
+        "feature_counts": true,
+        "finite_values_and_positive_idf": true,
+        "fit_held_groups_partition": true,
+        "fit_held_shape": true,
+        "hashes_bytes_exact": true,
+        "manifest_artifact_allowlist": true,
+        "manifest_model_path_local": true,
+        "means_shape_finite": true,
+        "metadata_privacy_patterns_zero": true,
+        "model_bg_size": true,
+        "model_schema": true,
+        "only_expected_bg_fields": true,
+        "only_expected_model_fields": true,
+        "only_vocab_blocks": true,
+        "plan_protocol_runtime": true,
+        "portable_parity_reported": true,
+        "thresholds_unchanged": true,
+        "vocab_privacy_patterns_zero": true
+      },
+      "excluded_prediction_artifact": {
+        "bytes": 22009,
+        "sha256": "32b1c5cf88217e9b732be1ba8584d3affe7e0ab7600207daec0da77e6768d22c"
+      },
+      "features_per_block": [
+        23698,
+        9117,
+        1822,
+        181,
+        830
+      ],
+      "fit_n": 4653,
+      "fit_sha256": "af0384e9a56f448d6c5763039e317a48d3f2072b94c15577425ddca3eccb9e2b",
+      "held_n": 143,
+      "manifest_sha256": "84558189618ae88e1a40d655fa5cc972b37d617d9cb4c34b43292a6f63705c7f",
+      "model_background_bytes": 4458696,
+      "portable_max_delta_reported": 1.2212453270876722e-15,
+      "portable_parity_n": 143,
+      "privacy_metadata_matches": {
+        "address": 0,
+        "auth_url": 0,
+        "card": 0,
+        "credential": 0,
+        "email": 0,
+        "labeled_identifier": 0,
+        "phone": 0,
+        "unlabeled_10digit": 0
+      },
+      "privacy_vocab_matches": {
+        "address": 0,
+        "auth_url": 0,
+        "card": 0,
+        "credential": 0,
+        "email": 0,
+        "labeled_identifier": 0,
+        "phone": 0,
+        "unlabeled_10digit": 0
+      },
+      "vocab_entries": 35648,
+      "vocab_max_key_length": 61
+    },
+    "fold-4": {
+      "artifacts": {
+        "background_v4c.json": {
+          "bytes": 1045119,
+          "sha256": "e1ed370b1ed6b4950a9eafb1330be2796d5d062ede57ef7197b3aac3169f1679"
+        },
+        "model_v4c.json": {
+          "bytes": 3424043,
+          "sha256": "6e08b05a0ebcced07a56e8763ce21ce2ad72813fb69d7fefa6e3d2275eb06b81"
+        }
+      },
+      "checks": {
+        "background_link": true,
+        "convergence_under_limit": true,
+        "experiment_fold_id": true,
+        "feature_counts": true,
+        "finite_values_and_positive_idf": true,
+        "fit_held_groups_partition": true,
+        "fit_held_shape": true,
+        "hashes_bytes_exact": true,
+        "manifest_artifact_allowlist": true,
+        "manifest_model_path_local": true,
+        "means_shape_finite": true,
+        "metadata_privacy_patterns_zero": true,
+        "model_bg_size": true,
+        "model_schema": true,
+        "only_expected_bg_fields": true,
+        "only_expected_model_fields": true,
+        "only_vocab_blocks": true,
+        "plan_protocol_runtime": true,
+        "portable_parity_reported": true,
+        "thresholds_unchanged": true,
+        "vocab_privacy_patterns_zero": true
+      },
+      "excluded_prediction_artifact": {
+        "bytes": 21500,
+        "sha256": "b41696d3091c25b0584c194b261d0b8598d99a51169cc9db3ae4c847585cf707"
+      },
+      "features_per_block": [
+        23783,
+        9121,
+        1834,
+        180,
+        841
+      ],
+      "fit_n": 4656,
+      "fit_sha256": "022b42281248aee5268c285ad2160daa1c338de97d3062112eb78198d15d72a9",
+      "held_n": 140,
+      "manifest_sha256": "dc830470d8eefe53e26d931fbc46d675bd532ca3117d51dab6c3a36282db8d1a",
+      "model_background_bytes": 4469162,
+      "portable_max_delta_reported": 5.551115123125783e-16,
+      "portable_parity_n": 140,
+      "privacy_metadata_matches": {
+        "address": 0,
+        "auth_url": 0,
+        "card": 0,
+        "credential": 0,
+        "email": 0,
+        "labeled_identifier": 0,
+        "phone": 0,
+        "unlabeled_10digit": 0
+      },
+      "privacy_vocab_matches": {
+        "address": 0,
+        "auth_url": 0,
+        "card": 0,
+        "credential": 0,
+        "email": 0,
+        "labeled_identifier": 0,
+        "phone": 0,
+        "unlabeled_10digit": 0
+      },
+      "vocab_entries": 35759,
+      "vocab_max_key_length": 61
+    },
+    "fold-5": {
+      "artifacts": {
+        "background_v4c.json": {
+          "bytes": 1047181,
+          "sha256": "bb7b174198c20b1ea3be9adeabd8e8b1bd3ac725446d33d1ac71107c8de3cd77"
+        },
+        "model_v4c.json": {
+          "bytes": 3430077,
+          "sha256": "cc77a7c19a1372a4eb4b3e5592eee6c51c78fcf543d98f100622938473a2436d"
+        }
+      },
+      "checks": {
+        "background_link": true,
+        "convergence_under_limit": true,
+        "experiment_fold_id": true,
+        "feature_counts": true,
+        "finite_values_and_positive_idf": true,
+        "fit_held_groups_partition": true,
+        "fit_held_shape": true,
+        "hashes_bytes_exact": true,
+        "manifest_artifact_allowlist": true,
+        "manifest_model_path_local": true,
+        "means_shape_finite": true,
+        "metadata_privacy_patterns_zero": true,
+        "model_bg_size": true,
+        "model_schema": true,
+        "only_expected_bg_fields": true,
+        "only_expected_model_fields": true,
+        "only_vocab_blocks": true,
+        "plan_protocol_runtime": true,
+        "portable_parity_reported": true,
+        "thresholds_unchanged": true,
+        "vocab_privacy_patterns_zero": true
+      },
+      "excluded_prediction_artifact": {
+        "bytes": 21959,
+        "sha256": "46491020880cacc223d77eb9c9f82df33aace2b9d0354b9a4d4799e9129d2f9d"
+      },
+      "features_per_block": [
+        23818,
+        9138,
+        1832,
+        181,
+        842
+      ],
+      "fit_n": 4653,
+      "fit_sha256": "d3aa1db34251a253eb1863bda94df5d63bf4abbfdfbf42aa31024feb904d84a8",
+      "held_n": 143,
+      "manifest_sha256": "c7a4c68bca14d2c5c36bc218e45a0a170ef07e47b6f266087fa626f24498e1ca",
+      "model_background_bytes": 4477258,
+      "portable_max_delta_reported": 5.551115123125783e-16,
+      "portable_parity_n": 143,
+      "privacy_metadata_matches": {
+        "address": 0,
+        "auth_url": 0,
+        "card": 0,
+        "credential": 0,
+        "email": 0,
+        "labeled_identifier": 0,
+        "phone": 0,
+        "unlabeled_10digit": 0
+      },
+      "privacy_vocab_matches": {
+        "address": 0,
+        "auth_url": 0,
+        "card": 0,
+        "credential": 0,
+        "email": 0,
+        "labeled_identifier": 0,
+        "phone": 0,
+        "unlabeled_10digit": 0
+      },
+      "vocab_entries": 35811,
+      "vocab_max_key_length": 61
+    }
+  },
+  "scope": "Model vocabulary, numeric arrays, manifest, background only; no predictions.csv read, no human data or evaluation.",
+  "total_checks": 126,
+  "vocab_entries_scanned": 215971,
+  "independent_fit_sha_reconstruction": {
+    "fit_inputs_exact": true,
+    "results": {
+      "fold-1": {
+        "fit_sha256": "dc5f2fb12a7c6e19dbdce3046d4b804dfc314b8d83f02d908c0800e1a466c1b9",
+        "match": true,
+        "n": 4656,
+        "counts_match": true
+      },
+      "fold-2": {
+        "fit_sha256": "518026d2b8db5a768c050662c019fdbe784cf7a7c126508d49052829951578a0",
+        "match": true,
+        "n": 4655,
+        "counts_match": true
+      },
+      "fold-3": {
+        "fit_sha256": "af0384e9a56f448d6c5763039e317a48d3f2072b94c15577425ddca3eccb9e2b",
+        "match": true,
+        "n": 4653,
+        "counts_match": true
+      },
+      "fold-4": {
+        "fit_sha256": "022b42281248aee5268c285ad2160daa1c338de97d3062112eb78198d15d72a9",
+        "match": true,
+        "n": 4656,
+        "counts_match": true
+      },
+      "fold-5": {
+        "fit_sha256": "d3aa1db34251a253eb1863bda94df5d63bf4abbfdfbf42aa31024feb904d84a8",
+        "match": true,
+        "n": 4653,
+        "counts_match": true
+      },
+      "final": {
+        "fit_sha256": "95d8727e34e20eac6b28aa45d3766cc78571b1bbbd78cde9d3d7ceb13af56252",
+        "match": true,
+        "n": 4796,
+        "counts_match": true
+      }
+    }
+  },
+  "status": "PASS_ARTIFACT_PRIVACY_AND_LINEAGE",
+  "limits": [
+    "No human_val access or evaluation; no private predictions.csv read",
+    "Pattern screening does not prove absence of arbitrary personal/secret strings",
+    "Only portable model/background/manifest safe batch; fold prediction artifact excluded even when original manifest retains hash",
+    "Synthetic runtime-vs-independent manual NumPy formula smoke actual 18 checks, separate from reported sklearn parity"
+  ],
+  "synthetic_formula_parity": {
+    "n_artifacts": 6,
+    "synthetic_formula_checks": 18,
+    "max_probability_delta": 2.220446049250313e-16,
+    "normalized_finite": true
+  }
+}
