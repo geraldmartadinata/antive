@@ -54,3 +54,5 @@ Antrean `docs/ai/QUEUE.md` dibuat, gelombang pertama siap. Agent memakai brief d
 - Queue M2.1 READY; A1 train core, A2 ablation, A3 calibration, A5 runtime, A4 QA, A6 OCR. Gate2 awaits candidate and independent clean reproduction. Do not modify EVAL_PROTOCOL after G1; model config frozen relative to this gate SHA.
 
 - A1 prefit core tests 4/4, no fit. G1 already locked. Source ab0fa762467d4db937f3bfeffefbdbbe2aaa19eb. G1 locked commit 710dc60a674f278e93ad538f01f9c7760bdea774, EVAL_PROTOCOL SHA49bc19df663d31f14738c924ff1f8a68e33d4f8742e1a3c245e8d828409c9aa5.
+
+- A3 prefit pure math tests12/12; no corpus fit. Preserve exact locked EVAL_PROTOCOL; tie already recorded. Source 980efdb3733d4366867d037645edb2c2c9ba87cc. G1 locked commit 710dc60a674f278e93ad538f01f9c7760bdea774, EVAL_PROTOCOL SHA49bc19df663d31f14738c924ff1f8a68e33d4f8742e1a3c245e8d828409c9aa5.
