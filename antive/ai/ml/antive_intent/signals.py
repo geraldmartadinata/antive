@@ -143,8 +143,59 @@ def event(text):
     state=locals()
     return {name:bool(state[name]) for name in names.split()} | {"canceled":canceled>=0}
 
+# E2: new features only. The legacy normalizer/event() and gate() below stay
+# byte-for-byte unchanged, preserving the rule path and the original model's
+# feature values. New keys are learned by the fifth TF-IDF block, not vetoes.
+def colloquial_cues(text):
+    s=normalized(text)
+    # Common alternate spellings, not product- or sentence-specific patterns.
+    slang={"bli":"beli","belii":"beli","blanja":"beli","mingdep":"minggu depan",
+           "ngisi":"isi","ngisii":"isi"}
+    s=" ".join(slang.get(w,w) for w in s.split())
+    s=re.sub(r"\bpen (?=(?:beli|ambil|checkout|pesan)\b)","mau ",s)
+    raw_text=unicodedata.normalize("NFKC",text).casefold()
+    def has(p): return bool(_rx(p).search(s))
+    def raw(p): return bool(_rx(p).search(raw_text))
+    money=bool(v3.MONEY.search(text)) or has(SIMPLE+r"|(?:ceban|goceng|goban|gocap|gopek|cepek|nominal (?:rb|ribu|rebu|k|jt|juta|rupiah|perak))")
+    past=has(PAST+r"|kemaren|tadi|baru|earlier|yesterday|last night|bought|paid|spent")
+    done=has(DONE+r"|kebeli|kebayar|keluar|sudah|lunas|terbayar|paid|spent|bought")
+    future=has(FUT+r"|besok|nanti|bulan depan|minggu depan|next week|later")
+    nonact=has(r"tidak jadi|hampir|batal|gagal|refund|retur|belum (?:aku )?(?:bayar|lunas|keluar|beli)|tidak (?:aku )?(?:bayar|lunas|keluar|beli)")
+    report=has(r"kata(?:nya)?|bilang|nanya|tanya|contoh|template|scene|kutipan|caption|chat")
+    ask=has(r"berapa(?:an)?|bagaimana cara|cara kerja|apa itu|arti")
+    third=has(OTHER+r" (?:\w+ ){0,3}(?:bayar|bayarin|beli|beliin|traktir|nraktir|transfer|paid|bought)|(?:dibayar(?:in|kan)?|dibelikan|dibeliin|ditraktir|ditanggung)(?: oleh| sama)? "+OTHER+r"|(?:aku )?(?:dibayarin|dibelikan|dibeliin|ditraktir|dicover|ditanggung)")
+    first_beneficiary=has(r"(?:beli(?:in)?|bayar(?:in)?|belikan|traktir|nraktir|nalangin|talangin|mentraktir)(?: \w+){0,5} (?:buat|untuk) "+OTHER+r"|aku (?:\w+ ){0,3}(?:beliin|belikan|bayarin|traktir|nraktir|mentraktir|nalangin|talangin) "+OTHER)
+    service=has(r"jajan|ngopi|ngemil|nongkrong|parkir|ngeparkir|fotokopi|fotocopy|print|ngeprint|servis|service|cukur|potong rambut|isi bensin|isi pulsa|isi kuota|laundry|nyuci|ojek|ngojek|naik angkot|makan|minum|sarapan|nonton|bayar sewa|ngegym")
+    spending=has(r"kena|habis|keluar|spend|spent|kehabisan|ngabisin|menghabiskan|kepake|kebayar")
+    buy=has(r"beli(?:in)?|belikan|checkout|ambil|tebus|pesan|jajan|bayar(?:in)?|lunas|kebeli|bought|buy|paid|pay")
+    desire=has(PREF+r"|wishlist|keranjang|naksir|eyeing|worth|wise|kepengen|mending|gas|menarik|tergiur|mau")
+    appraisal=has(r"(?:murah|mahal|bagus|menarik|worth|wise|cakep|luc[u]|keren|recommended|tertarik)(?: banget| aja| sih| doang)?|flash sale|diskon tinggal|discount")
+    experience=has(r"enak|puas|mantap|nagih|nyesel|menyesal|kecewa|kapok|regret")
+    reload=has(r"(?:top up|topup|isi ulang|isi saldo|isi dompet|pindah saldo|mindahin saldo|transfer antar rekening|transfer sendiri|tarik tunai|setor tunai)|(?:isi|top up|topup|pindah|transfer) (?:\w+ ){0,4}(?:saldo|e wallet|ewallet|gopay|ovo|dana|shopeepay|rekening sendiri|rekeningku|tabungan)")
+    incoming=has(r"gajian|uang masuk|gaji masuk|saldo masuk|pemasukan|uang saku|bonus cair|ditransfer|transferan masuk|refund|retur|uang kembali|reimburse|terima gaji")
+    unpaid=has(r"(?:lagi|sedang|masih) (?:\w+ ){0,2}(?:bayar|checkout|pembayaran)|(?:belum|tidak) (?:\w+ ){0,2}(?:bayar|lunas|keluar)|(?:bayar|tagihan|angsuran|paylater|cicilan) (?:\w+ ){0,4}(?:nanti|besok|bulan depan|minggu depan|jatuh tempo|pending)|(?:nanti|besok|bulan depan|minggu depan) (?:\w+ ){0,3}(?:tagihan|jatuh tempo)")
+    idiom=has(r"(?:usaha|perjuangan|kerja keras|belajar|latihan|grinding|begadang|jerih payah|pengorbanan)(?: \w+){0,10} (?:terbayar|membuahkan hasil)|(?:terbayar|membuahkan hasil)(?: \w+){0,8} (?:usaha|perjuangan|jerih payah|kerja keras)")
+    flags={
+        "colloquial_money_word":has(r"ceban|goceng|goban|gocap|gopek|cepek"),
+        "colloquial_spelling_spend":money and raw(r"bli|belii|blanja|ngisi|ngisii|byr|bayarin|ngetraktir"),
+        "colloquial_service_past":money and service and past and not (nonact or future or third or report),
+        "colloquial_cost_past":money and spending and (past or done) and (service or buy or has(r"kartu|debit|qris|uang|saldo|ongkos|biaya")) and not (nonact or future or reload or incoming or report),
+        "colloquial_beneficiary_out":money and first_beneficiary and (past or done) and not (third or nonact or report),
+        "colloquial_other_payer":third and (money or past or done),
+        "colloquial_implicit_interest":money and (desire or appraisal) and not (past or done or experience or nonact or third or report or ask) and not unpaid,
+        "colloquial_saved_item":has(r"wishlist|keranjang|cart|saved item|favorite|favorit") and not (done and has(r"checkout|bayar|lunas|keluar|paid")) and not (nonact or report),
+        "colloquial_experience":money and experience and not (future or report or ask or nonact or third) and (past or done or buy or has(r"enak|puas|mantap|nagih")),
+        "colloquial_own_money_move":reload and not has(r"biaya admin (?:\w+ ){0,3}(?:keluar|bayar)|(?:bayar|keluar) (?:\w+ ){0,3}biaya admin"),
+        "colloquial_money_in":incoming and not has(r"gaji (?:\w+ ){0,4}(?:habis|keluar)|setelah gaji|sesudah gaji"),
+        "colloquial_unpaid_or_processing":money and unpaid and not has(r"(?:sudah|baru|kemarin) (?:aku )?(?:bayar|lunas|keluar)|bayar (?:\w+ ){0,2}(?:sudah|lunas)"),
+        "colloquial_mixed_english":raw(r"buy|bought|paid|spend|spent|payment|worth|wise|groceries|credit card") and has(r"aku|kemarin|baru|mau|habis|pakai|beli|bayar|nanti|besok|cuma|banget"),
+        "colloquial_metaphoric_payoff":idiom and not money,
+    }
+    return flags
+
 def features(text):
     cues=event(text)
+    cues.update(colloquial_cues(text))
     on=sorted(k for k,v in cues.items() if v)
     f=Counter("event:"+k for k in on)
     f.update("both:"+u+":"+v for i,u in enumerate(on) for v in on[i+1:])
