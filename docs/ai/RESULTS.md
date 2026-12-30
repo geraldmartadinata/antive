@@ -1,75 +1,146 @@
-# Hasil Antive V5 — research evidence, release rejected; locked evaluation pending
+# Hasil penelitian Antive: V4 tetap dipakai, V5 ditolak
 
-Diperiksa independen A6 dari raw/archive/HTTP row predictions, **bukan uji terkunci**. Gate2 research evidence complete; frozen smoke/strict replay passed; V5 release rejected (both trials). Seluruh 1500 contoh OOF berasal dari fit split sintetis (300 keluarga; 5 fold grup, masing-masing 300 heldout, 150 dev terbuka tambahan tidak dipakai di sini). CI macro-F1 bootstrap per family 5000 seed1216; false expense CI Wilson dan denominator 1000 nonexpense. Jangan mencampur angka raw/thresh/guard/HTTP maupun kelompok data. Tidak ada keputusan release.
+**Kesimpulan utama.** V5 L2 memperbaiki macro-F1 sebesar 2,9 poin pada validasi silang data sintetis, tetapi pada 120 kalimat baru yang ditulis pemilik nilainya justru turun 5,6 poin dibanding V4. Kedua kandidat V5 juga gagal batas kesalahan pengeluaran pada regresi terbuka. Karena itu **V4 tetap menjadi model produksi; tidak ada rilis V5, penyesuaian ambang, pelatihan ulang, atau pengujian holdout ulang.** Hasil negatif ini merupakan temuan penelitian, bukan kesalahan yang boleh disembunyikan.
 
-## M0 dan M1
-Fit V4 asli 4089, dev466, training script/grid/runtime, U3 dan XGBoost archive pulih exact SHA. V4 historical dev predictions/grid/fit/dev file hasil retrain byte identik, model weight file berbeda pada FP last bits max 1.27343e-13 (coefficient), prediction probabilities max drift 1.17462e-13. Model produksi asli tetap. V4 historical dev macro-F1 .919329, 428/466, FE0/311 (tuning, bukan holdout). Original training metadata 6 model fits ×20 thresholds =120 pairs. Model/prompt dan chronology tidak diketahui. Old 72, V4b additional240/bobot/background, OCR40×5 lama belum ditemukan. Reconstructed historical 150: raw .919663, threshold .920699, guard .880020, original HTTP .841037; patch parser `dong` enam kasus → HTTP .880020, false-expense tetap0/100. [Audit](AUDIT_T1_T10.md), [provenance](MODEL_CARD_V4.md), [history](TRAINING_HISTORY.md). 
+## Cara membaca hasil
 
-G1 corpus 1.650/330 =1500/300 train +150/30 dev (500/50 per class). 0 exact/normalized dup/family overlap; 94 same family near pairs from 1,360,425 comparisons; masked cross-family/cross-split0. Independent label review 98/100 before, corrected and same sample 100/100 accepted (not model accuracy). [Data card](DATA_CARD.md).
+Antive mengklasifikasikan maksud kalimat menjadi rencana pembelian (*purchase*), pengeluaran aktual uang sendiri (*expense*) atau perlu klarifikasi (*clarify*). Model ini bukan pengukur psikologis impulsivitas. Seluruh keluaran transaksi berupa draf yang perlu dikonfirmasi pengguna. *Macro-F1* adalah rata-rata F1 ketiga kelas, dengan bobot sama. Recall adalah proporsi contoh dari kelas yang benar yang berhasil dikenali. Salah menjadi pengeluaran (*false expense/FE*) adalah kasus berlabel rencana atau klarifikasi yang salah dirutekan sebagai pengeluaran, bukan bukti transaksi benar-benar tersimpan.
 
-## M2 primary heldout development: actual HTTP
-| System | Correct | Macro-F1 (95% cluster CI) | False expense /1000 | Mean cost |
-|---|---:|---:|---:|---:|
-| B1 | 1151/1500 | 0.7729 [0.7406, 0.8018] | 1/1000 | 0.2500 |
-| B2 | 1169/1500 | 0.7827 [0.7511, 0.8120] | 2/1000 | 0.2420 |
-| L1 | 1217/1500 | 0.8151 [0.7869, 0.8401] | 0/1000 | 0.2027 |
-| L2 | 1197/1500 | 0.8021 [0.7741, 0.8281] | 0/1000 | 0.2207 |
-| L3 | 1231/1500 | 0.8237 [0.7954, 0.8484] | 2/1000 | 0.2047 |
+Angka mentah, setelah ambang, setelah aturan pengaman, dan keluaran API HTTP penuh berbeda; **HTTP penuh** paling relevan bagi pengguna. Uji pengembangan utama terdiri dari 1.500 contoh sintetis (300 keluarga skenario, 500 per kelas), lima fold luar berkelompok, tiga fold dalam untuk tuning; set dev 150/30 keluarga tidak dipakai pada OOF utama. CI95 macro-F1 sintetis adalah bootstrap per keluarga (5.000 replikasi, seed 1216; ablasi memakai stratifikasi dan seed 20261230). FE dilaporkan dengan denominator kelas bukan pengeluaran dan interval Wilson dalam JSON sumber. Pada holdout 120, bootstrap berpasangan dikelompokkan per label dengan unit baris dan seed 1216. CI menunjukkan ketidakpastian sampel, bukan jaminan untuk populasi.
 
-Source `research/v5/shap/folds/pooled_http.json` and 25 per-fold JSON hashes (ed923702). B1 isolated exact production commit 65cabdb; candidate runtime actual integrated parser, so differences also reflect extractor/guard fixes, **not solely a new classifier**. B1 rules/FX and candidate parser differences recorded by report. B0 rules only F1 .365705, 722/1000 false-expense (not HTTP); B1 raw .826789, threshold .810342, V4 gate .780943. Candidate L1 selected D06 risk-first, C2 (pooled inner grid cost 1963/6000 repeated OOF =.327167, avg macro-F1 .899655), because L1/L2 FE0 and L1 cost lower; L3 has slightly higher HTTP F1 but two FE. 0/1000 has Wilson upper 0.0038268, not zero risk.
+## RQ1 — Apakah V4 dapat direproduksi dan data benar-benar dipisahkan?
 
-| candidate vs B1 HTTP | Δ macro-F1 | Paired CI95 |
-|---|---:|---|
-| B2 | 0.0097 | [-0.0128, 0.0326] |
-| L1 | 0.0422 | [0.0246, 0.0611] |
-| L2 | 0.0292 | [0.0111, 0.0481] |
-| L3 | 0.0507 | [0.0321, 0.0703] |
+| Pemeriksaan | Hasil | Arti |
+|---|---|---|
+| Artefak V4 | fit 4.089; dev 466; skrip pelatihan, grid, prediksi, runtime, U3 dan XGBoost dipulihkan; 11 hash cocok | Resep historis tersedia |
+| Ulang V4 | grid, prediksi, fit/dev identik; koefisien berbeda maks 1,27343e-13; probabilitas berbeda maks 1,17462e-13 | Perbedaan floating-point terakhir, artefak produksi tidak diganti |
+| Dev historis 466 | 428/466; F1 .919329; FE 0/311 | Data tuning, bukan holdout |
+| Set lama 150 | raw .919663; ambang .920699; pengaman .880020; HTTP produksi .841037; patch parser HTTP .880020, FE tetap 0/100 | Enam kasus “dong” diperbaiki, belum bukti umum |
+| Split 750 lama (karakter+kata) | acak F1 .992008; grouped .901358; uji templat lama .548856; skenario bersama split acak 727/750 vs grouped 0 | Split acak memberi estimasi optimistis |
+| Korpus V5 | 1.650 baris/330 keluarga: train 1.500/300, dev 150/30, 500/50 per kelas; tepat/normalisasi duplikat dan overlap keluarga 0; 94 near-pair satu keluarga dari 1.360.425 perbandingan; cross-family/cross-split 0 | Pembagian lebih ketat, bukan bukti bahasa alami |
+| Pemeriksaan label | audit 98/100 sebelum koreksi, 100/100 setelah koreksi pada sampel yang sama | Bukan akurasi model |
 
-Per-class L1 HTTP recall clarify .962, expense .660, purchase .812; B1 .974, .652, .676. This comparison is outer synthetic development, not actual generic performance or locked release. L1 purchase recall +.136 paired CI [.08958,.18542], expense +.008 CI includes0, clarify -.012 CI includes0. L1 cost delta -.04733 CI [-.074,-.022]. Candidate models' SHAP label parity 1500/1500 each, original B1 panel match1473/1500 (addivity remains mathematical, no behavior claim).
+Grid lama 120 konfigurasi berarti enam fit ×20 pasangan ambang. Nama LLM, prompt, urutan penulisan pola dan data uji historis belum dapat dibuktikan. Set buta lama 72, tambahan 240/bobot V4b, serta OCR lama 40×5 belum ditemukan. Sumber: [Audit T1–T10](AUDIT_T1_T10.md), [model card V4](MODEL_CARD_V4.md), [riwayat](TRAINING_HISTORY.md), [data card](DATA_CARD.md). Seluruh data pengembangan bersifat sintetis/terbuka.
 
-## M2 pre-guard calibration
-| Model | Raw F1 (CI95) | Threshold F1 (CI95) | False expense raw→threshold /1000 | NLL before→after | Brier | ECE |
+## RQ2 — Apa manfaat model belajar dibanding aturan saja dan V4 pada data sintetis?
+
+| Sistem | Raw F1 | HTTP benar/1.500 | HTTP macro-F1 (CI95 keluarga) | HTTP FE/1.000 | Biaya rata-rata HTTP | Δ F1 vs V4 HTTP (CI95 berpasangan) |
+|---|---:|---:|---|---:|---:|---|
+| B0 aturan saja | .365705 | — | — | — | — | — |
+| B1 V4 | .826789 | 1151 | .7729 [.7406,.8018] | 1 | .2500 | patokan |
+| B2 LR karakter+kata | .873833 | 1169 | .7827 [.7511,.8120] | 2 | .2420 | +.0097 [-.0128,.0326] |
+| L1 LR lima blok | .908911 | 1217 | .8151 [.7869,.8401] | 0 | .2027 | +.0422 [.0246,.0611] |
+| L2 LR tiga blok | .887179 | 1197 | .8021 [.7741,.8281] | 0 | .2207 | +.0292 [.0111,.0481] |
+| L3 SVM lima blok | .909466 | 1231 | .8237 [.7954,.8484] | 2 | .2047 | +.0507 [.0321,.0703] |
+
+B0 raw FE 722/1.000, bukan HTTP. B1 ambang .810342, pengaman V4 .780943. L1–B2 raw +.03508 CI [.01122,.05862] dan L1–B1 raw +.08212 [.05783,.10690] menunjukkan kontribusi pembelajaran dan fitur **pada benchmark ini**, bukan bukti superioritas bahasa manusia. L1 HTTP recall klarifikasi/pengeluaran/rencana .962/.660/.812 vs B1 .974/.652/.676; Δ recall rencana +.136 CI [.08958,.18542], pengeluaran +.008 dan klarifikasi -.012 keduanya CI meliputi nol. Δ biaya L1–B1 -.04733 CI [-.074,-.022]. B1 adalah commit produksi 65cabdb dengan parser aslinya, sedangkan kandidat memakai parser terintegrasi; perbandingan HTTP bukan efek classifier saja. FE 0/1.000 masih mempunyai batas atas Wilson .3827%. Model opsional C1 tidak dilatih. Sumber: `research/v5/shap/folds/pooled_http.json`, 25 laporan fold HTTP (ed923702), [protokol](EVAL_PROTOCOL.md).
+
+## RQ3 — Apakah kalibrasi/ambang membantu, dan apa biayanya?
+
+| Model | Raw F1 (CI95) | F1 setelah ambang (CI95) | FE raw→ambang/1.000 | NLL sebelum→sesudah | Brier sebelum→sesudah | ECE sebelum→sesudah |
 |---|---|---|---:|---:|---:|---:|
-| B2 | 0.8738 [0.8479, 0.8972] | 0.8486 [0.8219, 0.8743] | 58→7 | 0.4605→0.3245 | 0.2391→0.1757 | 0.1761→0.0136 |
-| L1 | 0.9089 [0.8895, 0.9269] | 0.8789 [0.8556, 0.8995] | 27→3 | 0.2586→0.2622 | 0.1383→0.1391 | 0.0183→0.0127 |
-| L2 | 0.8872 [0.8658, 0.9064] | 0.8633 [0.8391, 0.8851] | 29→5 | 0.3145→0.3026 | 0.1676→0.1642 | 0.0447→0.0162 |
-| L3 | 0.9095 [0.8898, 0.9282] | 0.8869 [0.8645, 0.9078] | 26→9 | 0.3907→0.2585 | 0.1874→0.1353 | 0.1729→0.0138 |
+| B2 | .8738 [.8479,.8972] | .8486 [.8219,.8743] | 58→7 | .4605→.3245 | .2391→.1757 | .1761→.0136 |
+| L1 | .9089 [.8895,.9269] | .8789 [.8556,.8995] | 27→3 | .2586→.2622 | .1383→.1391 | .0183→.0127 |
+| L2 | .8872 [.8658,.9064] | .8633 [.8391,.8851] | 29→5 | .3145→.3026 | .1676→.1642 | .0447→.0162 |
+| L3 | .9095 [.8898,.9282] | .8869 [.8645,.9078] | 26→9 | .3907→.2585 | .1874→.1353 | .1729→.0138 |
 
-Source `research/v5/results/calibration/aggregate_*.json`; bootstrap paired probabilities/metrics per family. L1 raw F1 .9089 becomes .8789 at threshold and .8151 at HTTP; rules and guard cost are visible, not hidden by reporting raw. L1 NLL delta +.003605 CI [-.002728,+.010618] and ECE delta -.005528 CI [-.018878,+.010396]: inconclusive; no claim that L1 temperature improves general calibration. L2 NLL delta -.011875 CI[-.025712,+.003157], ECE delta -.028445 CI[-.047999,-.000556]; B2 and L3 NLL improved with intervals excluding0. These calibration metrics conditional on synthetic corpus and fixed folds, not true confidence for real users. Reliability and risk/cov CSV retained per system.
+Ambang lebih konservatif mengurangi FE, tetapi dapat memperburuk recall. NLL adalah negative log-likelihood, Brier mengukur kesalahan probabilitas, ECE merangkum selisih probabilitas dengan akurasi empiris; lebih kecil lebih baik pada set terkait. L1 Δ NLL +.003605 CI [-.002728,+.010618], Δ ECE -.005528 [-.018878,+.010396], keduanya tidak meyakinkan. L2 Δ NLL -.011875 [-.025712,+.003157], Δ ECE -.028445 [-.047999,-.000556]. B2 dan L3 memperbaiki NLL dengan interval tidak mencakup nol. Kalibrasi sintetis bukan probabilitas psikologis atau keyakinan yang terjamin pada pengguna. Sumber: `research/v5/results/calibration/aggregate_*.json`, reliability/risk-coverage CSV dan 20 checkpoint.
 
-### Contribution beyond rules
-A1 paired raw L1-B2 +.03508 CI [.01122,.05862], L1-B1 raw +.08212 CI [.05783,.10690]; B0 rule classifier many false debits. A4 old150 500-fit experiment char/word .548856, all five .919363, handcrafted .912665, nonindependent historical fixture; exact reviewer .48/.93/.93 cannot be claimed without matching configs. Old750 row random .992008 vs recorded-scenario grouped .901358, 727/750 shared scenario in random vs0; heldout old template .548856. Grouped family evaluation mandatory. Final unbiased candidate is not the old150 result.
+## RQ4 — Blok fitur mana yang berguna, dan apakah data lebih banyak membantu?
 
-### Ablations and learning curves
-All 75 variant nested fold fits plus five L1 reference complete remote, independently reproduced 17 rows/816 scalar+CI cells by A1 and 272 interval checks by A6. Raw argmax only; label-stratified paired cluster bootstrap 5000 seed20261230, unlike A3 unstratified family bootstrap. [Full table & paired CI](../../research/v5/results/ablation/SUMMARY.md) and [figure CSV](../../research/v5/figures/ablation_summary.csv).
-- Dropping sequence Δ−.030095 CI[-.045071,-.015947]; word Δ−.008504, context Δ−.013308 with negative CI; dropping character or event CI crosses0 (event Δ+.009883, not a predeclared release candidate).
-- Only sequence .892999, Δ−.015912 CI[-.032577,.000619]; other one-block lower. Raw L2−L1 −.021732 CI[-.033929,-.009894], L3−L1 +.000555 CI crosses0. Raw contributions are benchmark conditional, not causal.
-- Learning curve raw (10/25/50/100% outer train families 24/60/120/240, 120/300/600/1200 rows each fold): .861853, .859064, .885474, .908911. Nonmonotonic early; LC100 exact L1 reuse, not another fit. [CSV](../../research/v5/figures/learning_curve.csv). No C1 transformer fit (optional; not necessary).
+| Eksperimen raw OOF | Hasil | Δ terhadap L1 (CI95 jika tersedia) |
+|---|---|---|
+| Buang sequence | F1 .878817 | -.030095 [-.045071,-.015947] |
+| Buang context | F1 .895603 | -.013308 [-.026137,-.000326] |
+| Buang word | F1 .900407 | -.008504 [-.016357,-.000933] |
+| Buang character | F1 .905654 | -.003257 [-.008533,.002917] |
+| Buang event | F1 .918794 | +.009883 [-.000900,.021297] |
+| Hanya sequence | F1 .892999 | -.015912 [-.032577,.000619] |
+| L2 tiga blok | F1 .887179 | -.021732 [-.033929,-.009894] |
+| L3 SVM | F1 .909466 | +.000555; CI memuat nol |
+| Kurva belajar 10/25/50/100% | F1 .861853/.859064/.885474/.908911 | 24/60/120/240 keluarga train per fold |
+| Eksperimen lama fit 500, uji 150 | char+word .548856; lima blok .919363; handcrafted .912665 | historis, tidak independen |
 
-## M3 and M4
-- Slots synthetic162: price139/143 (97.20%, wrong2/162), tenor74/74 (wrong0), item154/156; method132/136, DP64/65, fees73/74. Raw price wrong5/162 and item wrong8/162; interest not HTTP exposed, raw62/62. Combined API 305/305 available SHAP label parity across old150 +162; 7 intentional FX bypass with no SHAP. [Slot report](../../research/v5/slots/README.md).
-- SHAP V4 perturbation: 50 top deletion vs control mean drop6.5201 vs1.3684, paired 5.1518 CI [4.3810,5.9225] synthetic; 50 each item/amount/negation/time delta .0848/0/10.5564/9.5911, draft changes0/0/50/45. No causal interpretation, correlated features. Actual L1/L2 perturbation and operational results below.
-- Regret 28,800 sessions & 5346 paths; current does not save ≥1 question vs fixed, MAE <5 descriptive. Current matched5.3400 vs fixed5.3175, shifted5.3508 vs5.3300, uniform5.3842 vs5.3712; label “urutan pertanyaan berbasis perolehan informasi”. 6.1541–12.8694% category sensitivity. Root regenerated 4 hashes exact. [Regret report](../../research/v5/regret/README.md).
-- OCR real RapidOCR inference on generated 40×7 new synthetic images: clean 40/40, each ±5° baseline0/40→deskew40/40, after all angles280/280, 0 wrong. Original historical 40×5 not recovered; no claim real-struk performance. Real local HTTP three synthetic examples and no-consent403, no raw original receipt uploaded. [OCR report](../../research/v5/ocr/README.md).
-- Impulsivity model no training, [prospective protocol](IMPULSIVITY_STUDY_PROTOCOL.md) only. No measured effect on actual spending.
+75 fit ablasi/kurva belajar baru, plus lima L1 referensi, diperiksa independen (17 hasil, 816 nilai/CI oleh A1 dan 272 interval oleh A6). LC100 memakai hasil L1 yang sama, bukan fit baru. Sequence berkontribusi pada data ini; pengaruh fitur terkait dan tidak kausal. Drop-event tidak ditetapkan sebagai kandidat rilis; jangan memilihnya setelah melihat hasil. Kurva awal tidak monoton, 100% terbaik dari titik yang diuji, bukan jaminan data tambahan sintetis membantu. Sumber: [tabel lengkap dan CI](../../research/v5/results/ablation/SUMMARY.md), [CSV ablasi](../../research/v5/figures/ablation_summary.csv), [CSV learning curve](../../research/v5/figures/learning_curve.csv).
 
-## M5
-Final L1 C2 actual candidate complete; T .97661770035, purchase threshold .55, expense .85, 3,509,912 bytes; p95 predictor 7.239ms (250 warmed, CI [6.309,8.844]), actual local HTTP p95 21.73ms. SHAP operational 660/660 exact. **L1 FAILED open regression safety**: old150 FE0/100, recovered466 2/311 vs V4 0/311, U3 0/80, new dev150 2/100 vs V4 0/100. Old150 V4→L1 HTTP .8410→.7812, recovered .8817→.8313, U3 .9751→.9668, new dev .7464→.8243. No false-expense introduced by FX patch, four originate raw expense retained through guards. All artifacts kept; no frozen manifest or locked data. D06 predeclared next ranked fallback L2 C=.5 executed once on the same G1 data/protocol without guard/threshold retuning. **Both candidates rejected for release**; no further training. See exact comparison below.
+## RQ5 — Seberapa tepat ekstraksi dan apakah SHAP sesuai dengan keputusan aplikasi?
 
-### Final fallback actual open HTTP (same offline replay context; n886 per system)
-| Set | V4 macro-F1 | L1 | L2 | V4 FE | L1 FE | L2 FE |
-|---|---:|---:|---:|---:|---:|---:|
-| old 150 | .841037 | .7812 | .776544 | 0/100 | 0/100 | 0/100 |
-| recovered 466 dev | .881675 | .8313 | .821972 | 0/311 | 2/311 | 1/311 |
-| U3 regression 120 | .975102 | .9668 | .966768 | 0/80 | 0/80 | 0/80 |
-| new dev 150 | .746394 | .8243 | .805280 | 0/100 | 2/100 | 2/100 |
+| Pemeriksaan | Hasil | Batas |
+|---|---|---|
+| Slot harga | 139/143 tepat (97,2%); salah isi 2/162 | Raw sebelum pengaman salah 5/162 |
+| Slot tenor | 74/74; salah 0 | Sintetis |
+| Nama barang | 154/156 | Raw salah 8/162 |
+| Metode bayar / DP / biaya | 132/136; 64/65; 73/74 | Bunga raw 62/62 tetapi tidak diekspos HTTP |
+| Panel V4 setelah patch | 305/305 label tersedia cocok; tujuh FX bypass tanpa SHAP | Gabungan 150 lama dan slot162 |
+| SHAP V4 top deletion vs kontrol, 50 pasang | penurunan margin rata-rata 6.5201 vs 1.3684; Δ 5.1518 [4.3810,5.9225] | Aditivitas/faithfulness pada fixture, bukan kausalitas |
+| V4 perubahan item/harga/negasi/waktu masing-masing 50 pasang | Δ margin .0848/0/10.5564/9.5911; perubahan draf 0/0/50/45 | Perubahan fitur tidak menjamin pemahaman manusia |
+| Kandidat SHAP OOF | masing-masing 1.500/1.500 cocok dan aditif; B1 produksi panel 1.473/1.500 cocok | Bukan bukti kebenaran label |
 
-Source `research/v5/shap/final_l1/open_regression_summary.json`, `final_l2/open_regression_summary.json`, paired per-set CI and all row traces in gzip archive; A6 independent 886 exact memberships, 20 paired CI, Wilson FE. These open data are not locked. **No V5 eligible** since independent release rule no more false-expense on regression fails already. Mechanisms incoming transfer and self-account balance movement, see [ERROR_ANALYSIS](ERROR_ANALYSIS.md). No third candidate or threshold/guard adjustment.
+Audit 50 kesalahan unik sintetik L1: 45 label didukung, 5 ambigu tidak direlabel; 283 error HTTP ditelusuri: asal raw 102, ambang 78, pengaman V4 75, U2 3, U3 6, ekstraktor 19. L2 top deletion final Δ2.935924 [2.481204,3.390643], 45/50 positif; item/harga tidak mengubah hasil, negasi/waktu 50/50. Sumber: [slot](../../research/v5/slots/README.md), [analisis kesalahan](ERROR_ANALYSIS.md), `research/v5/shap/`. Tidak ada bukti bahwa penjelasan model mengubah perilaku pengguna.
 
-| Actual final candidate | model+SHAP bytes | p95 predictor (95% bootstrap, ms) | p95 local HTTP | SHAP exact operational | status |
-|---|---:|---:|---:|---:|---|
-| L1 C2 | 3509912 | 7.239076 [6.309,8.844] | 21.730269 ms | 660/660 | safety FAIL |
-| L2 C.5 | 252555 | 24.875754 [20.762566,38.538471] | 88.531485 ms | 660/660 | safety FAIL |
-Benchmarks 250 warm predictor observations each, same shared AMD EPYC host but different moment load; smaller not proven faster, max L2 predictor302.35ms retained. Size/p95 below thresholds does not override safety. Operational perturbation L2 top deletion advantage45/50, mean delta2.935924 CI[2.481204,3.390643]; item/amount no final changes, negation/time50/50 each. All 886/886 regression SHAP match final HTTP for each candidate. 
+## RQ6 — Apakah pertanyaan adaptif Regret Lab lebih efisien dan indeks mengukur perilaku?
 
-**Final decision (pre-locked): V4 remains production.** L2 is frozen as a rejected **research-only** artifact for requested independent Claude evaluation. It is not a release candidate. Locked macro-F1/CI, class recall and false-expense remain UNTESTED until owner/Claude returns aggregate evidence. Even if locked score high, failed regression criterion prohibits release. No merge main or deploy. Gate2 evidence strict clean replay verified 43 checks at 2836820 by A6; post-freeze exact SHA a8e31058 synthetic smoke6 exit0, 64 artifact hashes verified; Python157 run (156 pass,1 existing skip), Node22/22. No locked access. Do not loosen or retune.
+| Skenario simulasi | Jumlah pertanyaan sekarang | Urutan tetap | Hasil |
+|---|---:|---:|---|
+| Matched | 5.3400 | 5.3175 | Tidak hemat ≥1 pertanyaan |
+| Shifted | 5.3508 | 5.3300 | Tidak hemat ≥1 pertanyaan |
+| Uniform | 5.3842 | 5.3712 | Tidak hemat ≥1 pertanyaan |
+| Sensitivitas bobot ±1 | 6,1541–12,8694% berubah kategori | — | Indeks sensitif terhadap rumus |
+
+28.800 sesi sintetis / 5.346 jalur, MAE deskriptif <5. Empat hash hasil direproduksi persis. Kesimpulan: sebut “urutan pertanyaan berbasis perolehan informasi”, bukan efisiensi adaptif terbukti. Posterior memilih pertanyaan, bukan probabilitas penyesalan. Studi impulsivitas sama sekali belum dilatih; [protokol prospektif](IMPULSIVITY_STUDY_PROTOCOL.md) saja. Sumber: [Regret Lab](../../research/v5/regret/README.md).
+
+## RQ7 — Apakah pelurusan OCR memperbaiki foto miring?
+
+| Uji | Sebelum | Sesudah |
+|---|---:|---:|
+| 40 contoh gambar sintetis baru bersih | 40/40 | 40/40 |
+| Kemiringan +5° | 0/40 | 40/40 |
+| Kemiringan −5° | 0/40 | 40/40 |
+| Seluruh tujuh sudut (0°, ±2°, ±5°, ±10°) | lihat laporan | 280/280; 0 salah |
+| HTTP lokal tiga contoh | — | 3/3; tanpa consent 403 |
+
+Model RapidOCR PP-OCRv6 siap pakai, bukan dilatih oleh Antive. Benchmark lama 40×5 belum dipulihkan; hasil baru pada struk generatif bukan validasi struk nyata. Sumber: [laporan OCR](../../research/v5/ocr/README.md).
+
+## RQ8 — Apakah kandidat final memenuhi syarat regresi dan operasional?
+
+| Set uji / ukuran | V4 | L1 C2 | L2 C.5 |
+|---|---|---|---|
+| Old 150 — F1; FE | .841037; 0/100 | .7812; 0/100 | .776544; 0/100 |
+| Dev lama 466 — F1; FE | .881675; 0/311 | .8313; 2/311 | .821972; 1/311 |
+| U3 120 — F1; FE | .975102; 0/80 | .9668; 0/80 | .966768; 0/80 |
+| Dev baru 150 — F1; FE | .746394; 0/100 | .8243; 2/100 | .805280; 2/100 |
+| Model+background (byte) | — | 3.509.912 | 252.555 |
+| Warm predictor p95 (ms; CI95; n250) | — | 7.239076 [6.309,8.844] | 24.875754 [20.762566,38.538471] |
+| HTTP lokal p95 (ms; n250) | — | 21.730269 | 88.531485 |
+| SHAP operasional | — | 660/660 | 660/660 |
+| Putusan rilis sebelum locked | tetap aktif | GAGAL | GAGAL |
+
+D06 memilih L1 dengan FE terkecil, biaya terendah di antara kandidat FE0; C2 dari grid inner OOF. Full-train OOF memberi T=.97661770035, ambang rencana .55/pengeluaran .85. L1 gagal regresi sehingga satu fallback yang sudah ditetapkan, L2 C.5, dicoba sebelum holdout; T=.8096070778971628, ambang rencana .60/pengeluaran .85. Tidak ada kandidat ketiga atau retuning terhadap regresi. Kesalahan mencakup penerimaan transfer dan perpindahan saldo sendiri. Syarat ukuran dan latensi berhasil, tetapi keselamatan gagal. Timing dua kandidat dilakukan pada waktu berbeda di host bersama, tidak menyatakan ukuran lebih kecil selalu lebih cepat (maks L2 predictor 302 ms). SHAP label final 886/886 pada masing-masing kandidat, operasi aditif tidak menjamin label benar. Sumber: `research/v5/shap/final_l1/open_regression_summary.json`, `research/v5/shap/final_l2/open_regression_summary.json` serta model card dan `candidate_audit.json`. Audit ketat 43/43 pada 2836820, frozen 64 hash cocok, enam smoke sintetis, Python 156/157 (satu skip lama), Node 22/22; [reproduksi](../../research/v5/audit/REPRODUCTION_FINAL.json).
+
+## RQ9 — Apakah keuntungan sintetis berpindah ke kalimat baru pemilik?
+
+**Hasil eksternal yang diserahkan pemilik/Claude pada 30 Desember 2026.** Claude melaporkan satu eksekusi utama pada commit frozen `a8e31058d46e6037a48500130e80051fa8a37393` (V5 L2), pembanding V4 produksi `65cabdb553c9c162741453dcf3ae2f29c1e6fa25`, tanpa perubahan kode. 120 kalimat dibuat pemilik dari 120 skenario buatan Claude, 40 per kelas. Dilaporkan tidak ada duplikat persis atau Jaccard ≥.8 terhadap sembilan file data repo. Satu label checkout paylater disesuaikan menurut panduan sebelum uji; hasil label asli dan tanpa tujuh kalimat ambigu merupakan analisis sensitivitas yang dilaporkan telah ditetapkan sebelumnya. Tim tidak menerima kalimat, ID individual, maupun prediksi per baris; identitas dan hitungan agregat bisa dicocokkan, tetapi input privat, independensi penulis, pra-register dan CI bootstrap tidak dapat direplikasi oleh tim dari agregat saja.
+
+| Ukuran (HTTP penuh; n120 kecuali dicatat) | V4 | V5 L2 | Δ V5–V4 (CI95 berpasangan) |
+|---|---|---|---|
+| Benar; akurasi | 82; 68,3% | 77; 64,2% | −4,2 poin [−10,0;+1,7] |
+| Macro-F1 (CI95) | .682 [.596,.758] | .626 [.540,.705] | −.056 [−.124,+.007] |
+| Recall rencana | 27/40 (67,5%) | 27/40 (67,5%) | 0 poin [−10,0;+10,0] |
+| Recall pengeluaran | 18/40 (45,0%) | 12/40 (30,0%) | −15,0 poin [−27,6;−2,5] |
+| Recall klarifikasi | 37/40 (92,5%) | 38/40 (95,0%) | +2,5 poin [0,+7,5] |
+| FE (Wilson CI95) | 3/80 (3,75%) [1,28%;10,45%] | 2/80 (2,50%) [0,69%;8,66%] | satu lebih sedikit; masih gagal batas nol |
+| Rata-rata biaya; cakupan non-clarify | .575; 41,67% | .5417; 35,83% | deskriptif |
+| Sensitivitas label asli (n120) | .675 | .619 | −.056 [−.124,+.006] |
+| Sensitivitas tanpa 7 ambigu (n113) | .715 | .647 | −.068 [−.137,−.003] |
+| Model+background | 3.493.065 byte | 252.555 byte | ukuran L2 <10 MB |
+| Warm predictor p95 lokal (n116/n120) | 2,685 ms | 4,304 ms | L2 <50 ms |
+| HTTP ASGI p95 lokal (n120) | 9,617 ms | 11,602 ms | bukan latensi hosting |
+| SHAP aditif; label HTTP sama | 116/116; 115/116 | 120/120; 120/120 | L2 lulus |
+
+Empat syarat mutu holdout gagal: FE 0/80; F1 harus lebih tinggi; batas bawah CI Δ F1 harus >−.03; dan recall per kelas tidak boleh turun >5 poin. Ukuran, p95 predictor, serta SHAP L2 lulus. Hasil V4 dan L2 sama-sama turun dari validasi silang sintetis, masing-masing .773→.682 dan .802→.626. CI Δ F1 mencakup nol, jadi tidak menyimpulkan V5 pasti lebih buruk di populasi, tetapi batas non-inferiority yang disyaratkan tidak terpenuhi. Recall pengeluaran turun dengan CI seluruhnya negatif pada set ini. Aplikasi cenderung mengklarifikasi: 70/120 V4 dan 77/120 L2. Pada L2 raw recall pengeluaran 75% (30/40), ambang 37,5% (15/40), dan HTTP 30% (12/40); raw FE 14/80, setelah ambang 5/80, HTTP 2/80. Raw→ambang merusak 18 hasil benar dan memperbaiki 9. Tidak cukup sekadar menurunkan ambang. V4 4 bypass awal (raw n116), L2 raw n120; gunakan HTTP untuk perbandingan utama.
+
+Claude melaporkan pola kelemahan tanpa kutipan: kata kerja informal transaksi lampau, membeli untuk pihak lain, niat tersirat, campur Inggris, singkatan berat dan transaksi pihak lain dengan kata ganti santai. Sebagai eksplorasi **post hoc** setelah uji, Claude melaporkan V4 dengan parser branch perbaikan: 85/120, F1 .707, Δ +.025 [0,+.058], tiga membaik, nol memburuk, FE tetap 3/80. Ini sinyal eksploratif pada set yang sudah terbuka secara agregat, bukan acceptance rilis dan bukan alasan mengetes kandidat lain pada set ini.
+
+Arsip agregat (tidak mengandung kalimat/hasil per baris): [hasil-uji-terkunci-agregat.json](../../research/v5/results/locked/hasil-uji-terkunci-agregat.json). Identitas dilaporkan: input SHA256 `e98de26214a1817079e6f065422c08365cf5f0fd8843505600493b136381e461`; manifest `3a6e79dc509e69aa064e80521e93a944cc32b80d1e63fba0745c4f0e810360e7`; evaluator `94ac43b12a8633cfa3ed0bbda52cff6a7b480c0d0cf37ddcbdfc2ce4480b36e5`; rencana analisis dilaporkan terkunci sebelum uji `ca5222d699af89d3de7ad62274555174366d7efd722376f9d15c5acd0acbe034` (tidak dibagikan berkas rencananya). Tidak ada rerun oleh tim.
+
+**Set owner_locked sudah terpakai dan tidak boleh digunakan lagi sebagai holdout, tuning, pemilihan kandidat, atau acceptance.** L1/L3 tidak diuji pada set ini. V4 masih mempunyai FE dan recall pengeluaran yang rendah; “tetap produksi” tidak berarti tanpa kesalahan. Penelitian selanjutnya memerlukan data bahasa manusia serta set terkunci baru dari penulis lain, dengan protokol dan ambang ditetapkan sebelum uji. M5.2 selesai sebagai evaluasi, keputusan rilis V5 tetap ditolak; tidak ada perubahan pada produksi.

@@ -1,6 +1,6 @@
 # MODEL_CARD_V5 — L2 C=0.5 frozen research-only (release rejected)
 
-**Status: REJECTED FOR RELEASE.** Final actual HTTP regression fails V4 false-expense no-increase criterion. D06 sole fallback exhausted; retain V4, no more tuning or fitting. Research-only freeze for independent Claude assessment is approved by coordinator and recorded in research/v5/configs/frozen_candidate.json; release gate already FALSE; not deployed. L1 rejected in MODEL_CARD_V5_DRAFT.md. D06 fallback authorization 33f70392b4e6d927b8332378149922916bda0f03, exact selection JSON SHA256 119deff9b2c4e1a4c321716a6d67933f308ba93ad052a1df363902ce758c251c. A3 wrapper audit in FALLBACK_WRAPPER_AUDIT_A1.md. No calibration or guard tuning against L1 failed examples, no locked inputs.
+**Status: REJECTED FOR RELEASE.** Final actual HTTP regression fails V4 false-expense no-increase criterion. D06 sole fallback exhausted; retain V4, no more tuning or fitting. Research-only freeze recorded in research/v5/configs/frozen_candidate.json. Independent Claude assessment has now returned (30 December 2026) and fails four further quality gates. Release gate FALSE; not deployed. L1 rejected in MODEL_CARD_V5_DRAFT.md. D06 fallback authorization 33f70392b4e6d927b8332378149922916bda0f03, exact selection JSON SHA256 119deff9b2c4e1a4c321716a6d67933f308ba93ad052a1df363902ce758c251c. A3 wrapper audit in FALLBACK_WRAPPER_AUDIT_A1.md. No calibration or guard tuning against L1 failed examples, no locked inputs accessed by the development team.
 
 ## Actual open HTTP regression: FAIL, no further fallback
 A5 local exact L2 model test (source commit 46939e73000df05c683a8a5f2a1ff1263526d5b2, temporary manifest SHA 40691dcdf74c4f5655f983ebec57fbccec0e8b2779aa6c4ac6f3fc8a43e823d7), same baseline V4 65cabdb and matched FX/time replay as L1. Open regression report SHA256 6e470afac64cbfbca65a867c283a093c2050462321aa340866e5191e61b9dd45. No locked access.
@@ -57,8 +57,27 @@ python -B -m research.v5.src.calibration_final \
 ```
 Preserve checkpoint hashes; use exact commit/artifacts to avoid retraining. Verified wrapper commit c7a314afe03e102abbf91d9da313de7c2b63bc30.
 
-## Limits and remaining gates
-Synthetic families and author correlation, no real-population representativeness, external fairness or true confidence established. Grouping prevents direct family leakage only. Outer development selected architecture, inner grids repeated; final train OOF calibrated thresholds materially higher expense cutoff, still false positives. Open descriptive data cannot establish locked or production readiness. Identical historical and new-dev actual HTTP no-increase FE regression failed, so release is rejected, V4 remains; no further fallback/guard patch/tuning. Operational benchmark passed, and independent owner-locked research (if coordinator explicitly freezes for assessment) may document scientific evidence only; neither can reverse this failed gate. Neither fit nor export is authorization for production.
+## Batas dan keputusan akhir
+Synthetic families and author correlation, no real-population representativeness, external fairness or true confidence established. Grouping prevents direct family leakage only. Outer development selected architecture, inner grids repeated; final train OOF calibrated thresholds materially higher expense cutoff, still false positives. Open descriptive data cannot establish locked or production readiness. Identical historical and new-dev actual HTTP no-increase FE regression failed, so release is rejected, V4 remains; no further fallback/guard patch/tuning. Operational benchmark passed; the completed owner-locked assessment also fails four quality criteria. Neither can reverse the failed regression gate. Neither fit nor export nor completion of the locked evaluation is authorization for production.
+
+## Evaluasi terkunci independen (M5.2 selesai; gagal rilis)
+
+Claude melaporkan evaluasi HTTP pada freeze `a8e31058d46e6037a48500130e80051fa8a37393` dengan pembanding V4 `65cabdb553c9c162741453dcf3ae2f29c1e6fa25`, 120 kalimat baru (40 per kelas), ditulis pemilik dari skenario buatan Claude. SHA input `e98de26214a1817079e6f065422c08365cf5f0fd8843505600493b136381e461`, manifest `3a6e79dc509e69aa064e80521e93a944cc32b80d1e63fba0745c4f0e810360e7`, evaluator `94ac43b12a8633cfa3ed0bbda52cff6a7b480c0d0cf37ddcbdfc2ce4480b36e5`; identitas artefak dicocokkan terhadap freeze. Hanya agregat tersedia; tim tidak memiliki input maupun hasil per baris untuk mereplikasi bootstrap atau verifikasi langsung penulisan/praregistrasi.
+
+| Metrik HTTP | V4 | L2 | Δ L2−V4 (CI95) |
+|---|---:|---:|---|
+| Akurasi | 82/120 (68,3%) | 77/120 (64,2%) | −4,2 pp [−10,0;+1,7] |
+| Macro-F1 | .6818333 [.595858,.758247] | .6255419 [.540314,.704690] | −.056291 [−.123667,+.007103] |
+| Recall rencana | 67,5% | 67,5% | 0 pp [−10;+10] |
+| Recall pengeluaran | 45,0% | 30,0% | −15 pp [−27,5625;−2,5] |
+| Recall klarifikasi | 92,5% | 95,0% | +2,5 pp [0;+7,5] |
+| FE / nonexpense (Wilson CI95) | 3/80 [1,28%;10,45%] | 2/80 [0,69%;8,66%] | target 0 tidak tercapai |
+| Predictor p95 lokal | 2,684959 ms (n116) | 4,303688 ms (n120) | <50 ms L2 |
+| SHAP aditif / label cocok | 116/116;115/116 | 120/120;120/120 | L2 lulus |
+
+Gagal FE=0, F1 lebih tinggi, batas bawah Δ F1 >−.03, serta recall tidak turun >5 poin. Tiga syarat operasional lulus. Recall pengeluaran L2 raw .75 (FE14/80) → ambang .375 (FE5/80) → HTTP .30 (FE2/80). Ambang menukar sensitivitas dengan pengurangan kesalahan; menurunkan ambang saja bukan solusi. Pada validasi silang sintetis L2 +.0292 vs V4; pada kalimat pemilik −.0563, tidak cukup bukti generalisasi ataupun non-inferiority. Sensitivitas label asli F1 V4 .675 vs L2 .619, Δ −.056 [−.124,+.006]; tanpa tujuh ambigu .715 vs .647, Δ −.068 [−.137,−.003], dilaporkan oleh Claude sesuai rencana sebelum uji. 
+
+[Agregat terkunci](../../research/v5/results/locked/hasil-uji-terkunci-agregat.json) dan [hasil](RESULTS.md#rq9--apakah-keuntungan-sintetis-berpindah-ke-kalimat-baru-pemilik) memuat sumber dan batas. L1/L3 tidak diuji. **Holdout ini habis/consumed**, dilarang untuk training, tuning, pemilihan kandidat, atau acceptance baru. L2 tetap frozen research-only, bukan kandidat deployment. Tidak ada model/ambang/aturan yang diubah setelah freeze, tidak ada fit atau rerun locked, V4 dipertahankan. V4 juga masih salah; klaim unggul bagi populasi tidak didukung.
 
 ## One actual educational inference
 See [educational example](../../research/v5/shap/final_l2/educational_example.md) and exact JSON (SHA bab0a403e…). Input “Mau beli sepatu flash sale Rp275 ribu, bayar tunai” fictional. Feature counts 0/0/7/10/55 total72; raw calibrated logit clarify -1.675948, expense -.956140, purchase2.632088; softmax .0129285/.0265557/.9605158; purchase threshold .60, guard all pass. SHAP expected margin .316399 + situation1.733732 + sequence1.538096 + lexical0 → 3.588228 exact, error0. Draft Rp275000 cash, confirm required, transaction_written=false. Score on one input is not accuracy or proof of safety. [L1 rejected candidate card](../../research/v5/wip/MODEL_CARD_V5_DRAFT.md).
