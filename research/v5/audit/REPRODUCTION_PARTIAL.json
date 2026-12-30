@@ -1,0 +1,239 @@
+{
+  "status": "PARTIAL",
+  "source_commit": "e42ae554aa0415e6e3428e1941c369ada071daee",
+  "scope": "archived synthetic evidence, no fresh model inference or refit",
+  "missing": [
+    "75 ablation variant checkpoints (LC100 reuses L1)"
+  ],
+  "checks": {
+    "restore_raw": {
+      "n": 20,
+      "archives": {
+        "B0-outer_1.zip": "ba876be0fa288580aa67faeb76b00054bf548c5615912463ee67044752be5cda",
+        "B0-outer_2.zip": "691a15a34d39e1d824ee53fe6af611b81bb9862e4e3925fb2f251382fc0f0b6e",
+        "B0-outer_3.zip": "8c97c48bb7c839d33bdd2a135d01ad18b1d64ae2efbd2d7b6efc3a12145fda2b",
+        "B0-outer_4.zip": "eb541a97fa32fcdaa2a16d438e3abbf2cc20c7f1adf7c595fc1645c00979d771",
+        "B0-outer_5.zip": "d4fc4e028e4142285b73a1b1793f9b4b6ef4465d92023f1a41a93d3f59ee5f31",
+        "B1-outer_1.zip": "ad935f9aa9b02ee89bcd8af8a48c0d849496352516442ce08725d0b3f5a259aa",
+        "B1-outer_2.zip": "4be93fc34cf78ddb72c1acad460b5f74dc009ba27877f5fa50e3fca483ff3a8d",
+        "B1-outer_3.zip": "599c0ac7b6bd2bac2ce13180bfa4fa2412f70d96a13f7556c9bd55729c5c10cf",
+        "B1-outer_4.zip": "0ae1aec61f18a237c30516571cd7eeb801b29b2a38a9f2c9f28ac344c8e5782a",
+        "B1-outer_5.zip": "1c14f0474f89b0438c9117be56d9f0ce1669a563a0758a788a3dd311ab404a4f",
+        "B2-outer_1.zip": "e3d41295cde747d825521239f0d317806e0c572307ba5101ad4632d97cce8769",
+        "B2-outer_2.zip": "e13bcab714dfbe6dcbf074e420229acda6c25217c7157c1acf2799ce337abf36",
+        "B2-outer_3.zip": "0ccfbb57ada7d395b1cd5d6b03610e7ea0220a6d06b783bcde5e14deebd9bef5",
+        "B2-outer_4.zip": "3d83f1d2a719780b4d90c469f63892b08182e8ec84a5e7492af509300bc06593",
+        "B2-outer_5.zip": "c4e2c9c982c2db573d10234f1f569983dd460596634ea2668d41a4d6b6cd780b",
+        "L1-outer_1.zip": "18a5d152fb289c2c804f0436089c1c32f4a82b1b24ad0a9e28bb9125b2e03632",
+        "L1-outer_2.zip": "e0d72964a939a46695f06d976095e81d969d204d036b413335e8d3a9553a9abb",
+        "L1-outer_3.zip": "b29690754af65b85847000e9e0c3cb7c319578bee30cf504a13d82e9011b215c",
+        "L1-outer_4.zip": "b01ae6b617936ac1b9265a63b50b05cb508ccd164377d5fadca8d639e5b8a2c2",
+        "L1-outer_5.zip": "cfb0d5110d6c8c5aa6e74f7e942201bce487fdf77177b083e91432c503a00f71"
+      }
+    },
+    "restore_ablation": {
+      "n": 11,
+      "archives": {
+        "L2-outer_1.zip": "3021858f63a896d763e7ef2fe8b6c24996d96d4e09df457ce802fb2fcb35e9e6",
+        "L2-outer_2.zip": "d103f5c8b6a7b509a4b420db34a235bf29077ded6085f05a8a487355097cf334",
+        "L2-outer_3.zip": "1804203ec4227b251690b5b0c3d52594d697aa5ad6853773b2a13b3ba00b058f",
+        "L2-outer_4.zip": "a0ae26aafb7fbf8e76f2568957ce11ebf48118bba3356411e737a2026c421aa8",
+        "L2-outer_5.zip": "4b96dd96b3af5f30f7e9b67cd6b37137e88dc2a82050c9277b904864899abd52",
+        "L3-outer_1.zip": "254a81996a987620201cf3e0158e62327a5acaf1f3c5ef5e96515cd90a2fa4b8",
+        "L3-outer_2.zip": "663c16189a8fefa4ab0a4e5038d2f0e8dc1b3d8fcd44a62d3e53c61b70f4232e",
+        "L3-outer_3.zip": "813be29e9bdefd3b41e20bcbc984db9d0d4bb66e843006e3d8cbd8a6ceac7ab8",
+        "L3-outer_4.zip": "75fa4acf8fb54c8c44d226378096e3759dfb2f6ca2cf1b95832eec5f9a204e79",
+        "L3-outer_5.zip": "c8e1c649b8fa2afcc7dc74488a35020cf01d483b326ef1cdb3ef8baa12ea3161",
+        "plans.zip": "62f1c281b121ee9a149b16714998597d0428b870f87e57319ddde8ded50ead7d"
+      }
+    },
+    "restore_calibration": {
+      "n": 20,
+      "manifests": {
+        "B2-outer_1.manifest.json": "708efc49648f0689825c5e419e5057038d0ae927707b814c34d5befc93c853a1",
+        "B2-outer_2.manifest.json": "1f6d0579061c078e3be56865aa2dbe94f132c52a6b44b78b2ff1c59f89eeca4c",
+        "B2-outer_3.manifest.json": "acd60a9596a59af95a2e1bacfd37a756f956cc2b1732ec92ee7f98b71dc5c605",
+        "B2-outer_4.manifest.json": "f1b371aa60c9d1304141f9f11c50d4eab8e03452946d4d7234498d58ffd3828d",
+        "B2-outer_5.manifest.json": "5dd9557e8cdbede24f750d6c2d49b147edc817646d0c4468a5d03cb5c4a281a7",
+        "L1-outer_1.manifest.json": "739b739d50a4118d4684b03855fcab05efe3cd06a09365e69ff9533b373b8cf0",
+        "L1-outer_2.manifest.json": "d20170665181d4a1691e96ee80e1b58b47d1adfb11a9ad3b9f94d78177f9ea2c",
+        "L1-outer_3.manifest.json": "c18f982197d3de60c021d34114226e054faf12e0a4a60d2ff2227c3c1fb3651e",
+        "L1-outer_4.manifest.json": "7f095dc2c7f6a7a22ed5f2fd786bb03c75d7fc6f0dc12aa9e65dfa6891739b7e",
+        "L1-outer_5.manifest.json": "1a0657d75f666c4e18b5dd5df4cc5fa8563322e84a2d840adcf818c114ce96c1",
+        "L2-outer_1.manifest.json": "3744395ffd4a171787149d10e787d33fa00dc6b12c96235cbecdb58d85098072",
+        "L2-outer_2.manifest.json": "8401443960aefde389a47d9ba48046cf88378fe5b292d2dfc54d5cb7f6439884",
+        "L2-outer_3.manifest.json": "a5101982d9457dcbadceb2c8712dc65e65532b9d4c9d1120ab12ac99c6f45b34",
+        "L2-outer_4.manifest.json": "ea91a013b80ebe191b580e0479e31ff8d49d73901cf5261c80eb7dea86cbb34f",
+        "L2-outer_5.manifest.json": "c87957d7cd367b7759394da07827ba061084de29194ea4216f20ee763e2e9662",
+        "L3-outer_1.manifest.json": "e77caa985a1a676b30817250759f790baec47ea01b9e6fc31d5b09a4c355836a",
+        "L3-outer_2.manifest.json": "faa50a2403232ee19e0424c61415cd05026f2f13b0696452c4262159eb52210f",
+        "L3-outer_3.manifest.json": "8a6a7ba77c59f2658a86b9b0525a92a88d21bd6239787f75424b2594a7f73e99",
+        "L3-outer_4.manifest.json": "c8e6f65a9c121872a8a3fd959db58b9e2665a2bb9750a6e593fda1cf237b4706",
+        "L3-outer_5.manifest.json": "d748ce6d2c29206b1e4a1d29bdf00304860738529af5a745068fccfdff76b466"
+      }
+    },
+    "raw_folds": {
+      "sha256": "f3d69324add75ca686d8f7cae58e5d8ca47200363106b7f64dbe3fa0013b1d7a"
+    },
+    "raw_primary": {
+      "sha256": "eb071bb1f242800f766ded1968f72c47a054554dfb3e84f68600de44dc5d4c9d"
+    },
+    "raw_l2_l3": {
+      "sha256": "3baa0d6c0794feff78f57ae764f76baeec286dd2b6e07f0cab1376763acd0134"
+    },
+    "calibration_B2_1": {
+      "sha256": "34ff2a0ca41f02731d79ee3883795f5a317606af78533dcb4b8cb18cb8fda0b4"
+    },
+    "calibration_B2_2": {
+      "sha256": "1d0873545127e378829c33f365c0c0b7da3f41d25f1b51bc21b0e2fbf0c48104"
+    },
+    "calibration_B2_3": {
+      "sha256": "15030c3842ac0509630d3b2270363634f7a585bddebb00c3f87ada1015761aa8"
+    },
+    "calibration_B2_4": {
+      "sha256": "9d57fe2765b2e82bcd4f45fcc01f87abaf5ae0f1ac2558453339db319351e2d6"
+    },
+    "calibration_B2_5": {
+      "sha256": "e77e6eac10ffbb1186758eb85f08dfaaa43697fc473e1b89783a8cb34bc55e9d"
+    },
+    "aggregate_B2": {
+      "sha256": "352b574c63d7a8f5de6a8cd116d98bc7921c1d45430fab6729397c0c43c1cb52"
+    },
+    "calibration_L1_1": {
+      "sha256": "386cb4a63824ec7527da719f3f29ebf1d6197a93406732c13ce157592997a23d"
+    },
+    "calibration_L1_2": {
+      "sha256": "7c14eda7ce1260135f8883294ff8010d6510099b304a2cf4aa5524ad6038b518"
+    },
+    "calibration_L1_3": {
+      "sha256": "ceb9cf150c219a06b873a537eb3dfbe2c201039add28da7500ca83f6896687c1"
+    },
+    "calibration_L1_4": {
+      "sha256": "897f2e37d7ee7f5e3d1567752a38a0d47e0beebe83904fa355865880451cfa1b"
+    },
+    "calibration_L1_5": {
+      "sha256": "3fd4d22bde27cbe24b3b0929fdcff056f2861087c10df428c8ca1cdc390498ca"
+    },
+    "aggregate_L1": {
+      "sha256": "23d397718fd26c18a4e59fe22e9a45bd025f34c9aee1e831feca84d8c2c94fb3"
+    },
+    "calibration_L2_1": {
+      "sha256": "45cb0ff97edfc9e2f668c2b4a9cf9c064c082e2302c8f8d97f0cb7ecd93c6eab"
+    },
+    "calibration_L2_2": {
+      "sha256": "eb1a8b1a676a044aa11ce49fea55e5bafafa741bcd4861fa8b99270dbb8bfdab"
+    },
+    "calibration_L2_3": {
+      "sha256": "bda3380f49d3b1f7c2a38877c6429413702e35ceb54d2eb67ebd8ad30f110e2c"
+    },
+    "calibration_L2_4": {
+      "sha256": "8e7ca5d47f44bfd3d3a7e9ec0676e011acfce846d80a50be08ec36de5113385c"
+    },
+    "calibration_L2_5": {
+      "sha256": "09eb167c54578669cb251bff8a62ce2501083a4a55f4c4f1256303f77bfd9260"
+    },
+    "aggregate_L2": {
+      "sha256": "bbd74ae6ecc33a1923993b29c7109880bfd42792102d7da0a20a2c66ea8f5d62"
+    },
+    "calibration_L3_1": {
+      "sha256": "e0d894b36ccb888a053e46263be141cfe29d34cc7f6c31c511cbdebcaebce17b"
+    },
+    "calibration_L3_2": {
+      "sha256": "c67e741f3a6ff4987766fddd5a1b3ec9b0fb7dc1976963646cba1a573f5dd767"
+    },
+    "calibration_L3_3": {
+      "sha256": "01c912932515753a4731e7c1d3084ee90b0e316809237c9a16198c27fc85c5e1"
+    },
+    "calibration_L3_4": {
+      "sha256": "db924625a2abcced1dd0e4df0f6fb9d8c407a06174f4f9e64e27c33526f362be"
+    },
+    "calibration_L3_5": {
+      "sha256": "f313ac79ae2278994343e8957d389eda3dec4153950007bc67a2f59116de0b27"
+    },
+    "aggregate_L3": {
+      "sha256": "d287f6dd2c0ed11e93ed077b545aedafe61a82c19933983ea73807bd0f32e18e"
+    },
+    "calibration_paired": {
+      "sha256": "9dc90b69a1193f2fd66df129f1229ff04f7ec60dd73a21df935041d58de136e7"
+    },
+    "http_folds": {
+      "sha256": "ecac4c0acb8dde14a77a9c83ebb6b908a1740d47e2ac40ac8aca1e79cd93c7c8"
+    },
+    "http_pooled": {
+      "sha256": "88fa32a62e4d8a80fa29041a17ef60668a354812eb3ab791ff07541ee4e187ba"
+    },
+    "ocr": {
+      "sha256": "e08488d54f9222923e8b4a84eed01b9eb6dd676307ecad134057275661ec5013",
+      "angles": {
+        "0": {
+          "n": 40,
+          "before_status": {
+            "correct": 40
+          },
+          "after_status": {
+            "correct": 40
+          }
+        },
+        "-2": {
+          "n": 40,
+          "before_status": {
+            "correct": 40
+          },
+          "after_status": {
+            "correct": 40
+          }
+        },
+        "2": {
+          "n": 40,
+          "before_status": {
+            "correct": 40
+          },
+          "after_status": {
+            "correct": 40
+          }
+        },
+        "-5": {
+          "n": 40,
+          "before_status": {
+            "empty": 40
+          },
+          "after_status": {
+            "correct": 40
+          }
+        },
+        "5": {
+          "n": 40,
+          "before_status": {
+            "empty": 40
+          },
+          "after_status": {
+            "correct": 40
+          }
+        },
+        "-10": {
+          "n": 40,
+          "before_status": {
+            "empty": 10,
+            "wrong": 30
+          },
+          "after_status": {
+            "correct": 40
+          }
+        },
+        "10": {
+          "n": 40,
+          "before_status": {
+            "empty": 40
+          },
+          "after_status": {
+            "correct": 40
+          }
+        }
+      }
+    },
+    "regret": {
+      "sha256": "d2ba94316eca2d220857ec362e817a2d15ee52aa7abf955b3035a13a55880dea",
+      "sessions_sha256": "e4f867f2765e385c5079e4e4b6f00b31d88400a488f5da49003794d523bd009f"
+    }
+  }
+}
