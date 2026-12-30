@@ -1,0 +1,15 @@
+{
+  "scope": "Fictional existing six-row eval_smoke.csv, not human validation or locked evidence",
+  "unit_tests": 6,
+  "unit_tests_passed": 6,
+  "actual_offline_http_cli_exit": 0,
+  "v4": {"correct":5,"n":6,"model_scored":4,"shap_additive":4,"shap_final_matches":4,"item_annotated":4,"item_correct":3},
+  "v4fix": {"commit":"c359c31559994da42b400b2b0e9afc6de024addc","correct":5,"n":6,"model_scored":4,"shap_additive":4,"shap_final_matches":4,"item_annotated":4,"item_correct":4},
+  "synthetic_same_weight_v4c": {"correct":5,"n":6,"model_scored":4,"shap_additive":4,"shap_final_matches":4,"item_annotated":4,"item_correct":4},
+  "candidate_fixture": "Local-only exact portable V4 weights+background injected into v4fix app; no trained V4c model yet",
+  "output_rows_exposed": false,
+  "oof_original_counterfactual_matches":6,
+  "oof_direct_threshold":{"expense":0.45,"purchase":0.8,"matching":6,"n":6},
+  "human_val_invoked":false,
+  "locked_test_invoked":false
+}

@@ -1,0 +1,36 @@
+{
+  "artificial_family_ids_only": true,
+  "field_privacy_matches": 0,
+  "files": {
+    "colloquial_audit.json": {
+      "bytes": 3818,
+      "sha256": "7c99b9e4d4ad9a736b80babb66e2509eafa6710c4b8ee93bd4449c047ea1ee8b"
+    },
+    "colloquial_derived.psv": {
+      "bytes": 7541,
+      "sha256": "598050fa46ba399e15964eea539cb203cf5bde884bdb28b1db2a421e128af839"
+    },
+    "colloquial_scenarios.psv": {
+      "bytes": 32140,
+      "sha256": "334887aa56c228f7f68afe3cdcd1af9081383786c3c4e7291febd913035f4c98"
+    },
+    "colloquial_train.csv": {
+      "bytes": 86790,
+      "sha256": "e317539405374e62242ff8e8cac0d028a43550bd7c67a74899b9d802234b8569"
+    }
+  },
+  "n_ai": 647,
+  "original_text_fields": false,
+  "split_overlap": {
+    "human_dev": {
+      "nontrivial_substring": 0,
+      "source_files_nontrivial_substring": 0,
+      "whole_sentence_verbatim": 0
+    },
+    "human_val": {
+      "nontrivial_substring": 0,
+      "source_files_nontrivial_substring": 0,
+      "whole_sentence_verbatim": 0
+    }
+  }
+}

@@ -30,5 +30,19 @@ A5 checkpoint b6b6f41: locked evaluator and runtime; 6 synthetic HTTP cases, 4/4
 
 A1 checkpoint da883bb: original legacy fit fixed each fold; new family folds isolated. Four static tests PASS, no fitting until G-C0.
 
+A6 independent audit d03f989: exact source/split hashes, 9/9 historical comparisons, 0 matches/PII patterns; no raw val output. E1 requires corpus/family/fold QA; final protocol amendment exact PR pinned pending merge. CSV integration is blocked by disclosure confirmation; owner picker sent. No fit.
 
-A6 initial V4c protocol/data independent audit PASS: exact protocol SHA db263dc0, 3 exact data SHA/projection, 120 unique family/ID/text, 60+60 each19P18E23C, 7 corrections, 3,600 cross-split and 1,402,800 historical pair comparisons, 9/9 sources agree, zero recognized privacy pattern/near≥.8. Evidence research/v4c/audit/PRETRAIN_DATA_REVIEW.{json,md}, read-only verification exit0. E0 exact PR head still needs pin; full E1 corpus and fold/lineage audit before first fit. No val evaluation.
+A2 final V4C_PROTOCOL.md revision 3496efd, hash 42975a1329a0190bcad4f7f071547e06fcd2c6e0af8b93b80f6cae15a5005b12, exact v4-fixes PR c359c315. This checkpoint includes protocol and aggregate metadata only, not raw CSV blobs or agent parent. Await owner explicit public CSV confirmation before raw integration. No fit or val eval yet.
+
+A5 f40791d: final evaluator, six unit tests, three-system synthetic smoke and OOF parity pass. A1/A5 E0 privately running after user requested A–C report delivered. Exact protocol 42975a13 and PR c359c315. No raw publication until explicit owner confirmation.
+
+A4 E2 feature checkpoint 510076e; exact source-only runtime 54e859d, 14 contextual cues only fifth feature block, legacy event/gate byte-identical, 28 synthetic contrast examples no human_dev verbatim. No fit or human_val, branch auto-deploy disabled. Candidate loader must validate new signals pin; no loosened production model guard.
+
+A1 E0 no-fit reproduction pass (2c6a539), clean exact protocol and PR, 4/4 tests, manifest exact model/background and thresholds. A5 human_val eval pending, no fit or raw publication.
+
+A5 E0 one-shot done 1a1fff4: human_val n60, 44 correct, F1 .723563, expense recall 9/18=.50, FE2/42, SHAP60/60 exact, p95 predictor 56.12ms shared-host. Four open sets FE0, 886/886 SHAP. No raw/per-row in repo; one-run receipt preserved. E1 still corpus and QA/permission pending; do not rerun E0 val.
+
+A2 synthetic-only corpus fdb4c6b, 647 AI rows/239 families, 216P216E215C, sha e3175394; zero verbatim human sentences or original substring>=12, zero PII pattern hits; A6 independent count/legacy/lineage audit PASS. No source or split CSV nor A2 branch parent merged. A1 prefit plan pending; no fit until A6 verifies exact fold isolation.
+
+
+A6 protocol pin + PR #8 independent audit PASS: 2 wording/pin changes only, exact final SHA42975a; hashes/thresholds verified, full clean PR suite Python109+1 skip,Node22, and 1,772 open HTTP calls aggregate identical except evidence commit. Clean integration at 9f7554f=remote, protocol correct, no human CSV tree paths. A6 private corpus-only audit 16/16 PASS, 647 AI/239 family, 707 new/240 combined; 107 derivatives preserve family/label, 248876 cross-family and 7563430 historical pairs zero forbidden overlap, privacy patterns zero. A2-only val overlap aggregate zero; A6 never re-read val. Four published synthetic artifacts exact SHA/bytes. Await A1 exact OOF fold map and allowlist before fit. Evidence research/v4c/audit/PINNED_PROTOCOL_PR_REVIEW.{json,md}, COLLOQUIAL_REVIEW.{json,md}, audit_colloquial.py. No raw data pushed by A6.

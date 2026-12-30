@@ -35,3 +35,6 @@ Claude/pemilik menyerahkan 120 kalimat uji yang ditulis manusia (40 per kelas), 
 
 ### D08 — 30 Desember 2026: tindak lanjut disetujui pemilik
 Pemilik menyetujui A–D dan mengganti proposal V6 dengan V4c, maksimum E0–E3, protokol harus dipin sebelum training. V5 selesai sebagai riset; frozen SHA dan hasil resmi tidak diubah. PR v4-fixes berangkat dari main, tidak merge. Dataset manusia yang telah dikonsumsi diberi status pengembangan baru: human_dev untuk belajar, human_val hanya evaluasi agregat sekali/eksperimen oleh A5. Rencana formal dan sumber primer akan dicatat sebelum pelatihan.
+
+### D09 — Protokol V4c sebelum fit
+V4C_PROTOCOL.md final hash 42975a1329a0190bcad4f7f071547e06fcd2c6e0af8b93b80f6cae15a5005b12; E0 v4-fixes PR #8 c359c315. Riset primer Wei & Zou (2019) EDA doi:10.18653/v1/D19-1670, Elkan (2001) cost-sensitive learning, Geifman & El-Yaniv (2017) selective classification. Gunakan augmentasi yang menjaga label dan biaya false-expense; tidak mengklaim transfer tanpa evaluasi. E3 OOF saja, FE<=E0, maksimal recall expense kemudian F1. A6 independent audit PASS sumber/split/protokol, corpus+fold audit sebelum fit; data mentah menunggu konfirmasi publik eksplisit. Tidak fit sebelum G-C0 dan corpus pin.

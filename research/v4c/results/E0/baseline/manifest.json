@@ -1,0 +1,22 @@
+{
+  "experiment": "E0",
+  "fit_performed": false,
+  "runtime": {
+    "commit": "c359c31559994da42b400b2b0e9afc6de024addc",
+    "core_sha256": "3ceb0af0afdd0439ea96b2b7774833eaae7b902179afec5c24c4df62559d19e0",
+    "signals_sha256": "e4e9d204b9cf0637989207d18c4f9f3d80a8aaf56a5718e4bfbd4a0f455e6605",
+    "v4_model_sha256": "e8271d20c0f372944a4e50b33a3eea2444093e221257714a356b322007858032",
+    "v4_background_sha256": "91fe00408f3dde689926de62dda0a59745e3a97db6439a718af96130995ce9b3"
+  },
+  "protocol": {
+    "path": "docs/ai/V4C_PROTOCOL.md",
+    "sha256": "42975a1329a0190bcad4f7f071547e06fcd2c6e0af8b93b80f6cae15a5005b12",
+    "commit": "2dddd0cfcc95f2c3ef1199c11b90dc2d0b1cc994"
+  },
+  "artifacts": {
+    "baseline.json": {
+      "bytes": 431,
+      "sha256": "dc27615d5a9b4e20c60f23848ec2a0ce8e77c2a1b2a8a8a06239683cae97faf0"
+    }
+  }
+}

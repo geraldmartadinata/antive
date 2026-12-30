@@ -1,0 +1,117 @@
+{
+  "counts": {
+    "human_dev": {
+      "clarify": 23,
+      "expense": 18,
+      "purchase": 19
+    },
+    "human_val": {
+      "clarify": 23,
+      "expense": 18,
+      "purchase": 19
+    }
+  },
+  "cross_split_exact": 0,
+  "cross_split_families": 0,
+  "cross_split_near_masked": 0,
+  "files": {
+    "human_dev.csv": {
+      "bytes": 6668,
+      "sha256": "5edac08e83d4fb96f165e3d20c5139ee61d1f73d35b35bae09e8f13379af04ee"
+    },
+    "human_val.csv": {
+      "bytes": 6594,
+      "sha256": "74a2305b4c113720d4ce7ca0148b7f226257735baaf7fa6aeff47ee2808fe045"
+    },
+    "kalimat-manusia-120.csv": {
+      "bytes": 13293,
+      "sha256": "c7b9eff2f8dfc284d8c2ee7cee70e979fb3af6efc45385bfd9597310dcbb5b0c"
+    }
+  },
+  "historical_overlap": {
+    "research/intent-examples.csv": {
+      "exact_normalized_rows": 0,
+      "max_masked_jaccard": 0.6,
+      "n": 750,
+      "near_masked_pairs_ge_0_8": 0,
+      "sha256": "8cd2f7a48d880f0eb24d8d30a6eb1c1765887804965e5a86430037c845837a03"
+    },
+    "research/v5/data/intent_corpus.csv": {
+      "exact_normalized_rows": 0,
+      "max_masked_jaccard": 0.42857142857142855,
+      "n": 1650,
+      "near_masked_pairs_ge_0_8": 0,
+      "sha256": "dd23e638b6809d978b5cfb85a00129f8fd1bc29ce54024a8da05f806c894e878"
+    },
+    "research/v5/slots/dev_slots.csv": {
+      "exact_normalized_rows": 0,
+      "max_masked_jaccard": 0.5555555555555556,
+      "n": 162,
+      "near_masked_pairs_ge_0_8": 0,
+      "sha256": "473132dafdca23daf9e2c92057f7b8347882199a4e6d41cfdba1858f81a5a78d"
+    },
+    "research/v5/wip/archive/replay/experiments/u3/blind3/intent.jsonl": {
+      "exact_normalized_rows": 0,
+      "max_masked_jaccard": 0.6,
+      "n": 120,
+      "near_masked_pairs_ge_0_8": 0,
+      "sha256": "c3e6992d8e32898cd258166bff6d8ff4d37f3145a2b699fb970475a6b841f4c5"
+    },
+    "research/v5/wip/archive/v4/tests/legacy_regression.csv": {
+      "exact_normalized_rows": 0,
+      "max_masked_jaccard": 0.35714285714285715,
+      "n": 156,
+      "near_masked_pairs_ge_0_8": 0,
+      "sha256": "1f39354c606a6c1a13075a4d6d91ac357d14200544939c73243a57ec6ecddc81"
+    },
+    "research/v5/wip/archive/v4/training/development.csv": {
+      "exact_normalized_rows": 0,
+      "max_masked_jaccard": 0.5714285714285714,
+      "n": 466,
+      "near_masked_pairs_ge_0_8": 0,
+      "sha256": "3878e07b8118ebab69ded214bf361f8afa9bcc9cd333e11af8d44975a2b2e0d7"
+    },
+    "research/v5/wip/archive/v4/training/fit.csv": {
+      "exact_normalized_rows": 0,
+      "max_masked_jaccard": 0.6,
+      "n": 4089,
+      "near_masked_pairs_ge_0_8": 0,
+      "sha256": "4bb6b006edffe3438d9aa69301d69fdc8af752b368c9987caaab48d0e580823b"
+    },
+    "research/v5/wip/archive/v4/training/v3_dev.csv": {
+      "exact_normalized_rows": 0,
+      "max_masked_jaccard": 0.5714285714285714,
+      "n": 406,
+      "near_masked_pairs_ge_0_8": 0,
+      "sha256": "d11c70d94483d20631c1f6e8b353bcb314cb49412bd890ac0e0edad724c00398"
+    },
+    "research/v5/wip/archive/v4/training/v3_train.csv": {
+      "exact_normalized_rows": 0,
+      "max_masked_jaccard": 0.6,
+      "n": 3891,
+      "near_masked_pairs_ge_0_8": 0,
+      "sha256": "28e00a827fff91c0f4be85485848beb654d13e3bc491883817ce1329b2340472"
+    }
+  },
+  "label_corrections": 7,
+  "max_cross_split_jaccard": 0.5555555555555556,
+  "n": 120,
+  "old_labels": {
+    "clarify": 39,
+    "expense": 41,
+    "purchase": 40
+  },
+  "privacy_note": "Pattern checks only; owner authorized public fictional scenarios. No raw validation text emitted.",
+  "privacy_patterns_count_per_field": {
+    "address": 0,
+    "card": 0,
+    "credentials": 0,
+    "email": 0,
+    "labeled_identifier": 0,
+    "phone": 0
+  },
+  "source_bytes": 13293,
+  "source_sha256": "c7b9eff2f8dfc284d8c2ee7cee70e979fb3af6efc45385bfd9597310dcbb5b0c",
+  "unique_families": 120,
+  "unique_normalized_texts": 120
+}

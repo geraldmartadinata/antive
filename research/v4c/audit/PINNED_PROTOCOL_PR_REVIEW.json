@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "initial_protocol_sha256": "db263dc01022b4bb58821bd204998c101c4f9280171b2247d1fa85183b185631",
+  "final_protocol_sha256": "42975a1329a0190bcad4f7f071547e06fcd2c6e0af8b93b80f6cae15a5005b12",
+  "protocol_pin_commit": "2dddd0cfcc95f2c3ef1199c11b90dc2d0b1cc994",
+  "protocol_delta": [
+    "E1 wording replaced data lapangan with data pengembangan yang ditulis manusia",
+    "Exact PR #8 head c359c31559994da42b400b2b0e9afc6de024addc pinned"
+  ],
+  "protocol_method_or_gate_change": false,
+  "pr": {
+    "number": 8,
+    "state": "open",
+    "merged": false,
+    "base": "65cabdb553c9c162741453dcf3ae2f29c1e6fa25",
+    "head": "c359c31559994da42b400b2b0e9afc6de024addc",
+    "application_test_commit": "76a2bdbfd07fba73a2394f55c48d8952074669e5",
+    "model_sha256": "e8271d20c0f372944a4e50b33a3eea2444093e221257714a356b322007858032",
+    "background_sha256": "91fe00408f3dde689926de62dda0a59745e3a97db6439a718af96130995ce9b3",
+    "thresholds": {
+      "expense": 0.55,
+      "purchase": 0.7
+    },
+    "math": {
+      "checks": 92,
+      "failures": [],
+      "totals": {
+        "n": 886,
+        "better": 13,
+        "worse": 0,
+        "same_label": 873,
+        "different_both_wrong": 0,
+        "fx_status_changed": 14,
+        "after_shap": 886,
+        "baseline_shap_match": 845
+      }
+    },
+    "python": {
+      "n": 110,
+      "pass": 109,
+      "skip": 1,
+      "exit": 0
+    },
+    "node": {
+      "n": 22,
+      "pass": 22,
+      "exit": 0
+    },
+    "actual_open_http_replay": {
+      "n": 886,
+      "calls": 1772,
+      "exact_serialized_except_evidence_only_commit": true,
+      "differences": [],
+      "all_gates_pass": true,
+      "exit": 0
+    }
+  },
+  "integration": {
+    "head": "9f7554f9ce64e0603e72b9635064b810ed0c6dc1",
+    "remote": "9f7554f9ce64e0603e72b9635064b810ed0c6dc1",
+    "main": "65cabdb553c9c162741453dcf3ae2f29c1e6fa25",
+    "forbidden_csv_count": 0,
+    "clean": true,
+    "protocol_sha256": "42975a1329a0190bcad4f7f071547e06fcd2c6e0af8b93b80f6cae15a5005b12"
+  },
+  "scope": "Audit protocol and public PR application/open regression only; no raw human data read in this audit, no training, no merge/deploy."
+}
