@@ -129,3 +129,5 @@ A1 B0/B1/B2/L1, A2 L2/L3 + 10 ablations and learning curves, A3 fold-local calib
 - A1 independently verified 29,828 feature vocab, coefficients/intercept exact raw/T, background unchanged; actual L1 rejected by open regression. Draft not final L2 card. Source 456dc498562c730ba5374075c9cd0539e61013c5.
 
 - A4 reviewed 50 distinct synthetic errors from complete 1500 OOF; 45 gold supported /5 ambiguous noted without relabel. 283 finals; origins raw102 threshold78 V4 gate75 U2 3 U3 6 extractor19. No locked; additional final 4 regression failure analysis pending. Source c903b8e515c0118c0c63fbb77e4ef8bedff040af.
+
+- Fallback wrapper exact A3 source c7a314afe03e102abbf91d9da313de7c2b63bc30 with --selection-file verifying committed bytes/ancestry and rejecting writes to original L1 subtree. A1 independent review no model math change, py_compile exit0. L2 one fallback authorized at selection commit33f70392; proceed clean integrated checkout.

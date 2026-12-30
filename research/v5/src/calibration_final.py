@@ -26,12 +26,16 @@ def read_exact_git(sha,path):
     return subprocess.check_output(["git","-C",str(ROOT),"show",f"{sha}:{path}"])
 
 
-def verified_final(raw,selection_commit):
+def verified_final(raw,selection_commit,selection_file=SELECTION_FILE):
+    selection_file=Path(selection_file)
+    if selection_file.is_absolute() or selection_file.parent != Path("research/v5/configs") or not re.fullmatch(r"final_selection(?:_fallback_[A-Z0-9]+)?\.json",selection_file.name):
+        raise ValueError("Exact repository-relative D06 selection file required")
+    selection_file=selection_file.as_posix()
     if not re.fullmatch("[0-9a-f]{40}",selection_commit):
         raise ValueError("Exact D06 selection SHA required")
     subprocess.run(["git","-C",str(ROOT),"merge-base","--is-ancestor",selection_commit,"HEAD"],check=True)
-    selection_bytes=read_exact_git(selection_commit,SELECTION_FILE)
-    if (ROOT/SELECTION_FILE).read_bytes()!=selection_bytes:
+    selection_bytes=read_exact_git(selection_commit,selection_file)
+    if (ROOT/selection_file).read_bytes()!=selection_bytes:
         raise ValueError("Selection file differs from approved D06 commit")
     selection=json.loads(selection_bytes)
     marker=json.loads((raw/"complete.json").read_bytes())
@@ -111,8 +115,12 @@ def evaluate_dev(path,dev,system,config_id,temperature,thresholds):
             "note":"Descriptive held-out synthetic development split only. No dev row enters final classifier fit, crossfit temperature or threshold choice. Not HTTP, locked, or real user performance."}
 
 
-def run(raw,selection_commit,output,candidate):
-    selection,identity,files,plan_hash,dev=verified_final(raw,selection_commit)
+def run(raw,selection_commit,output,candidate,selection_file=SELECTION_FILE):
+    selection,identity,files,plan_hash,dev=verified_final(raw,selection_commit,selection_file)
+    if str(selection_file)!=SELECTION_FILE:
+        original=(ROOT/"research/v5/results/final").resolve()
+        if any(p.resolve()==original or original in p.resolve().parents for p in (output,candidate)):
+            raise ValueError("Fallback must preserve original L1 results")
     output.mkdir(parents=True,exist_ok=True)
     final_cal=output/"full_train_calibration.json"
     cal.main(["--plan",str(raw/"final_plan.json"),"--final-oof",str(raw/"full_train_oof.jsonl"),"--output",str(final_cal)])
@@ -156,9 +164,10 @@ def run(raw,selection_commit,output,candidate):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--raw",required=True,type=Path);p.add_argument("--selection-commit",required=True)
+    p.add_argument("--selection-file",default=SELECTION_FILE)
     p.add_argument("--output",required=True,type=Path);p.add_argument("--candidate-dir",required=True,type=Path)
     a=p.parse_args()
-    print(json.dumps(run(a.raw,a.selection_commit,a.output,a.candidate_dir),ensure_ascii=False))
+    print(json.dumps(run(a.raw,a.selection_commit,a.output,a.candidate_dir,a.selection_file),ensure_ascii=False))
 
 
 if __name__=="__main__":
