@@ -1,0 +1,713 @@
+{
+  "eligible_receipts": 288,
+  "conditions": {
+    "original": {
+      "baseline": {
+        "correct": {
+          "count": 136,
+          "rate": 0.4722222222222222,
+          "ci95": [
+            0.41531059996870734,
+            0.5298651126779651
+          ]
+        },
+        "empty": {
+          "count": 145,
+          "rate": 0.5034722222222222,
+          "ci95": [
+            0.4460631995099853,
+            0.5607898364091803
+          ]
+        },
+        "wrong": {
+          "count": 7,
+          "rate": 0.024305555555555556,
+          "ci95": [
+            0.01182244171100157,
+            0.0493116373632667
+          ]
+        }
+      },
+      "candidate": {
+        "correct": {
+          "count": 170,
+          "rate": 0.5902777777777778,
+          "ci95": [
+            0.5326550720136659,
+            0.6455238618846478
+          ]
+        },
+        "empty": {
+          "count": 111,
+          "rate": 0.3854166666666667,
+          "ci95": [
+            0.3310664929556949,
+            0.44278332171182955
+          ]
+        },
+        "wrong": {
+          "count": 7,
+          "rate": 0.024305555555555556,
+          "ci95": [
+            0.01182244171100157,
+            0.0493116373632667
+          ]
+        }
+      },
+      "paired_transition": {
+        "correct": {
+          "correct": 136,
+          "empty": 0,
+          "wrong": 0
+        },
+        "empty": {
+          "correct": 34,
+          "empty": 111,
+          "wrong": 0
+        },
+        "wrong": {
+          "correct": 0,
+          "empty": 0,
+          "wrong": 7
+        }
+      },
+      "correct_delta": {
+        "estimate": 0.11805555555555555,
+        "ci95": [
+          0.08333333333333333,
+          0.15625
+        ]
+      },
+      "wrong_delta": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "resolution_40": {
+      "baseline": {
+        "correct": {
+          "count": 153,
+          "rate": 0.53125,
+          "ci95": [
+            0.4735846505504817,
+            0.5880926727220117
+          ]
+        },
+        "empty": {
+          "count": 124,
+          "rate": 0.4305555555555556,
+          "ci95": [
+            0.37465358392895554,
+            0.4882856976877259
+          ]
+        },
+        "wrong": {
+          "count": 11,
+          "rate": 0.03819444444444445,
+          "ci95": [
+            0.021458753120906046,
+            0.06708746963002593
+          ]
+        }
+      },
+      "candidate": {
+        "correct": {
+          "count": 187,
+          "rate": 0.6493055555555556,
+          "ci95": [
+            0.5925575967661402,
+            0.7021229477579946
+          ]
+        },
+        "empty": {
+          "count": 90,
+          "rate": 0.3125,
+          "ci95": [
+            0.2617323051119809,
+            0.3682037552530591
+          ]
+        },
+        "wrong": {
+          "count": 11,
+          "rate": 0.03819444444444445,
+          "ci95": [
+            0.021458753120906046,
+            0.06708746963002593
+          ]
+        }
+      },
+      "paired_transition": {
+        "correct": {
+          "correct": 153,
+          "empty": 0,
+          "wrong": 0
+        },
+        "empty": {
+          "correct": 34,
+          "empty": 90,
+          "wrong": 0
+        },
+        "wrong": {
+          "correct": 0,
+          "empty": 0,
+          "wrong": 11
+        }
+      },
+      "correct_delta": {
+        "estimate": 0.11805555555555555,
+        "ci95": [
+          0.08333333333333333,
+          0.15625
+        ]
+      },
+      "wrong_delta": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "blur": {
+      "baseline": {
+        "correct": {
+          "count": 134,
+          "rate": 0.4652777777777778,
+          "ci95": [
+            0.40850680049826754,
+            0.5229628403100732
+          ]
+        },
+        "empty": {
+          "count": 149,
+          "rate": 0.5173611111111112,
+          "ci95": [
+            0.4598020416747055,
+            0.5744631379211242
+          ]
+        },
+        "wrong": {
+          "count": 5,
+          "rate": 0.017361111111111112,
+          "ci95": [
+            0.007437850126116342,
+            0.03999015710982009
+          ]
+        }
+      },
+      "candidate": {
+        "correct": {
+          "count": 167,
+          "rate": 0.5798611111111112,
+          "ci95": [
+            0.5221719215468812,
+            0.6354479045939352
+          ]
+        },
+        "empty": {
+          "count": 116,
+          "rate": 0.4027777777777778,
+          "ci95": [
+            0.3477731526632143,
+            0.4603418416001398
+          ]
+        },
+        "wrong": {
+          "count": 5,
+          "rate": 0.017361111111111112,
+          "ci95": [
+            0.007437850126116342,
+            0.03999015710982009
+          ]
+        }
+      },
+      "paired_transition": {
+        "correct": {
+          "correct": 134,
+          "empty": 0,
+          "wrong": 0
+        },
+        "empty": {
+          "correct": 33,
+          "empty": 116,
+          "wrong": 0
+        },
+        "wrong": {
+          "correct": 0,
+          "empty": 0,
+          "wrong": 5
+        }
+      },
+      "correct_delta": {
+        "estimate": 0.11458333333333333,
+        "ci95": [
+          0.0798611111111111,
+          0.1527777777777778
+        ]
+      },
+      "wrong_delta": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "tilt_plus5": {
+      "baseline": {
+        "correct": {
+          "count": 128,
+          "rate": 0.4444444444444444,
+          "ci95": [
+            0.38816154202238484,
+            0.5021898832709603
+          ]
+        },
+        "empty": {
+          "count": 147,
+          "rate": 0.5104166666666666,
+          "ci95": [
+            0.4529271567907819,
+            0.5676319509667157
+          ]
+        },
+        "wrong": {
+          "count": 13,
+          "rate": 0.04513888888888889,
+          "ci95": [
+            0.02656635978947973,
+            0.0756859347997841
+          ]
+        }
+      },
+      "candidate": {
+        "correct": {
+          "count": 157,
+          "rate": 0.5451388888888888,
+          "ci95": [
+            0.48741120202890487,
+            0.601678264920252
+          ]
+        },
+        "empty": {
+          "count": 118,
+          "rate": 0.4097222222222222,
+          "ci95": [
+            0.35447613811535195,
+            0.46734492798633387
+          ]
+        },
+        "wrong": {
+          "count": 13,
+          "rate": 0.04513888888888889,
+          "ci95": [
+            0.02656635978947973,
+            0.0756859347997841
+          ]
+        }
+      },
+      "paired_transition": {
+        "correct": {
+          "correct": 128,
+          "empty": 0,
+          "wrong": 0
+        },
+        "empty": {
+          "correct": 29,
+          "empty": 118,
+          "wrong": 0
+        },
+        "wrong": {
+          "correct": 0,
+          "empty": 0,
+          "wrong": 13
+        }
+      },
+      "correct_delta": {
+        "estimate": 0.10069444444444445,
+        "ci95": [
+          0.06597222222222222,
+          0.13541666666666666
+        ]
+      },
+      "wrong_delta": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "photo_sim": {
+      "baseline": {
+        "correct": {
+          "count": 156,
+          "rate": 0.5416666666666666,
+          "ci95": [
+            0.4839504310785417,
+            0.5982859999514492
+          ]
+        },
+        "empty": {
+          "count": 119,
+          "rate": 0.4131944444444444,
+          "ci95": [
+            0.35783193741838115,
+            0.47084216460247064
+          ]
+        },
+        "wrong": {
+          "count": 13,
+          "rate": 0.04513888888888889,
+          "ci95": [
+            0.02656635978947973,
+            0.0756859347997841
+          ]
+        }
+      },
+      "candidate": {
+        "correct": {
+          "count": 194,
+          "rate": 0.6736111111111112,
+          "ci95": [
+            0.61748176442572,
+            0.7251700315325762
+          ]
+        },
+        "empty": {
+          "count": 81,
+          "rate": 0.28125,
+          "ci95": [
+            0.23246568881133123,
+            0.3357930482812155
+          ]
+        },
+        "wrong": {
+          "count": 13,
+          "rate": 0.04513888888888889,
+          "ci95": [
+            0.02656635978947973,
+            0.0756859347997841
+          ]
+        }
+      },
+      "paired_transition": {
+        "correct": {
+          "correct": 156,
+          "empty": 0,
+          "wrong": 0
+        },
+        "empty": {
+          "correct": 38,
+          "empty": 81,
+          "wrong": 0
+        },
+        "wrong": {
+          "correct": 0,
+          "empty": 0,
+          "wrong": 13
+        }
+      },
+      "correct_delta": {
+        "estimate": 0.13194444444444445,
+        "ci95": [
+          0.09375,
+          0.1701388888888889
+        ]
+      },
+      "wrong_delta": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "pooled": {
+      "baseline": {
+        "correct": {
+          "count": 707,
+          "rate": 0.4909722222222222,
+          "ci95": [
+            0.4395833333333334,
+            0.5402951388888887
+          ]
+        },
+        "empty": {
+          "count": 684,
+          "rate": 0.475,
+          "ci95": [
+            0.42500000000000004,
+            0.5256944444444445
+          ]
+        },
+        "wrong": {
+          "count": 49,
+          "rate": 0.034027777777777775,
+          "ci95": [
+            0.02013888888888889,
+            0.05
+          ]
+        }
+      },
+      "candidate": {
+        "correct": {
+          "count": 875,
+          "rate": 0.6076388888888888,
+          "ci95": [
+            0.5590277777777778,
+            0.6569444444444444
+          ]
+        },
+        "empty": {
+          "count": 516,
+          "rate": 0.35833333333333334,
+          "ci95": [
+            0.3104166666666667,
+            0.4055555555555556
+          ]
+        },
+        "wrong": {
+          "count": 49,
+          "rate": 0.034027777777777775,
+          "ci95": [
+            0.02013888888888889,
+            0.05
+          ]
+        }
+      },
+      "paired_transition": {
+        "correct": {
+          "correct": 707,
+          "empty": 0,
+          "wrong": 0
+        },
+        "empty": {
+          "correct": 168,
+          "empty": 516,
+          "wrong": 0
+        },
+        "wrong": {
+          "correct": 0,
+          "empty": 0,
+          "wrong": 49
+        }
+      },
+      "correct_delta": {
+        "estimate": 0.11666666666666667,
+        "ci95": [
+          0.08263888888888889,
+          0.15208333333333332
+        ]
+      },
+      "wrong_delta": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "candidate_filled_precision": 0.946969696969697,
+  "numeric_gates": {
+    "pooled_correct_delta_lower_gt_0": true,
+    "original_correct_increase": true,
+    "pooled_wrong_delta_upper_le_002": true,
+    "candidate_filled_precision_ge_090": true
+  },
+  "numeric_pass": true,
+  "release_gate": "requires independent same-commit synthetic/test evidence and owner approval; original official gate unchanged",
+  "selection": {
+    "drawn": 300,
+    "cross_split": 0,
+    "within_sample": 0,
+    "retained": 300
+  },
+  "annotation_exclusions": {
+    "missing": 9,
+    "multiple_or_nonscalar": 1,
+    "ambiguous_or_noninteger_format": 2
+  },
+  "errors": {
+    "baseline": {
+      "original": {
+        "upload_limit": 32
+      },
+      "resolution_40": {},
+      "blur": {
+        "upload_limit": 22
+      },
+      "tilt_plus5": {
+        "upload_limit": 31
+      },
+      "photo_sim": {}
+    },
+    "candidate": {
+      "original": {
+        "upload_limit": 32
+      },
+      "resolution_40": {},
+      "blur": {
+        "upload_limit": 22
+      },
+      "tilt_plus5": {
+        "upload_limit": 31
+      },
+      "photo_sim": {}
+    }
+  },
+  "checkpoint_provenance": {
+    "remote_commit": "ed309e05bd742ad54e872dcbff5339b8a267c0e1",
+    "source_archive": "9c0d7c066d8f504327ec626db8741d59f9ea9a30",
+    "groups": [
+      {
+        "role": "baseline",
+        "group": 1,
+        "sha256": "f753071a7d9c93b98a551fc07ec11217ff177334abeed7be3d6218b0b7e2b89a",
+        "path": "research/v5/ocr_cord_confirmation/replacement/groups/baseline/group-01.jsonl"
+      },
+      {
+        "role": "baseline",
+        "group": 2,
+        "sha256": "98a786ba7d3963719c213a2737e056e15b4a8e2f8786ec1edc04a7453b12864e",
+        "path": "research/v5/ocr_cord_confirmation/replacement/groups/baseline/group-02.jsonl"
+      },
+      {
+        "role": "baseline",
+        "group": 3,
+        "sha256": "af975a097fd4a2947ec1ed8da454f77889c25c7f8f3235a048636d199336b4cb",
+        "path": "research/v5/ocr_cord_confirmation/replacement/groups/baseline/group-03.jsonl"
+      },
+      {
+        "role": "baseline",
+        "group": 4,
+        "sha256": "c78509873c50e099e8602db26af8452c2f30d9840d60ba5993828cddd498d270",
+        "path": "research/v5/ocr_cord_confirmation/replacement/groups/baseline/group-04.jsonl"
+      },
+      {
+        "role": "baseline",
+        "group": 5,
+        "sha256": "eb8ace1b89300e8cccd1f71fd9f5634cfb3427dddd6edecb6e0243cd9638cb78",
+        "path": "research/v5/ocr_cord_confirmation/replacement/groups/baseline/group-05.jsonl"
+      },
+      {
+        "role": "baseline",
+        "group": 6,
+        "sha256": "d813e55d1b74cc9d900f1b94cc225da98d061e74bd0f0fcc1f4bbf4b7a42ce09",
+        "path": "research/v5/ocr_cord_confirmation/replacement/groups/baseline/group-06.jsonl"
+      },
+      {
+        "role": "baseline",
+        "group": 7,
+        "sha256": "6b59c1441ff55522c6170433eba5005f5c14123ebefda3149fc758b8249a0ee1",
+        "path": "research/v5/ocr_cord_confirmation/replacement/groups/baseline/group-07.jsonl"
+      },
+      {
+        "role": "baseline",
+        "group": 8,
+        "sha256": "929911a00403a22999b4b97c919a1af93b0c44e84c64291b231f43f5a054050e",
+        "path": "research/v5/ocr_cord_confirmation/replacement/groups/baseline/group-08.jsonl"
+      },
+      {
+        "role": "baseline",
+        "group": 9,
+        "sha256": "00ff5b1fa4ad0f3508733c34740b7c8393efa9cdece8e02c3d51d2246d97375c",
+        "path": "research/v5/ocr_cord_confirmation/replacement/groups/baseline/group-09.jsonl"
+      },
+      {
+        "role": "baseline",
+        "group": 10,
+        "sha256": "97a6d5ff4dad8c2a0e37b51024794b1e7de20fb859203e6bcb983dd9186b4d5a",
+        "path": "research/v5/ocr_cord_confirmation/replacement/groups/baseline/group-10.jsonl"
+      },
+      {
+        "role": "baseline",
+        "group": 11,
+        "sha256": "abc564cc871383adb770261e344d947b4984a929b43ebdd2c71ad572b64fa866",
+        "path": "research/v5/ocr_cord_confirmation/replacement/groups/baseline/group-11.jsonl"
+      },
+      {
+        "role": "baseline",
+        "group": 12,
+        "sha256": "73f6549027b8f391c95450c0376af66106c86672f9ff0a9d2e1df07800cb8688",
+        "path": "research/v5/ocr_cord_confirmation/replacement/groups/baseline/group-12.jsonl"
+      },
+      {
+        "role": "candidate",
+        "group": 1,
+        "sha256": "b8d70b0bb366d968b68bc42251510e81fa71fa70f4aabe1f236f525c0f633d18",
+        "path": "research/v5/ocr_cord_confirmation/replacement/groups/candidate/group-01.jsonl"
+      },
+      {
+        "role": "candidate",
+        "group": 2,
+        "sha256": "2d6730d56fb811bc499cba58ac759242c153b0ff8198b81352dba2d226730f3c",
+        "path": "research/v5/ocr_cord_confirmation/replacement/groups/candidate/group-02.jsonl"
+      },
+      {
+        "role": "candidate",
+        "group": 3,
+        "sha256": "091583f72dc981b2116f9bf681b0e7f0796874ad2634b4e6e94943353741502e",
+        "path": "research/v5/ocr_cord_confirmation/replacement/groups/candidate/group-03.jsonl"
+      },
+      {
+        "role": "candidate",
+        "group": 4,
+        "sha256": "88369b8c32cb86a42402664e0ad4639ebc7b1249b3653a04e2dddf3c535e9363",
+        "path": "research/v5/ocr_cord_confirmation/replacement/groups/candidate/group-04.jsonl"
+      },
+      {
+        "role": "candidate",
+        "group": 5,
+        "sha256": "4672370c039891ef61f471bb25e255ad3cd1955434e812ae9edea258be69e349",
+        "path": "research/v5/ocr_cord_confirmation/replacement/groups/candidate/group-05.jsonl"
+      },
+      {
+        "role": "candidate",
+        "group": 6,
+        "sha256": "92b562c4188dd4761737c51b1bd60ce38c8734c136cf23e159837a576569f22d",
+        "path": "research/v5/ocr_cord_confirmation/replacement/groups/candidate/group-06.jsonl"
+      },
+      {
+        "role": "candidate",
+        "group": 7,
+        "sha256": "f473ac264edf2081b73818538edb86eaf6b2cde80f942e0171e5959be202d290",
+        "path": "research/v5/ocr_cord_confirmation/replacement/groups/candidate/group-07.jsonl"
+      },
+      {
+        "role": "candidate",
+        "group": 8,
+        "sha256": "73a32ca3fcbe408f421dd07552a64802e409447b3def7236f09a8a141d9d2cb1",
+        "path": "research/v5/ocr_cord_confirmation/replacement/groups/candidate/group-08.jsonl"
+      },
+      {
+        "role": "candidate",
+        "group": 9,
+        "sha256": "520ed9523b7b9026bb76c898a9c50696ec1099626ee7d1780befb1a0887ad42f",
+        "path": "research/v5/ocr_cord_confirmation/replacement/groups/candidate/group-09.jsonl"
+      },
+      {
+        "role": "candidate",
+        "group": 10,
+        "sha256": "7b9edf168dfe7ac16ad038fa9f4f9a08a17d532f8aa8584039fc9f4f025be0be",
+        "path": "research/v5/ocr_cord_confirmation/replacement/groups/candidate/group-10.jsonl"
+      },
+      {
+        "role": "candidate",
+        "group": 11,
+        "sha256": "20df57678f34e005dc94af929d7fd86dfd7ff2bff49f73f1982dbb3082fca915",
+        "path": "research/v5/ocr_cord_confirmation/replacement/groups/candidate/group-11.jsonl"
+      },
+      {
+        "role": "candidate",
+        "group": 12,
+        "sha256": "8c64e339dd104f816e5b4d4f81ac26172034fbc02e2bd5ff7a4ae6b0e9497612",
+        "path": "research/v5/ocr_cord_confirmation/replacement/groups/candidate/group-12.jsonl"
+      }
+    ]
+  }
+}

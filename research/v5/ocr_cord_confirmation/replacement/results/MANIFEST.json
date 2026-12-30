@@ -1,0 +1,28 @@
+{
+  "final_checkpoint_commit": "ed309e05bd742ad54e872dcbff5339b8a267c0e1",
+  "source_archive_commit": "9c0d7c066d8f504327ec626db8741d59f9ea9a30",
+  "original_protocol_commit": "00a2e98921ef2b795f5f7880d01fc1397b321494",
+  "amendment_commit": "2981bc4b69685fbe55832cdfde13434784a4f13a",
+  "groups": 24,
+  "attempted_total": 3000,
+  "paired_units": 1500,
+  "eligible_receipts": 288,
+  "scorer_invocations": 1,
+  "scorer_exit": 0,
+  "no_inference_after_final_group": true,
+  "original_primary_gate": "FAIL_UNCHANGED",
+  "artifacts": {
+    "confirmation-aggregate.json": {
+      "bytes": 18150,
+      "sha256": "323187787b45ce31fa5b58233dbc35165f165a59866cae12ee10ace03d784b09"
+    },
+    "final-prefix.json": {
+      "bytes": 4866,
+      "sha256": "8b2275be718a573d5eec377406d5e3b24dfb4e84f17eecce334bce4671b43790"
+    },
+    "CONFIRMATION_FINAL_REPORT.md": {
+      "bytes": 6541,
+      "sha256": "2c66d8a296b3f903d4d674bc5ffee1ac0b19c1602159d779b49d3abd7a4a2ec1"
+    }
+  }
+}
