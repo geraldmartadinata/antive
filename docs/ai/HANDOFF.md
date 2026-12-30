@@ -1,5 +1,5 @@
-# A1 handoff — E1 full checkpoint published; proceed E2
+# A1 handoff — E1 and E2 training complete
 
-- E1 all five folds and final fit complete; all private encrypted checkpoints saved. Final fit 4796 rows, 49 iterations, 21.968s, 4796/4796 portable parity, max 1.67e-15, model/background 4597197 bytes.
-- Safe batch only `research/v4c/results/E1/{fold-4-aggregate.json,fold-5-aggregate.json,final-aggregate.json,safe_artifacts/*}` and `research/v4c/src/restore_safe_checkpoint.py`. Six model/bg/manifest ZIPs independently audited A6 126/126; exact byte restore and replay verified. No prediction/validation row or raw data in archives. Index documents intentionally withheld private predictions.
-- E1 fails numerical release gates in A5 independent one-shot validation; don't rerun. User authorized safe scanned artifacts to experiment branches. E2 next, same immutable corpus+fold plan, runtime exact 54e859d00b50c17bf3c1fb4080e44d210374e05e, no adaptation from validation. No main/deploy/force.
+- E1 complete public safe batch 9139adc8. E2 all 5 folds and final fit complete, private encrypted backups verified. Final 4796 rows, 46 iterations, 15.156s, 4796/4796 portable parity, max9.99e-16, 4,644,412 bytes. Same E1 fitting rows and family plan byte-for-byte; prefit SHA documented.
+- E2 aggregate + safe model/background/manifest ZIPs under `research/v4c/results/E2/`. A6 independent privacy/artifact QA 126/126; restore CLI six/six+cached replay. Private OOF rows not published. No human_val read, training completed before one-shot eval.
+- Coordinator merges only safe E2 outputs; A5 evaluates E2 and A3 owns threshold-only E3 after prescribed OOF selection. No further training by A1. Retain canonical HANDOFF; no main/deploy/force.
