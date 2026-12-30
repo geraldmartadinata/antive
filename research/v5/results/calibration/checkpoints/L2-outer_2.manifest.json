@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "kind": "calibration_fold",
+  "system": "L2",
+  "fold": 2,
+  "archive": "L2-outer_2.zip",
+  "archive_sha256": "6b8c28d2920ffa1a19644a0a1be70c7ef4fe756260ad90d0cdb10d925b534b3d",
+  "archive_bytes": 41297,
+  "members": {
+    "L2/outer_2.export.json": {
+      "bytes": 3475,
+      "sha256": "fc7c777025383bb7ae9ad5022904a2ef277aa7f0a24d264dfa42d5b90d7dcd2c"
+    },
+    "L2/outer_2.json": {
+      "bytes": 290007,
+      "sha256": "25a40877c0560016e59de37d5ab59713b3a1bfeea34d4e2d74b5a78999410b16"
+    },
+    "L2/outer_2.reliability.csv": {
+      "bytes": 948,
+      "sha256": "75e549f2dcbb1618540847056e47c57929423b745a74a7f7132e8a013876584e"
+    },
+    "L2/outer_2.risk_coverage.csv": {
+      "bytes": 22944,
+      "sha256": "55c7a5e9d73caa63080b8e406c50d81c0568051be7628cfe8d596d0f7e3402d3"
+    }
+  },
+  "summary": {
+    "system": "L2",
+    "outer_fold": 2,
+    "n_inner_oof": 1200,
+    "n_outer_eval": 300,
+    "temperature": 0.7581874255334184,
+    "thresholds": {
+      "purchase": 0.6,
+      "expense": 0.9
+    },
+    "raw": {
+      "macro_f1": 0.9169142404436522,
+      "correct": 275,
+      "false_expense": 3,
+      "non_expense": 200
+    },
+    "threshold": {
+      "macro_f1": 0.8827092172883976,
+      "correct": 264,
+      "false_expense": 0,
+      "non_expense": 200
+    },
+    "nll_before": 0.22483345306684582,
+    "nll_after": 0.18830780293247032,
+    "brier_before": 0.1158097551904305,
+    "brier_after": 0.10494987917673713,
+    "ece_before": 0.07549629807741122,
+    "ece_after": 0.047661148629701416
+  },
+  "scaled_model_sha256": "b2c8d2c5b8e8f9cabc15e579639d70f89f3c5eadb2dd5ec8163b0e2f8b835318",
+  "scaled_background_sha256": "86163c7aa8cc04423833c7cd18bfadd864cef6cb3a4995138e25d310fd3b5efa"
+}

@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "kind": "assembled_final_raw",
+  "system": "L2",
+  "C": 0.5,
+  "selection_commit": "33f70392b4e6d927b8332378149922916bda0f03",
+  "archive": "assembled_raw.zip",
+  "archive_bytes": 148046,
+  "archive_sha256": "6e1ce9c135244d06e8b451e1ac53af21103af5407976ea15070f72ea38ff4c79",
+  "members": {
+    "background_raw.json": {
+      "bytes": 44877,
+      "sha256": "bea97f5ae1987d640d729278a1fc2fed7a99e8467d79937c18773655378e41fc"
+    },
+    "complete.json": {
+      "bytes": 2073,
+      "sha256": "7b9514627477b4973c1bb3772802dc5408d8eed22c218e9006885ff11ed6ba78"
+    },
+    "config.json": {
+      "bytes": 1842,
+      "sha256": "1e2da6ec69fe16b2fe89dca63f950451ef15febb027d9862020babb3c6195dc8"
+    },
+    "dev_raw.jsonl": {
+      "bytes": 33045,
+      "sha256": "13ec8ca9e65e19d3487e69bafecb4051b14e420ac843739d82f54131ecf1fe06"
+    },
+    "final_plan.json": {
+      "bytes": 112919,
+      "sha256": "3b84cf88b1d7582d62f4913f6ac5198abbcd08b42247a172863478095c5de1e5"
+    },
+    "full_train_oof.jsonl": {
+      "bytes": 779230,
+      "sha256": "428bb37ccd1bbd2fb01abc520cefc25210d4ca99b3abb64ae66ee9c752f34395"
+    },
+    "model_raw.json": {
+      "bytes": 208150,
+      "sha256": "88baa490bd96c9c4518ef17030b67f8de555642805e8279f54bd4e74dbcbfc72"
+    }
+  },
+  "note": "Contains assembled raw development OOF, weights/background and descriptive dev logits. No owner locked data."
+}

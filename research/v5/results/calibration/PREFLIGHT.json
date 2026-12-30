@@ -1,0 +1,119 @@
+{
+  "status": "Gate1 verified; no classifier or actual calibration fit in preflight",
+  "gate_commit": "710dc60a674f278e93ad538f01f9c7760bdea774",
+  "integrated_prefit_commit": "111f62d5567497e1aad776a5088d022d7c7ec265",
+  "corpus_sha256": "dd23e638b6809d978b5cfb85a00129f8fd1bc29ce54024a8da05f806c894e878",
+  "protocol_sha256": "49bc19df663d31f14738c924ff1f8a68e33d4f8742e1a3c245e8d828409c9aa5",
+  "fold_plan_sha256": "5357b97d6dbfa350b9b0181e335b1cbd24894126ebaa8c6aa5e78f36d958294f",
+  "train_rows": 1500,
+  "train_families": 300,
+  "train_classes": {
+    "purchase": 500,
+    "expense": 500,
+    "clarify": 500
+  },
+  "dev_rows": 150,
+  "dev_families": 30,
+  "dev_classes": {
+    "purchase": 50,
+    "expense": 50,
+    "clarify": 50
+  },
+  "outer_folds": [
+    {
+      "fold": 1,
+      "train_rows": 1200,
+      "train_families": 240,
+      "eval_rows": 300,
+      "eval_families": 60,
+      "eval_classes": {
+        "purchase": 100,
+        "expense": 100,
+        "clarify": 100
+      },
+      "inner_eval_rows": [
+        405,
+        400,
+        395
+      ]
+    },
+    {
+      "fold": 2,
+      "train_rows": 1200,
+      "train_families": 240,
+      "eval_rows": 300,
+      "eval_families": 60,
+      "eval_classes": {
+        "purchase": 100,
+        "expense": 100,
+        "clarify": 100
+      },
+      "inner_eval_rows": [
+        405,
+        400,
+        395
+      ]
+    },
+    {
+      "fold": 3,
+      "train_rows": 1200,
+      "train_families": 240,
+      "eval_rows": 300,
+      "eval_families": 60,
+      "eval_classes": {
+        "purchase": 100,
+        "expense": 100,
+        "clarify": 100
+      },
+      "inner_eval_rows": [
+        405,
+        400,
+        395
+      ]
+    },
+    {
+      "fold": 4,
+      "train_rows": 1200,
+      "train_families": 240,
+      "eval_rows": 300,
+      "eval_families": 60,
+      "eval_classes": {
+        "purchase": 100,
+        "expense": 100,
+        "clarify": 100
+      },
+      "inner_eval_rows": [
+        405,
+        400,
+        395
+      ]
+    },
+    {
+      "fold": 5,
+      "train_rows": 1200,
+      "train_families": 240,
+      "eval_rows": 300,
+      "eval_families": 60,
+      "eval_classes": {
+        "purchase": 100,
+        "expense": 100,
+        "clarify": 100
+      },
+      "inner_eval_rows": [
+        405,
+        400,
+        395
+      ]
+    }
+  ],
+  "group_overlap": false,
+  "complete_membership_verified": true,
+  "tests": {
+    "command": "python -B -m unittest discover -s tests -p test_v5_calibration.py -v",
+    "passed": 12,
+    "exit_code": 0,
+    "elapsed_sec": 0.934,
+    "scope": "fabricated numerical/provenance fixtures"
+  },
+  "notes": "A3 independently generated plan only from frozen development train using make_fold_plan and validate_plan; no fit. Tightened portable export to exact runtime schema/label order; background means in [0,1], rejects double scaling."
+}

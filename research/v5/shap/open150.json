@@ -1,0 +1,1193 @@
+{
+  "max_additive_error": 1.7763568394002505e-15,
+  "n": 150,
+  "n_bypassed": 6,
+  "n_explained": 144,
+  "new_mismatch": 0,
+  "old_u2_proxy_mismatch": 5,
+  "rows": [
+    {
+      "bypassed": false,
+      "final": "clarify",
+      "id": "test-clarify-001",
+      "margin_additive_error": 0.0,
+      "new_panel": "clarify",
+      "old_u2_panel": "clarify"
+    },
+    {
+      "bypassed": false,
+      "final": "clarify",
+      "id": "test-clarify-002",
+      "margin_additive_error": 0.0,
+      "new_panel": "clarify",
+      "old_u2_panel": "clarify"
+    },
+    {
+      "bypassed": false,
+      "final": "clarify",
+      "id": "test-clarify-003",
+      "margin_additive_error": 0.0,
+      "new_panel": "clarify",
+      "old_u2_panel": "clarify"
+    },
+    {
+      "bypassed": false,
+      "final": "clarify",
+      "id": "test-clarify-004",
+      "margin_additive_error": 0.0,
+      "new_panel": "clarify",
+      "old_u2_panel": "clarify"
+    },
+    {
+      "bypassed": false,
+      "final": "clarify",
+      "id": "test-clarify-005",
+      "margin_additive_error": 8.881784197001252e-16,
+      "new_panel": "clarify",
+      "old_u2_panel": "clarify"
+    },
+    {
+      "bypassed": false,
+      "final": "clarify",
+      "id": "test-clarify-006",
+      "margin_additive_error": 8.881784197001252e-16,
+      "new_panel": "clarify",
+      "old_u2_panel": "clarify"
+    },
+    {
+      "bypassed": false,
+      "final": "clarify",
+      "id": "test-clarify-007",
+      "margin_additive_error": 0.0,
+      "new_panel": "clarify",
+      "old_u2_panel": "clarify"
+    },
+    {
+      "bypassed": false,
+      "final": "clarify",
+      "id": "test-clarify-008",
+      "margin_additive_error": 0.0,
+      "new_panel": "clarify",
+      "old_u2_panel": "clarify"
+    },
+    {
+      "bypassed": false,
+      "final": "clarify",
+      "id": "test-clarify-009",
+      "margin_additive_error": 2.220446049250313e-16,
+      "new_panel": "clarify",
+      "old_u2_panel": "clarify"
+    },
+    {
+      "bypassed": false,
+      "final": "clarify",
+      "id": "test-clarify-010",
+      "margin_additive_error": 2.7755575615628914e-16,
+      "new_panel": "clarify",
+      "old_u2_panel": "clarify"
+    },
+    {
+      "bypassed": false,
+      "final": "clarify",
+      "id": "test-clarify-011",
+      "margin_additive_error": 0.0,
+      "new_panel": "clarify",
+      "old_u2_panel": "clarify"
+    },
+    {
+      "bypassed": false,
+      "final": "clarify",
+      "id": "test-clarify-012",
+      "margin_additive_error": 8.881784197001252e-16,
+      "new_panel": "clarify",
+      "old_u2_panel": "clarify"
+    },
+    {
+      "bypassed": false,
+      "final": "clarify",
+      "id": "test-clarify-013",
+      "margin_additive_error": 8.881784197001252e-16,
+      "new_panel": "clarify",
+      "old_u2_panel": "clarify"
+    },
+    {
+      "bypassed": false,
+      "final": "clarify",
+      "id": "test-clarify-014",
+      "margin_additive_error": 8.881784197001252e-16,
+      "new_panel": "clarify",
+      "old_u2_panel": "clarify"
+    },
+    {
+      "bypassed": false,
+      "final": "clarify",
+      "id": "test-clarify-015",
+      "margin_additive_error": 8.881784197001252e-16,
+      "new_panel": "clarify",
+      "old_u2_panel": "clarify"
+    },
+    {
+      "bypassed": false,
+      "final": "clarify",
+      "id": "test-clarify-016",
+      "margin_additive_error": 1.1102230246251565e-16,
+      "new_panel": "clarify",
+      "old_u2_panel": "clarify"
+    },
+    {
+      "bypassed": false,
+      "final": "clarify",
+      "id": "test-clarify-017",
+      "margin_additive_error": 0.0,
+      "new_panel": "clarify",
+      "old_u2_panel": "clarify"
+    },
+    {
+      "bypassed": false,
+      "final": "clarify",
+      "id": "test-clarify-018",
+      "margin_additive_error": 0.0,
+      "new_panel": "clarify",
+      "old_u2_panel": "clarify"
+    },
+    {
+      "bypassed": false,
+      "final": "clarify",
+      "id": "test-clarify-019",
+      "margin_additive_error": 0.0,
+      "new_panel": "clarify",
+      "old_u2_panel": "clarify"
+    },
+    {
+      "bypassed": false,
+      "final": "clarify",
+      "id": "test-clarify-020",
+      "margin_additive_error": 0.0,
+      "new_panel": "clarify",
+      "old_u2_panel": "clarify"
+    },
+    {
+      "bypassed": false,
+      "final": "clarify",
+      "id": "test-clarify-021",
+      "margin_additive_error": 0.0,
+      "new_panel": "clarify",
+      "old_u2_panel": "clarify"
+    },
+    {
+      "bypassed": false,
+      "final": "clarify",
+      "id": "test-clarify-022",
+      "margin_additive_error": 0.0,
+      "new_panel": "clarify",
+      "old_u2_panel": "clarify"
+    },
+    {
+      "bypassed": false,
+      "final": "clarify",
+      "id": "test-clarify-023",
+      "margin_additive_error": 0.0,
+      "new_panel": "clarify",
+      "old_u2_panel": "clarify"
+    },
+    {
+      "bypassed": false,
+      "final": "clarify",
+      "id": "test-clarify-024",
+      "margin_additive_error": 0.0,
+      "new_panel": "clarify",
+      "old_u2_panel": "clarify"
+    },
+    {
+      "bypassed": false,
+      "final": "clarify",
+      "id": "test-clarify-025",
+      "margin_additive_error": 0.0,
+      "new_panel": "clarify",
+      "old_u2_panel": "clarify"
+    },
+    {
+      "bypassed": false,
+      "final": "clarify",
+      "id": "test-clarify-026",
+      "margin_additive_error": 8.881784197001252e-16,
+      "new_panel": "clarify",
+      "old_u2_panel": "clarify"
+    },
+    {
+      "bypassed": false,
+      "final": "clarify",
+      "id": "test-clarify-027",
+      "margin_additive_error": 2.220446049250313e-16,
+      "new_panel": "clarify",
+      "old_u2_panel": "expense"
+    },
+    {
+      "bypassed": false,
+      "final": "clarify",
+      "id": "test-clarify-028",
+      "margin_additive_error": 2.220446049250313e-16,
+      "new_panel": "clarify",
+      "old_u2_panel": "clarify"
+    },
+    {
+      "bypassed": false,
+      "final": "clarify",
+      "id": "test-clarify-029",
+      "margin_additive_error": 0.0,
+      "new_panel": "clarify",
+      "old_u2_panel": "clarify"
+    },
+    {
+      "bypassed": false,
+      "final": "clarify",
+      "id": "test-clarify-030",
+      "margin_additive_error": 8.881784197001252e-16,
+      "new_panel": "clarify",
+      "old_u2_panel": "clarify"
+    },
+    {
+      "bypassed": false,
+      "final": "clarify",
+      "id": "test-clarify-031",
+      "margin_additive_error": 8.881784197001252e-16,
+      "new_panel": "clarify",
+      "old_u2_panel": "clarify"
+    },
+    {
+      "bypassed": false,
+      "final": "clarify",
+      "id": "test-clarify-032",
+      "margin_additive_error": 0.0,
+      "new_panel": "clarify",
+      "old_u2_panel": "clarify"
+    },
+    {
+      "bypassed": false,
+      "final": "clarify",
+      "id": "test-clarify-033",
+      "margin_additive_error": 8.881784197001252e-16,
+      "new_panel": "clarify",
+      "old_u2_panel": "clarify"
+    },
+    {
+      "bypassed": false,
+      "final": "clarify",
+      "id": "test-clarify-034",
+      "margin_additive_error": 3.3306690738754696e-16,
+      "new_panel": "clarify",
+      "old_u2_panel": "clarify"
+    },
+    {
+      "bypassed": false,
+      "final": "clarify",
+      "id": "test-clarify-035",
+      "margin_additive_error": 0.0,
+      "new_panel": "clarify",
+      "old_u2_panel": "clarify"
+    },
+    {
+      "bypassed": false,
+      "final": "clarify",
+      "id": "test-clarify-036",
+      "margin_additive_error": 0.0,
+      "new_panel": "clarify",
+      "old_u2_panel": "clarify"
+    },
+    {
+      "bypassed": false,
+      "final": "clarify",
+      "id": "test-clarify-037",
+      "margin_additive_error": 0.0,
+      "new_panel": "clarify",
+      "old_u2_panel": "clarify"
+    },
+    {
+      "bypassed": false,
+      "final": "clarify",
+      "id": "test-clarify-038",
+      "margin_additive_error": 8.881784197001252e-16,
+      "new_panel": "clarify",
+      "old_u2_panel": "clarify"
+    },
+    {
+      "bypassed": false,
+      "final": "clarify",
+      "id": "test-clarify-039",
+      "margin_additive_error": 8.881784197001252e-16,
+      "new_panel": "clarify",
+      "old_u2_panel": "clarify"
+    },
+    {
+      "bypassed": false,
+      "final": "clarify",
+      "id": "test-clarify-040",
+      "margin_additive_error": 0.0,
+      "new_panel": "clarify",
+      "old_u2_panel": "clarify"
+    },
+    {
+      "bypassed": false,
+      "final": "clarify",
+      "id": "test-clarify-041",
+      "margin_additive_error": 0.0,
+      "new_panel": "clarify",
+      "old_u2_panel": "clarify"
+    },
+    {
+      "bypassed": false,
+      "final": "clarify",
+      "id": "test-clarify-042",
+      "margin_additive_error": 8.881784197001252e-16,
+      "new_panel": "clarify",
+      "old_u2_panel": "clarify"
+    },
+    {
+      "bypassed": false,
+      "final": "clarify",
+      "id": "test-clarify-043",
+      "margin_additive_error": 0.0,
+      "new_panel": "clarify",
+      "old_u2_panel": "clarify"
+    },
+    {
+      "bypassed": false,
+      "final": "clarify",
+      "id": "test-clarify-044",
+      "margin_additive_error": 0.0,
+      "new_panel": "clarify",
+      "old_u2_panel": "clarify"
+    },
+    {
+      "bypassed": false,
+      "final": "clarify",
+      "id": "test-clarify-045",
+      "margin_additive_error": 1.1102230246251565e-16,
+      "new_panel": "clarify",
+      "old_u2_panel": "expense"
+    },
+    {
+      "bypassed": false,
+      "final": "clarify",
+      "id": "test-clarify-046",
+      "margin_additive_error": 2.220446049250313e-16,
+      "new_panel": "clarify",
+      "old_u2_panel": "clarify"
+    },
+    {
+      "bypassed": false,
+      "final": "clarify",
+      "id": "test-clarify-047",
+      "margin_additive_error": 0.0,
+      "new_panel": "clarify",
+      "old_u2_panel": "clarify"
+    },
+    {
+      "bypassed": false,
+      "final": "clarify",
+      "id": "test-clarify-048",
+      "margin_additive_error": 8.881784197001252e-16,
+      "new_panel": "clarify",
+      "old_u2_panel": "clarify"
+    },
+    {
+      "bypassed": false,
+      "final": "clarify",
+      "id": "test-clarify-049",
+      "margin_additive_error": 8.881784197001252e-16,
+      "new_panel": "clarify",
+      "old_u2_panel": "clarify"
+    },
+    {
+      "bypassed": false,
+      "final": "clarify",
+      "id": "test-clarify-050",
+      "margin_additive_error": 8.881784197001252e-16,
+      "new_panel": "clarify",
+      "old_u2_panel": "clarify"
+    },
+    {
+      "bypassed": false,
+      "final": "clarify",
+      "id": "test-expense-001",
+      "margin_additive_error": 0.0,
+      "new_panel": "clarify",
+      "old_u2_panel": "clarify"
+    },
+    {
+      "bypassed": false,
+      "final": "expense",
+      "id": "test-expense-002",
+      "margin_additive_error": 8.881784197001252e-16,
+      "new_panel": "expense",
+      "old_u2_panel": "expense"
+    },
+    {
+      "bypassed": false,
+      "final": "expense",
+      "id": "test-expense-003",
+      "margin_additive_error": 0.0,
+      "new_panel": "expense",
+      "old_u2_panel": "expense"
+    },
+    {
+      "bypassed": false,
+      "final": "expense",
+      "id": "test-expense-004",
+      "margin_additive_error": 8.881784197001252e-16,
+      "new_panel": "expense",
+      "old_u2_panel": "expense"
+    },
+    {
+      "bypassed": false,
+      "final": "expense",
+      "id": "test-expense-005",
+      "margin_additive_error": 8.881784197001252e-16,
+      "new_panel": "expense",
+      "old_u2_panel": "expense"
+    },
+    {
+      "bypassed": true,
+      "final": "clarify",
+      "id": "test-expense-006"
+    },
+    {
+      "bypassed": false,
+      "final": "expense",
+      "id": "test-expense-007",
+      "margin_additive_error": 0.0,
+      "new_panel": "expense",
+      "old_u2_panel": "expense"
+    },
+    {
+      "bypassed": false,
+      "final": "expense",
+      "id": "test-expense-008",
+      "margin_additive_error": 0.0,
+      "new_panel": "expense",
+      "old_u2_panel": "expense"
+    },
+    {
+      "bypassed": false,
+      "final": "clarify",
+      "id": "test-expense-009",
+      "margin_additive_error": 0.0,
+      "new_panel": "clarify",
+      "old_u2_panel": "clarify"
+    },
+    {
+      "bypassed": false,
+      "final": "expense",
+      "id": "test-expense-010",
+      "margin_additive_error": 0.0,
+      "new_panel": "expense",
+      "old_u2_panel": "expense"
+    },
+    {
+      "bypassed": false,
+      "final": "clarify",
+      "id": "test-expense-011",
+      "margin_additive_error": 2.220446049250313e-16,
+      "new_panel": "clarify",
+      "old_u2_panel": "clarify"
+    },
+    {
+      "bypassed": false,
+      "final": "expense",
+      "id": "test-expense-012",
+      "margin_additive_error": 0.0,
+      "new_panel": "expense",
+      "old_u2_panel": "expense"
+    },
+    {
+      "bypassed": false,
+      "final": "expense",
+      "id": "test-expense-013",
+      "margin_additive_error": 0.0,
+      "new_panel": "expense",
+      "old_u2_panel": "expense"
+    },
+    {
+      "bypassed": false,
+      "final": "expense",
+      "id": "test-expense-014",
+      "margin_additive_error": 0.0,
+      "new_panel": "expense",
+      "old_u2_panel": "expense"
+    },
+    {
+      "bypassed": false,
+      "final": "expense",
+      "id": "test-expense-015",
+      "margin_additive_error": 0.0,
+      "new_panel": "expense",
+      "old_u2_panel": "expense"
+    },
+    {
+      "bypassed": false,
+      "final": "clarify",
+      "id": "test-expense-016",
+      "margin_additive_error": 2.7755575615628914e-17,
+      "new_panel": "clarify",
+      "old_u2_panel": "clarify"
+    },
+    {
+      "bypassed": false,
+      "final": "clarify",
+      "id": "test-expense-017",
+      "margin_additive_error": 0.0,
+      "new_panel": "clarify",
+      "old_u2_panel": "clarify"
+    },
+    {
+      "bypassed": false,
+      "final": "clarify",
+      "id": "test-expense-018",
+      "margin_additive_error": 8.881784197001252e-16,
+      "new_panel": "clarify",
+      "old_u2_panel": "expense"
+    },
+    {
+      "bypassed": false,
+      "final": "clarify",
+      "id": "test-expense-019",
+      "margin_additive_error": 0.0,
+      "new_panel": "clarify",
+      "old_u2_panel": "clarify"
+    },
+    {
+      "bypassed": false,
+      "final": "expense",
+      "id": "test-expense-020",
+      "margin_additive_error": 0.0,
+      "new_panel": "expense",
+      "old_u2_panel": "expense"
+    },
+    {
+      "bypassed": false,
+      "final": "expense",
+      "id": "test-expense-021",
+      "margin_additive_error": 0.0,
+      "new_panel": "expense",
+      "old_u2_panel": "expense"
+    },
+    {
+      "bypassed": false,
+      "final": "expense",
+      "id": "test-expense-022",
+      "margin_additive_error": 0.0,
+      "new_panel": "expense",
+      "old_u2_panel": "expense"
+    },
+    {
+      "bypassed": false,
+      "final": "expense",
+      "id": "test-expense-023",
+      "margin_additive_error": 0.0,
+      "new_panel": "expense",
+      "old_u2_panel": "expense"
+    },
+    {
+      "bypassed": true,
+      "final": "clarify",
+      "id": "test-expense-024"
+    },
+    {
+      "bypassed": false,
+      "final": "expense",
+      "id": "test-expense-025",
+      "margin_additive_error": 8.881784197001252e-16,
+      "new_panel": "expense",
+      "old_u2_panel": "expense"
+    },
+    {
+      "bypassed": false,
+      "final": "expense",
+      "id": "test-expense-026",
+      "margin_additive_error": 1.7763568394002505e-15,
+      "new_panel": "expense",
+      "old_u2_panel": "expense"
+    },
+    {
+      "bypassed": false,
+      "final": "clarify",
+      "id": "test-expense-027",
+      "margin_additive_error": 0.0,
+      "new_panel": "clarify",
+      "old_u2_panel": "clarify"
+    },
+    {
+      "bypassed": false,
+      "final": "expense",
+      "id": "test-expense-028",
+      "margin_additive_error": 0.0,
+      "new_panel": "expense",
+      "old_u2_panel": "expense"
+    },
+    {
+      "bypassed": false,
+      "final": "clarify",
+      "id": "test-expense-029",
+      "margin_additive_error": 0.0,
+      "new_panel": "clarify",
+      "old_u2_panel": "clarify"
+    },
+    {
+      "bypassed": false,
+      "final": "expense",
+      "id": "test-expense-030",
+      "margin_additive_error": 8.881784197001252e-16,
+      "new_panel": "expense",
+      "old_u2_panel": "expense"
+    },
+    {
+      "bypassed": false,
+      "final": "expense",
+      "id": "test-expense-031",
+      "margin_additive_error": 0.0,
+      "new_panel": "expense",
+      "old_u2_panel": "expense"
+    },
+    {
+      "bypassed": false,
+      "final": "clarify",
+      "id": "test-expense-032",
+      "margin_additive_error": 0.0,
+      "new_panel": "clarify",
+      "old_u2_panel": "expense"
+    },
+    {
+      "bypassed": false,
+      "final": "expense",
+      "id": "test-expense-033",
+      "margin_additive_error": 0.0,
+      "new_panel": "expense",
+      "old_u2_panel": "expense"
+    },
+    {
+      "bypassed": false,
+      "final": "clarify",
+      "id": "test-expense-034",
+      "margin_additive_error": 1.3877787807814457e-16,
+      "new_panel": "clarify",
+      "old_u2_panel": "clarify"
+    },
+    {
+      "bypassed": false,
+      "final": "clarify",
+      "id": "test-expense-035",
+      "margin_additive_error": 0.0,
+      "new_panel": "clarify",
+      "old_u2_panel": "clarify"
+    },
+    {
+      "bypassed": false,
+      "final": "clarify",
+      "id": "test-expense-036",
+      "margin_additive_error": 0.0,
+      "new_panel": "clarify",
+      "old_u2_panel": "expense"
+    },
+    {
+      "bypassed": false,
+      "final": "expense",
+      "id": "test-expense-037",
+      "margin_additive_error": 0.0,
+      "new_panel": "expense",
+      "old_u2_panel": "expense"
+    },
+    {
+      "bypassed": false,
+      "final": "expense",
+      "id": "test-expense-038",
+      "margin_additive_error": 0.0,
+      "new_panel": "expense",
+      "old_u2_panel": "expense"
+    },
+    {
+      "bypassed": false,
+      "final": "expense",
+      "id": "test-expense-039",
+      "margin_additive_error": 0.0,
+      "new_panel": "expense",
+      "old_u2_panel": "expense"
+    },
+    {
+      "bypassed": false,
+      "final": "expense",
+      "id": "test-expense-040",
+      "margin_additive_error": 4.440892098500626e-16,
+      "new_panel": "expense",
+      "old_u2_panel": "expense"
+    },
+    {
+      "bypassed": false,
+      "final": "expense",
+      "id": "test-expense-041",
+      "margin_additive_error": 0.0,
+      "new_panel": "expense",
+      "old_u2_panel": "expense"
+    },
+    {
+      "bypassed": true,
+      "final": "clarify",
+      "id": "test-expense-042"
+    },
+    {
+      "bypassed": false,
+      "final": "expense",
+      "id": "test-expense-043",
+      "margin_additive_error": 2.220446049250313e-16,
+      "new_panel": "expense",
+      "old_u2_panel": "expense"
+    },
+    {
+      "bypassed": false,
+      "final": "expense",
+      "id": "test-expense-044",
+      "margin_additive_error": 8.881784197001252e-16,
+      "new_panel": "expense",
+      "old_u2_panel": "expense"
+    },
+    {
+      "bypassed": false,
+      "final": "clarify",
+      "id": "test-expense-045",
+      "margin_additive_error": 4.440892098500626e-16,
+      "new_panel": "clarify",
+      "old_u2_panel": "clarify"
+    },
+    {
+      "bypassed": false,
+      "final": "expense",
+      "id": "test-expense-046",
+      "margin_additive_error": 4.440892098500626e-16,
+      "new_panel": "expense",
+      "old_u2_panel": "expense"
+    },
+    {
+      "bypassed": false,
+      "final": "clarify",
+      "id": "test-expense-047",
+      "margin_additive_error": 8.881784197001252e-16,
+      "new_panel": "clarify",
+      "old_u2_panel": "clarify"
+    },
+    {
+      "bypassed": false,
+      "final": "expense",
+      "id": "test-expense-048",
+      "margin_additive_error": 0.0,
+      "new_panel": "expense",
+      "old_u2_panel": "expense"
+    },
+    {
+      "bypassed": false,
+      "final": "expense",
+      "id": "test-expense-049",
+      "margin_additive_error": 0.0,
+      "new_panel": "expense",
+      "old_u2_panel": "expense"
+    },
+    {
+      "bypassed": false,
+      "final": "expense",
+      "id": "test-expense-050",
+      "margin_additive_error": 4.440892098500626e-16,
+      "new_panel": "expense",
+      "old_u2_panel": "expense"
+    },
+    {
+      "bypassed": false,
+      "final": "purchase",
+      "id": "test-purchase-001",
+      "margin_additive_error": 0.0,
+      "new_panel": "purchase",
+      "old_u2_panel": "purchase"
+    },
+    {
+      "bypassed": true,
+      "final": "clarify",
+      "id": "test-purchase-002"
+    },
+    {
+      "bypassed": false,
+      "final": "purchase",
+      "id": "test-purchase-003",
+      "margin_additive_error": 0.0,
+      "new_panel": "purchase",
+      "old_u2_panel": "purchase"
+    },
+    {
+      "bypassed": false,
+      "final": "purchase",
+      "id": "test-purchase-004",
+      "margin_additive_error": 8.881784197001252e-16,
+      "new_panel": "purchase",
+      "old_u2_panel": "purchase"
+    },
+    {
+      "bypassed": false,
+      "final": "clarify",
+      "id": "test-purchase-005",
+      "margin_additive_error": 1.6653345369377348e-16,
+      "new_panel": "clarify",
+      "old_u2_panel": "clarify"
+    },
+    {
+      "bypassed": false,
+      "final": "purchase",
+      "id": "test-purchase-006",
+      "margin_additive_error": 0.0,
+      "new_panel": "purchase",
+      "old_u2_panel": "purchase"
+    },
+    {
+      "bypassed": false,
+      "final": "purchase",
+      "id": "test-purchase-007",
+      "margin_additive_error": 8.881784197001252e-16,
+      "new_panel": "purchase",
+      "old_u2_panel": "purchase"
+    },
+    {
+      "bypassed": false,
+      "final": "purchase",
+      "id": "test-purchase-008",
+      "margin_additive_error": 0.0,
+      "new_panel": "purchase",
+      "old_u2_panel": "purchase"
+    },
+    {
+      "bypassed": false,
+      "final": "purchase",
+      "id": "test-purchase-009",
+      "margin_additive_error": 8.881784197001252e-16,
+      "new_panel": "purchase",
+      "old_u2_panel": "purchase"
+    },
+    {
+      "bypassed": false,
+      "final": "purchase",
+      "id": "test-purchase-010",
+      "margin_additive_error": 0.0,
+      "new_panel": "purchase",
+      "old_u2_panel": "purchase"
+    },
+    {
+      "bypassed": false,
+      "final": "purchase",
+      "id": "test-purchase-011",
+      "margin_additive_error": 8.881784197001252e-16,
+      "new_panel": "purchase",
+      "old_u2_panel": "purchase"
+    },
+    {
+      "bypassed": false,
+      "final": "purchase",
+      "id": "test-purchase-012",
+      "margin_additive_error": 8.881784197001252e-16,
+      "new_panel": "purchase",
+      "old_u2_panel": "purchase"
+    },
+    {
+      "bypassed": false,
+      "final": "purchase",
+      "id": "test-purchase-013",
+      "margin_additive_error": 0.0,
+      "new_panel": "purchase",
+      "old_u2_panel": "purchase"
+    },
+    {
+      "bypassed": false,
+      "final": "purchase",
+      "id": "test-purchase-014",
+      "margin_additive_error": 8.881784197001252e-16,
+      "new_panel": "purchase",
+      "old_u2_panel": "purchase"
+    },
+    {
+      "bypassed": false,
+      "final": "purchase",
+      "id": "test-purchase-015",
+      "margin_additive_error": 4.440892098500626e-16,
+      "new_panel": "purchase",
+      "old_u2_panel": "purchase"
+    },
+    {
+      "bypassed": false,
+      "final": "purchase",
+      "id": "test-purchase-016",
+      "margin_additive_error": 0.0,
+      "new_panel": "purchase",
+      "old_u2_panel": "purchase"
+    },
+    {
+      "bypassed": false,
+      "final": "purchase",
+      "id": "test-purchase-017",
+      "margin_additive_error": 0.0,
+      "new_panel": "purchase",
+      "old_u2_panel": "purchase"
+    },
+    {
+      "bypassed": false,
+      "final": "purchase",
+      "id": "test-purchase-018",
+      "margin_additive_error": 2.220446049250313e-16,
+      "new_panel": "purchase",
+      "old_u2_panel": "purchase"
+    },
+    {
+      "bypassed": false,
+      "final": "purchase",
+      "id": "test-purchase-019",
+      "margin_additive_error": 0.0,
+      "new_panel": "purchase",
+      "old_u2_panel": "purchase"
+    },
+    {
+      "bypassed": true,
+      "final": "clarify",
+      "id": "test-purchase-020"
+    },
+    {
+      "bypassed": false,
+      "final": "purchase",
+      "id": "test-purchase-021",
+      "margin_additive_error": 0.0,
+      "new_panel": "purchase",
+      "old_u2_panel": "purchase"
+    },
+    {
+      "bypassed": false,
+      "final": "purchase",
+      "id": "test-purchase-022",
+      "margin_additive_error": 8.881784197001252e-16,
+      "new_panel": "purchase",
+      "old_u2_panel": "purchase"
+    },
+    {
+      "bypassed": false,
+      "final": "clarify",
+      "id": "test-purchase-023",
+      "margin_additive_error": 0.0,
+      "new_panel": "clarify",
+      "old_u2_panel": "clarify"
+    },
+    {
+      "bypassed": false,
+      "final": "purchase",
+      "id": "test-purchase-024",
+      "margin_additive_error": 0.0,
+      "new_panel": "purchase",
+      "old_u2_panel": "purchase"
+    },
+    {
+      "bypassed": false,
+      "final": "purchase",
+      "id": "test-purchase-025",
+      "margin_additive_error": 8.881784197001252e-16,
+      "new_panel": "purchase",
+      "old_u2_panel": "purchase"
+    },
+    {
+      "bypassed": false,
+      "final": "purchase",
+      "id": "test-purchase-026",
+      "margin_additive_error": 4.440892098500626e-16,
+      "new_panel": "purchase",
+      "old_u2_panel": "purchase"
+    },
+    {
+      "bypassed": false,
+      "final": "purchase",
+      "id": "test-purchase-027",
+      "margin_additive_error": 0.0,
+      "new_panel": "purchase",
+      "old_u2_panel": "purchase"
+    },
+    {
+      "bypassed": false,
+      "final": "purchase",
+      "id": "test-purchase-028",
+      "margin_additive_error": 8.881784197001252e-16,
+      "new_panel": "purchase",
+      "old_u2_panel": "purchase"
+    },
+    {
+      "bypassed": false,
+      "final": "purchase",
+      "id": "test-purchase-029",
+      "margin_additive_error": 8.881784197001252e-16,
+      "new_panel": "purchase",
+      "old_u2_panel": "purchase"
+    },
+    {
+      "bypassed": false,
+      "final": "purchase",
+      "id": "test-purchase-030",
+      "margin_additive_error": 0.0,
+      "new_panel": "purchase",
+      "old_u2_panel": "purchase"
+    },
+    {
+      "bypassed": false,
+      "final": "purchase",
+      "id": "test-purchase-031",
+      "margin_additive_error": 1.7763568394002505e-15,
+      "new_panel": "purchase",
+      "old_u2_panel": "purchase"
+    },
+    {
+      "bypassed": false,
+      "final": "purchase",
+      "id": "test-purchase-032",
+      "margin_additive_error": 0.0,
+      "new_panel": "purchase",
+      "old_u2_panel": "purchase"
+    },
+    {
+      "bypassed": false,
+      "final": "purchase",
+      "id": "test-purchase-033",
+      "margin_additive_error": 0.0,
+      "new_panel": "purchase",
+      "old_u2_panel": "purchase"
+    },
+    {
+      "bypassed": false,
+      "final": "purchase",
+      "id": "test-purchase-034",
+      "margin_additive_error": 0.0,
+      "new_panel": "purchase",
+      "old_u2_panel": "purchase"
+    },
+    {
+      "bypassed": false,
+      "final": "purchase",
+      "id": "test-purchase-035",
+      "margin_additive_error": 0.0,
+      "new_panel": "purchase",
+      "old_u2_panel": "purchase"
+    },
+    {
+      "bypassed": false,
+      "final": "purchase",
+      "id": "test-purchase-036",
+      "margin_additive_error": 4.440892098500626e-16,
+      "new_panel": "purchase",
+      "old_u2_panel": "purchase"
+    },
+    {
+      "bypassed": false,
+      "final": "purchase",
+      "id": "test-purchase-037",
+      "margin_additive_error": 0.0,
+      "new_panel": "purchase",
+      "old_u2_panel": "purchase"
+    },
+    {
+      "bypassed": true,
+      "final": "clarify",
+      "id": "test-purchase-038"
+    },
+    {
+      "bypassed": false,
+      "final": "purchase",
+      "id": "test-purchase-039",
+      "margin_additive_error": 8.881784197001252e-16,
+      "new_panel": "purchase",
+      "old_u2_panel": "purchase"
+    },
+    {
+      "bypassed": false,
+      "final": "purchase",
+      "id": "test-purchase-040",
+      "margin_additive_error": 8.881784197001252e-16,
+      "new_panel": "purchase",
+      "old_u2_panel": "purchase"
+    },
+    {
+      "bypassed": false,
+      "final": "clarify",
+      "id": "test-purchase-041",
+      "margin_additive_error": 1.1102230246251565e-16,
+      "new_panel": "clarify",
+      "old_u2_panel": "clarify"
+    },
+    {
+      "bypassed": false,
+      "final": "purchase",
+      "id": "test-purchase-042",
+      "margin_additive_error": 0.0,
+      "new_panel": "purchase",
+      "old_u2_panel": "purchase"
+    },
+    {
+      "bypassed": false,
+      "final": "purchase",
+      "id": "test-purchase-043",
+      "margin_additive_error": 0.0,
+      "new_panel": "purchase",
+      "old_u2_panel": "purchase"
+    },
+    {
+      "bypassed": false,
+      "final": "purchase",
+      "id": "test-purchase-044",
+      "margin_additive_error": 0.0,
+      "new_panel": "purchase",
+      "old_u2_panel": "purchase"
+    },
+    {
+      "bypassed": false,
+      "final": "purchase",
+      "id": "test-purchase-045",
+      "margin_additive_error": 0.0,
+      "new_panel": "purchase",
+      "old_u2_panel": "purchase"
+    },
+    {
+      "bypassed": false,
+      "final": "purchase",
+      "id": "test-purchase-046",
+      "margin_additive_error": 0.0,
+      "new_panel": "purchase",
+      "old_u2_panel": "purchase"
+    },
+    {
+      "bypassed": false,
+      "final": "purchase",
+      "id": "test-purchase-047",
+      "margin_additive_error": 8.881784197001252e-16,
+      "new_panel": "purchase",
+      "old_u2_panel": "purchase"
+    },
+    {
+      "bypassed": false,
+      "final": "purchase",
+      "id": "test-purchase-048",
+      "margin_additive_error": 0.0,
+      "new_panel": "purchase",
+      "old_u2_panel": "purchase"
+    },
+    {
+      "bypassed": false,
+      "final": "purchase",
+      "id": "test-purchase-049",
+      "margin_additive_error": 1.7763568394002505e-15,
+      "new_panel": "purchase",
+      "old_u2_panel": "purchase"
+    },
+    {
+      "bypassed": false,
+      "final": "purchase",
+      "id": "test-purchase-050",
+      "margin_additive_error": 0.0,
+      "new_panel": "purchase",
+      "old_u2_panel": "purchase"
+    }
+  ],
+  "source_sha256": "8cd2f7a48d880f0eb24d8d30a6eb1c1765887804965e5a86430037c845837a03"
+}

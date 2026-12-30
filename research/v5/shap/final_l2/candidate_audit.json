@@ -1,0 +1,267 @@
+{
+  "audit_source_sha256": "bd2030a878716463697a96e700d158e94371b4d986253a9c52b276993e093872",
+  "benchmark": {
+    "architecture": "x86_64",
+    "host": {
+      "concurrency": "one sequential A5 process; shared host other agents may run; no repeated/cherry-picked benchmark",
+      "cpu": "AMD EPYC 7763 64-Core Processor",
+      "load_after": [
+        1.36328125,
+        1.12841796875,
+        1.53515625
+      ],
+      "load_before": [
+        1.2314453125,
+        1.0859375,
+        1.5322265625
+      ],
+      "source_commit": "46939e73000df05c683a8a5f2a1ff1263526d5b2",
+      "visible_cpu_count": 9
+    },
+    "local_http": {
+      "bootstrap_resamples": 1000,
+      "bootstrap_seed": 1216,
+      "max_ms": 474.783165,
+      "n": 250,
+      "p50_ms": 24.701748,
+      "p95_bootstrap_ci95_ms": [
+        69.938419,
+        110.714669
+      ],
+      "p95_ms": 88.531485
+    },
+    "platform": "Linux",
+    "predictor": {
+      "bootstrap_resamples": 1000,
+      "bootstrap_seed": 1216,
+      "max_ms": 302.3485,
+      "n": 250,
+      "p50_ms": 6.552727,
+      "p95_bootstrap_ci95_ms": [
+        20.762566,
+        38.538471
+      ],
+      "p95_ms": 24.875754
+    },
+    "predictor_p95_gate_pass": true,
+    "python": "3.12.16",
+    "repeats": 5,
+    "timer": "perf_counter_ns; sequential CPU elapsed",
+    "warmup_excluded": 10
+  },
+  "candidate": {
+    "background_rows": 1500,
+    "candidate_id": "L2-C0.5-dev-final-fallback",
+    "feature_count": 2060,
+    "manifest_sha256": "40691dcdf74c4f5655f983ebec57fbccec0e8b2779aa6c4ac6f3fc8a43e823d7",
+    "model_files": [
+      {
+        "bytes": 207678,
+        "path": "model_v5.json",
+        "sha256": "3fb6da255762cf27a2aec010089b66fd429c5f06924263ee01fba7eb3a978c98"
+      },
+      {
+        "bytes": 44877,
+        "path": "background_v5.json",
+        "sha256": "5bcc588239836c21e2e5177b1b2ce876f9d340e99e631b2490b1ae81b7735027"
+      }
+    ],
+    "model_sha256": "3fb6da255762cf27a2aec010089b66fd429c5f06924263ee01fba7eb3a978c98",
+    "size_gate_pass": true,
+    "total_model_bytes": 252555
+  },
+  "deletion": {
+    "n": 50,
+    "paired_difference": {
+      "ci95": [
+        2.481203929284623,
+        3.390643232568522
+      ],
+      "mean": 2.9359235809265725,
+      "n": 50
+    },
+    "random_other_drop": {
+      "ci95": [
+        0.327804773825479,
+        0.6632013590368904
+      ],
+      "mean": 0.4955030664311847,
+      "n": 50
+    },
+    "top_drop": {
+      "ci95": [
+        3.0036246820995522,
+        3.8592286126159623
+      ],
+      "mean": 3.4314266473577573,
+      "n": 50
+    },
+    "top_outperformed_random": {
+      "count": 45,
+      "n": 50,
+      "proportion": 0.9,
+      "wilson_ci95": [
+        0.7863950966521162,
+        0.956524876008429
+      ]
+    }
+  },
+  "http_shap_parity": {
+    "max_additive_error": 1.7763568394002505e-15,
+    "n": 660,
+    "n_matching": 660
+  },
+  "release_decision": "Operational checks only; independent locked evaluation still required.",
+  "scope": "open synthetic development examples, not locked/generalization",
+  "stability": {
+    "amount": {
+      "abs_margin_delta": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n": 50
+      },
+      "draft_label_changes": {
+        "count": 0,
+        "n": 50,
+        "proportion": 0.0,
+        "wilson_ci95": [
+          0,
+          0.07135003417431873
+        ]
+      },
+      "group_phi_l1": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n": 50
+      },
+      "n": 50,
+      "raw_label_changes": {
+        "count": 0,
+        "n": 50,
+        "proportion": 0.0,
+        "wilson_ci95": [
+          0,
+          0.07135003417431873
+        ]
+      }
+    },
+    "item": {
+      "abs_margin_delta": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n": 50
+      },
+      "draft_label_changes": {
+        "count": 0,
+        "n": 50,
+        "proportion": 0.0,
+        "wilson_ci95": [
+          0,
+          0.07135003417431873
+        ]
+      },
+      "group_phi_l1": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n": 50
+      },
+      "n": 50,
+      "raw_label_changes": {
+        "count": 0,
+        "n": 50,
+        "proportion": 0.0,
+        "wilson_ci95": [
+          0,
+          0.07135003417431873
+        ]
+      }
+    },
+    "negation": {
+      "abs_margin_delta": {
+        "ci95": [
+          5.495458641672992,
+          6.857428530031362
+        ],
+        "mean": 6.176443585852177,
+        "n": 50
+      },
+      "draft_label_changes": {
+        "count": 50,
+        "n": 50,
+        "proportion": 1.0,
+        "wilson_ci95": [
+          0.9286499658256813,
+          1
+        ]
+      },
+      "group_phi_l1": {
+        "ci95": [
+          5.495458641672993,
+          6.857428530031363
+        ],
+        "mean": 6.176443585852178,
+        "n": 50
+      },
+      "n": 50,
+      "raw_label_changes": {
+        "count": 35,
+        "n": 50,
+        "proportion": 0.7,
+        "wilson_ci95": [
+          0.562493877226366,
+          0.8089661091039063
+        ]
+      }
+    },
+    "time": {
+      "abs_margin_delta": {
+        "ci95": [
+          6.43538846866132,
+          6.980972846014878
+        ],
+        "mean": 6.708180657338099,
+        "n": 50
+      },
+      "draft_label_changes": {
+        "count": 50,
+        "n": 50,
+        "proportion": 1.0,
+        "wilson_ci95": [
+          0.9286499658256813,
+          1
+        ]
+      },
+      "group_phi_l1": {
+        "ci95": [
+          6.43538846866132,
+          6.980972846014878
+        ],
+        "mean": 6.708180657338099,
+        "n": 50
+      },
+      "n": 50,
+      "raw_label_changes": {
+        "count": 20,
+        "n": 50,
+        "proportion": 0.4,
+        "wilson_ci95": [
+          0.2760818978624575,
+          0.5381881089724063
+        ]
+      }
+    }
+  },
+  "template_source_sha256": "46df9a7a9803928339c8853e71dbc899f307670277e725843e283feb2795397f"
+}

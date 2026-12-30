@@ -1,0 +1,467 @@
+id,group,source,label,text
+validation-clarify-001,validation-clarify-01,repo,clarify,gambar charger dan harga Rp149.000
+validation-clarify-002,validation-clarify-02,repo,clarify,"charger di toko dekat kos, Rp149.000"
+validation-clarify-003,validation-clarify-03,repo,clarify,info charger (Rp149.000)
+validation-clarify-004,validation-clarify-04,repo,clarify,Rp149.000 atau 425rb untuk charger?
+validation-clarify-005,validation-clarify-05,repo,clarify,"apakah charger ini bagus, Rp149.000?"
+validation-clarify-006,validation-clarify-06,repo,clarify,cari tahu charger Rp149.000 sama kursus online 425rb
+validation-clarify-007,validation-clarify-07,repo,clarify,harga pasar charger: Rp149.000
+validation-clarify-008,validation-clarify-08,repo,clarify,sudah punya charger tapi pengin beli kursus online 425rb
+validation-clarify-009,validation-clarify-09,repo,clarify,kalau ini saja charger Rp149.000
+validation-clarify-010,validation-clarify-10,repo,clarify,"foto nota charger yang harganya Rp149.000, mau cek kursus online"
+validation-clarify-011,validation-clarify-11,repo,clarify,list charger Rp149.000 kursus online 425rb
+validation-clarify-012,validation-clarify-12,repo,clarify,"charger nominal Rp149.000, belum pilih mau diapain"
+validation-clarify-013,validation-clarify-01,repo,clarify,"gambar HP bekas dan harga 1,5jt"
+validation-clarify-014,validation-clarify-02,repo,clarify,"HP bekas di toko dekat kos, 1,5jt"
+validation-clarify-015,validation-clarify-03,repo,clarify,"info HP bekas (1,5jt)"
+validation-clarify-016,validation-clarify-04,repo,clarify,"1,5jt atau 690 ribu untuk HP bekas?"
+validation-clarify-017,validation-clarify-05,repo,clarify,"apakah HP bekas ini bagus, 1,5jt?"
+validation-clarify-018,validation-clarify-06,repo,clarify,"cari tahu HP bekas 1,5jt sama kacamata 690 ribu"
+validation-clarify-019,validation-clarify-07,repo,clarify,"harga pasar HP bekas: 1,5jt"
+validation-clarify-020,validation-clarify-08,repo,clarify,sudah punya HP bekas tapi pengin beli kacamata 690 ribu
+validation-clarify-021,validation-clarify-09,repo,clarify,"kalau ini saja HP bekas 1,5jt"
+validation-clarify-022,validation-clarify-10,repo,clarify,"foto nota HP bekas yang harganya 1,5jt, mau cek kacamata"
+validation-clarify-023,validation-clarify-11,repo,clarify,"list HP bekas 1,5jt kacamata 690 ribu"
+validation-clarify-024,validation-clarify-12,repo,clarify,"HP bekas nominal 1,5jt, belum pilih mau diapain"
+validation-clarify-025,validation-clarify-01,repo,clarify,gambar tiket kereta dan harga 115k
+validation-clarify-026,validation-clarify-02,repo,clarify,"tiket kereta di toko dekat kos, 115k"
+validation-clarify-027,validation-clarify-03,repo,clarify,info tiket kereta (115k)
+validation-clarify-028,validation-clarify-04,repo,clarify,115k atau Rp9.000 untuk tiket kereta?
+validation-clarify-029,validation-clarify-05,repo,clarify,"apakah tiket kereta ini bagus, 115k?"
+validation-clarify-030,validation-clarify-06,repo,clarify,cari tahu tiket kereta 115k sama stiker Rp9.000
+validation-clarify-031,validation-clarify-07,repo,clarify,harga pasar tiket kereta: 115k
+validation-clarify-032,validation-clarify-08,repo,clarify,sudah punya tiket kereta tapi pengin beli stiker Rp9.000
+validation-clarify-033,validation-clarify-09,repo,clarify,kalau ini saja tiket kereta 115k
+validation-clarify-034,validation-clarify-10,repo,clarify,"foto nota tiket kereta yang harganya 115k, mau cek stiker"
+validation-expense-001,validation-expense-01,repo,expense,"habis checkout kabel USB, total tagihan 45rb"
+validation-expense-002,validation-expense-02,repo,expense,"kabel USB dibayar lewat QR, 45rb"
+validation-expense-003,validation-expense-03,repo,expense,uang tunai kepake 45rb buat kabel USB
+validation-expense-004,validation-expense-04,repo,expense,masukkin kabel USB 45rb ke log belanja
+validation-expense-005,validation-expense-05,repo,expense,tolong rekam dana keluar 45rb untuk kabel USB
+validation-expense-006,validation-expense-06,repo,expense,"kabel USB 45rb, sudah diambil pulang"
+validation-expense-007,validation-expense-07,repo,expense,gue ngeluarin 45rb buat kabel USB semalem
+validation-expense-008,validation-expense-08,repo,expense,pas sarapan aku bayar 45rb untuk kabel USB
+validation-expense-009,validation-expense-09,repo,expense,"bukti pembayaran kabel USB: 45rb, udh beres"
+validation-expense-010,validation-expense-10,repo,expense,sekadar catat: tadi ada kabel USB 45rb
+validation-expense-011,validation-expense-11,repo,expense,setoran ke toko buat kabel USB 45rb berhasil
+validation-expense-012,validation-expense-12,repo,expense,nota kabel USB 45rb buat dicatat
+validation-expense-013,validation-expense-01,repo,expense,"habis checkout botol minum, total tagihan Rp79.000"
+validation-expense-014,validation-expense-02,repo,expense,"botol minum dibayar lewat QR, Rp79.000"
+validation-expense-015,validation-expense-03,repo,expense,uang tunai kepake Rp79.000 buat botol minum
+validation-expense-016,validation-expense-04,repo,expense,masukkin botol minum Rp79.000 ke log belanja
+validation-expense-017,validation-expense-05,repo,expense,tolong rekam dana keluar Rp79.000 untuk botol minum
+validation-expense-018,validation-expense-06,repo,expense,"botol minum Rp79.000, sudah diambil pulang"
+validation-expense-019,validation-expense-07,repo,expense,gue ngeluarin Rp79.000 buat botol minum semalem
+validation-expense-020,validation-expense-08,repo,expense,pas sarapan aku bayar Rp79.000 untuk botol minum
+validation-expense-021,validation-expense-09,repo,expense,"bukti pembayaran botol minum: Rp79.000, udh beres"
+validation-expense-022,validation-expense-10,repo,expense,sekadar catat: tadi ada botol minum Rp79.000
+validation-expense-023,validation-expense-11,repo,expense,setoran ke toko buat botol minum Rp79.000 berhasil
+validation-expense-024,validation-expense-12,repo,expense,nota botol minum Rp79.000 buat dicatat
+validation-expense-025,validation-expense-01,repo,expense,"habis checkout stiker, total tagihan Rp9.000"
+validation-expense-026,validation-expense-02,repo,expense,"stiker dibayar lewat QR, Rp9.000"
+validation-expense-027,validation-expense-03,repo,expense,uang tunai kepake Rp9.000 buat stiker
+validation-expense-028,validation-expense-04,repo,expense,masukkin stiker Rp9.000 ke log belanja
+validation-expense-029,validation-expense-05,repo,expense,tolong rekam dana keluar Rp9.000 untuk stiker
+validation-expense-030,validation-expense-06,repo,expense,"stiker Rp9.000, sudah diambil pulang"
+validation-expense-031,validation-expense-07,repo,expense,gue ngeluarin Rp9.000 buat stiker semalem
+validation-expense-032,validation-expense-08,repo,expense,pas sarapan aku bayar Rp9.000 untuk stiker
+validation-expense-033,validation-expense-09,repo,expense,"bukti pembayaran stiker: Rp9.000, udh beres"
+validation-purchase-001,validation-purchase-01,repo,purchase,"kalau gue jadi pesan jaket hari ini, 210 ribu masih aman?"
+validation-purchase-002,validation-purchase-02,repo,purchase,bantu bandingin jaket 210 ribu sebelum kupesan
+validation-purchase-003,validation-purchase-03,repo,purchase,"usul belanja berikutnya jaket 210 ribu, cek ruangnya dong"
+validation-purchase-004,validation-purchase-04,repo,purchase,besok kepingin checkout jaket 210 ribu
+validation-purchase-005,validation-purchase-05,repo,purchase,lagi mempertimbangkan jaket 210 ribu buat bulan depan
+validation-purchase-006,validation-purchase-06,repo,purchase,sebelum bayar jaket 210 ribu aku cek dulu
+validation-purchase-007,validation-purchase-07,repo,purchase,budget masih cukup buat ngambil jaket 210 ribu?
+validation-purchase-008,validation-purchase-08,repo,purchase,masukin rencana pengeluaran mendatang jaket 210 ribu
+validation-purchase-009,validation-purchase-09,repo,purchase,"belum transfer yang jaket 210 ribu, tolong cek muat ga"
+validation-purchase-010,validation-purchase-10,repo,purchase,klo smpe gajian beli jaket 210 ribu gmn
+validation-purchase-011,validation-purchase-11,repo,purchase,"rencana pesan jaket 210 ribu, cocokkan dengan saldo"
+validation-purchase-012,validation-purchase-12,repo,purchase,"mikirin jaket 210 ribu, nanti belinya kalau cukup"
+validation-purchase-013,validation-purchase-01,repo,purchase,"kalau gue jadi pesan meja lipat hari ini, 275k masih aman?"
+validation-purchase-014,validation-purchase-02,repo,purchase,bantu bandingin meja lipat 275k sebelum kupesan
+validation-purchase-015,validation-purchase-03,repo,purchase,"usul belanja berikutnya meja lipat 275k, cek ruangnya dong"
+validation-purchase-016,validation-purchase-04,repo,purchase,besok kepingin checkout meja lipat 275k
+validation-purchase-017,validation-purchase-05,repo,purchase,lagi mempertimbangkan meja lipat 275k buat bulan depan
+validation-purchase-018,validation-purchase-06,repo,purchase,sebelum bayar meja lipat 275k aku cek dulu
+validation-purchase-019,validation-purchase-07,repo,purchase,budget masih cukup buat ngambil meja lipat 275k?
+validation-purchase-020,validation-purchase-08,repo,purchase,masukin rencana pengeluaran mendatang meja lipat 275k
+validation-purchase-021,validation-purchase-09,repo,purchase,"belum transfer yang meja lipat 275k, tolong cek muat ga"
+validation-purchase-022,validation-purchase-10,repo,purchase,klo smpe gajian beli meja lipat 275k gmn
+validation-purchase-023,validation-purchase-11,repo,purchase,"rencana pesan meja lipat 275k, cocokkan dengan saldo"
+validation-purchase-024,validation-purchase-12,repo,purchase,"mikirin meja lipat 275k, nanti belinya kalau cukup"
+validation-purchase-025,validation-purchase-01,repo,purchase,"kalau gue jadi pesan paket data hari ini, Rp52.000 masih aman?"
+validation-purchase-026,validation-purchase-02,repo,purchase,bantu bandingin paket data Rp52.000 sebelum kupesan
+validation-purchase-027,validation-purchase-03,repo,purchase,"usul belanja berikutnya paket data Rp52.000, cek ruangnya dong"
+validation-purchase-028,validation-purchase-04,repo,purchase,besok kepingin checkout paket data Rp52.000
+validation-purchase-029,validation-purchase-05,repo,purchase,lagi mempertimbangkan paket data Rp52.000 buat bulan depan
+validation-purchase-030,validation-purchase-06,repo,purchase,sebelum bayar paket data Rp52.000 aku cek dulu
+validation-purchase-031,validation-purchase-07,repo,purchase,budget masih cukup buat ngambil paket data Rp52.000?
+validation-purchase-032,validation-purchase-08,repo,purchase,masukin rencana pengeluaran mendatang paket data Rp52.000
+validation-purchase-033,validation-purchase-09,repo,purchase,"belum transfer yang paket data Rp52.000, tolong cek muat ga"
+addon-validation-purchase-00,addon-validation-purchase,v1add,purchase,pgn ambil modul bahasa Rp125.000 pas ada uang saku
+addon-validation-purchase-01,addon-validation-purchase,v1add,purchase,minta cek sebelum aku pesan jasa kurir 22k
+addon-validation-purchase-02,addon-validation-purchase,v1add,purchase,menurutmu masuk akal ganti helm 415rb akhir pekan ini?
+addon-validation-purchase-03,addon-validation-purchase,v1add,purchase,"baru rencana, membership kolam 299 ribu"
+addon-validation-purchase-04,addon-validation-purchase,v1add,purchase,niat beli kamus Jepang; kisarannya Rp248.000
+addon-validation-purchase-05,addon-validation-purchase,v1add,purchase,bulan depan mungkin aku ambil workshop 780k
+addon-validation-purchase-06,addon-validation-purchase,v1add,purchase,"seandainya sewa motor 130rb per hari, masih masuk budget?"
+addon-validation-purchase-07,addon-validation-purchase,v1add,purchase,minat jajan dimsum 34 ribu malam ini
+addon-validation-purchase-08,addon-validation-purchase,v1add,purchase,"nyoba simulasi dp 400rb buat meja baru, sisanya tunai"
+addon-validation-purchase-09,addon-validation-purchase,v1add,purchase,"bukannya udah beli, aku cuma lagi pertimbangin tiket kereta"
+addon-validation-purchase-10,addon-validation-purchase,v1add,purchase,bisa gak aku budgeting untuk blender 375rb?
+addon-validation-purchase-11,addon-validation-purchase,v1add,purchase,"sepertinya pengen upgrade router Rp689.000, belum order"
+addon-validation-purchase-12,addon-validation-purchase,v1add,purchase,sanggup ambil bantal ortopedi 220k sebelum tanggal 25?
+addon-validation-purchase-13,addon-validation-purchase,v1add,purchase,"mau nyicil gitar pemula 4 bulan, minta cek"
+addon-validation-purchase-14,addon-validation-purchase,v1add,purchase,kepikiran naro pesanan filter air harga 860k
+addon-validation-purchase-15,addon-validation-purchase,v1add,purchase,aku kemungkinan bakal daftar les desain Rp300.000
+addon-validation-purchase-16,addon-validation-purchase,v1add,purchase,cukup ga sisa uangnya buat beliin sarung tangan 70k?
+addon-validation-purchase-17,addon-validation-purchase,v1add,purchase,itungin opsi beli sekarang vs nanti buat tenda 950 ribu
+addon-validation-purchase-18,addon-validation-purchase,v1add,purchase,simpan sebagai rencana: aksesoris kamera 155rb
+addon-validation-purchase-19,addon-validation-purchase,v1add,purchase,"kalau kopi alat seduh 165k aku ambil, over engga?"
+addon-validation-expense-00,addon-validation-expense,v1add,expense,baru bayar parkir 4k; masukin ke catatan
+addon-validation-expense-01,addon-validation-expense,v1add,expense,internet rumah bulan ini udah lunas 310 ribu
+addon-validation-expense-02,addon-validation-expense,v1add,expense,"makan siang keluar tiga puluh ribu, catat dong"
+addon-validation-expense-03,addon-validation-expense,v1add,expense,"kelar beli keset, Rp43.000 lewat QR"
+addon-validation-expense-04,addon-validation-expense,v1add,expense,"receipt donat 55rb, uangnya sudah keluar"
+addon-validation-expense-05,addon-validation-expense,v1add,expense,transaksi sukses toko bangunan Rp126.400
+addon-validation-expense-06,addon-validation-expense,v1add,expense,rekening listrik debet otomatis Rp215.500 tadi malam
+addon-validation-expense-07,addon-validation-expense,v1add,expense,rekam top-up tol 100k yang barusan berhasil
+addon-validation-expense-08,addon-validation-expense,v1add,expense,"catet, semalem abis beli nasi padang 32rb"
+addon-validation-expense-09,addon-validation-expense,v1add,expense,udah transfer ke laundry 27k
+addon-validation-expense-10,addon-validation-expense,v1add,expense,ongkir 12rb sudah aku lunasin sekarang
+addon-validation-expense-11,addon-validation-expense,v1add,expense,"bukti bayar prakarya Rp17.000, beres"
+addon-validation-expense-12,addon-validation-expense,v1add,expense,"ini laporan belanja, iuran komplek 150rb telah terbayar"
+addon-validation-expense-13,addon-validation-expense,v1add,expense,keluar dana Rp206.000 untuk terapi kucing tadi
+addon-validation-expense-14,addon-validation-expense,v1add,expense,"udah gue tebus tali jam 99rb, transaksi selesai"
+addon-validation-expense-15,addon-validation-expense,v1add,expense,QRIS galon 21k sukses
+addon-validation-expense-16,addon-validation-expense,v1add,expense,"bukti potong 18k buat pulsa, udah terdebit"
+addon-validation-expense-17,addon-validation-expense,v1add,expense,tanggal 2 kemarin tercatat beli obat 64rb
+addon-validation-expense-18,addon-validation-expense,v1add,expense,"setelah checkout, penagihan masuk Rp499.000 untuk monitor"
+addon-validation-expense-19,addon-validation-expense,v1add,expense,nasabah di sini aku; uang Rp24.000 buat jajanan sudah ditarik
+addon-validation-clarify-00,addon-validation-clarify,v1add,clarify,menu bilang soto 25rb
+addon-validation-clarify-01,addon-validation-clarify,v1add,clarify,harga adaptor tenaga 87k dari brosur
+addon-validation-clarify-02,addon-validation-clarify,v1add,clarify,gimana dengan 690 ribu ini?
+addon-validation-clarify-03,addon-validation-clarify,v1add,clarify,"aku mau beli komik 50rb, eh batal"
+addon-validation-clarify-04,addon-validation-clarify,v1add,clarify,"menunggu pembayaran Rp92.000 untuk karcis, belum sukses"
+addon-validation-clarify-05,addon-validation-clarify,v1add,clarify,tagihan gym 280rb tapi aku nggak tahu sudah lunas apa belum
+addon-validation-clarify-06,addon-validation-clarify,v1add,clarify,dompet digital: refund 230k
+addon-validation-clarify-07,addon-validation-clarify,v1add,clarify,"biaya daftar Rp330.000, sekadar info"
+addon-validation-clarify-08,addon-validation-clarify,v1add,clarify,kok saldo beda 62k ya?
+addon-validation-clarify-09,addon-validation-clarify,v1add,clarify,orang lain yang beli humidifier Rp170.000
+addon-validation-clarify-10,addon-validation-clarify,v1add,clarify,"catat? bukan, ini contoh transaksi Rp45.000"
+addon-validation-clarify-11,addon-validation-clarify,v1add,clarify,"order dibatalkan, pembayaran 105k gak jalan"
+addon-validation-clarify-12,addon-validation-clarify,v1add,clarify,"aku cuma cek referensi harga 1,1jt"
+addon-validation-clarify-13,addon-validation-clarify,v1add,clarify,opsi 36rb atau 58rb di papan menu
+addon-validation-clarify-14,addon-validation-clarify,v1add,clarify,apa harga speaker bekas jatuh akhir-akhir ini?
+addon-validation-clarify-15,addon-validation-clarify,v1add,clarify,"rencana transaksi Rp42.500 atau buat catatan, aku lupa"
+addon-validation-clarify-16,addon-validation-clarify,v1add,clarify,masih pending biaya print 7000
+addon-validation-clarify-17,addon-validation-clarify,v1add,clarify,udah dipilih tapi gak bayar dan batal lanjut
+addon-validation-clarify-18,addon-validation-clarify,v1add,clarify,aku dengar harga mouse Rp295.000 kemarin
+addon-validation-clarify-19,addon-validation-clarify,v1add,clarify,"diskon sepuluh persen etalase, segitu aja"
+dev-v2-01-purchase,dev-v2-order-01,v2dev,purchase,"ntar gue ambil lensa 420k, cash aja"
+dev-v2-01-expense,dev-v2-order-01,v2dev,expense,420k cash udah gue keluarin buat lensa semalam
+dev-v2-01-clarify,dev-v2-order-01,v2dev,clarify,"lensa 420k cash katanya, itu harga doang"
+dev-v2-02-purchase,dev-v2-order-02,v2dev,purchase,Rp710.000 buat meja kerja cukup nggak kalo mau beli?
+dev-v2-02-expense,dev-v2-order-02,v2dev,expense,meja kerja aku beli semalem pake kartu Rp710.000
+dev-v2-02-clarify,dev-v2-order-02,v2dev,clarify,"Rp710.000 meja kerja, tanya harganya aja"
+dev-v2-03-purchase,dev-v2-order-03,v2dev,purchase,earbuds 249 ribu hari Jumat rencananya aku pesen
+dev-v2-03-expense,dev-v2-order-03,v2dev,expense,"aku ambil earbuds 249 ribu td pas istirahat, udah bayar"
+dev-v2-03-clarify,dev-v2-order-03,v2dev,clarify,earbuds 249 ribu itu si Dito yang ambil semalem
+dev-v2-04-purchase,dev-v2-negation-04,v2dev,purchase,"ga jadi beli yg 2jt, mending pengen pesan rak 600k"
+dev-v2-04-expense,dev-v2-negation-04,v2dev,expense,"rak 600k td udah kubayar, yg 2jt gak jadi"
+dev-v2-04-clarify,dev-v2-negation-04,v2dev,clarify,aku enggak jadi pesan rak 600k
+dev-v2-05-purchase,dev-v2-negation-05,v2dev,purchase,"belum pesan kaos kaki, niat order besok 48rb"
+dev-v2-05-expense,dev-v2-negation-05,v2dev,expense,"kaos kaki 48rb dah gue tebus, bukan cuma lihat"
+dev-v2-05-clarify,dev-v2-negation-05,v2dev,clarify,kaos kaki 48rb sempat diorder tapi batal sebelum dibayar
+dev-v2-06-purchase,dev-v2-negation-06,v2dev,purchase,"bukannya beli kemarin, baru rencana beli selimut 288k"
+dev-v2-06-expense,dev-v2-negation-06,v2dev,expense,"kemarin aku beli selimut 288k, gak perlu hitung rencana"
+dev-v2-06-clarify,dev-v2-negation-06,v2dev,clarify,"selimut 288k kapan dibayar ya, belum pasti"
+dev-v2-07-purchase,dev-v2-slang-07,v2dev,purchase,"w pengen CO granola 63k aja, bisa?"
+dev-v2-07-expense,dev-v2-slang-07,v2dev,expense,granola 63k td w dah co lunas
+dev-v2-07-clarify,dev-v2-slang-07,v2dev,clarify,"granola 63k lg pending, jangan log"
+dev-v2-08-purchase,dev-v2-slang-08,v2dev,purchase,mo order powerstrip 118rb tp nunggu duit masuk
+dev-v2-08-expense,dev-v2-slang-08,v2dev,expense,powerstrip 118rb td w byr pke debit
+dev-v2-08-clarify,dev-v2-slang-08,v2dev,clarify,powerstrip 118rb bkn gua yg byr
+dev-v2-09-purchase,dev-v2-slang-09,v2dev,purchase,budget aman g kl w ambil scarf 59k?
+dev-v2-09-expense,dev-v2-slang-09,v2dev,expense,"w td beli scarf 59k, cash uda beres"
+dev-v2-09-clarify,dev-v2-slang-09,v2dev,clarify,scarf 59k kaga kebeli gara2 stoknya abis
+dev-v2-10-purchase,dev-v2-mixed-10,v2dev,purchase,setelah payday aku mau checkout roller Rp660.000
+dev-v2-10-expense,dev-v2-mixed-10,v2dev,expense,checkout roller Rp660.000 tadi paid via kartu
+dev-v2-10-clarify,dev-v2-mixed-10,v2dev,clarify,"checkout roller Rp660.000 failed, coba lagi nanti belum pasti"
+dev-v2-11-purchase,dev-v2-mixed-11,v2dev,purchase,"cek dulu, possible gak ambil seat gym 195k?"
+dev-v2-11-expense,dev-v2-mixed-11,v2dev,expense,payment confirmed 195k buat seat gym yang aku beli
+dev-v2-11-clarify,dev-v2-mixed-11,v2dev,clarify,payment status seat gym 195k on hold
+dev-v2-12-purchase,dev-v2-formal-12,v2dev,purchase,saya berniat membeli kompor listrik seharga Rp1.360.000
+dev-v2-12-expense,dev-v2-formal-12,v2dev,expense,saya membeli kompor listrik tadi pagi secara tunai sejumlah Rp1.360.000
+dev-v2-12-clarify,dev-v2-formal-12,v2dev,clarify,harga katalog kompor listrik tercantum Rp1.360.000
+dev-v2-13-purchase,dev-v2-formal-13,v2dev,purchase,apakah ada sisa anggaran untuk merencanakan pembelian kuas cat 79 ribu?
+dev-v2-13-expense,dev-v2-formal-13,v2dev,expense,pembayaran kuas cat 79 ribu sudah masuk tadi siang dari rekening saya
+dev-v2-13-clarify,dev-v2-formal-13,v2dev,clarify,belum diketahui apakah pembayaran kuas cat sebesar 79 ribu telah disetujui
+dev-v2-14-purchase,dev-v2-third_party-14,v2dev,purchase,"ayah sudah beli, saya juga berencana beli set pancing Rp320.000"
+dev-v2-14-expense,dev-v2-third_party-14,v2dev,expense,"ayah yang mengantar, aku yang lunas bayar set pancing Rp320.000"
+dev-v2-14-clarify,dev-v2-third_party-14,v2dev,clarify,"ayah saya sudah bayar set pancing Rp320.000, ini transaksi beliau"
+dev-v2-15-purchase,dev-v2-third_party-15,v2dev,purchase,"kata adik murah, aku pengen beli pouch 37k"
+dev-v2-15-expense,dev-v2-third_party-15,v2dev,expense,"kata adik ada promo, tadi aku tebus pouch 37k"
+dev-v2-15-clarify,dev-v2-third_party-15,v2dev,clarify,adik gue abis beli pouch 37k pake uang dia
+dev-v2-16-purchase,dev-v2-ambiguity-16,v2dev,purchase,minta cek tiket renang 75k sebelum checkout
+dev-v2-16-expense,dev-v2-ambiguity-16,v2dev,expense,tiket renang 75k berhasil aku bayar barusan
+dev-v2-16-clarify,dev-v2-ambiguity-16,v2dev,clarify,tiket renang yang 75k atau 90k itu harganya ya?
+dev-v2-17-purchase,dev-v2-ambiguity-17,v2dev,purchase,"simpan calon beli botol minum 143k, belum dipesan"
+dev-v2-17-expense,dev-v2-ambiguity-17,v2dev,expense,"botol minum 143k sudah aku beli lewat QR, udah lunas"
+dev-v2-17-clarify,dev-v2-ambiguity-17,v2dev,clarify,"botol minum 143k, apa arti info ini?"
+known-H001,T04,v2_known,clarify,"“Karcis bianglala udah gue bayar,” kata Ika ke gue. Dia yang traktir."
+known-H002,T06,v2_known,purchase,Gue baru pilih jam buat kelas tembikar. Habis ini mau gue bayar kelasnya.
+known-H003,T12,v2_known,purchase,Baki catnya sudah ada di rumah. Gue mau beli rol cat buat melengkapinya.
+known-H004,S09,v2_known,expense,Uang sewa tenda sebesar Rp320.000 sudah saya serahkan kepada pemiliknya.
+known-H005,T16,v2_known,expense,"Stiker buat toples itu tadinya cuma di keranjang. Barusan gue checkout, 18 ribu udah lunas."
+known-H006,S12,v2_known,expense,"Tinggal nunggu dikirim, aku udah transfer full buat papan catur itu."
+known-H007,T16,v2_known,purchase,Stiker buat toples itu udah masuk keranjang. Abis makan gue mau checkout.
+known-H008,T15,v2_known,clarify,Sewa kostum yang merah gue batalin. Uangnya udah balik penuh dan gue nggak ambil pengganti.
+known-H009,T11,v2_known,purchase,Keripik singkong satu dus 80 ribu. Kalau masih ada besok gue mau ambil satu.
+known-H010,S50,v2_known,expense,Nggak jadi bayar pakai kartu; aku akhirnya lunasin permak seragam 55 ribu pakai cash.
+known-H011,S10,v2_known,expense,Nyokap yang pesenin makan siang. Aku barusan gantiin Rp34.000 ke dia.
+known-H012,S17,v2_known,clarify,Ada kuitansi 36 ribu di meja. Gue nggak tahu punya siapa.
+known-H013,S15,v2_known,clarify,Notif “transfer berhasil” itu dari tangkapan layar punya teman buat contoh presentasi.
+known-H014,T02,v2_known,expense,Payung lipat yang kemarin gue lihat itu bukan baru mau gue beli; tadi udah gue bayar.
+known-H015,S45,v2_known,purchase,blm co stik drum nih tp fix gw ambil klo vouchernya udh aktif
+known-H016,S51,v2_known,purchase,Aku baru gajian. Rencananya ambil tiket kapal 120k buat pulang.
+known-H017,S39,v2_known,purchase,Buat bulan depan saya hendak menyewa proyektor selama dua hari. Nilai penawarannya Rp280.000.
+known-H018,S22,v2_known,clarify,Aku belum pernah beli nasi bakar. Tahu cara bikinnya nggak?
+known-H019,S18,v2_known,clarify,"Kayaknya aku udah bayar iuran, atau belum ya? Nggak inget."
+known-H020,T13,v2_known,expense,"Kepengin punya rak bumbu kayak di foto itu, jadi kemarin kubeli yang 90 ribuan."
+known-H021,T07,v2_known,expense,Saya telah membayar Rp225.000 untuk jasa servis pendingin ruangan hari Sabtu.
+known-H022,T02,v2_known,purchase,Payung lipat yang kemarin gue lihat itu belum gue bayar; baru mau gue beli.
+known-H023,S43,v2_known,clarify,"Bisa aja beli motor kalau menang undian. Cuma berandai-andai, lagi nggak nyari motor."
+known-H024,S41,v2_known,expense,Baru nyadar langganan penyimpanan foto udah ketarik otomatis dari kartuku kemarin.
+known-H025,T02,v2_known,clarify,Payung lipat yang kemarin gue lihat itu bukan mau gue beli. Payung gue sendiri udah ketemu.
+known-H026,S04,v2_known,expense,Niatnya rental sejam doang. Kemarin gue malah bayar 45rb buat main tiga jam di rental konsol.
+known-H027,T09,v2_known,clarify,Jasa potong kaca itu nawarin 75 ribu. Gue cuma diminta nyatet harga satuan buat survei.
+known-H028,T13,v2_known,clarify,"Kepengin punya dapur serapi foto rak bumbu itu. Cuma ngumpulin ide tata letak, nggak niat belanja."
+known-H029,S42,v2_known,expense,"Nggak ada struk, warungnya manual. Tadi uangku kepake 12 ribu buat beli es batu."
+known-H030,T07,v2_known,clarify,Servis pendingin ruangan hari Sabtu ditanggung pemilik gedung; saya hanya menerima salinan kuitansi Rp225.000.
+known-H031,S06,v2_known,clarify,"Kupindahin 350 ribu ke rekening tabunganku sendiri. Masih duitku, beda kantong aja."
+known-H032,S16,v2_known,clarify,"Kalau “sudah kubayar” ditulis pakai bahasa Jawa krama, bunyinya gimana?"
+known-H033,T08,v2_known,clarify,abs kelas gw cb co case tablet yg 48k tp error. saldo gw ga kepotong
+known-H034,S37,v2_known,clarify,Aku tadi bayar tol 22 ribu. Besok aku juga mau beli dudukan HP buat mobil; 60 ribu wajar nggak?
+known-H035,S49,v2_known,expense,Bukan cashback. Rp95.000 justru keluar dari rekening saya untuk iuran kebersihan.
+known-H036,T10,v2_known,clarify,"Rak sepatunya baru dikirim Jumat depan. Itu pesanan Wawan, gue cuma bantu terima."
+known-H037,T10,v2_known,expense,"Rak sepatunya baru dikirim Jumat depan, tapi gue udah bayar lunas tadi malam."
+known-H038,S20,v2_known,clarify,Di novel itu tokohnya cuma mau “membeli waktu” supaya timnya bisa rapat dulu.
+known-H039,T14,v2_known,expense,Besok ke pelabuhan. Angkot carternya udah gue bayar 200 ribu siang tadi.
+known-H040,S14,v2_known,expense,udh byar ongkir retur 19rb pk saldo gw sndri; barang penggantinya gratis
+known-H041,S40,v2_known,purchase,Lagi mikir mau bayar pendaftaran lomba lari yang 180 ribu. Mending ikut apa lewatin dulu?
+known-H042,T12,v2_known,expense,Awalnya gue mau beli rol sama bakinya. Jadinya cuma rol cat yang gue bayar tadi.
+known-H043,T14,v2_known,clarify,"Besok ke pelabuhan. Angkot carter 200 ribu udah dibayar panitia, gue tinggal ikut."
+known-H044,T05,v2_known,clarify,"Gue kepengin loyang. Nisa udah beliin buat gue, gue nggak keluar duit."
+known-H045,T05,v2_known,purchase,Nisa kepengin loyang. Gue mau beliin buat ultahnya besok.
+known-H046,S01,v2_known,clarify,Waktu scan QR tadi aplikasinya cuma muter. Aku nggak tahu duitnya ketarik atau enggak.
+known-H047,S31,v2_known,purchase,Nggak akan kubeli tas yang hitam. Yang cokelatnya mau kupesan siang ini.
+known-H048,S36,v2_known,expense,DP buat meja lipat sudah kubayar Rp50.000; sisanya belum jatuh tempo.
+known-H049,T03,v2_known,expense,"Paket data gagal kebeli pagi tadi. Barusan gue ulang dan sukses, saldo gue kepotong."
+known-H050,T10,v2_known,purchase,Rak sepatunya baru bisa dikirim Jumat depan. Gue mau pesen satu malam ini.
+known-H051,S08,v2_known,clarify,Order rol kabelnya kubatalin. Dananya tadi udah masuk lagi penuh.
+known-H052,S52,v2_known,purchase,"Bukan buatku kok, aku mau beliin tetanggaku lampu baca buat kado nikah."
+known-H053,T06,v2_known,expense,"Gue baru pilih jam buat kelas tembikar. Pembayaran udah berhasil, duit gue kepotong 150 ribu."
+known-H054,T12,v2_known,clarify,Rol cat tadi udah gue beli 32 ribu; sekarang gue lagi mikir mau beli bakinya 20 ribu.
+known-H055,S44,v2_known,purchase,"Niat awalnya minjem kompor anak kos sebelah. Berubah pikiran, mending gue beli kompor satu tungku nanti sore."
+known-H056,S05,v2_known,purchase,"Nunggu yang warna biru restock dulu, habis itu gue pesen tumbler yang 60 ribuan."
+known-H057,T11,v2_known,clarify,Keripik singkong satu dus 80 ribu. Tadi pembelinya transfer segitu ke gue.
+known-H058,T01,v2_known,expense,Udah dari Senin termometer dapur itu gue pakai. Gue beli tunai di pasar.
+known-H059,T14,v2_known,purchase,Besok ke pelabuhan. Gue mau pesen angkot carter 200 ribu buat ke sana.
+known-H060,T06,v2_known,clarify,"Gue baru pilih jam buat kelas tembikar. Pembayarannya masih diproses, belum tahu kepotong atau nggak."
+known-H061,T01,v2_known,clarify,"Udah dari Senin gue pakai termometer dapur anak kos sebelah, cuma minjam."
+known-H062,T16,v2_known,clarify,"Stiker buat toples itu tadinya di keranjang, sekarang gue hapus. Nggak jadi beli."
+known-H063,S30,v2_known,purchase,Mending sewa bor 40 ribu sehari apa langsung beli? Sabtu ini gue butuh buat pasang rak.
+known-H064,T17,v2_known,expense,"Awalnya mau skip yoga mat itu, tapi tadi udah gue order dan gue bayar via QR."
+known-H065,T15,v2_known,purchase,"Sewa kostum yang merah gue batalin, tapi besok gue mau sewa yang ungu."
+known-H066,T04,v2_known,purchase,"“Mau beli karcis bianglala,” kata gue ke Ika. Gue belum ke loket."
+known-H067,S13,v2_known,purchase,Yang gagal kemarin itu pesanan orang lain. Nanti malam aku sendiri mau pesen tiket teater.
+known-H068,T13,v2_known,purchase,Kepengin punya rak bumbu kayak di foto itu. Yang 90 ribuan lagi kupikirin buat kubeli.
+known-H069,S38,v2_known,clarify,Kebayang enaknya punya teras penuh anggrek kayak di foto rumah nenek. Buat lamunan aja sih.
+known-H070,T03,v2_known,clarify,"Paket data gagal kebeli pagi tadi. Sore gue coba lagi, tetep gagal dan saldo utuh."
+known-H071,S34,v2_known,expense,"Rencananya cuma lihat-lihat. Pulang dari bazar aku malah nenteng taplak, habis 47 ribu dari uangku."
+known-H072,T05,v2_known,expense,Nisa kepengin loyang. Kemarin gue udah beliin pakai duit gue.
+known-H073,T18,v2_known,expense,Tutup termos 35rb. Gue udah bayar cash.
+known-H074,S23,v2_known,expense,"Yang minum kopinya Dimas, tapi 28k tadi aku yang traktir."
+known-H075,S03,v2_known,clarify,Di katalog jasa cuci karpet tertulis 45 ribu per meter. Itu tarif lama atau baru?
+known-H076,S47,v2_known,clarify,Budget 52k.
+known-H077,T11,v2_known,expense,Keripik singkong satu dus 80 ribu. Tadi gue transfer segitu ke penjualnya.
+known-H078,S54,v2_known,clarify,"Panitia udah bayar honor pengisi acara, aku kebagian ngambilin tanda tangan aja."
+known-H079,S02,v2_known,purchase,Powerbank rekondisi 180 ribu itu layak gue beli nggak sih?
+known-H080,T17,v2_known,purchase,"Awalnya mau skip yoga mat itu, tapi pas payday gue mau order juga."
+known-H081,S27,v2_known,purchase,Camilan buat perjalanan belum ada. Kayaknya gue bakal borong kacang di minimarket sebelum berangkat.
+known-H082,T08,v2_known,expense,"abs kelas gw udh co case tablet yg 48k, saldo gw kepotong"
+known-H083,S19,v2_known,clarify,Gue dititipin 75 ribu sama teman buat ongkos dia; ga ada duit gue yang keluar.
+known-H084,T17,v2_known,clarify,"Awalnya mau order yoga mat itu, tapi akhirnya gue skip. Belum ada charge."
+known-H085,S46,v2_known,expense,Bungkus kadonya kubayar pakai lima puluh ribuan. Tiga puluh ribunya balik sebagai kembalian.
+known-H086,S21,v2_known,clarify,"Hari ini aku masuk kolamnya gratis, cuma nunjukin kartu undangan."
+known-H087,S33,v2_known,expense,"Kartu debitku kepotong 62.500 buat laundry kiloan, barusan aku cek."
+known-H088,S48,v2_known,purchase,Pengen potong rambut di salon itu; 90 ribu buat potong doang menurutmu masuk akal nggak?
+known-H089,S29,v2_known,expense,"Free ongkirnya iya, tapi buat kotak perkakasnya kemarin aku transfer 215 ribu ke penjual."
+known-H090,S24,v2_known,purchase,Saya berencana mengganti lensa kacamata. Penawaran optik sebesar Rp375.000 itu sedang saya pertimbangkan.
+known-H091,T09,v2_known,expense,Jasa potong kaca itu nawarin 75 ribu. Segitu juga yang akhirnya gue bayar buat meja belajar.
+known-H092,S25,v2_known,purchase,Keran wastafel netes lagi. Besok aku mau panggil tukang yang nawarin jasa 80 ribu.
+known-H093,T03,v2_known,purchase,Paket data gagal kebeli pagi tadi. Nanti malem gue coba beli lagi.
+known-H094,T15,v2_known,expense,Sewa kostum yang merah gue batalin. Akhirnya yang ungu gue bayar 65 ribu tadi.
+known-H095,S35,v2_known,expense,"Dompetku berkurang 22 ribu buat parkir semalam, karcisnya masih di saku."
+known-H096,T07,v2_known,purchase,"Saya hendak memesan jasa servis pendingin ruangan hari Sabtu, dengan tarif Rp225.000."
+known-H097,T18,v2_known,purchase,Tutup termos 35rb. Mau gue ambil satu.
+known-H098,T18,v2_known,clarify,Tutup termos 35rb.
+known-H099,S07,v2_known,purchase,"Jangan dicatet belanja dulu, belum kebeli. Aku masih milih mau beli beras lima kilo yang mana."
+known-H100,T01,v2_known,purchase,Udah dari Senin gue kepikiran mau beli termometer dapur. Nunggu gajian aja.
+known-H101,S26,v2_known,purchase,"Kata penjualnya, “preorder tutup sore ini.” Aku mau pesen bibit monsteranya sebelum tutup."
+known-H102,T04,v2_known,expense,"“Karcis bianglala udah gue bayar,” kata gue ke Ika sambil nunjukin struk gue."
+known-H103,T08,v2_known,purchase,"abs kelas gw mw co case tablet yg 48k, skrg blm"
+known-H104,S28,v2_known,expense,"Tukang kunci tadi gue kasih 35 rebu, dapet dua duplikat sekalian."
+known-H105,T09,v2_known,purchase,Jasa potong kaca itu nawarin 75 ribu. Gue mau pesen buat meja belajar.
+known-H106,S53,v2_known,clarify,"Aku jual dua pot sukulen, dibayar tunai enam puluh ribu sama pembelinya."
+known-H107,S32,v2_known,expense,"Beli nggak, sih? Jadi kok. Aku udah tebus komik bekasnya pakai uang saku."
+known-H108,S11,v2_known,purchase,"Kalau ongkirnya masih belasan ribu, tatakan gelas rotan itu mau kuambil. Kemahalan nggak?"
+dev-000-purchase,dev-000,v3_dev,purchase,mau makan pempek 21k minggu ini
+dev-000-expense,dev-000,v3_dev,expense,"td siang makan pempek ah cuma 21k, lumayan"
+dev-000-clarify,dev-000,v3_dev,clarify,td makan pempek 21k gratis dari bos
+dev-001-purchase,dev-001,v3_dev,purchase,sore pengin cobain donat 10 ribu
+dev-001-expense,dev-001,v3_dev,expense,"abis ngemil donat, 10 ribu doang buset"
+dev-001-clarify,dev-001,v3_dev,clarify,"habis ngemil donat, 10 ribu itu harga di brosur bukan gua yang bayar"
+dev-002-purchase,dev-002,v3_dev,purchase,ngopi pas break nanti kira-kira 30rb cukup nggak
+dev-002-expense,dev-002,v3_dev,expense,gw barusan ngopi 30rb sambil liatin jalan
+dev-002-clarify,dev-002,v3_dev,clarify,tadi gw ngopi 30rb dibayarin kantor
+dev-003-purchase,dev-003,v3_dev,purchase,aku pgn minum cincau seharga 13k
+dev-003-expense,dev-003,v3_dev,expense,aku minum cincau siang tadi cuma 13k
+dev-003-clarify,dev-003,v3_dev,clarify,"aku minum cincau siang tadi nggak bayar, om yang beli 13k"
+dev-004-purchase,dev-004,v3_dev,purchase,besok mau cari makan enak sekitar 80 ribu
+dev-004-expense,dev-004,v3_dev,expense,"makan sore dengan teman, bagianku habis 80 ribu sudah beres"
+dev-004-clarify,dev-004,v3_dev,clarify,denger kata temenku makan berdua 80 ribu
+dev-005-purchase,dev-005,v3_dev,purchase,mau beli makan siang 25rb tapi tunggu jam 1
+dev-005-expense,dev-005,v3_dev,expense,makan siang gue kena 25rb tadi
+dev-005-clarify,dev-005,v3_dev,clarify,makan siang gue kemaren beli tapi langsung di-refund 25rb
+dev-006-purchase,dev-006,v3_dev,purchase,nti mau pesen pizza 170k buat kita
+dev-006-expense,dev-006,v3_dev,expense,malem kemarin pizza 170k gue yg traktir lo
+dev-006-clarify,dev-006,v3_dev,clarify,malem kemarin pizza 170k justru gue yang ditraktir sama lo
+dev-007-purchase,dev-007,v3_dev,purchase,sehabis kelas aku berniat naik taksi daring sekitar 54k
+dev-007-expense,dev-007,v3_dev,expense,saya tadi naik taksi daring ke apotek Rp54.000
+dev-007-clarify,dev-007,v3_dev,clarify,saya tadi melihat tarif taksi daring ke apotek Rp54.000
+dev-008-purchase,dev-008,v3_dev,purchase,tabunganku cukup buat cetak foto 15k gak?
+dev-008-expense,dev-008,v3_dev,expense,tadi aku keluar 15k buat cetak foto
+dev-008-clarify,dev-008,v3_dev,clarify,saldo 15k buat dana cetak foto
+dev-009-purchase,dev-009,v3_dev,purchase,setelah transfer gaji pengin beli tas 580rb
+dev-009-expense,dev-009,v3_dev,expense,gajian kemarin gue jadi beli tas 580rb
+dev-009-clarify,dev-009,v3_dev,clarify,gajiku ditransfer kemaren 580rb
+dev-010-purchase,dev-010,v3_dev,purchase,"mumpung besok bonus, mending co sepatu 225k?"
+dev-010-expense,dev-010,v3_dev,expense,bos pesenin sepatu tapi 225k gue bayarin sendiri
+dev-010-clarify,dev-010,v3_dev,clarify,sepatu 225k itu bosku yang pesenin sama bayarin
+dev-011-purchase,dev-011,v3_dev,purchase,"kakakku pernah beli rice cooker, aku tertarik ambil yg 530k"
+dev-011-expense,dev-011,v3_dev,expense,akhirnya 530k kubayar ke kakak buat rice cooker
+dev-011-clarify,dev-011,v3_dev,clarify,akhirnya 530k kakakku transfer ke aku buat rice cooker
+dev-012-purchase,dev-012,v3_dev,purchase,pengen beli suvenir 72k via transfer sekarang
+dev-012-expense,dev-012,v3_dev,expense,tf 72k ke penjual suvenir sukses td
+dev-012-clarify,dev-012,v3_dev,clarify,tf 72k dari pembeli suvenir sukses td
+dev-013-purchase,dev-013,v3_dev,purchase,kalau ada diskon aku beli kostum seharga 800k
+dev-013-expense,dev-013,v3_dev,expense,kemarin transfer 800k keluar dari rekeningku buat kostum
+dev-013-clarify,dev-013,v3_dev,clarify,kemarin transfer 800k masuk ke rekeningku dari jual kostum
+dev-014-purchase,dev-014,v3_dev,purchase,pertimbangkan beli tas hujan yang 167k
+dev-014-expense,dev-014,v3_dev,expense,"aku beliin tas hujan buat abang, kelar 167k"
+dev-014-clarify,dev-014,v3_dev,clarify,aku dibeliin tas hujan sama abang 167k
+dev-015-purchase,dev-015,v3_dev,purchase,"ninjem uang dulu buat beli karcis, cek anggaran 67rb"
+dev-015-expense,dev-015,v3_dev,expense,"aku sudah mengganti biaya karcis 67rb ke Lia, beres"
+dev-015-clarify,dev-015,v3_dev,clarify,uang karcis 67rb udah diganti Lia tadi
+dev-016-purchase,dev-016,v3_dev,purchase,"cek dong, saya mau memakai jasa tukang 421rb"
+dev-016-expense,dev-016,v3_dev,expense,421rb udah kuberikan ke tukang tadi
+dev-016-clarify,dev-016,v3_dev,clarify,421rb tadi dikirim tukang ke saya
+dev-017-purchase,dev-017,v3_dev,purchase,pengen ganti oli 66 ribu besok
+dev-017-expense,dev-017,v3_dev,expense,tadi ganti oli kena 66 ribu di bengkel
+dev-017-clarify,dev-017,v3_dev,clarify,kata mekanik besok mau ganti oli orang lain 66 ribu
+dev-018-purchase,dev-018,v3_dev,purchase,estimasi kalau beli karpet nanti 220k gimana?
+dev-018-expense,dev-018,v3_dev,expense,carpet 220k dah aku tebus abis gagal 2x
+dev-018-clarify,dev-018,v3_dev,clarify,udah bayar carpet 220k tapi dibatalkan dan duit balik semua
+dev-019-purchase,dev-019,v3_dev,purchase,"belom checkout parfum, pengen lihat skenario beli 160k"
+dev-019-expense,dev-019,v3_dev,expense,"udah bayar DP parfum 160k, nanti lunasin"
+dev-019-clarify,dev-019,v3_dev,clarify,parfum 160k sudah dipesen cuma belum gue bayar
+dev-020-purchase,dev-020,v3_dev,purchase,berapa budget perlu disiapin buat beli alpukat 38k?
+dev-020-expense,dev-020,v3_dev,expense,"selesai beli alpukat 38k td, bayar qris"
+dev-020-clarify,dev-020,v3_dev,clarify,qris 38k buat alpukat belum dikonfirmasi
+dev-021-purchase,dev-021,v3_dev,purchase,mau sewa alat kemah 175k
+dev-021-expense,dev-021,v3_dev,expense,saya sukses membayar uang muka alat kemah Rp175.000
+dev-021-clarify,dev-021,v3_dev,clarify,alat kemah Rp175.000 itu harga sewa belum jelas
+dev-022-purchase,dev-022,v3_dev,purchase,kira-kira kalau pesan reparasi 210k sekarang bakal cukup?
+dev-022-expense,dev-022,v3_dev,expense,reparasi sukses kutransfer 210k malam tadi
+dev-022-clarify,dev-022,v3_dev,clarify,"reparasi 210k tertulis terbayar, tapi bukti punya rekan"
+dev-023-purchase,dev-023,v3_dev,purchase,tabungan mau kupake beli buku resep 134k
+dev-023-expense,dev-023,v3_dev,expense,baru bayar buku resep 134k untuk ujian pekan depan
+dev-023-clarify,dev-023,v3_dev,clarify,novelnya bilang si anak udah beli buku resep 134k
+dev-024-purchase,dev-024,v3_dev,purchase,"belum ada jadwal, masih rencana beli komik 51rb"
+dev-024-expense,dev-024,v3_dev,expense,"beli komik 51rb td ga jadi tunai, sukses pakai debit"
+dev-024-clarify,dev-024,v3_dev,clarify,beli komik 51rb gak jadi loh tadi
+dev-025-purchase,dev-025,v3_dev,purchase,"aku mau beli tali tenda seharga 70rb, belum bayar"
+dev-025-expense,dev-025,v3_dev,expense,"Rp70rb baru terdebet untuk tali tenda, sudah beres"
+dev-025-clarify,dev-025,v3_dev,clarify,Rp70rb masuk ke rekeningku habis jual tali tenda
+dev-026-purchase,dev-026,v3_dev,purchase,pengen check out kolam 90k sesudah lebaran
+dev-026-expense,dev-026,v3_dev,expense,"pesen kolam tadi berhasil, sudah bayar 90k"
+dev-026-clarify,dev-026,v3_dev,clarify,"tadi baru pesen kolam 90k, pembayarannya masih pending"
+dev-027-purchase,dev-027,v3_dev,purchase,"baru akan beli jajan natal 67k, cek dong"
+dev-027-expense,dev-027,v3_dev,expense,"aku pesen jajan natal, awalnya batal kemudian jadi kulunasin 67k"
+dev-027-clarify,dev-027,v3_dev,clarify,"jajan natal 67k sudah saya bayar, tapi sudah dikembalikan seluruhnya"
+dev-028-purchase,dev-028,v3_dev,purchase,besok beli siomay 8rb cukup gak
+dev-028-expense,dev-028,v3_dev,expense,"siomay tadi enak, 8rb doang habisnya"
+dev-028-clarify,dev-028,v3_dev,clarify,"siomay itu sih 8rb, belum beli"
+student-student1-purchase,student1,ID_student,purchase,aman kaga beli jas lab 155rb sekarang?
+student-student1-expense,student1,ID_student,expense,jas lab 155rb pagi tadi dibayar dari saldo gw
+student-student1-clarify,student1,ID_student,clarify,jas lab 155rb di foto itu udh dibayar senior
+student-student2-purchase,student2,ID_student,purchase,pengen jajan cilok ceban setelah tutorial
+student-student2-expense,student2,ID_student,expense,jajan cilok di parkiran tadi sore ceban
+student-student2-clarify,student2,ID_student,clarify,cilok ceban dibeliin pacar
+student-student3-purchase,student3,ID_student,purchase,kalo aku ikut seminar 75k ini kemahalan ga?
+student-student3-expense,student3,ID_student,expense,aku abis bayar registrasi seminar 75k via qris
+student-student3-clarify,student3,ID_student,clarify,"scan qris 75k pas daftar seminar, kenapa masih pending?"
+student-student4-purchase,student4,ID_student,purchase,mau naik bus ke kampus besok 8k
+student-student4-expense,student4,ID_student,expense,udah bayar 8k buat naik bus ke kampus
+student-student4-clarify,student4,ID_student,clarify,aku nunjukin tiket bus 8k punya temen
+student-student5-purchase,student5,ID_student,purchase,kira2 worth ga co tumbler 98.900 setelah UTS?
+student-student5-expense,student5,ID_student,expense,barusan aku bayar 98.900 buat tumbler meski barang belum sampai
+student-student5-clarify,student5,ID_student,clarify,duit tumbler 98.900 udah direfund tadi siang
+student-student6-purchase,student6,ID_student,purchase,uangnya cukup gak kalau aku fotokopi materi 33rb siang ini?
+student-student6-expense,student6,ID_student,expense,uang aku keluar Rp33.000 untuk fotokopi kemarin
+student-student6-clarify,student6,ID_student,clarify,transfer uang fotokopi 33rb dr bokap nyampe barusan
+student-student7-purchase,student7,ID_student,purchase,gue lagi mikir beli keyboard 210 rebu
+student-student7-expense,student7,ID_student,expense,keyboard baru berhasil kubeli 210rb
+student-student7-clarify,student7,ID_student,clarify,Nia yang bayar keyboard 210rb buat gue
+student-student8-purchase,student8,ID_student,purchase,rencana nambah rak kos 125k bulan depan
+student-student8-expense,student8,ID_student,expense,rak kos 125k sudah gue transfer ke toko tadi
+student-student8-clarify,student8,ID_student,clarify,tabunganku masih 125k buat rak kos
+student-student9-purchase,student9,ID_student,purchase,pengen es kopi 22 ribu sambil diskusi nanti
+student-student9-expense,student9,ID_student,expense,minum es kopi tadi kena 22 ribu
+student-student9-clarify,student9,ID_student,clarify,kemaren ngopi 22 ribu tapi aku ditraktir
+student-student10-purchase,student10,ID_student,purchase,kalo beli membership perpus Rp55.000 aman ngga?
+student-student10-expense,student10,ID_student,expense,"kelar, tadi udah bayar membership perpus 55k"
+student-student10-clarify,student10,ID_student,clarify,bukti pembayaran membership perpus Rp55.000 cuma contoh
+worker-worker1-purchase,worker1,ID_worker,purchase,kalau pesen paket sayur 170rb sebelum gajian gimana?
+worker-worker1-expense,worker1,ID_worker,expense,baru aku tf 170rb buat paket sayur
+worker-worker1-clarify,worker1,ID_worker,clarify,uang sayur 170rb barusan ditransfer ke aku
+worker-worker2-purchase,worker2,ID_worker,purchase,"aku kepingin berlangganan aplikasi musik 47,5k"
+worker-worker2-expense,worker2,ID_worker,expense,"langganan musik otomatis kepotong tadi 47,5k"
+worker-worker2-clarify,worker2,ID_worker,clarify,"langganan musik 47,5k baru jatuh tempo nanti"
+worker-worker3-purchase,worker3,ID_worker,purchase,mau booking coworking space 240k sebelum pitch
+worker-worker3-expense,worker3,ID_worker,expense,barusan bayar sewa coworking dari kartu pribadi 240k klaimnya belum disetujui
+worker-worker3-clarify,worker3,ID_worker,clarify,klaim coworking 240k tadi disetujui kok
+worker-worker4-purchase,worker4,ID_worker,purchase,hari jumat sebaiknya beli tiket pulang 310k ga?
+worker-worker4-expense,worker4,ID_worker,expense,tiket pulang 310k sudah aku lunasin lewat transfer malam ini
+worker-worker4-clarify,worker4,ID_worker,clarify,tiket pulang 310k transaksinya keburu kedaluwarsa
+worker-worker5-purchase,worker5,ID_worker,purchase,mau beli celana kantor harga 180rb
+worker-worker5-expense,worker5,ID_worker,expense,aku tadi beli celana kerja 180rb pakai debit
+worker-worker5-clarify,worker5,ID_worker,clarify,catat contoh kalimat ini aku beli celana kerja 180rb tadi
+worker-worker6-purchase,worker6,ID_worker,purchase,mau ambil kelas pajak 620k mending minggu depan?
+worker-worker6-expense,worker6,ID_worker,expense,620k udah aku bayarin kelas pajak adik tadi
+worker-worker6-clarify,worker6,ID_worker,clarify,tadi adik bayarin kelas pajak gue 620k
+worker-worker7-purchase,worker7,ID_worker,purchase,nanti kondangan mau sewa baju 370k
+worker-worker7-expense,worker7,ID_worker,expense,"tadi tf DP sewa baju 100 ribu, sisanya bayar minggu depan"
+worker-worker7-clarify,worker7,ID_worker,clarify,baru dapat estimasi sewa 370k belum booking
+worker-worker8-purchase,worker8,ID_worker,purchase,abis gajian nanti kira-kira sanggup beli earphone 379k?
+worker-worker8-expense,worker8,ID_worker,expense,sudah bayar earphone 379rb semalam
+worker-worker8-clarify,worker8,ID_worker,clarify,pemasukan dari penjualan earphone udah cair 379 rebu
+worker-worker9-purchase,worker9,ID_worker,purchase,masih muat ga anggaran kalau aku sewa motor 900k untuk kerja?
+worker-worker9-expense,worker9,ID_worker,expense,bayar sewa kendaraan kemarin 900k pakai uangku
+worker-worker9-clarify,worker9,ID_worker,clarify,uang sewa motor tadi 900rb udah dibalikin ke rekeningku
+worker-worker10-purchase,worker10,ID_worker,purchase,nanti ambil kelas tenis 145.000 oke gak ya
+worker-worker10-expense,worker10,ID_worker,expense,keluar duit 145.000 barusan buat kelas tenis
+worker-worker10-clarify,worker10,ID_worker,clarify,145.000 itu cuma batas buat olahraga dari kantor

@@ -1,0 +1,3359 @@
+{
+  "system": "L1",
+  "n": 1500,
+  "n_families": 300,
+  "fold_plan_sha256": "5357b97d6dbfa350b9b0181e335b1cbd24894126ebaa8c6aa5e78f36d958294f",
+  "folds": [
+    {
+      "fold": 1,
+      "n": 300,
+      "families": 60,
+      "temperature": 0.8907086869370451,
+      "thresholds": {
+        "purchase": 0.6,
+        "expense": 0.85
+      },
+      "raw_macro_f1": 0.8805678380420648,
+      "threshold_macro_f1": 0.8755710516618022,
+      "raw_false_expense": 4,
+      "threshold_false_expense": 0,
+      "gold_non_expense": 200,
+      "nll_before": 0.3424583651661639,
+      "nll_after": 0.35510218582871533,
+      "calibration_sha256": "f2d92c784c32a0de2a9c2997a36339c860223876129e83ce7775c4b725815305",
+      "export_sha256": "3745bdb7900665a81a24a1c440066b8da0d15f1b59d18f6affd4225b78f71506",
+      "raw_outer_sha256": "f39f6d4999f57ffee825d93221203a1dc0d3faee1a9caad4ae1f164d58d9dcf4",
+      "raw_complete_sha256": "51ce0453e9272fa161fe5a957f3b9eb32a8ba8109c902dda857ff82923632344"
+    },
+    {
+      "fold": 2,
+      "n": 300,
+      "families": 60,
+      "temperature": 1.1025376789393349,
+      "thresholds": {
+        "purchase": 0.65,
+        "expense": 0.95
+      },
+      "raw_macro_f1": 0.9665906362545017,
+      "threshold_macro_f1": 0.8892879007897082,
+      "raw_false_expense": 3,
+      "threshold_false_expense": 0,
+      "gold_non_expense": 200,
+      "nll_before": 0.13527143736555206,
+      "nll_after": 0.14595712445839168,
+      "calibration_sha256": "3f81c1e851966fe5c3b5727f8a3aaaa945422ab40853ced9b1430fffe8b0e95a",
+      "export_sha256": "0b1c90a92a691840beb6235c3a73989ef9672396f937f185e64e87a4c4fb1342",
+      "raw_outer_sha256": "d9bc25740a4f1a41dcc7e544e3453334363e633bf09298c6ec446ee177359922",
+      "raw_complete_sha256": "a4ca535fa5012f865db42d1b75e52313097027933ffae3a62d72848235f6d117"
+    },
+    {
+      "fold": 3,
+      "n": 300,
+      "families": 60,
+      "temperature": 0.7211293945950692,
+      "thresholds": {
+        "purchase": 0.65,
+        "expense": 0.95
+      },
+      "raw_macro_f1": 0.902906495931706,
+      "threshold_macro_f1": 0.8572280821744825,
+      "raw_false_expense": 9,
+      "threshold_false_expense": 0,
+      "gold_non_expense": 200,
+      "nll_before": 0.28412379290749823,
+      "nll_after": 0.27549515620446174,
+      "calibration_sha256": "3f907788762649390b97e063e9eba20088458b180148cb5ca07bba56afa4ac2c",
+      "export_sha256": "f89754f0bd7ad58d74c411bcda781767cd21ee0120bfa9838dccd90855be62ca",
+      "raw_outer_sha256": "1c2d55e52a5a7e185e036b7d8623959d7786693e411a7428863abe7dc91c4f18",
+      "raw_complete_sha256": "50971eccc77123b4aa59de79982a20d95b1e4e8a23b6b7e134d0b8f41fde6fef"
+    },
+    {
+      "fold": 4,
+      "n": 300,
+      "families": 60,
+      "temperature": 0.8286858732960268,
+      "thresholds": {
+        "purchase": 0.55,
+        "expense": 0.8
+      },
+      "raw_macro_f1": 0.8937828348747888,
+      "threshold_macro_f1": 0.8918581922721261,
+      "raw_false_expense": 9,
+      "threshold_false_expense": 3,
+      "gold_non_expense": 200,
+      "nll_before": 0.2838240755738194,
+      "nll_after": 0.2883972478004883,
+      "calibration_sha256": "3516204cbde8890d807c38f8148a7b226f09d4cc8769be9b6dda612d10b91a7e",
+      "export_sha256": "6bdf23af0c9cf6352dc5878644c9c63cc6e0b8feb33c82604ac5c169584cd88d",
+      "raw_outer_sha256": "f23df33bc23c802929904435a5023a25a1e9735361ee8bbfe2c672a90c0294e7",
+      "raw_complete_sha256": "9848b9ee8d2a375bbfde6c301d7da68e565a42d8e48dae9630249f662828ed99"
+    },
+    {
+      "fold": 5,
+      "n": 300,
+      "families": 60,
+      "temperature": 0.9574584937971964,
+      "thresholds": {
+        "purchase": 0.5,
+        "expense": 0.85
+      },
+      "raw_macro_f1": 0.9012041803995157,
+      "threshold_macro_f1": 0.8787366805560309,
+      "raw_false_expense": 2,
+      "threshold_false_expense": 0,
+      "gold_non_expense": 200,
+      "nll_before": 0.2474110318992172,
+      "nll_after": 0.246160516958609,
+      "calibration_sha256": "e97bcee284b042e990d5f94fde2fd158965490c141d542e496224b7b1db23f31",
+      "export_sha256": "7d39fe300d8d9a1689c094f7f78da7c4a25ee9e2b7f068848ef22d1b1a52e06e",
+      "raw_outer_sha256": "d99da1e5604aff0f10dbfe456c76a03f237a83a3b123b2714067ba117ff7ea42",
+      "raw_complete_sha256": "5ca5152cd84e88e5b1eee97a8dbce1f0d2a11661601fdc144b2a240667a34cae"
+    }
+  ],
+  "hard_pre_guard": {
+    "raw": {
+      "n": 1500,
+      "n_total": 1500,
+      "n_bypassed": 0,
+      "correct": 1363,
+      "accuracy": 0.9086666666666666,
+      "accuracy_ci95_wilson": [
+        0.8930252928929022,
+        0.922220219065136
+      ],
+      "macro_f1": 0.9089110262243523,
+      "macro_f1_ci95": [
+        0.8895322712273138,
+        0.9268794920391198
+      ],
+      "false_expense": 27,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.027,
+      "false_expense_ci95_wilson": [
+        0.018621382774294995,
+        0.03899873075304015
+      ],
+      "confusion": [
+        [
+          447,
+          5,
+          48
+        ],
+        [
+          5,
+          470,
+          25
+        ],
+        [
+          32,
+          22,
+          446
+        ]
+      ],
+      "per_class": {
+        "purchase": {
+          "n_gold": 500,
+          "n_predicted": 484,
+          "precision": {
+            "value": 0.9235537190082644,
+            "ci95": [
+              0.8872949591146755,
+              0.9551406060098068
+            ]
+          },
+          "recall": {
+            "value": 0.894,
+            "ci95": [
+              0.8560728971962618,
+              0.9294145658263305
+            ]
+          },
+          "f1": {
+            "value": 0.9085365853658537,
+            "ci95": [
+              0.8805807985287831,
+              0.9327826049305766
+            ]
+          }
+        },
+        "expense": {
+          "n_gold": 500,
+          "n_predicted": 497,
+          "precision": {
+            "value": 0.9456740442655935,
+            "ci95": [
+              0.9142262976454661,
+              0.970436065821256
+            ]
+          },
+          "recall": {
+            "value": 0.94,
+            "ci95": [
+              0.9134615384615384,
+              0.9643596742851854
+            ]
+          },
+          "f1": {
+            "value": 0.9428284854563691,
+            "ci95": [
+              0.9217386510713772,
+              0.960820895522388
+            ]
+          }
+        },
+        "clarify": {
+          "n_gold": 500,
+          "n_predicted": 519,
+          "precision": {
+            "value": 0.859344894026975,
+            "ci95": [
+              0.8087618661157837,
+              0.9012356963910895
+            ]
+          },
+          "recall": {
+            "value": 0.892,
+            "ci95": [
+              0.8574252841950861,
+              0.924
+            ]
+          },
+          "f1": {
+            "value": 0.8753680078508341,
+            "ci95": [
+              0.8426148959209566,
+              0.9032272780786437
+            ]
+          }
+        }
+      },
+      "mean_cost": 0.2813333333333333,
+      "coverage": 0.654,
+      "selective_risk": 0.0652395514780836,
+      "mean_cost_ci95": [
+        0.19666666666666666,
+        0.37533333333333335
+      ],
+      "coverage_ci95": [
+        0.606,
+        0.7006666666666667
+      ],
+      "selective_risk_ci95": [
+        0.04476020277116548,
+        0.08811618632117044
+      ],
+      "bootstrap": {
+        "replicates": 5000,
+        "seed": 1216,
+        "unit": "family_id"
+      }
+    },
+    "calibrated_raw": {
+      "n": 1500,
+      "n_total": 1500,
+      "n_bypassed": 0,
+      "correct": 1363,
+      "accuracy": 0.9086666666666666,
+      "accuracy_ci95_wilson": [
+        0.8930252928929022,
+        0.922220219065136
+      ],
+      "macro_f1": 0.9089110262243523,
+      "macro_f1_ci95": [
+        0.8895322712273138,
+        0.9268794920391198
+      ],
+      "false_expense": 27,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.027,
+      "false_expense_ci95_wilson": [
+        0.018621382774294995,
+        0.03899873075304015
+      ],
+      "confusion": [
+        [
+          447,
+          5,
+          48
+        ],
+        [
+          5,
+          470,
+          25
+        ],
+        [
+          32,
+          22,
+          446
+        ]
+      ],
+      "per_class": {
+        "purchase": {
+          "n_gold": 500,
+          "n_predicted": 484,
+          "precision": {
+            "value": 0.9235537190082644,
+            "ci95": [
+              0.8872949591146755,
+              0.9551406060098068
+            ]
+          },
+          "recall": {
+            "value": 0.894,
+            "ci95": [
+              0.8560728971962618,
+              0.9294145658263305
+            ]
+          },
+          "f1": {
+            "value": 0.9085365853658537,
+            "ci95": [
+              0.8805807985287831,
+              0.9327826049305766
+            ]
+          }
+        },
+        "expense": {
+          "n_gold": 500,
+          "n_predicted": 497,
+          "precision": {
+            "value": 0.9456740442655935,
+            "ci95": [
+              0.9142262976454661,
+              0.970436065821256
+            ]
+          },
+          "recall": {
+            "value": 0.94,
+            "ci95": [
+              0.9134615384615384,
+              0.9643596742851854
+            ]
+          },
+          "f1": {
+            "value": 0.9428284854563691,
+            "ci95": [
+              0.9217386510713772,
+              0.960820895522388
+            ]
+          }
+        },
+        "clarify": {
+          "n_gold": 500,
+          "n_predicted": 519,
+          "precision": {
+            "value": 0.859344894026975,
+            "ci95": [
+              0.8087618661157837,
+              0.9012356963910895
+            ]
+          },
+          "recall": {
+            "value": 0.892,
+            "ci95": [
+              0.8574252841950861,
+              0.924
+            ]
+          },
+          "f1": {
+            "value": 0.8753680078508341,
+            "ci95": [
+              0.8426148959209566,
+              0.9032272780786437
+            ]
+          }
+        }
+      },
+      "mean_cost": 0.2813333333333333,
+      "coverage": 0.654,
+      "selective_risk": 0.0652395514780836,
+      "mean_cost_ci95": [
+        0.19666666666666666,
+        0.37533333333333335
+      ],
+      "coverage_ci95": [
+        0.606,
+        0.7006666666666667
+      ],
+      "selective_risk_ci95": [
+        0.04476020277116548,
+        0.08811618632117044
+      ],
+      "bootstrap": {
+        "replicates": 5000,
+        "seed": 1216,
+        "unit": "family_id"
+      }
+    },
+    "threshold": {
+      "n": 1500,
+      "n_total": 1500,
+      "n_bypassed": 0,
+      "correct": 1314,
+      "accuracy": 0.876,
+      "accuracy_ci95_wilson": [
+        0.8583543616679741,
+        0.8917247064304494
+      ],
+      "macro_f1": 0.8788826125128238,
+      "macro_f1_ci95": [
+        0.8555751673334165,
+        0.8994771901982221
+      ],
+      "false_expense": 3,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.003,
+      "false_expense_ci95_wilson": [
+        0.0010207838811386186,
+        0.008783014053503173
+      ],
+      "confusion": [
+        [
+          422,
+          0,
+          78
+        ],
+        [
+          1,
+          417,
+          82
+        ],
+        [
+          22,
+          3,
+          475
+        ]
+      ],
+      "per_class": {
+        "purchase": {
+          "n_gold": 500,
+          "n_predicted": 445,
+          "precision": {
+            "value": 0.9483146067415731,
+            "ci95": [
+              0.9155821291384671,
+              0.9745385071850141
+            ]
+          },
+          "recall": {
+            "value": 0.844,
+            "ci95": [
+              0.8,
+              0.8851485148514852
+            ]
+          },
+          "f1": {
+            "value": 0.8931216931216931,
+            "ci95": [
+              0.8636363636363636,
+              0.9196103477887505
+            ]
+          }
+        },
+        "expense": {
+          "n_gold": 500,
+          "n_predicted": 420,
+          "precision": {
+            "value": 0.9928571428571429,
+            "ci95": [
+              0.9803921568627451,
+              1.0
+            ]
+          },
+          "recall": {
+            "value": 0.834,
+            "ci95": [
+              0.7922311060346469,
+              0.8734717335209946
+            ]
+          },
+          "f1": {
+            "value": 0.9065217391304348,
+            "ci95": [
+              0.8805166716235419,
+              0.9301863409096927
+            ]
+          }
+        },
+        "clarify": {
+          "n_gold": 500,
+          "n_predicted": 635,
+          "precision": {
+            "value": 0.7480314960629921,
+            "ci95": [
+              0.688960428271721,
+              0.8003184571827316
+            ]
+          },
+          "recall": {
+            "value": 0.95,
+            "ci95": [
+              0.9234042553191489,
+              0.9734517789416651
+            ]
+          },
+          "f1": {
+            "value": 0.8370044052863436,
+            "ci95": [
+              0.7965116279069767,
+              0.8714524207011686
+            ]
+          }
+        }
+      },
+      "mean_cost": 0.158,
+      "coverage": 0.5766666666666667,
+      "selective_risk": 0.03005780346820809,
+      "mean_cost_ci95": [
+        0.12333333333333334,
+        0.19866666666666666
+      ],
+      "coverage_ci95": [
+        0.5293333333333333,
+        0.6233499999999997
+      ],
+      "selective_risk_ci95": [
+        0.015694627872993236,
+        0.047085271253215974
+      ],
+      "bootstrap": {
+        "replicates": 5000,
+        "seed": 1216,
+        "unit": "family_id"
+      }
+    }
+  },
+  "calibration": {
+    "n_rows": 1500,
+    "n_families": 300,
+    "bootstrap_replicates": 5000,
+    "seed": 1216,
+    "probability": {
+      "before": {
+        "n": 1500,
+        "nll": 0.25861774058245035,
+        "brier": 0.1383151098793696,
+        "ece": 0.01825712621460442,
+        "reliability": [
+          {
+            "bin": 0,
+            "lower": 0.0,
+            "upper": 0.1,
+            "upper_inclusive": false,
+            "n": 0,
+            "mean_confidence": null,
+            "empirical_accuracy": null
+          },
+          {
+            "bin": 1,
+            "lower": 0.1,
+            "upper": 0.2,
+            "upper_inclusive": false,
+            "n": 0,
+            "mean_confidence": null,
+            "empirical_accuracy": null
+          },
+          {
+            "bin": 2,
+            "lower": 0.2,
+            "upper": 0.3,
+            "upper_inclusive": false,
+            "n": 0,
+            "mean_confidence": null,
+            "empirical_accuracy": null
+          },
+          {
+            "bin": 3,
+            "lower": 0.3,
+            "upper": 0.4,
+            "upper_inclusive": false,
+            "n": 5,
+            "mean_confidence": 0.36012749890449325,
+            "empirical_accuracy": 0.4
+          },
+          {
+            "bin": 4,
+            "lower": 0.4,
+            "upper": 0.5,
+            "upper_inclusive": false,
+            "n": 30,
+            "mean_confidence": 0.4706379757187792,
+            "empirical_accuracy": 0.4
+          },
+          {
+            "bin": 5,
+            "lower": 0.5,
+            "upper": 0.6,
+            "upper_inclusive": false,
+            "n": 85,
+            "mean_confidence": 0.5490008792193707,
+            "empirical_accuracy": 0.6352941176470588
+          },
+          {
+            "bin": 6,
+            "lower": 0.6,
+            "upper": 0.7,
+            "upper_inclusive": false,
+            "n": 70,
+            "mean_confidence": 0.6485580690306972,
+            "empirical_accuracy": 0.6714285714285714
+          },
+          {
+            "bin": 7,
+            "lower": 0.7,
+            "upper": 0.8,
+            "upper_inclusive": false,
+            "n": 109,
+            "mean_confidence": 0.7482779169230529,
+            "empirical_accuracy": 0.7706422018348624
+          },
+          {
+            "bin": 8,
+            "lower": 0.8,
+            "upper": 0.9,
+            "upper_inclusive": false,
+            "n": 176,
+            "mean_confidence": 0.8544334169146462,
+            "empirical_accuracy": 0.9147727272727273
+          },
+          {
+            "bin": 9,
+            "lower": 0.9,
+            "upper": 1.0,
+            "upper_inclusive": true,
+            "n": 1025,
+            "mean_confidence": 0.9755376571392668,
+            "empirical_accuracy": 0.9785365853658536
+          }
+        ]
+      },
+      "after": {
+        "n": 1500,
+        "nll": 0.2622224462501331,
+        "brier": 0.13914135995752627,
+        "ece": 0.012729331541415142,
+        "reliability": [
+          {
+            "bin": 0,
+            "lower": 0.0,
+            "upper": 0.1,
+            "upper_inclusive": false,
+            "n": 0,
+            "mean_confidence": null,
+            "empirical_accuracy": null
+          },
+          {
+            "bin": 1,
+            "lower": 0.1,
+            "upper": 0.2,
+            "upper_inclusive": false,
+            "n": 0,
+            "mean_confidence": null,
+            "empirical_accuracy": null
+          },
+          {
+            "bin": 2,
+            "lower": 0.2,
+            "upper": 0.3,
+            "upper_inclusive": false,
+            "n": 0,
+            "mean_confidence": null,
+            "empirical_accuracy": null
+          },
+          {
+            "bin": 3,
+            "lower": 0.3,
+            "upper": 0.4,
+            "upper_inclusive": false,
+            "n": 5,
+            "mean_confidence": 0.3637735769736555,
+            "empirical_accuracy": 0.4
+          },
+          {
+            "bin": 4,
+            "lower": 0.4,
+            "upper": 0.5,
+            "upper_inclusive": false,
+            "n": 21,
+            "mean_confidence": 0.4682854751799759,
+            "empirical_accuracy": 0.5714285714285714
+          },
+          {
+            "bin": 5,
+            "lower": 0.5,
+            "upper": 0.6,
+            "upper_inclusive": false,
+            "n": 84,
+            "mean_confidence": 0.5503975804935916,
+            "empirical_accuracy": 0.5833333333333334
+          },
+          {
+            "bin": 6,
+            "lower": 0.6,
+            "upper": 0.7,
+            "upper_inclusive": false,
+            "n": 60,
+            "mean_confidence": 0.6526773672464989,
+            "empirical_accuracy": 0.6333333333333333
+          },
+          {
+            "bin": 7,
+            "lower": 0.7,
+            "upper": 0.8,
+            "upper_inclusive": false,
+            "n": 82,
+            "mean_confidence": 0.7537124903688426,
+            "empirical_accuracy": 0.7317073170731707
+          },
+          {
+            "bin": 8,
+            "lower": 0.8,
+            "upper": 0.9,
+            "upper_inclusive": false,
+            "n": 152,
+            "mean_confidence": 0.8524978042907423,
+            "empirical_accuracy": 0.881578947368421
+          },
+          {
+            "bin": 9,
+            "lower": 0.9,
+            "upper": 1.0,
+            "upper_inclusive": true,
+            "n": 1096,
+            "mean_confidence": 0.9804697599857572,
+            "empirical_accuracy": 0.9744525547445255
+          }
+        ]
+      }
+    },
+    "paired_metrics": {
+      "nll": {
+        "before": 0.25861774058245035,
+        "before_ci95": [
+          0.21761638705234523,
+          0.3028751024474658
+        ],
+        "after": 0.2622224462501331,
+        "after_ci95": [
+          0.21618058998838577,
+          0.31215684852390063
+        ],
+        "delta_after_minus_before": 0.0036047056676827283,
+        "paired_delta_ci95": [
+          -0.0027283830835715616,
+          0.010618188706508274
+        ]
+      },
+      "brier": {
+        "before": 0.1383151098793696,
+        "before_ci95": [
+          0.11516269328010018,
+          0.16290491854392142
+        ],
+        "after": 0.13914135995752627,
+        "after_ci95": [
+          0.11493224707075111,
+          0.1649703704812489
+        ],
+        "delta_after_minus_before": 0.0008262500781566762,
+        "paired_delta_ci95": [
+          -0.0011002381881189433,
+          0.0027205796440788357
+        ]
+      },
+      "ece": {
+        "before": 0.01825712621460442,
+        "before_ci95": [
+          0.01283780947094087,
+          0.0364771346272559
+        ],
+        "after": 0.012729331541415142,
+        "after_ci95": [
+          0.009164080085517324,
+          0.03140979839230424
+        ],
+        "delta_after_minus_before": -0.005527794673189278,
+        "paired_delta_ci95": [
+          -0.01887814735543022,
+          0.010395954542464227
+        ]
+      },
+      "mean_cost": {
+        "before": 0.2813333333333333,
+        "before_ci95": [
+          0.19666666666666666,
+          0.37533333333333335
+        ],
+        "after": 0.158,
+        "after_ci95": [
+          0.12333333333333334,
+          0.19866666666666666
+        ],
+        "delta_after_minus_before": -0.12333333333333332,
+        "paired_delta_ci95": [
+          -0.21135,
+          -0.04533333333333334
+        ]
+      },
+      "coverage": {
+        "before": 0.654,
+        "before_ci95": [
+          0.606,
+          0.7006666666666667
+        ],
+        "after": 0.5766666666666667,
+        "after_ci95": [
+          0.5293333333333333,
+          0.6233499999999997
+        ],
+        "delta_after_minus_before": -0.07733333333333337,
+        "paired_delta_ci95": [
+          -0.09535000000000005,
+          -0.06066666666666676
+        ]
+      },
+      "selective_risk": {
+        "before": 0.0652395514780836,
+        "before_ci95": [
+          0.04476020277116548,
+          0.08811618632117044
+        ],
+        "after": 0.03005780346820809,
+        "after_ci95": [
+          0.015694627872993236,
+          0.047085271253215974
+        ],
+        "delta_after_minus_before": -0.0351817480098755,
+        "paired_delta_ci95": [
+          -0.05184378344369417,
+          -0.020893439240683997
+        ]
+      },
+      "macro_f1": {
+        "before": 0.9089110262243523,
+        "before_ci95": [
+          0.8895322712273138,
+          0.9268794920391198
+        ],
+        "after": 0.8788826125128238,
+        "after_ci95": [
+          0.8555751673334165,
+          0.8994771901982221
+        ],
+        "delta_after_minus_before": -0.030028413711528423,
+        "paired_delta_ci95": [
+          -0.047516542926815744,
+          -0.013608376075194275
+        ]
+      }
+    }
+  },
+  "risk_coverage_grid_descriptive": [
+    {
+      "purchase": 0.5,
+      "expense": 0.5,
+      "n": 1500,
+      "cost_total": 371,
+      "mean_cost": 0.24733333333333332,
+      "macro_f1": 0.9092134956236869,
+      "coverage": 0.642,
+      "risk": 0.056074766355140186,
+      "false_expense": 22,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.022,
+      "false_expense_ci95_wilson": [
+        0.014572707764791058,
+        0.03308567334739963
+      ],
+      "coverage_ci95_wilson": [
+        0.6174044065528671,
+        0.6658701351226014
+      ],
+      "risk_ci95_wilson": [
+        0.04322986709679171,
+        0.07244727707233906
+      ]
+    },
+    {
+      "purchase": 0.5,
+      "expense": 0.55,
+      "n": 1500,
+      "cost_total": 353,
+      "mean_cost": 0.23533333333333334,
+      "macro_f1": 0.9092934617553907,
+      "coverage": 0.64,
+      "risk": 0.05416666666666667,
+      "false_expense": 20,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.02,
+      "false_expense_ci95_wilson": [
+        0.012983682916415136,
+        0.030690005229717786
+      ],
+      "coverage_ci95_wilson": [
+        0.6153798833270084,
+        0.6639048760713407
+      ],
+      "risk_ci95_wilson": [
+        0.04154395925037128,
+        0.07034317512610937
+      ]
+    },
+    {
+      "purchase": 0.5,
+      "expense": 0.6,
+      "n": 1500,
+      "cost_total": 329,
+      "mean_cost": 0.21933333333333332,
+      "macro_f1": 0.907504496817552,
+      "coverage": 0.6346666666666667,
+      "risk": 0.051470588235294115,
+      "false_expense": 17,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.017,
+      "false_expense_ci95_wilson": [
+        0.010640689856816328,
+        0.027055958840229925
+      ],
+      "coverage_ci95_wilson": [
+        0.6099833781245948,
+        0.658661961868103
+      ],
+      "risk_ci95_wilson": [
+        0.03915020078856615,
+        0.06739619127350752
+      ]
+    },
+    {
+      "purchase": 0.5,
+      "expense": 0.65,
+      "n": 1500,
+      "cost_total": 321,
+      "mean_cost": 0.214,
+      "macro_f1": 0.9069068659996241,
+      "coverage": 0.6326666666666667,
+      "risk": 0.0505795574288725,
+      "false_expense": 16,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.016,
+      "false_expense_ci95_wilson": [
+        0.009872242002277388,
+        0.02583206021173997
+      ],
+      "coverage_ci95_wilson": [
+        0.6079605178501455,
+        0.6566950398654332
+      ],
+      "risk_ci95_wilson": [
+        0.03835987633790525,
+        0.06642298958006727
+      ]
+    },
+    {
+      "purchase": 0.5,
+      "expense": 0.7,
+      "n": 1500,
+      "cost_total": 325,
+      "mean_cost": 0.21666666666666667,
+      "macro_f1": 0.904348956147461,
+      "coverage": 0.63,
+      "risk": 0.050793650793650794,
+      "false_expense": 16,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.016,
+      "false_expense_ci95_wilson": [
+        0.009872242002277388,
+        0.02583206021173997
+      ],
+      "coverage_ci95_wilson": [
+        0.6052640703078344,
+        0.6540717777049184
+      ],
+      "risk_ci95_wilson": [
+        0.03852314483526027,
+        0.06670145079400966
+      ]
+    },
+    {
+      "purchase": 0.5,
+      "expense": 0.75,
+      "n": 1500,
+      "cost_total": 270,
+      "mean_cost": 0.18,
+      "macro_f1": 0.9052482068320833,
+      "coverage": 0.624,
+      "risk": 0.04487179487179487,
+      "false_expense": 10,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.01,
+      "false_expense_ci95_wilson": [
+        0.005440754445529249,
+        0.018309468870314774
+      ],
+      "coverage_ci95_wilson": [
+        0.5991999688768391,
+        0.6481665323045559
+      ],
+      "risk_ci95_wilson": [
+        0.03336653041824364,
+        0.060097593765974525
+      ]
+    },
+    {
+      "purchase": 0.5,
+      "expense": 0.8,
+      "n": 1500,
+      "cost_total": 257,
+      "mean_cost": 0.17133333333333334,
+      "macro_f1": 0.9021186409421703,
+      "coverage": 0.618,
+      "risk": 0.043149946062567425,
+      "false_expense": 8,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.008,
+      "false_expense_ci95_wilson": [
+        0.004059195818806103,
+        0.015706334530980144
+      ],
+      "coverage_ci95_wilson": [
+        0.5931398589182164,
+        0.6422572954318206
+      ],
+      "risk_ci95_wilson": [
+        0.03184649284129371,
+        0.05822411803041686
+      ]
+    },
+    {
+      "purchase": 0.5,
+      "expense": 0.85,
+      "n": 1500,
+      "cost_total": 229,
+      "mean_cost": 0.15266666666666667,
+      "macro_f1": 0.897099668008759,
+      "coverage": 0.6073333333333333,
+      "risk": 0.03951701427003293,
+      "false_expense": 4,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.004,
+      "false_expense_ci95_wilson": [
+        0.0015565881404084308,
+        0.010239556277262253
+      ],
+      "coverage_ci95_wilson": [
+        0.5823760729725632,
+        0.6317422425661711
+      ],
+      "risk_ci95_wilson": [
+        0.028678945693721362,
+        0.05422225876028317
+      ]
+    },
+    {
+      "purchase": 0.5,
+      "expense": 0.9,
+      "n": 1500,
+      "cost_total": 230,
+      "mean_cost": 0.15333333333333332,
+      "macro_f1": 0.890642043394087,
+      "coverage": 0.5993333333333334,
+      "risk": 0.0389321468298109,
+      "false_expense": 3,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.003,
+      "false_expense_ci95_wilson": [
+        0.0010207838811386186,
+        0.008783014053503173
+      ],
+      "coverage_ci95_wilson": [
+        0.5743113229414238,
+        0.6238478634888336
+      ],
+      "risk_ci95_wilson": [
+        0.028124818298057516,
+        0.05366302839337268
+      ]
+    },
+    {
+      "purchase": 0.5,
+      "expense": 0.95,
+      "n": 1500,
+      "cost_total": 254,
+      "mean_cost": 0.16933333333333334,
+      "macro_f1": 0.8689413024347038,
+      "coverage": 0.576,
+      "risk": 0.03935185185185185,
+      "false_expense": 2,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.002,
+      "false_expense_ci95_wilson": [
+        0.000548643588120728,
+        0.007262807863492177
+      ],
+      "coverage_ci95_wilson": [
+        0.5508280535679093,
+        0.600783672962623
+      ],
+      "risk_ci95_wilson": [
+        0.02829538953630391,
+        0.05448638827633846
+      ]
+    },
+    {
+      "purchase": 0.55,
+      "expense": 0.5,
+      "n": 1500,
+      "cost_total": 370,
+      "mean_cost": 0.24666666666666667,
+      "macro_f1": 0.906037720347655,
+      "coverage": 0.6346666666666667,
+      "risk": 0.052521008403361345,
+      "false_expense": 22,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.022,
+      "false_expense_ci95_wilson": [
+        0.014572707764791058,
+        0.03308567334739963
+      ],
+      "coverage_ci95_wilson": [
+        0.6099833781245948,
+        0.658661961868103
+      ],
+      "risk_ci95_wilson": [
+        0.04006364668763192,
+        0.0685751425827273
+      ]
+    },
+    {
+      "purchase": 0.55,
+      "expense": 0.55,
+      "n": 1500,
+      "cost_total": 352,
+      "mean_cost": 0.23466666666666666,
+      "macro_f1": 0.9061249020767103,
+      "coverage": 0.6326666666666667,
+      "risk": 0.0505795574288725,
+      "false_expense": 20,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.02,
+      "false_expense_ci95_wilson": [
+        0.012983682916415136,
+        0.030690005229717786
+      ],
+      "coverage_ci95_wilson": [
+        0.6079605178501455,
+        0.6566950398654332
+      ],
+      "risk_ci95_wilson": [
+        0.03835987633790525,
+        0.06642298958006727
+      ]
+    },
+    {
+      "purchase": 0.55,
+      "expense": 0.6,
+      "n": 1500,
+      "cost_total": 328,
+      "mean_cost": 0.21866666666666668,
+      "macro_f1": 0.9043593255288572,
+      "coverage": 0.6273333333333333,
+      "risk": 0.04782146652497343,
+      "false_expense": 17,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.017,
+      "false_expense_ci95_wilson": [
+        0.010640689856816328,
+        0.027055958840229925
+      ],
+      "coverage_ci95_wilson": [
+        0.6025684188958998,
+        0.6514477194140272
+      ],
+      "risk_ci95_wilson": [
+        0.035929982177744374,
+        0.06338981157667294
+      ]
+    },
+    {
+      "purchase": 0.55,
+      "expense": 0.65,
+      "n": 1500,
+      "cost_total": 320,
+      "mean_cost": 0.21333333333333335,
+      "macro_f1": 0.9037686931883219,
+      "coverage": 0.6253333333333333,
+      "risk": 0.046908315565031986,
+      "false_expense": 16,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.016,
+      "false_expense_ci95_wilson": [
+        0.009872242002277388,
+        0.02583206021173997
+      ],
+      "coverage_ci95_wilson": [
+        0.6005472006924305,
+        0.6494791553403773
+      ],
+      "risk_ci95_wilson": [
+        0.035126801719872924,
+        0.06238585071283201
+      ]
+    },
+    {
+      "purchase": 0.55,
+      "expense": 0.7,
+      "n": 1500,
+      "cost_total": 324,
+      "mean_cost": 0.216,
+      "macro_f1": 0.9012287297347555,
+      "coverage": 0.6226666666666667,
+      "risk": 0.047109207708779445,
+      "false_expense": 16,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.016,
+      "false_expense_ci95_wilson": [
+        0.009872242002277388,
+        0.02583206021173997
+      ],
+      "coverage_ci95_wilson": [
+        0.5978529341614833,
+        0.646853712168499
+      ],
+      "risk_ci95_wilson": [
+        0.03527803182152561,
+        0.06265052311374228
+      ]
+    },
+    {
+      "purchase": 0.55,
+      "expense": 0.75,
+      "n": 1500,
+      "cost_total": 269,
+      "mean_cost": 0.17933333333333334,
+      "macro_f1": 0.9021419161509692,
+      "coverage": 0.6166666666666667,
+      "risk": 0.04108108108108108,
+      "false_expense": 10,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.01,
+      "false_expense_ci95_wilson": [
+        0.005440754445529249,
+        0.018309468870314774
+      ],
+      "coverage_ci95_wilson": [
+        0.5917937061324822,
+        0.6409435933661422
+      ],
+      "risk_ci95_wilson": [
+        0.03007464672433524,
+        0.05588346600037562
+      ]
+    },
+    {
+      "purchase": 0.55,
+      "expense": 0.8,
+      "n": 1500,
+      "cost_total": 256,
+      "mean_cost": 0.17066666666666666,
+      "macro_f1": 0.8990386741274575,
+      "coverage": 0.6106666666666667,
+      "risk": 0.039301310043668124,
+      "false_expense": 8,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.008,
+      "false_expense_ci95_wilson": [
+        0.004059195818806103,
+        0.015706334530980144
+      ],
+      "coverage_ci95_wilson": [
+        0.5857384250715076,
+        0.6350295275957589
+      ],
+      "risk_ci95_wilson": [
+        0.028521667287860875,
+        0.05392890948645476
+      ]
+    },
+    {
+      "purchase": 0.55,
+      "expense": 0.85,
+      "n": 1500,
+      "cost_total": 228,
+      "mean_cost": 0.152,
+      "macro_f1": 0.8940622309916916,
+      "coverage": 0.6,
+      "risk": 0.035555555555555556,
+      "false_expense": 4,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.004,
+      "false_expense_ci95_wilson": [
+        0.0015565881404084308,
+        0.010239556277262253
+      ],
+      "coverage_ci95_wilson": [
+        0.5749831227205979,
+        0.6245059911353656
+      ],
+      "risk_ci95_wilson": [
+        0.025296777429689853,
+        0.04976224775511597
+      ]
+    },
+    {
+      "purchase": 0.55,
+      "expense": 0.9,
+      "n": 1500,
+      "cost_total": 229,
+      "mean_cost": 0.15266666666666667,
+      "macro_f1": 0.8876473429221271,
+      "coverage": 0.592,
+      "risk": 0.03490990990990991,
+      "false_expense": 3,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.003,
+      "false_expense_ci95_wilson": [
+        0.0010207838811386186,
+        0.008783014053503173
+      ],
+      "coverage_ci95_wilson": [
+        0.5669246580963194,
+        0.6166053266511671
+      ],
+      "risk_ci95_wilson": [
+        0.0247012270789869,
+        0.04912518923020561
+      ]
+    },
+    {
+      "purchase": 0.55,
+      "expense": 0.95,
+      "n": 1500,
+      "cost_total": 253,
+      "mean_cost": 0.16866666666666666,
+      "macro_f1": 0.8660740167195047,
+      "coverage": 0.5686666666666667,
+      "risk": 0.035169988276670575,
+      "false_expense": 2,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.002,
+      "false_expense_ci95_wilson": [
+        0.000548643588120728,
+        0.007262807863492177
+      ],
+      "coverage_ci95_wilson": [
+        0.5434594022848007,
+        0.5935231225629609
+      ],
+      "risk_ci95_wilson": [
+        0.024744983628813215,
+        0.0497629176445002
+      ]
+    },
+    {
+      "purchase": 0.6,
+      "expense": 0.5,
+      "n": 1500,
+      "cost_total": 369,
+      "mean_cost": 0.246,
+      "macro_f1": 0.9022062717687698,
+      "coverage": 0.6233333333333333,
+      "risk": 0.047058823529411764,
+      "false_expense": 22,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.022,
+      "false_expense_ci95_wilson": [
+        0.014572707764791058,
+        0.03308567334739963
+      ],
+      "coverage_ci95_wilson": [
+        0.5985264269075568,
+        0.6475101468481317
+      ],
+      "risk_ci95_wilson": [
+        0.035240102341195845,
+        0.06258414472183739
+      ]
+    },
+    {
+      "purchase": 0.6,
+      "expense": 0.55,
+      "n": 1500,
+      "cost_total": 351,
+      "mean_cost": 0.234,
+      "macro_f1": 0.9023007511977262,
+      "coverage": 0.6213333333333333,
+      "risk": 0.045064377682403435,
+      "false_expense": 20,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.02,
+      "false_expense_ci95_wilson": [
+        0.012983682916415136,
+        0.030690005229717786
+      ],
+      "coverage_ci95_wilson": [
+        0.5965060961337747,
+        0.6455406953447944
+      ],
+      "risk_ci95_wilson": [
+        0.03351046821930571,
+        0.06035314296478101
+      ]
+    },
+    {
+      "purchase": 0.6,
+      "expense": 0.6,
+      "n": 1500,
+      "cost_total": 327,
+      "mean_cost": 0.218,
+      "macro_f1": 0.9005609821573936,
+      "coverage": 0.616,
+      "risk": 0.04220779220779221,
+      "false_expense": 17,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.017,
+      "false_expense_ci95_wilson": [
+        0.010640689856816328,
+        0.027055958840229925
+      ],
+      "coverage_ci95_wilson": [
+        0.5911207028521586,
+        0.6402866692207594
+      ],
+      "risk_ci95_wilson": [
+        0.031027761532934142,
+        0.05717853496594867
+      ]
+    },
+    {
+      "purchase": 0.6,
+      "expense": 0.65,
+      "n": 1500,
+      "cost_total": 319,
+      "mean_cost": 0.21266666666666667,
+      "macro_f1": 0.8999773994203922,
+      "coverage": 0.614,
+      "risk": 0.04125950054288816,
+      "false_expense": 16,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.016,
+      "false_expense_ci95_wilson": [
+        0.009872242002277388,
+        0.02583206021173997
+      ],
+      "coverage_ci95_wilson": [
+        0.5891019848889326,
+        0.638315604906866
+      ],
+      "risk_ci95_wilson": [
+        0.030205896346976405,
+        0.05612399085607293
+      ]
+    },
+    {
+      "purchase": 0.6,
+      "expense": 0.7,
+      "n": 1500,
+      "cost_total": 323,
+      "mean_cost": 0.21533333333333332,
+      "macro_f1": 0.8974598379062568,
+      "coverage": 0.6113333333333333,
+      "risk": 0.04143947655398037,
+      "false_expense": 16,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.016,
+      "false_expense_ci95_wilson": [
+        0.009872242002277388,
+        0.02583206021173997
+      ],
+      "coverage_ci95_wilson": [
+        0.5864110402377631,
+        0.6356868398552098
+      ],
+      "risk_ci95_wilson": [
+        0.030338296629759516,
+        0.05636659491904814
+      ]
+    },
+    {
+      "purchase": 0.6,
+      "expense": 0.75,
+      "n": 1500,
+      "cost_total": 268,
+      "mean_cost": 0.17866666666666667,
+      "macro_f1": 0.8983837519467314,
+      "coverage": 0.6053333333333333,
+      "risk": 0.03524229074889868,
+      "false_expense": 10,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.01,
+      "false_expense_ci95_wilson": [
+        0.005440754445529249,
+        0.018309468870314774
+      ],
+      "coverage_ci95_wilson": [
+        0.58035923912081,
+        0.629769294140805
+      ],
+      "risk_ci95_wilson": [
+        0.025072927621072418,
+        0.04932757058443261
+      ]
+    },
+    {
+      "purchase": 0.6,
+      "expense": 0.8,
+      "n": 1500,
+      "cost_total": 255,
+      "mean_cost": 0.17,
+      "macro_f1": 0.8953100726751603,
+      "coverage": 0.5993333333333334,
+      "risk": 0.03337041156840934,
+      "false_expense": 8,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.008,
+      "false_expense_ci95_wilson": [
+        0.004059195818806103,
+        0.015706334530980144
+      ],
+      "coverage_ci95_wilson": [
+        0.5743113229414238,
+        0.6238478634888336
+      ],
+      "risk_ci95_wilson": [
+        0.023473509509892538,
+        0.04723819540459473
+      ]
+    },
+    {
+      "purchase": 0.6,
+      "expense": 0.85,
+      "n": 1500,
+      "cost_total": 227,
+      "mean_cost": 0.15133333333333332,
+      "macro_f1": 0.8903801970424268,
+      "coverage": 0.5886666666666667,
+      "risk": 0.02944507361268403,
+      "false_expense": 4,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.004,
+      "false_expense_ci95_wilson": [
+        0.0015565881404084308,
+        0.010239556277262253
+      ],
+      "coverage_ci95_wilson": [
+        0.5635689733481216,
+        0.6133113742708328
+      ],
+      "risk_ci95_wilson": [
+        0.020172114425772512,
+        0.04279456159651348
+      ]
+    },
+    {
+      "purchase": 0.6,
+      "expense": 0.9,
+      "n": 1500,
+      "cost_total": 228,
+      "mean_cost": 0.152,
+      "macro_f1": 0.8840169270304806,
+      "coverage": 0.5806666666666667,
+      "risk": 0.02870264064293915,
+      "false_expense": 3,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.003,
+      "false_expense_ci95_wilson": [
+        0.0010207838811386186,
+        0.008783014053503173
+      ],
+      "coverage_ci95_wilson": [
+        0.5555201165740521,
+        0.6054011019364253
+      ],
+      "risk_ci95_wilson": [
+        0.01951603531295533,
+        0.042028211679263835
+      ]
+    },
+    {
+      "purchase": 0.6,
+      "expense": 0.95,
+      "n": 1500,
+      "cost_total": 252,
+      "mean_cost": 0.168,
+      "macro_f1": 0.8626000254796202,
+      "coverage": 0.5573333333333333,
+      "risk": 0.028708133971291867,
+      "false_expense": 2,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.002,
+      "false_expense_ci95_wilson": [
+        0.000548643588120728,
+        0.007262807863492177
+      ],
+      "coverage_ci95_wilson": [
+        0.532082448795508,
+        0.5822913098152445
+      ],
+      "risk_ci95_wilson": [
+        0.01936648193267343,
+        0.042361190922974745
+      ]
+    },
+    {
+      "purchase": 0.65,
+      "expense": 0.5,
+      "n": 1500,
+      "cost_total": 375,
+      "mean_cost": 0.25,
+      "macro_f1": 0.8963196971596638,
+      "coverage": 0.6153333333333333,
+      "risk": 0.04550379198266522,
+      "false_expense": 22,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.022,
+      "false_expense_ci95_wilson": [
+        0.014572707764791058,
+        0.03308567334739963
+      ],
+      "coverage_ci95_wilson": [
+        0.590447748249693,
+        0.6396296963975183
+      ],
+      "risk_ci95_wilson": [
+        0.033838913556876946,
+        0.06093615070542194
+      ]
+    },
+    {
+      "purchase": 0.65,
+      "expense": 0.55,
+      "n": 1500,
+      "cost_total": 357,
+      "mean_cost": 0.238,
+      "macro_f1": 0.896423459571663,
+      "coverage": 0.6133333333333333,
+      "risk": 0.043478260869565216,
+      "false_expense": 20,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.02,
+      "false_expense_ci95_wilson": [
+        0.012983682916415136,
+        0.030690005229717786
+      ],
+      "coverage_ci95_wilson": [
+        0.588429176036808,
+        0.637658486333284
+      ],
+      "risk_ci95_wilson": [
+        0.03209001975525302,
+        0.0586630613282911
+      ]
+    },
+    {
+      "purchase": 0.65,
+      "expense": 0.6,
+      "n": 1500,
+      "cost_total": 333,
+      "mean_cost": 0.222,
+      "macro_f1": 0.8947126945595395,
+      "coverage": 0.608,
+      "risk": 0.04057017543859649,
+      "false_expense": 17,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.017,
+      "false_expense_ci95_wilson": [
+        0.010640689856816328,
+        0.027055958840229925
+      ],
+      "coverage_ci95_wilson": [
+        0.5830484470419595,
+        0.6323997959224814
+      ],
+      "risk_ci95_wilson": [
+        0.029575174327600283,
+        0.05541929504369091
+      ]
+    },
+    {
+      "purchase": 0.65,
+      "expense": 0.65,
+      "n": 1500,
+      "cost_total": 325,
+      "mean_cost": 0.21666666666666667,
+      "macro_f1": 0.8941381416535,
+      "coverage": 0.606,
+      "risk": 0.039603960396039604,
+      "false_expense": 16,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.016,
+      "false_expense_ci95_wilson": [
+        0.009872242002277388,
+        0.02583206021173997
+      ],
+      "coverage_ci95_wilson": [
+        0.5810314690548272,
+        0.6304269916324944
+      ],
+      "risk_ci95_wilson": [
+        0.028742343833794815,
+        0.05434049392280116
+      ]
+    },
+    {
+      "purchase": 0.65,
+      "expense": 0.7,
+      "n": 1500,
+      "cost_total": 329,
+      "mean_cost": 0.21933333333333332,
+      "macro_f1": 0.8916415204991927,
+      "coverage": 0.6033333333333334,
+      "risk": 0.039779005524861875,
+      "false_expense": 16,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.016,
+      "false_expense_ci95_wilson": [
+        0.009872242002277388,
+        0.02583206021173997
+      ],
+      "coverage_ci95_wilson": [
+        0.5783428369110308,
+        0.627795914073465
+      ],
+      "risk_ci95_wilson": [
+        0.028869984781957327,
+        0.05457851779747542
+      ]
+    },
+    {
+      "purchase": 0.65,
+      "expense": 0.75,
+      "n": 1500,
+      "cost_total": 274,
+      "mean_cost": 0.18266666666666667,
+      "macro_f1": 0.8925851430894665,
+      "coverage": 0.5973333333333334,
+      "risk": 0.033482142857142856,
+      "false_expense": 10,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.01,
+      "false_expense_ci95_wilson": [
+        0.005440754445529249,
+        0.018309468870314774
+      ],
+      "coverage_ci95_wilson": [
+        0.5722962090091096,
+        0.6218731951440285
+      ],
+      "risk_ci95_wilson": [
+        0.02355243527979281,
+        0.047395016846232665
+      ]
+    },
+    {
+      "purchase": 0.65,
+      "expense": 0.8,
+      "n": 1500,
+      "cost_total": 261,
+      "mean_cost": 0.174,
+      "macro_f1": 0.8895439250600182,
+      "coverage": 0.5913333333333334,
+      "risk": 0.03156708004509583,
+      "false_expense": 8,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.008,
+      "false_expense_ci95_wilson": [
+        0.004059195818806103,
+        0.015706334530980144
+      ],
+      "coverage_ci95_wilson": [
+        0.5662534269274725,
+        0.6159466303943079
+      ],
+      "risk_ci95_wilson": [
+        0.021929176154570504,
+        0.04524490766042494
+      ]
+    },
+    {
+      "purchase": 0.65,
+      "expense": 0.85,
+      "n": 1500,
+      "cost_total": 233,
+      "mean_cost": 0.15533333333333332,
+      "macro_f1": 0.884667183317733,
+      "coverage": 0.5806666666666667,
+      "risk": 0.027554535017221583,
+      "false_expense": 4,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.004,
+      "false_expense_ci95_wilson": [
+        0.0015565881404084308,
+        0.010239556277262253
+      ],
+      "coverage_ci95_wilson": [
+        0.5555201165740521,
+        0.6054011019364253
+      ],
+      "risk_ci95_wilson": [
+        0.018585388890333066,
+        0.04067272959273194
+      ]
+    },
+    {
+      "purchase": 0.65,
+      "expense": 0.9,
+      "n": 1500,
+      "cost_total": 234,
+      "mean_cost": 0.156,
+      "macro_f1": 0.8783548742047479,
+      "coverage": 0.5726666666666667,
+      "risk": 0.02677532013969732,
+      "false_expense": 3,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.003,
+      "false_expense_ci95_wilson": [
+        0.0010207838811386186,
+        0.008783014053503173
+      ],
+      "coverage_ci95_wilson": [
+        0.5474779727686473,
+        0.597484116633353
+      ],
+      "risk_ci95_wilson": [
+        0.017907034967980184,
+        0.03985729509656717
+      ]
+    },
+    {
+      "purchase": 0.65,
+      "expense": 0.95,
+      "n": 1500,
+      "cost_total": 258,
+      "mean_cost": 0.172,
+      "macro_f1": 0.8570889582270512,
+      "coverage": 0.5493333333333333,
+      "risk": 0.02669902912621359,
+      "false_expense": 2,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.002,
+      "false_expense_ci95_wilson": [
+        0.000548643588120728,
+        0.007262807863492177
+      ],
+      "coverage_ci95_wilson": [
+        0.5240596181566823,
+        0.5743550113455931
+      ],
+      "risk_ci95_wilson": [
+        0.01769672414469696,
+        0.04009388094150749
+      ]
+    },
+    {
+      "purchase": 0.7,
+      "expense": 0.5,
+      "n": 1500,
+      "cost_total": 375,
+      "mean_cost": 0.25,
+      "macro_f1": 0.8943475865568216,
+      "coverage": 0.6093333333333333,
+      "risk": 0.04266958424507659,
+      "false_expense": 22,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.022,
+      "false_expense_ci95_wilson": [
+        0.014572707764791058,
+        0.03308567334739963
+      ],
+      "coverage_ci95_wilson": [
+        0.584393339618495,
+        0.6337147581973586
+      ],
+      "risk_ci95_wilson": [
+        0.031368919896268686,
+        0.05779839547631175
+      ]
+    },
+    {
+      "purchase": 0.7,
+      "expense": 0.55,
+      "n": 1500,
+      "cost_total": 357,
+      "mean_cost": 0.238,
+      "macro_f1": 0.8944542682170021,
+      "coverage": 0.6073333333333333,
+      "risk": 0.04061470911086718,
+      "false_expense": 20,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.02,
+      "false_expense_ci95_wilson": [
+        0.012983682916415136,
+        0.030690005229717786
+      ],
+      "coverage_ci95_wilson": [
+        0.5823760729725632,
+        0.6317422425661711
+      ],
+      "risk_ci95_wilson": [
+        0.029607794847263544,
+        0.05547958075226185
+      ]
+    },
+    {
+      "purchase": 0.7,
+      "expense": 0.6,
+      "n": 1500,
+      "cost_total": 333,
+      "mean_cost": 0.222,
+      "macro_f1": 0.8927545220194791,
+      "coverage": 0.602,
+      "risk": 0.03765227021040975,
+      "false_expense": 17,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.017,
+      "false_expense_ci95_wilson": [
+        0.010640689856816328,
+        0.027055958840229925
+      ],
+      "coverage_ci95_wilson": [
+        0.5769988080153498,
+        0.6264800881177331
+      ],
+      "risk_ci95_wilson": [
+        0.02706774145359056,
+        0.05215388887870662
+      ]
+    },
+    {
+      "purchase": 0.7,
+      "expense": 0.65,
+      "n": 1500,
+      "cost_total": 325,
+      "mean_cost": 0.21666666666666667,
+      "macro_f1": 0.892182782853571,
+      "coverage": 0.6,
+      "risk": 0.03666666666666667,
+      "false_expense": 16,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.016,
+      "false_expense_ci95_wilson": [
+        0.009872242002277388,
+        0.02583206021173997
+      ],
+      "coverage_ci95_wilson": [
+        0.5749831227205979,
+        0.6245059911353656
+      ],
+      "risk_ci95_wilson": [
+        0.02622612644564075,
+        0.05104567619087606
+      ]
+    },
+    {
+      "purchase": 0.7,
+      "expense": 0.7,
+      "n": 1500,
+      "cost_total": 329,
+      "mean_cost": 0.21933333333333332,
+      "macro_f1": 0.8896964952799293,
+      "coverage": 0.5973333333333334,
+      "risk": 0.036830357142857144,
+      "false_expense": 16,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.016,
+      "false_expense_ci95_wilson": [
+        0.009872242002277388,
+        0.02583206021173997
+      ],
+      "coverage_ci95_wilson": [
+        0.5722962090091096,
+        0.6218731951440285
+      ],
+      "risk_ci95_wilson": [
+        0.026343735558793484,
+        0.051271557819916026
+      ]
+    },
+    {
+      "purchase": 0.7,
+      "expense": 0.75,
+      "n": 1500,
+      "cost_total": 274,
+      "mean_cost": 0.18266666666666667,
+      "macro_f1": 0.8906433419901522,
+      "coverage": 0.5913333333333334,
+      "risk": 0.030439684329199548,
+      "false_expense": 10,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.01,
+      "false_expense_ci95_wilson": [
+        0.005440754445529249,
+        0.018309468870314774
+      ],
+      "coverage_ci95_wilson": [
+        0.5662534269274725,
+        0.6159466303943079
+      ],
+      "risk_ci95_wilson": [
+        0.021003032058511756,
+        0.04392598336614674
+      ]
+    },
+    {
+      "purchase": 0.7,
+      "expense": 0.8,
+      "n": 1500,
+      "cost_total": 261,
+      "mean_cost": 0.174,
+      "macro_f1": 0.8876149189959378,
+      "coverage": 0.5853333333333334,
+      "risk": 0.02847380410022779,
+      "false_expense": 8,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.008,
+      "false_expense_ci95_wilson": [
+        0.004059195818806103,
+        0.015706334530980144
+      ],
+      "coverage_ci95_wilson": [
+        0.5602144637423114,
+        0.610016246748111
+      ],
+      "risk_ci95_wilson": [
+        0.019359852979391128,
+        0.041695859793171745
+      ]
+    },
+    {
+      "purchase": 0.7,
+      "expense": 0.85,
+      "n": 1500,
+      "cost_total": 233,
+      "mean_cost": 0.15533333333333332,
+      "macro_f1": 0.8827580071815154,
+      "coverage": 0.5746666666666667,
+      "risk": 0.024361948955916472,
+      "false_expense": 4,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.004,
+      "false_expense_ci95_wilson": [
+        0.0015565881404084308,
+        0.010239556277262253
+      ],
+      "coverage_ci95_wilson": [
+        0.5494878822298219,
+        0.5994639894492977
+      ],
+      "risk_ci95_wilson": [
+        0.015988591549782043,
+        0.03695581109308951
+      ]
+    },
+    {
+      "purchase": 0.7,
+      "expense": 0.9,
+      "n": 1500,
+      "cost_total": 234,
+      "mean_cost": 0.156,
+      "macro_f1": 0.8764691168015424,
+      "coverage": 0.5666666666666667,
+      "risk": 0.023529411764705882,
+      "false_expense": 3,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.003,
+      "false_expense_ci95_wilson": [
+        0.0010207838811386186,
+        0.008783014053503173
+      ],
+      "coverage_ci95_wilson": [
+        0.5414507398271358,
+        0.5915420027435068
+      ],
+      "risk_ci95_wilson": [
+        0.015282495342031459,
+        0.036063639666740456
+      ]
+    },
+    {
+      "purchase": 0.7,
+      "expense": 0.95,
+      "n": 1500,
+      "cost_total": 258,
+      "mean_cost": 0.172,
+      "macro_f1": 0.8552749487662977,
+      "coverage": 0.5433333333333333,
+      "risk": 0.023312883435582823,
+      "false_expense": 2,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.002,
+      "false_expense_ci95_wilson": [
+        0.000548643588120728,
+        0.007262807863492177
+      ],
+      "coverage_ci95_wilson": [
+        0.5180467941893838,
+        0.5683984884815338
+      ],
+      "risk_ci95_wilson": [
+        0.01497469096722238,
+        0.036123672910144955
+      ]
+    },
+    {
+      "purchase": 0.75,
+      "expense": 0.5,
+      "n": 1500,
+      "cost_total": 384,
+      "mean_cost": 0.256,
+      "macro_f1": 0.8876776741872096,
+      "coverage": 0.6013333333333334,
+      "risk": 0.04212860310421286,
+      "false_expense": 22,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.022,
+      "false_expense_ci95_wilson": [
+        0.014572707764791058,
+        0.03308567334739963
+      ],
+      "coverage_ci95_wilson": [
+        0.5763268652176529,
+        0.6258221034897239
+      ],
+      "risk_ci95_wilson": [
+        0.03084530839064258,
+        0.057295345852141716
+      ]
+    },
+    {
+      "purchase": 0.75,
+      "expense": 0.55,
+      "n": 1500,
+      "cost_total": 366,
+      "mean_cost": 0.244,
+      "macro_f1": 0.8877931004214684,
+      "coverage": 0.5993333333333334,
+      "risk": 0.04004449388209121,
+      "false_expense": 20,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.02,
+      "false_expense_ci95_wilson": [
+        0.012983682916415136,
+        0.030690005229717786
+      ],
+      "coverage_ci95_wilson": [
+        0.5743113229414238,
+        0.6238478634888336
+      ],
+      "risk_ci95_wilson": [
+        0.029063586198563255,
+        0.054939488848255544
+      ]
+    },
+    {
+      "purchase": 0.75,
+      "expense": 0.6,
+      "n": 1500,
+      "cost_total": 342,
+      "mean_cost": 0.228,
+      "macro_f1": 0.8861207752929984,
+      "coverage": 0.594,
+      "risk": 0.037037037037037035,
+      "false_expense": 17,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.017,
+      "false_expense_ci95_wilson": [
+        0.010640689856816328,
+        0.027055958840229925
+      ],
+      "coverage_ci95_wilson": [
+        0.568938634830387,
+        0.6185811321942188
+      ],
+      "risk_ci95_wilson": [
+        0.026492238713309073,
+        0.05155673647916551
+      ]
+    },
+    {
+      "purchase": 0.75,
+      "expense": 0.65,
+      "n": 1500,
+      "cost_total": 334,
+      "mean_cost": 0.22266666666666668,
+      "macro_f1": 0.8855575472493737,
+      "coverage": 0.592,
+      "risk": 0.036036036036036036,
+      "false_expense": 16,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.016,
+      "false_expense_ci95_wilson": [
+        0.009872242002277388,
+        0.02583206021173997
+      ],
+      "coverage_ci95_wilson": [
+        0.5669246580963194,
+        0.6166053266511671
+      ],
+      "risk_ci95_wilson": [
+        0.02564014862232797,
+        0.05042881873696335
+      ]
+    },
+    {
+      "purchase": 0.75,
+      "expense": 0.7,
+      "n": 1500,
+      "cost_total": 338,
+      "mean_cost": 0.22533333333333333,
+      "macro_f1": 0.8830911787992967,
+      "coverage": 0.5893333333333334,
+      "risk": 0.03619909502262444,
+      "false_expense": 16,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.016,
+      "false_expense_ci95_wilson": [
+        0.009872242002277388,
+        0.02583206021173997
+      ],
+      "coverage_ci95_wilson": [
+        0.5642400161487289,
+        0.6139702588959322
+      ],
+      "risk_ci95_wilson": [
+        0.025756686662145423,
+        0.05065499489055754
+      ]
+    },
+    {
+      "purchase": 0.75,
+      "expense": 0.75,
+      "n": 1500,
+      "cost_total": 283,
+      "mean_cost": 0.18866666666666668,
+      "macro_f1": 0.8840564803914797,
+      "coverage": 0.5833333333333334,
+      "risk": 0.029714285714285714,
+      "false_expense": 10,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.01,
+      "false_expense_ci95_wilson": [
+        0.005440754445529249,
+        0.018309468870314774
+      ],
+      "coverage_ci95_wilson": [
+        0.5582023202927646,
+        0.6080386079205387
+      ],
+      "risk_ci95_wilson": [
+        0.020357264125818956,
+        0.04318259082780039
+      ]
+    },
+    {
+      "purchase": 0.75,
+      "expense": 0.8,
+      "n": 1500,
+      "cost_total": 270,
+      "mean_cost": 0.18,
+      "macro_f1": 0.8810588124814179,
+      "coverage": 0.5773333333333334,
+      "risk": 0.02771362586605081,
+      "false_expense": 8,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.008,
+      "false_expense_ci95_wilson": [
+        0.004059195818806103,
+        0.015706334530980144
+      ],
+      "coverage_ci95_wilson": [
+        0.5521684105294159,
+        0.6021031708525294
+      ],
+      "risk_ci95_wilson": [
+        0.01869309362185887,
+        0.04090565083322755
+      ]
+    },
+    {
+      "purchase": 0.75,
+      "expense": 0.85,
+      "n": 1500,
+      "cost_total": 242,
+      "mean_cost": 0.16133333333333333,
+      "macro_f1": 0.8762522290445419,
+      "coverage": 0.5666666666666667,
+      "risk": 0.023529411764705882,
+      "false_expense": 4,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.004,
+      "false_expense_ci95_wilson": [
+        0.0015565881404084308,
+        0.010239556277262253
+      ],
+      "coverage_ci95_wilson": [
+        0.5414507398271358,
+        0.5915420027435068
+      ],
+      "risk_ci95_wilson": [
+        0.015282495342031459,
+        0.036063639666740456
+      ]
+    },
+    {
+      "purchase": 0.75,
+      "expense": 0.9,
+      "n": 1500,
+      "cost_total": 243,
+      "mean_cost": 0.162,
+      "macro_f1": 0.8700118423431809,
+      "coverage": 0.5586666666666666,
+      "risk": 0.022673031026252982,
+      "false_expense": 3,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.003,
+      "false_expense_ci95_wilson": [
+        0.0010207838811386186,
+        0.008783014053503173
+      ],
+      "coverage_ci95_wilson": [
+        0.5334202261839628,
+        0.5836133872782024
+      ],
+      "risk_ci95_wilson": [
+        0.014562363662112865,
+        0.0351399388109779
+      ]
+    },
+    {
+      "purchase": 0.75,
+      "expense": 0.95,
+      "n": 1500,
+      "cost_total": 267,
+      "mean_cost": 0.178,
+      "macro_f1": 0.8489616750994536,
+      "coverage": 0.5353333333333333,
+      "risk": 0.0224159402241594,
+      "false_expense": 2,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.002,
+      "false_expense_ci95_wilson": [
+        0.000548643588120728,
+        0.007262807863492177
+      ],
+      "coverage_ci95_wilson": [
+        0.5100354041109946,
+        0.560450749451446
+      ],
+      "risk_ci95_wilson": [
+        0.014225417243715765,
+        0.035154121183731554
+      ]
+    },
+    {
+      "purchase": 0.8,
+      "expense": 0.5,
+      "n": 1500,
+      "cost_total": 387,
+      "mean_cost": 0.258,
+      "macro_f1": 0.8849910324433757,
+      "coverage": 0.5973333333333334,
+      "risk": 0.041294642857142856,
+      "false_expense": 22,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.022,
+      "false_expense_ci95_wilson": [
+        0.014572707764791058,
+        0.03308567334739963
+      ],
+      "coverage_ci95_wilson": [
+        0.5722962090091096,
+        0.6218731951440285
+      ],
+      "risk_ci95_wilson": [
+        0.0301058834205385,
+        0.05639986496174971
+      ]
+    },
+    {
+      "purchase": 0.8,
+      "expense": 0.55,
+      "n": 1500,
+      "cost_total": 369,
+      "mean_cost": 0.246,
+      "macro_f1": 0.8851098861175334,
+      "coverage": 0.5953333333333334,
+      "risk": 0.03919372900335946,
+      "false_expense": 20,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.02,
+      "false_expense_ci95_wilson": [
+        0.012983682916415136,
+        0.030690005229717786
+      ],
+      "coverage_ci95_wilson": [
+        0.5702815223732002,
+        0.6198980995028186
+      ],
+      "risk_ci95_wilson": [
+        0.02831467834773652,
+        0.05402034095187559
+      ]
+    },
+    {
+      "purchase": 0.8,
+      "expense": 0.6,
+      "n": 1500,
+      "cost_total": 345,
+      "mean_cost": 0.23,
+      "macro_f1": 0.883448743676213,
+      "coverage": 0.59,
+      "risk": 0.03615819209039548,
+      "false_expense": 17,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.017,
+      "false_expense_ci95_wilson": [
+        0.010640689856816328,
+        0.027055958840229925
+      ],
+      "coverage_ci95_wilson": [
+        0.5649111059889158,
+        0.6146290964814514
+      ],
+      "risk_ci95_wilson": [
+        0.025727452945617107,
+        0.050598260878201934
+      ]
+    },
+    {
+      "purchase": 0.8,
+      "expense": 0.65,
+      "n": 1500,
+      "cost_total": 337,
+      "mean_cost": 0.22466666666666665,
+      "macro_f1": 0.8828888468407469,
+      "coverage": 0.588,
+      "risk": 0.035147392290249435,
+      "false_expense": 16,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.016,
+      "false_expense_ci95_wilson": [
+        0.009872242002277388,
+        0.02583206021173997
+      ],
+      "coverage_ci95_wilson": [
+        0.5628979775526101,
+        0.612652442640638
+      ],
+      "risk_ci95_wilson": [
+        0.024869999684491724,
+        0.04945645926037156
+      ]
+    },
+    {
+      "purchase": 0.8,
+      "expense": 0.7,
+      "n": 1500,
+      "cost_total": 341,
+      "mean_cost": 0.22733333333333333,
+      "macro_f1": 0.8804311444199989,
+      "coverage": 0.5853333333333334,
+      "risk": 0.03530751708428246,
+      "false_expense": 16,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.016,
+      "false_expense_ci95_wilson": [
+        0.009872242002277388,
+        0.02583206021173997
+      ],
+      "coverage_ci95_wilson": [
+        0.5602144637423114,
+        0.610016246748111
+      ],
+      "risk_ci95_wilson": [
+        0.024983801944170533,
+        0.049679799049079834
+      ]
+    },
+    {
+      "purchase": 0.8,
+      "expense": 0.75,
+      "n": 1500,
+      "cost_total": 286,
+      "mean_cost": 0.19066666666666668,
+      "macro_f1": 0.8814030062448758,
+      "coverage": 0.5793333333333334,
+      "risk": 0.028768699654775604,
+      "false_expense": 10,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.01,
+      "false_expense_ci95_wilson": [
+        0.005440754445529249,
+        0.018309468870314774
+      ],
+      "coverage_ci95_wilson": [
+        0.554179294525901,
+        0.6040820691331636
+      ],
+      "risk_ci95_wilson": [
+        0.019561122766429233,
+        0.04212414467428093
+      ]
+    },
+    {
+      "purchase": 0.8,
+      "expense": 0.8,
+      "n": 1500,
+      "cost_total": 273,
+      "mean_cost": 0.182,
+      "macro_f1": 0.8784179936755597,
+      "coverage": 0.5733333333333334,
+      "risk": 0.026744186046511628,
+      "false_expense": 8,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.008,
+      "false_expense_ci95_wilson": [
+        0.004059195818806103,
+        0.015706334530980144
+      ],
+      "coverage_ci95_wilson": [
+        0.5481478962869555,
+        0.5981441205407514
+      ],
+      "risk_ci95_wilson": [
+        0.017886137296560085,
+        0.0398113236342189
+      ]
+    },
+    {
+      "purchase": 0.8,
+      "expense": 0.85,
+      "n": 1500,
+      "cost_total": 245,
+      "mean_cost": 0.16333333333333333,
+      "macro_f1": 0.8736318734641982,
+      "coverage": 0.5626666666666666,
+      "risk": 0.022511848341232227,
+      "false_expense": 4,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.004,
+      "false_expense_ci95_wilson": [
+        0.0015565881404084308,
+        0.010239556277262253
+      ],
+      "coverage_ci95_wilson": [
+        0.5374346570595402,
+        0.5875785209568637
+      ],
+      "risk_ci95_wilson": [
+        0.014458507840996315,
+        0.03489206163798804
+      ]
+    },
+    {
+      "purchase": 0.8,
+      "expense": 0.9,
+      "n": 1500,
+      "cost_total": 246,
+      "mean_cost": 0.164,
+      "macro_f1": 0.8674122145095532,
+      "coverage": 0.5546666666666666,
+      "risk": 0.021634615384615384,
+      "false_expense": 3,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.003,
+      "false_expense_ci95_wilson": [
+        0.0010207838811386186,
+        0.008783014053503173
+      ],
+      "coverage_ci95_wilson": [
+        0.5294074423376444,
+        0.5796466065702824
+      ],
+      "risk_ci95_wilson": [
+        0.013728031167878255,
+        0.0339382557819307
+      ]
+    },
+    {
+      "purchase": 0.8,
+      "expense": 0.95,
+      "n": 1500,
+      "cost_total": 270,
+      "mean_cost": 0.18,
+      "macro_f1": 0.846424151692278,
+      "coverage": 0.5313333333333333,
+      "risk": 0.02132998745294856,
+      "false_expense": 2,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.002,
+      "false_expense_ci95_wilson": [
+        0.000548643588120728,
+        0.007262807863492177
+      ],
+      "coverage_ci95_wilson": [
+        0.5060321485558374,
+        0.5564744404523645
+      ],
+      "risk_ci95_wilson": [
+        0.013359377777686456,
+        0.033892744853950066
+      ]
+    },
+    {
+      "purchase": 0.85,
+      "expense": 0.5,
+      "n": 1500,
+      "cost_total": 404,
+      "mean_cost": 0.2693333333333333,
+      "macro_f1": 0.8728007979740514,
+      "coverage": 0.584,
+      "risk": 0.0410958904109589,
+      "false_expense": 22,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.022,
+      "false_expense_ci95_wilson": [
+        0.014572707764791058,
+        0.03308567334739963
+      ],
+      "coverage_ci95_wilson": [
+        0.5588729879930964,
+        0.608697867645913
+      ],
+      "risk_ci95_wilson": [
+        0.029830415235673986,
+        0.05636859034693303
+      ]
+    },
+    {
+      "purchase": 0.85,
+      "expense": 0.55,
+      "n": 1500,
+      "cost_total": 386,
+      "mean_cost": 0.25733333333333336,
+      "macro_f1": 0.8729343051788429,
+      "coverage": 0.582,
+      "risk": 0.038946162657502864,
+      "false_expense": 20,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.02,
+      "false_expense_ci95_wilson": [
+        0.012983682916415136,
+        0.030690005229717786
+      ],
+      "coverage_ci95_wilson": [
+        0.5568611250800889,
+        0.6067199482818012
+      ],
+      "risk_ci95_wilson": [
+        0.028002304115111783,
+        0.05392979215838917
+      ]
+    },
+    {
+      "purchase": 0.85,
+      "expense": 0.6,
+      "n": 1500,
+      "cost_total": 362,
+      "mean_cost": 0.24133333333333334,
+      "macro_f1": 0.8713188088778203,
+      "coverage": 0.5766666666666667,
+      "risk": 0.035838150289017344,
+      "false_expense": 17,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.017,
+      "false_expense_ci95_wilson": [
+        0.010640689856816328,
+        0.027055958840229925
+      ],
+      "coverage_ci95_wilson": [
+        0.5514982088312966,
+        0.6014434451249423
+      ],
+      "risk_ci95_wilson": [
+        0.025360960967979698,
+        0.05041979068959292
+      ]
+    },
+    {
+      "purchase": 0.85,
+      "expense": 0.65,
+      "n": 1500,
+      "cost_total": 354,
+      "mean_cost": 0.236,
+      "macro_f1": 0.8707731903420871,
+      "coverage": 0.5746666666666667,
+      "risk": 0.03480278422273782,
+      "false_expense": 16,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.016,
+      "false_expense_ci95_wilson": [
+        0.009872242002277388,
+        0.02583206021173997
+      ],
+      "coverage_ci95_wilson": [
+        0.5494878822298219,
+        0.5994639894492977
+      ],
+      "risk_ci95_wilson": [
+        0.024485491794526408,
+        0.04924793615618455
+      ]
+    },
+    {
+      "purchase": 0.85,
+      "expense": 0.7,
+      "n": 1500,
+      "cost_total": 358,
+      "mean_cost": 0.23866666666666667,
+      "macro_f1": 0.8683482605142921,
+      "coverage": 0.572,
+      "risk": 0.03496503496503497,
+      "false_expense": 16,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.016,
+      "false_expense_ci95_wilson": [
+        0.009872242002277388,
+        0.02583206021173997
+      ],
+      "coverage_ci95_wilson": [
+        0.5468080955156048,
+        0.5968240664606889
+      ],
+      "risk_ci95_wilson": [
+        0.024600146425720518,
+        0.04947549494346119
+      ]
+    },
+    {
+      "purchase": 0.85,
+      "expense": 0.75,
+      "n": 1500,
+      "cost_total": 303,
+      "mean_cost": 0.202,
+      "macro_f1": 0.8693516083619789,
+      "coverage": 0.566,
+      "risk": 0.028268551236749116,
+      "false_expense": 10,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.01,
+      "false_expense_ci95_wilson": [
+        0.005440754445529249,
+        0.018309468870314774
+      ],
+      "coverage_ci95_wilson": [
+        0.5407812777677168,
+        0.5908815373772192
+      ],
+      "risk_ci95_wilson": [
+        0.019068815113802373,
+        0.04171793286205271
+      ]
+    },
+    {
+      "purchase": 0.85,
+      "expense": 0.8,
+      "n": 1500,
+      "cost_total": 290,
+      "mean_cost": 0.19333333333333333,
+      "macro_f1": 0.8664177942068408,
+      "coverage": 0.56,
+      "risk": 0.02619047619047619,
+      "false_expense": 8,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.008,
+      "false_expense_ci95_wilson": [
+        0.004059195818806103,
+        0.015706334530980144
+      ],
+      "coverage_ci95_wilson": [
+        0.5347581865728533,
+        0.5849352817407251
+      ],
+      "risk_ci95_wilson": [
+        0.017358431564025584,
+        0.039336411194180076
+      ]
+    },
+    {
+      "purchase": 0.85,
+      "expense": 0.85,
+      "n": 1500,
+      "cost_total": 262,
+      "mean_cost": 0.17466666666666666,
+      "macro_f1": 0.861715718858576,
+      "coverage": 0.5493333333333333,
+      "risk": 0.021844660194174758,
+      "false_expense": 4,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.004,
+      "false_expense_ci95_wilson": [
+        0.0015565881404084308,
+        0.010239556277262253
+      ],
+      "coverage_ci95_wilson": [
+        0.5240596181566823,
+        0.5743550113455931
+      ],
+      "risk_ci95_wilson": [
+        0.013861733181072637,
+        0.034265185803451864
+      ]
+    },
+    {
+      "purchase": 0.85,
+      "expense": 0.9,
+      "n": 1500,
+      "cost_total": 263,
+      "mean_cost": 0.17533333333333334,
+      "macro_f1": 0.8555763555763556,
+      "coverage": 0.5413333333333333,
+      "risk": 0.020935960591133004,
+      "false_expense": 3,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.003,
+      "false_expense_ci95_wilson": [
+        0.0010207838811386186,
+        0.008783014053503173
+      ],
+      "coverage_ci95_wilson": [
+        0.5160433358723321,
+        0.5664121645214663
+      ],
+      "risk_ci95_wilson": [
+        0.0131118353967824,
+        0.0332715132447469
+      ]
+    },
+    {
+      "purchase": 0.85,
+      "expense": 0.95,
+      "n": 1500,
+      "cost_total": 287,
+      "mean_cost": 0.19133333333333333,
+      "macro_f1": 0.8348266109064713,
+      "coverage": 0.518,
+      "risk": 0.02059202059202059,
+      "false_expense": 2,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.002,
+      "false_expense_ci95_wilson": [
+        0.000548643588120728,
+        0.007262807863492177
+      ],
+      "coverage_ci95_wilson": [
+        0.4926996709457834,
+        0.5432083695482901
+      ],
+      "risk_ci95_wilson": [
+        0.0127142352794846,
+        0.03318683518214986
+      ]
+    },
+    {
+      "purchase": 0.9,
+      "expense": 0.5,
+      "n": 1500,
+      "cost_total": 419,
+      "mean_cost": 0.2793333333333333,
+      "macro_f1": 0.8610654461204668,
+      "coverage": 0.57,
+      "risk": 0.03976608187134503,
+      "false_expense": 22,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.022,
+      "false_expense_ci95_wilson": [
+        0.014572707764791058,
+        0.03308567334739963
+      ],
+      "coverage_ci95_wilson": [
+        0.5447987410768078,
+        0.5948436386223668
+      ],
+      "risk_ci95_wilson": [
+        0.028594675290963923,
+        0.05505459208294955
+      ]
+    },
+    {
+      "purchase": 0.9,
+      "expense": 0.55,
+      "n": 1500,
+      "cost_total": 401,
+      "mean_cost": 0.2673333333333333,
+      "macro_f1": 0.8612119098173951,
+      "coverage": 0.568,
+      "risk": 0.03755868544600939,
+      "false_expense": 20,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.02,
+      "false_expense_ci95_wilson": [
+        0.012983682916415136,
+        0.030690005229717786
+      ],
+      "coverage_ci95_wilson": [
+        0.5427898020604768,
+        0.5928627953615785
+      ],
+      "risk_ci95_wilson": [
+        0.026728568808893856,
+        0.052540153360953114
+      ]
+    },
+    {
+      "purchase": 0.9,
+      "expense": 0.6,
+      "n": 1500,
+      "cost_total": 377,
+      "mean_cost": 0.25133333333333335,
+      "macro_f1": 0.859637679705113,
+      "coverage": 0.5626666666666666,
+      "risk": 0.034360189573459717,
+      "false_expense": 17,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.017,
+      "false_expense_ci95_wilson": [
+        0.010640689856816328,
+        0.027055958840229925
+      ],
+      "coverage_ci95_wilson": [
+        0.5374346570595402,
+        0.5875785209568637
+      ],
+      "risk_ci95_wilson": [
+        0.024028747453604525,
+        0.04891113791920156
+      ]
+    },
+    {
+      "purchase": 0.9,
+      "expense": 0.65,
+      "n": 1500,
+      "cost_total": 369,
+      "mean_cost": 0.246,
+      "macro_f1": 0.8591046842009744,
+      "coverage": 0.5606666666666666,
+      "risk": 0.03329369797859691,
+      "false_expense": 16,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.016,
+      "false_expense_ci95_wilson": [
+        0.009872242002277388,
+        0.02583206021173997
+      ],
+      "coverage_ci95_wilson": [
+        0.5354272354472459,
+        0.5855961602920386
+      ],
+      "risk_ci95_wilson": [
+        0.023133765786861382,
+        0.04769781828836407
+      ]
+    },
+    {
+      "purchase": 0.9,
+      "expense": 0.7,
+      "n": 1500,
+      "cost_total": 373,
+      "mean_cost": 0.24866666666666667,
+      "macro_f1": 0.856710517283962,
+      "coverage": 0.558,
+      "risk": 0.03345280764635603,
+      "false_expense": 16,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.016,
+      "false_expense_ci95_wilson": [
+        0.009872242002277388,
+        0.02583206021173997
+      ],
+      "coverage_ci95_wilson": [
+        0.5327513146255058,
+        0.5829523714109532
+      ],
+      "risk_ci95_wilson": [
+        0.023244797130658468,
+        0.04792374266116339
+      ]
+    },
+    {
+      "purchase": 0.9,
+      "expense": 0.75,
+      "n": 1500,
+      "cost_total": 318,
+      "mean_cost": 0.212,
+      "macro_f1": 0.8577403598215191,
+      "coverage": 0.552,
+      "risk": 0.026570048309178744,
+      "false_expense": 10,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.01,
+      "false_expense_ci95_wilson": [
+        0.005440754445529249,
+        0.018309468870314774
+      ],
+      "coverage_ci95_wilson": [
+        0.5267331658766717,
+        0.5770011733284294
+      ],
+      "risk_ci95_wilson": [
+        0.017610920801031233,
+        0.039901791884050866
+      ]
+    },
+    {
+      "purchase": 0.9,
+      "expense": 0.8,
+      "n": 1500,
+      "cost_total": 305,
+      "mean_cost": 0.20333333333333334,
+      "macro_f1": 0.8548531198768959,
+      "coverage": 0.546,
+      "risk": 0.02442002442002442,
+      "false_expense": 8,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.008,
+      "false_expense_ci95_wilson": [
+        0.004059195818806103,
+        0.015706334530980144
+      ],
+      "coverage_ci95_wilson": [
+        0.5207187064924006,
+        0.5710462858813428
+      ],
+      "risk_ci95_wilson": [
+        0.01586294065990817,
+        0.03741762554239307
+      ]
+    },
+    {
+      "purchase": 0.9,
+      "expense": 0.85,
+      "n": 1500,
+      "cost_total": 277,
+      "mean_cost": 0.18466666666666667,
+      "macro_f1": 0.8502270374424808,
+      "coverage": 0.5353333333333333,
+      "risk": 0.019925280199252802,
+      "false_expense": 4,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.004,
+      "false_expense_ci95_wilson": [
+        0.0015565881404084308,
+        0.010239556277262253
+      ],
+      "coverage_ci95_wilson": [
+        0.5100354041109946,
+        0.560450749451446
+      ],
+      "risk_ci95_wilson": [
+        0.012301349668838191,
+        0.032120585308426326
+      ]
+    },
+    {
+      "purchase": 0.9,
+      "expense": 0.9,
+      "n": 1500,
+      "cost_total": 278,
+      "mean_cost": 0.18533333333333332,
+      "macro_f1": 0.8441623921588203,
+      "coverage": 0.5273333333333333,
+      "risk": 0.018963337547408345,
+      "false_expense": 3,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.003,
+      "false_expense_ci95_wilson": [
+        0.0010207838811386186,
+        0.008783014053503173
+      ],
+      "coverage_ci95_wilson": [
+        0.5020305157450207,
+        0.5524965087089426
+      ],
+      "risk_ci95_wilson": [
+        0.01152516519382015,
+        0.03105119823707672
+      ]
+    },
+    {
+      "purchase": 0.9,
+      "expense": 0.95,
+      "n": 1500,
+      "cost_total": 302,
+      "mean_cost": 0.20133333333333334,
+      "macro_f1": 0.8236358179278814,
+      "coverage": 0.504,
+      "risk": 0.018518518518518517,
+      "false_expense": 2,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.002,
+      "false_expense_ci95_wilson": [
+        0.000548643588120728,
+        0.007262807863492177
+      ],
+      "coverage_ci95_wilson": [
+        0.47871990072702675,
+        0.5292596638272119
+      ],
+      "risk_ci95_wilson": [
+        0.011062612290256095,
+        0.030842785804385126
+      ]
+    },
+    {
+      "purchase": 0.95,
+      "expense": 0.5,
+      "n": 1500,
+      "cost_total": 446,
+      "mean_cost": 0.29733333333333334,
+      "macro_f1": 0.8389807912119126,
+      "coverage": 0.544,
+      "risk": 0.03676470588235294,
+      "false_expense": 22,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.022,
+      "false_expense_ci95_wilson": [
+        0.014572707764791058,
+        0.03308567334739963
+      ],
+      "coverage_ci95_wilson": [
+        0.5187147042461345,
+        0.5690605058504895
+      ],
+      "risk_ci95_wilson": [
+        0.02587220297271111,
+        0.05199829032062301
+      ]
+    },
+    {
+      "purchase": 0.95,
+      "expense": 0.55,
+      "n": 1500,
+      "cost_total": 428,
+      "mean_cost": 0.2853333333333333,
+      "macro_f1": 0.8391487601482884,
+      "coverage": 0.542,
+      "risk": 0.03444034440344403,
+      "false_expense": 20,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.02,
+      "false_expense_ci95_wilson": [
+        0.012983682916415136,
+        0.030690005229717786
+      ],
+      "coverage_ci95_wilson": [
+        0.5167111100180196,
+        0.5670743178014853
+      ],
+      "risk_ci95_wilson": [
+        0.023934031463609326,
+        0.049325544399606
+      ]
+    },
+    {
+      "purchase": 0.95,
+      "expense": 0.6,
+      "n": 1500,
+      "cost_total": 404,
+      "mean_cost": 0.2693333333333333,
+      "macro_f1": 0.8376437856301907,
+      "coverage": 0.5366666666666666,
+      "risk": 0.031055900621118012,
+      "false_expense": 17,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.017,
+      "false_expense_ci95_wilson": [
+        0.010640689856816328,
+        0.027055958840229925
+      ],
+      "coverage_ci95_wilson": [
+        0.511370183680024,
+        0.5617758247338294
+      ],
+      "risk_ci95_wilson": [
+        0.021122703942359364,
+        0.04544344228263257
+      ]
+    },
+    {
+      "purchase": 0.95,
+      "expense": 0.65,
+      "n": 1500,
+      "cost_total": 396,
+      "mean_cost": 0.264,
+      "macro_f1": 0.8371317554616983,
+      "coverage": 0.5346666666666666,
+      "risk": 0.029925187032418952,
+      "false_expense": 16,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.016,
+      "false_expense_ci95_wilson": [
+        0.009872242002277388,
+        0.02583206021173997
+      ],
+      "coverage_ci95_wilson": [
+        0.509368082054686,
+        0.559788144082048
+      ],
+      "risk_ci95_wilson": [
+        0.020190803312457525,
+        0.04414127870347813
+      ]
+    },
+    {
+      "purchase": 0.95,
+      "expense": 0.7,
+      "n": 1500,
+      "cost_total": 400,
+      "mean_cost": 0.26666666666666666,
+      "macro_f1": 0.8347901440999675,
+      "coverage": 0.532,
+      "risk": 0.03007518796992481,
+      "false_expense": 16,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.016,
+      "false_expense_ci95_wilson": [
+        0.009872242002277388,
+        0.02583206021173997
+      ],
+      "coverage_ci95_wilson": [
+        0.5066992450580894,
+        0.5571372713758191
+      ],
+      "risk_ci95_wilson": [
+        0.020292419129846688,
+        0.04436058459103822
+      ]
+    },
+    {
+      "purchase": 0.95,
+      "expense": 0.75,
+      "n": 1500,
+      "cost_total": 345,
+      "mean_cost": 0.23,
+      "macro_f1": 0.8358629375528972,
+      "coverage": 0.526,
+      "risk": 0.022813688212927757,
+      "false_expense": 10,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.01,
+      "false_expense_ci95_wilson": [
+        0.005440754445529249,
+        0.018309468870314774
+      ],
+      "coverage_ci95_wilson": [
+        0.5006969983471379,
+        0.5511701712554127
+      ],
+      "risk_ci95_wilson": [
+        0.01447866423933453,
+        0.0357728184214688
+      ]
+    },
+    {
+      "purchase": 0.95,
+      "expense": 0.8,
+      "n": 1500,
+      "cost_total": 332,
+      "mean_cost": 0.22133333333333333,
+      "macro_f1": 0.8330541973659663,
+      "coverage": 0.52,
+      "risk": 0.020512820512820513,
+      "false_expense": 8,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.008,
+      "false_expense_ci95_wilson": [
+        0.004059195818806103,
+        0.015706334530980144
+      ],
+      "coverage_ci95_wilson": [
+        0.4946983961868164,
+        0.5451994265843765
+      ],
+      "risk_ci95_wilson": [
+        0.01266518554798456,
+        0.033060207536757785
+      ]
+    },
+    {
+      "purchase": 0.95,
+      "expense": 0.85,
+      "n": 1500,
+      "cost_total": 304,
+      "mean_cost": 0.20266666666666666,
+      "macro_f1": 0.8285559319750962,
+      "coverage": 0.5093333333333333,
+      "risk": 0.015706806282722512,
+      "false_expense": 4,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.004,
+      "false_expense_ci95_wilson": [
+        0.0015565881404084308,
+        0.010239556277262253
+      ],
+      "coverage_ci95_wilson": [
+        0.48404319567128085,
+        0.534575788288609
+      ],
+      "risk_ci95_wilson": [
+        0.009007399707682513,
+        0.027251984961979673
+      ]
+    },
+    {
+      "purchase": 0.95,
+      "expense": 0.9,
+      "n": 1500,
+      "cost_total": 305,
+      "mean_cost": 0.20333333333333334,
+      "macro_f1": 0.8226187057708797,
+      "coverage": 0.5013333333333333,
+      "risk": 0.014627659574468085,
+      "false_expense": 3,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.003,
+      "false_expense_ci95_wilson": [
+        0.0010207838811386186,
+        0.008783014053503173
+      ],
+      "coverage_ci95_wilson": [
+        0.4760593288883664,
+        0.5266005259630463
+      ],
+      "risk_ci95_wilson": [
+        0.00818714808421609,
+        0.026001845545497483
+      ]
+    },
+    {
+      "purchase": 0.95,
+      "expense": 0.95,
+      "n": 1500,
+      "cost_total": 329,
+      "mean_cost": 0.21933333333333332,
+      "macro_f1": 0.802474264011022,
+      "coverage": 0.478,
+      "risk": 0.01394700139470014,
+      "false_expense": 2,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.002,
+      "false_expense_ci95_wilson": [
+        0.000548643588120728,
+        0.007262807863492177
+      ],
+      "coverage_ci95_wilson": [
+        0.45280992064671344,
+        0.5033024743049745
+      ],
+      "risk_ci95_wilson": [
+        0.007593074260933174,
+        0.025481409079271836
+      ]
+    }
+  ],
+  "note": "All five outer evaluation folds. Per-fold T/threshold originated from inner OOF, never pooled/outer tuning. Pooled ECE uses pooled bin counts, not average of per-fold ECES. Synthetic development, not HTTP or locked evidence.",
+  "csv_sha256": {
+    "reliability": "93709d0425674df7e22aca4d3e95d898970f4641582d8c9b28cdc947d0a685da",
+    "risk_coverage": "8670fde4e33e0418f249c190d43a1292bc74f1f3b9ee8357a5b41c39cfaad0e8"
+  },
+  "script_sha256": "844d46d205042ea8b2826c6d9ae4d152be7689ecb1dc6435fbe6e23358d07424"
+}

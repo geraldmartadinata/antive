@@ -1,0 +1,98 @@
+signals	after_label	after_note_fictional
+000000	1	Pulang kerja aku spontan ambil tumbler di kasir.
+000000	0	Kabel putus di perjalanan; aku cek kebutuhan lalu memilih yang cukup.
+000001	1	Kuambil camilan koleksi sebelum sempat menimbang kebutuhan.
+000010	0	Koper rusak sesaat sebelum berangkat; kupilih pengganti minimal.
+000011	0	Kran jebol, aku hitung biaya perbaikan dan membeli suku cadang.
+000100	0	Aku bandingkan dua penawaran setelah membahas kebutuhan bersama.
+000101	0	Akhirnya helm itu kupilih dengan tenang sesudah menghitung pilihan.
+000110	0	Setelah cek kebutuhan servis, lebih masuk akal ganti ban itu.
+000111	0	Aku sengaja memilih kipas pengganti usai menimbang dua pilihan.
+001000	1	Teman sudah checkout, aku mendadak ikut beli jersey.
+001001	1	Karena gengsi aku langsung ambil sandal yang sama.
+001010	1	Sebenarnya ada waktu menimbang, tetapi kuambil jam itu karena ikut teman.
+001011	0	Aku tetap pertimbangkan spesifikasi tas pengganti sendiri.
+001100	1	Kubandingkan merek sebentar, lalu ikut beli karena terbawa acara.
+001101	0	Aku cek opsi satu per satu sebelum ikut pesan tiket.
+001110	0	Aku memilih ban pengganti setelah konsultasi dengan bengkel.
+001111	1	Ikut-ikutan naik kelas ke sepatu mahal tanpa pikir panjang.
+010000	1	Begitu hitung mundur muncul, aku langsung pesan power bank.
+010001	1	Aku spontan beli voucher sebelum diskon berakhir.
+010010	0	Lensa kacamata retak, kupilih pengganti sesuai resep.
+010011	0	Di tengah promo aku tetap hanya membeli jenis filter yang dibutuhkan.
+010100	1	Aku sempat cek dua toko lalu terburu-buru bayar demi kupon.
+010101	0	Sebelum bayar aku tenang menilai kegunaan paket dan batas anggaran.
+010110	0	Kubaca perbandingan beberapa model dan memilih sesuai kebutuhan pengganti.
+010111	0	Setelah menimbang harga dan garansi, aku mengganti baterai itu.
+011000	1	Aku langsung pesan jaket karena takut kehabisan seperti teman.
+011001	1	Anggaran ada, tapi kuhabiskan spontan saat penjualan kilat.
+011010	1	Sepatu lama mulai rusak; aku panik mendadak ambil edisi terbatas.
+011011	1	Dana sudah ada, tapi aku spontan mengikuti tren gawai saat promo.
+011100	1	Aku langsung ambil aksesori saran grup saat mendengar stok habis.
+011101	1	Terpancing obrolan grup aku tiba-tiba menambah satu paket lagi.
+011110	0	Kuabaikan desakan grup lalu memeriksa garansi pengganti lebih dulu.
+011111	0	Kebutuhan mendadak kuputuskan sesudah membahasnya dengan keluarga.
+100000	0	Aku sudah memikirkan keputusannya matang meski baru hari ini bayar.
+100001	0	Bagiku pembelian voucher ini memang tindakan yang telah dipersiapkan.
+100010	0	Aku mengganti lampu yang mati sesuai rencana.
+100011	0	Kuganti saringan setelah memastikan tipenya sama dengan daftar.
+100100	0	Setelah seminggu membandingkan, aku putuskan membeli kamera.
+100101	0	Aku beli kursi yang sudah kucatat di daftar kebutuhan bulan lalu.
+100110	0	Ini penggantian yang diputuskan lewat pertimbangan teknis.
+100111	0	Aku pilih ponsel sesuai hasil riset dan anggaran yang kutetapkan.
+101000	1	Niat awal memang ada, tetapi aku spontan pilih versi termahal karena gengsi.
+101001	0	Aku menolak ajakan upgrade dan tetap dengan rencana awal.
+101010	1	Aku terpancing ajakan teman membeli lebih cepat dari pertimbangan sendiri.
+101011	0	Rekan menyarankan premium, tapi aku beli sesuai kebutuhan pengganti.
+101100	0	Kutunda seminggu dan memastikan lagi barangnya berguna.
+101101	0	Aku tetap memilih sesuai prioritas meski lingkungan menyarankan yang lain.
+101110	0	Kuganti laptop dengan model yang kukaji satu per satu.
+101111	0	Aku membeli helm yang dipertimbangkan lama meski kelompok sedang ramai.
+110000	1	Aku tak berpikir dua kali ketika diskon aksesori keluar pagi itu.
+110001	0	Aku sengaja menunggu promo dan membeli persis yang sudah disiapkan.
+110010	1	Niat mengganti memang ada, tapi keputusan membayar saat itu spontan.
+110011	0	Aku cek daftar sekali lagi dan mengganti peralatan sesuai rencana.
+110100	1	Aku mendadak pesan versi tambahan setelah muncul hitung mundur.
+110101	0	Aku membandingkan total biaya dan mengikuti batas harga yang dibuat dulu.
+110110	0	Aku periksa opsi garansi dengan teliti sebelum mengambil pengganti.
+110111	0	Diskon hanya memengaruhi waktu, keputusan sudah kupikirkan lama.
+111000	1	Kubeli lebih awal dari niat semula karena ikut panik soal stok.
+111001	1	Awalnya hanya ingin lihat, akhirnya kubeli model premium karena ikut arus.
+111010	1	Aku spontan melompat ke pilihan mewah yang ditawarkan terakhir.
+111011	0	Aku tetap menghitung biaya pengganti sebelum membayar.
+111100	1	Harga sudah kubandingkan, tetapi akhirnya aku ikut checkout tanpa menimbang lagi.
+111101	0	Meskipun promosi gencar aku pertimbangkan ulang lalu tetap pada pilihan awal.
+111110	1	Aku mendadak memilih warna khusus karena ajakan teman dan stok menipis.
+111111	0	Kami mengecek ulang penggantian yang direncanakan sebelum membeli.
+000000	1	Aku mengambil payung lucu di dekat pintu tanpa berpikir.
+100111	1	Punya rencana dan anggaran, tetapi saat tiba di toko aku spontan ambil edisi lain.
+111000	0	Kuputuskan membeli sebagai hasil diskusi panjang meski toko menyebut stok terbatas.
+011000	0	Aku tunggu dulu, lalu baru membeli setelah yakin akan kegunaannya.
+0?0000	1	Aku mendadak beli minuman viral saat antre.
+0?0010	0	Aku mengecek kunci yang rusak dan membeli suku cadang sesuai ukuran.
+0?0101	0	Pilihanku lahir setelah pertimbangan praktis dengan pasangan.
+0?1000	1	Aku ikut teman membeli tas tanpa memikirkan pemakaian.
+0?1100	1	Aku terburu-buru memilih warna sepatu yang semua teman pakai.
+0?1111	0	Aku pilih pengganti yang layak dengan sadar setelah mempertimbangkan kondisi.
+00?000	1	Aku spontan memasukkan gantungan kunci ke keranjang.
+00?011	0	Aku membelanjakan dana perbaikan sesuai kebutuhan saat itu.
+01?000	1	Promo dadakan membuatku refleks membeli barang tambahan.
+01?001	1	Aku mendadak ambil paket langganan meski tanpa pertimbangan.
+01?111	0	Setelah membandingkan garansi, aku memilih pengganti yang sesuai.
+001?01	1	Aku keburu ikut rombongan membeli kado tanpa banyak pikir.
+0100?0	1	Aku kalap di akhir acara obral.
+01100?	1	Aku terburu-buru mengikuti teman memesan paket terakhir.
+0111?1	0	Aku berhenti dan menghitung lagi sebelum memutuskan membeli.
+1?0000	0	Aku menimbang kebutuhan, lalu menjalankan rencana.
+1?0111	0	Keputusan itu sudah melalui pertimbangan menyeluruh.
+1?1000	1	Aku terpancing komentar teman dan langsung memutuskan beli.
+1?1101	0	Aku mengikuti rencana setelah mengecek ulang dua pilihan.
+10?001	0	Setelah berpikir matang aku tetap membeli produk yang kupilih.
+10?111	0	Barang pengganti ini memenuhi kebutuhan yang kami sepakati.
+11?000	1	Aku langsung checkout versi tambahan karena melihat kupon.
+11?110	0	Aku meninjau beberapa toko dan membeli unit sesuai kebutuhan.
+100?11	0	Aku mengganti peralatan tepat sesuai daftar.
+1110?0	1	Karena didesak teman aku spontan membeli paket promo.
+11110?	1	Aku terburu-buru ganti pilihan ketika teman menunjukkan diskon baru.
+1101?1	0	Aku memakai penawaran itu setelah menghitung ulang biayanya.
+101?00	0	Aku menimbang dahulu baru memutuskan.

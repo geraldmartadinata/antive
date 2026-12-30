@@ -1,0 +1,131 @@
+promo/FOMO	sepatu lari	Barusan aku bayar {item} karena diskon kilat	Gegara promo tengah malam, saldo sendiri kepotong buat {item}	Duitku keluar Rp250rb untuk {item} edisi terbatas tadi
+promo/FOMO	tas selempang	Aku tadi transfer untuk {item} viral yang dipamerkan temen	Beli {item} gara-gara tren, sudah terbayar dari uangku	Saldo sendiri berkurang setelah impulsif bayar {item}
+promo/FOMO	serum wajah	Tadi ikut racun video, aku lunasi {item} via QRIS	Uang pribadiku sudah terpakai buat {item} dari rekomendasi seleb	Kepincut review lalu kubayar {item} pagi tadi
+promo/FOMO	headset nirkabel	Voucher tadi bikin aku spontan bayar {item} dari dompetku	{item} diskon, aku sudah bayar tunai sore tadi	Uang transaksi {item} promo memang sudah terdebit dari rekeningku
+promo/FOMO	kacamata hitam	Kemarin aku beli {item} yang trend pakai dana sendiri	Aku kepikiran influencer lalu uangku sudah keluar beli {item}	Barusan lunas {item} dari kantongku karena tren
+promo/FOMO	baju olahraga	Kuambil {item} di bazar, bayar langsung dengan uang sendiri	Promo tinggal dikit, aku sudah mengeluarkan uang untuk {item}	{item} diskon, tadi kasir menerima pembayaran dari aku
+promo/FOMO	botol minum	Gara-gara koleksi viral, aku beli {item} lagi dan sudah bayar	Dompetku berkurang buat {item} yang ada bonus	Aku baru menghabiskan uang sendiri buat {item} promo tadi
+promo/FOMO	jaket denim	Live sale tadi udah kubayar {item} dari akun bankku	Potongannya menggoda; aku langsung bayar {item} dan dana terpotong	Aku habis mengeluarkan uang pribadi untuk {item} flash sale
+promo/FOMO	sepatu kanvas	Aku membayar {item} warna langka di bazar barusan	{item} katanya edisi akhir, tadi kubayar dari saldo sendiri	Duit sendiri sudah kepakai untuk {item} incaran yang murah
+promo/FOMO	lampu meja	Bundling diskon {item} sudah aku bayar lunas tadi	{item} promo bonus, kubayar dengan uang cash sendiri kemarin	Aku menghabiskan dana saat beli {item} di diskon kemarin
+paylater/cicilan	motor bekas	Tadi kubayar DP {item} 1 juta dari tabungan sendiri	Dana sendiri terdebit bayar cicilan bulan ini {item} Rp950rb	Aku sudah melunasi bagian angsuran {item} 950 ribu
+paylater/cicilan	laptop belajar	Aku bayar tagihan paylater {item} bulan ini dari rekeningku	Barusan uangku keluar 700rb buat cicilan {item} yang sudah dibayar	Angsuran {item} kedua telah kutransfer hari ini, bukan harga total
+paylater/cicilan	kulkas kecil	Kubayar cicilan terakhir {item}, saldo pribadi kepotong	Hari ini aku mengeluarkan Rp300rb untuk angsuran {item}	Tagihan bulanan {item} sudah lunas dari akun pribadiku
+paylater/cicilan	telepon genggam	Tadi aku setor uang muka {item} Rp500rb	Saldo kepotong DP {item} yang aku bayar langsung barusan	Aku telah memenuhi pembayaran awal {item}, uangku keluar
+paylater/cicilan	kamera digital	Bulan ini aku bayar angsuran {item} Rp400rb sendiri	{item} belum lunas semua, tapi cicilan pertama sudah keluar dari rekeningku	Tadi kubayar bagian cicilan {item} 400 ribu
+paylater/cicilan	mesin cuci	Aku berhasil transfer cicilan {item} sesuai tagihan kemarin	Kasir terima uang cicilanku untuk {item} pagi tadi	Pembayaran {item} bertahap, uang pribadiku sudah keluar untuk termin pertama
+paylater/cicilan	meja kantor	Aku lunasi sisa angsuran {item} via debit pribadi	Barusan membayar termin {item} 100rb dari dompetku	Tagihan {item} sudah kebayar separuh pakai uangku sendiri
+paylater/cicilan	kursi ergonomis	Aku telah transfer angsuran ketiga {item} dari rekening sendiri	{item} belum dilunasi penuh, hari ini kuangsur 200rb	Uang keluar untuk cicilan {item} yang sudah kubayar
+paylater/cicilan	televisi	Duitku terdebit untuk tagihan {item} satu bulan kemarin	Tadi aku bayarkan angsuran {item} Rp275rb secara tunai	Sudah kubayar 275 ribu sebagai cicilan {item}, bukan total
+paylater/cicilan	sepeda listrik	Aku setor DP {item} tadi di dealer pakai uang pribadi	Uang muka {item} sudah terbayar dari rekeningku pagi ini	Aku telah bayar bagian pembuka kredit {item} sendiri
+negasi	panci stainless	Bukan baru wacana, {item} telah aku bayar dari dompet sendiri	{item} tidak hanya kulihat, aku sudah mengeluarkan uang tadi	Nggak sekadar naksir, aku bayar lunas {item} Rp80rb
+negasi	dompet kulit	Tidak ada orang lain yang bayar {item}; uangku sudah keluar	Aku bukan mau beli saja, {item} tadi telah kubayar	Bukan pakai uang kakak, {item} lunas dari saldo sendiri
+negasi	sandal rumah	Nggak nyicil, aku sudah beli {item} pakai uang kontan sendiri	Belum lama ini {item} kubayar, bukan sekadar niat	Aku tidak memakai voucher saja, uang asli keluar untuk {item}
+negasi	setrika	{item} bukan masih keranjang, sudah kubayar tadi	Aku nggak menunggu gajian, barusan mengeluarkan biaya buat {item}	Tidak pakai kredit, {item} tadi kubeli tunai sendiri
+negasi	set sarung bantal	Bukan checkout belum bayar, {item} sudah kutunaikan dari uangku	Aku bukan bertanya harga; aku sudah bayar {item} dari uangku	Enggak pakai uang orang, aku baru bayar {item}
+negasi	alat potong kuku	Tidak sekadar nyari, {item} barusan kubayar via rekening pribadi	Belum aku pakai, tapi {item} sudah lunas dibayar sendiri	Aku enggak berencana lagi, uangku sudah keluar buat {item}
+negasi	papan tulis	Tidak ada paylater, aku bayar penuh {item} kemarin	{item} enggak gratis; aku benar-benar mengeluarkan uang	Aku tak menunda pembayaran, {item} tadi kubayar cash
+negasi	pemanggang roti	Aku bukan mau cek harga {item}; tadi sudah bayar	Belum diantar tapi {item} lunas pakai rekeningku	Tidak dibayari teman, aku melunasi {item} dari dana sendiri
+negasi	ember lipat	Enggak menunggu diskon, aku tadi bayar {item} kontan	Bukan barang pinjaman; {item} sudah dibeli pakai duit sendiri	Aku nggak cuma lihat-lihat, pembayaran {item} sudah sukses
+negasi	jam dinding	Belum terpasang tapi {item} tadi kubayar dari saldo sendiri	{item} bukan sekadar daftar keinginan, uangku sudah keluar	Bukan gratisan, aku telah bayar {item} di toko
+slang/typo	tws	{item} td udh gw byar pake duit sndiri	Abis ngepay {item} brsan, saldo gw kpotong	Gua kluar doku buat {item} sore ini, lunass
+slang/typo	celana kargo	{item} tadi gw bungkus tunai, pengeluaranku sendiri	Udh tf {item} barusan dr rek gw	Gua abis beli {item}, dah cash out
+slang/typo	baterai kamera	Tadi gw kelarin byran {item} pakai gaji sendiri	{item} td uda gw lunasin, duit kepake	Gw dah kluarin uang pribadi buat {item} pagi
+slang/typo	tas ransel	Abis checkout dan danaku udh kepotong beli {item}	{item} td gw tebus pke duit sndri	Barusan lunas {item}, dr saldo gua nih
+slang/typo	gitar akustik	Akhirnya brsan gw bayar {item}, tabungan pribadi kepake	Gua udh lunas {item} pake uang gue sendiri	{item} tadi ditransfer dr rekening gw
+slang/typo	piring keramik	{item} td gw byr cash pas ke pasar	Dah kepotong saldo sendiri beli {item} siang tadi	Gw abis ngluarin duit buat {item}
+slang/typo	pemutar musik	Br aja gue bayar {item} second pke gaji gw	{item} gw udh beli pakai saldo sendiri kmrin	Selesai transfer {item}, dana gua udah out
+slang/typo	rak sepatu	{item} tadi udh gw bayar, cash pribadi	Gua br belii {item}, saldo kluar 90k	Abis bayar {item}, uang sendiri nyusut
+slang/typo	kipas angin	Tadi gue udah tebus {item} pakai doku sendiri	{item} kemrn udah kubayar pakai gaji sendiri	Udah berkurang saldo gw buat {item} td
+slang/typo	kaus kaki	Gw udh byr {item} 45k di kasir tadi	{item} pagi ini dipaid pake cash gue sndiri	Barusan jajan {item}, uang yg gw punya udh keluar
+tanpa_kata_kerja	senter isi ulang	Bukti uang pribadi keluar tadi: {item} Rp85rb	Pengeluaran tunai pribadiku kemarin: {item}	{item} 85rb tadi, dari uangku
+tanpa_kata_kerja	kursus ilustrasi	Debit rekeningku pagi ini untuk {item}, lunas	{item} tagihan Rp150rb sudah terbayar, sumber dana sendiri	Pengeluaran pelatihan minggu kemarin: {item} dari saldoku
+tanpa_kata_kerja	buku resep	Bukti debit toko buku tadi: {item} Rp75rb dari uang sakuku	Transaksi tunai pribadi kemarin: {item}	Catatan kas keluar sendiri pagi ini: {item}
+tanpa_kata_kerja	sikat listrik	{item} terbayar, rekening sendiri tadi	Nota debitku hari ini: {item}	Pengeluaran pribadiku sore tadi: {item}
+tanpa_kata_kerja	earphone kabel	{item} 75rb tadi dari dompetku	Dana pribadiku berkurang hari ini: {item}	Catatan cash out toko: {item}, uang sendiri barusan
+tanpa_kata_kerja	printer	Pembayaran pribadi selesai kemarin: {item}	{item} Rp650rb lunas dari tabunganku hari ini	Catatan debit rekening sendiri hari ini untuk {item}
+tanpa_kata_kerja	kertas foto	{item} barusan 30rb dari uangku	Pembayaran kas pribadi kemarin: {item}	Bukti dana keluar sendiri hari Sabtu: {item}
+tanpa_kata_kerja	jaket hujan	{item} 150rb tadi, pengeluaran pribadi	Nota lunas {item} dari saldo sendiri pagi ini	Kas pribadi keluar: {item} Rp150rb kemarin
+tanpa_kata_kerja	tiket museum	{item} 45rb kemarin dibayar dari dompetku	Pengeluaran tiket milik sendiri hari ini: {item}	Bukti transaksi pribadiku tadi: {item}, lunas
+tanpa_kata_kerja	kotak bekal	{item} 40rb dari cash sendiri tadi sore	Pengeluaran kas pribadi hari ini, {item}	Nota belanja lunas {item}, dana pribadiku sudah keluar
+pihak_ketiga	karpet	Aku sudah membayar {item} dari uangku sebagai kado ibu	Kado {item} untuk kakak udah kubayar sendiri barusan	Aku habiskan uang pribadi untuk beliin tetangga {item}
+pihak_ketiga	pot tanaman	Temanku cuma rekomendasi, aku sendiri sudah bayar {item}	Aku transfer uangku untuk beli {item} buat kakak	{item} tadi lunas aku bayarkan sebagai hadiah
+pihak_ketiga	paket data	Tadi kubayar {item} adik dari rekening sendiri	Uangku terpotong beliin bapak {item} barusan	Aku telah lunas traktir teman {item} pakai saldo pribadi
+pihak_ketiga	komik	Aku sudah bayar {item} hadiah sepupu dari uangku	{item} untuk teman tadi kubeli pakai duit sendiri	Temen memilihkan {item}, lalu kukeluarkan uangku untuk membayarnya
+pihak_ketiga	set alat gambar	Aku sudah transfer bagian patungan 35rb buat {item} guru	Bagianku sendiri Rp30rb buat {item} kolektif sudah kubayar	Patungan beli {item}, kemarin aku mengeluarkan 50rb untuk bagianku
+pihak_ketiga	cokelat	Uang pribadiku keluar bayar {item} traktiran kolega	Aku baru habis 40rb beli {item} buat sekelas	{item} hadiah untuk rumah sudah lunas pakai saldo sendiri
+pihak_ketiga	kaus polos	Aku tadi bayarin {item} adik dengan dana pribadiku	Aku sudah bayar {item} nitipan sepupu dari kantongku sendiri	Pembelian {item} untuk adik berhasil, uang yang keluar milikku
+pihak_ketiga	tiket bioskop	Aku tadi bayar porsi tiketku Rp55rb untuk {item} bareng teman	Sudah kutransfer jatah sendiri Rp40rb buat {item} bersama geng	Duitku keluar 75rb membayar {item} bagianku bareng pasangan
+pihak_ketiga	set teh	Aku lunasi {item} hadiah orang tua pakai uang sendiri	{item} untuk tuan rumah kemarin sudah aku bayar kontan	Aku tadi mengeluarkan uang pribadi sebagai pembayaran {item} acara keluarga
+pihak_ketiga	powerbank	Aku sudah membeli {item} untuk dipinjamkan, uangku keluar	{item} yang kupinjamkan ke teman sudah kubayar sendiri	Aku habis bayar {item} buat alat kerja bersama dari rekeningku
+pembayaran_gagal	timbangan dapur	Pembayaran kedua {item} akhirnya berhasil dan uang sendiri terpotong	Tadi aku bayar ulang {item}, status sukses dan saldo pribadi berkurang	Sekarang {item} lunas dari rekeningku, transaksi yang sukses memang sudah dibayar
+pembayaran_gagal	rice cooker	Sesudah mencoba lagi, akhirnya {item} aku bayar kontan dengan duit sendiri	Pembayaran {item} barusan berhasil dan rekeningku terdebit	{item} lunas dibayar sendiri pada percobaan terakhir
+pembayaran_gagal	lampu tidur	Pesanan {item} akhirnya lunas, saldo pribadiku terpotong hari ini	Pembayaran terakhir {item} sukses, aku membayarnya sendiri	Sekarang status {item} sukses karena aku sudah menunaikan pembayarannya
+biaya_jasa	pelatihan renang	Aku telah bayar uang kelas {item} dari rekening sendiri kemarin	Biaya {item} terbayar tunai dari kantongku tadi	Pengeluaran nyata untuk {item} sudah kucatat, tagihan lunas
+biaya_jasa	penginapan	Tadi aku lunasi {item} dengan saldo pribadiku	Dana sendiri telah dipotong untuk reservasi {item} yang lunas	Semalam {item} dibayar aku sendiri via debit
+biaya_jasa	pelayanan reparasi	Aku barusan membayar teknisi {item} dengan uang cashku	Tadi dari dompet sendiri aku keluarkan biaya {item}	{item} sudah kulunasi saat teknisi selesai bekerja
+biaya_jasa	tiket kereta	Aku membeli {item} yang sudah dibayar dari rekening sendiri	Pembayaran {item} lunas dan saldo ku telah terpotong	Tadi 95rb keluar dari dompetku buat {item}
+biaya_jasa	kelas fotografi	Tadi kubayar biaya {item} tahap pertama dari uang sendiri	Aku sudah lunasi pendaftaran {item} via transfer pribadi	Aku mengeluarkan biaya {item} hari ini, registrasi sukses
+biaya_jasa	langganan musik	Tagihan {item} bulan ini sudah kutunaikan dari rekening	Saldo pribadiku tadi terpotong untuk {item} yang aktif	Aku baru membayar biaya {item} satu bulan sendiri
+biaya_jasa	langganan jurnal	Aku telah bayar {item} untuk riset pakai dana sendiri	Tagihan {item} sudah kulunasi untuk satu tahun	Biaya akses {item} tadi terdebit dari rekening pribadiku
+biaya_jasa	tiket konser	Uang pribadiku keluar untuk membeli {item} di loket kemarin	Tadi kubayar {item} via transfer dan status berhasil	{item} sudah lunas, biaya dibayarkan oleh aku sendiri
+biaya_jasa	tiket pameran	{item} telah kubayar kontan tadi di pintu masuk	Dana pribadi terpakai kemarin untuk {item}	Aku mengeluarkan biaya {item} pagi tadi dari uang saku
+biaya_jasa	perjalanan bus	Aku baru bayar ongkos {item} dari kantong sendiri	Uangku tadi keluar buat {item}, sudah naik	Bayar tunai {item} tadi dua puluh ribu dari dompetku
+pembayaran	tenda	Aku sudah bayar {item} Rp450rb sebelum kemah	Bukti transfer sendiri untuk {item}, selesai lunas sore tadi	Dana pribadiku kemarin terpakai beli {item} yang baru
+pembayaran	karung tidur	{item} kubeli tunai dari dompetku kemarin	Aku telah melunasi harga {item} dari uang sendiri sebelum pendakian	Barusan aku transfer buat {item} dan saldo pribadi berkurang
+pembayaran	solder	Aku baru bayar {item} dari uang sendiri di toko elektronik	Kasir menerima uangku untuk {item} tadi pagi	Uangku sudah habis Rp100rb beli {item} untuk proyek
+pembayaran	mikrofon	Aku bayar {item} via debit pribadi buat podcast	Dana pribadiku telah berkurang setelah beli {item} tadi	Pembayaran {item} sudah berhasil dari rekeningku
+pembayaran	alat jahit	Sore tadi aku bayar {item} dengan duitku sendiri	Uang pribadiku keluar untuk {item} yang dibeli tadi di pasar	Aku sudah lunaskan pembelian {item} pakai saldo sendiri
+pembayaran	papan catur	Kemarin kubayar {item} kayu dengan cash pribadi	Aku telah menghabiskan 90 ribu uang sendiri untuk {item}	Kasir sudah menerima pembayaranku buat {item} tadi
+pembayaran	sepatu kerja	Aku melunasi {item} untuk magang dari uang pribadi	Pembayaran {item} yang kubeli tadi pakai dana sendiri	Saldo pribadiku sudah kepotong karena pembelian {item}
+pembayaran	helm sepeda	Aku tadi bayar harga {item} dari dompet sendiri	Aku telah keluarkan Rp250rb membeli {item} sebelum perjalanan	Pembelian {item} sukses, terdebit dari uangku
+pembayaran	tongkat selfie	Kemarin aku bayar {item} memakai cash milikku	Duit sendiri Rp35rb keluar buat {item} hari ini	Aku sudah transfer uangku untuk beli {item} yang dikirim
+pembayaran	bantal leher	Aku bayar tunai {item} di terminal sore tadi	{item} baru dibeli dengan dana pribadiku yang sudah keluar	Kasir menerima uangku untuk {item} sebelum perjalanan
+pembayaran	obeng	Aku habis bayar satu set {item} 60rb dengan uang sendiri	{item} dibayar selesai dari saldo aku hari ini	Pengeluaran kontan tadi dari uangku untuk {item}
+pembayaran	penggaris	Tadi aku keluarkan dana sendiri 20rb buat {item}	Aku sudah melunasi beli {item} di toko alat tulis	{item} sudah dibayar memakai dompet pribadi kemarin
+pembayaran	lampu baca	Aku tadi setor biaya {item} dari saldo sendiri	Harga {item} telah kubayar langsung di toko semalam	Dana sendiri terpakai untuk beli {item} kemarin
+pembayaran	topi	Aku sudah membayar {item} dengan uangku saat ke pantai	Uang pribadi terpakai Rp40rb beli {item} tadi	Tadi aku membeli {item} dan telah melunasi tagihannya
+pembayaran	penutup mata	{item} aku bayar 30rb dari uangku di bandara	Aku telah beli {item} dan membayar tunai siang ini	Uang pribadi terdebit buat {item} tadi dari dompet digital
+pembayaran	baki makanan	Aku sudah bayar {item} dari saldo pribadiku saat belanja dapur	Duitku keluar sore tadi membeli {item}	Aku lunasi transaksi {item} secara kontan dari uang sendiri
+pembayaran	set mangkuk	{item} tadi kubayar dari rekening pribadi di toko pecah belah	Aku mengeluarkan 95rb hari ini untuk {item} dan lunas	Pembayaran berhasil untuk {item} dengan uang aku sendiri
+pembayaran	penyaring teh	Aku tadi bayar tunai {item} di kedai perlengkapan	Uang pribadiku 30rb habis buat {item} tadi	Aku melunasi {item} dari saku sendiri kemarin
+pembayaran	termometer	Aku membeli {item} di apotek dan membayar kontan tadi	Duit pribadi sudah terpakai untuk {item} barusan	Tagihan {item} telah aku lunasi memakai saldo sendiri
+pembayaran	buku komedi	{item} kubayar dengan uang sendiri di toko buku tadi	Aku telah mengeluarkan Rp45rb buat {item} sejak kemarin	Pembayaran {item} lunas, dana yang dipakai milikku
+pembayaran	karpet yoga	Aku tadi menebus {item} menggunakan uang tunai pribadi	Dana pribadiku sudah terdebit karena {item} sore ini	Tadi aku membayar {item} yang baru, bukan sekadar pesan
+pembayaran	tali sepatu	Aku membeli {item} dan hari ini sudah bayar cash	{item} barusan menghabiskan 15rb uangku sendiri	Pembayaran {item} berhasil dibayar dari saldoku
+pembayaran	aksesoris sepeda	Aku telah bayar {item} di bengkel dari uangku	Dana pribadi sudah keluar membeli {item} pagi tadi	{item} telah kulunasi biaya pembeliannya saat servis
+pembayaran	layar proyektor	Aku telah membayar {item} dari anggaran sendiri untuk rapat	Kemarin aku mengeluarkan uang pribadi buat {item}	{item} dibayar dari dompetku saat diantar tadi
+pembayaran	selimut	Aku barusan beli {item} dan uang sendiri sudah keluar	{item} telah aku bayar tunai saat pindahan	Aku menghabiskan 80rb dari uangku sendiri untuk {item}
+pembayaran	sikat gigi	Aku bayar {item} kontan dari uang pribadi pagi ini	Duit sendiri 18rb tadi keluar untuk {item}	Tagihan {item} sudah kubayar di kasir sore tadi
+pembayaran	dispenser	Aku melunasi {item} saat pengiriman dengan uang sendiri	Uang pribadiku terpakai Rp180rb beli {item} kemarin	Tadi aku membayar sendiri biaya {item}
+pembayaran	talenan	Aku habis bayar {item} dari dompet sendiri di pasar	Tadi {item} dibayar tunai olehku, saldo kas berkurang	Dana pribadiku terpakai buat {item} yang baru dibeli
+pembayaran	buku catatan	Aku telah bayar {item} 30rb dari kantong pribadi hari ini	{item} hari Senin kubeli dan sudah lunas	Tadi dari saldo sendiri aku keluarkan dana buat {item}
+pembayaran	rak buku	Aku sudah transfer harga {item} dengan tabungan pribadi	Uangku terdebit kemarin untuk {item} yang diantar	Pembelian {item} sudah lunas aku bayarkan sendiri
+pembayaran	kotak penyimpanan	Aku mengeluarkan 45rb uangku sendiri buat {item} hari ini	{item} kubayar saat datang di toko kemarin	Transaksi {item} lunas dari rekeningku sendiri
+pembayaran	alat penyeduh kopi	Aku telah bayar {item} Rp170rb via rekening pribadiku	Kemarin aku keluarkan uang sendiri untuk membeli {item}	{item} baru kulunasi saat diantar, sumber uang pribadi
+pembayaran	gelas ukur	Aku tadi membayar {item} 25rb dari dompetku	{item} dibeli kemarin, aku sendiri telah melunasinya	Pengeluaran pribadiku hari ini untuk {item} sudah terjadi
+pembayaran	baterai isi ulang	Aku sudah bayar {item} di toko dari uang sendiri	Saldo pribadi terpakai Rp80rb untuk {item} barusan	Uangku tadi keluar membeli {item}, status lunas
+pembayaran	pengeras suara	Tadi aku melunasi {item} dari dana pribadi	Rekeningku sudah berkurang karena beli {item} kemarin	{item} tadi dibayar aku saat checkout, dananya sudah keluar
+pembayaran	filter air	Aku telah membayar {item} dan biaya pemasangan sendiri	Dana sendiri keluar untuk {item} yang telah dipasang	Tadi aku bayar tunai {item} kepada penjual
+pembayaran	jas hujan	Aku baru mengeluarkan Rp90rb dari uang sendiri beli {item}	{item} sudah dibayar kontan olehku sore tadi	Tagihan {item} lunas di toko memakai dompet pribadi
+pembayaran	pelindung layar	Tadi aku bayar {item} dengan uang sendiri setelah pasang	Dana pribadi keluar Rp25rb saat beli {item}	Aku sudah menyelesaikan pembayaran {item} di kios ponsel
+pembayaran	jepit rambut	Aku beli {item} tadi, kasir sudah menerima uangku	{item} lunas dari uang tunai pribadiku sore tadi	Dana milikku habis 10rb untuk membayar {item}
+pembayaran	payung	Pagi tadi aku membayar {item} di warung dari kantong sendiri	{item} sudah kubayar 35rb, uang milikku terpakai	Aku membeli {item} tadi dan sudah beres pembayarannya sendiri
+pembayaran	notebook	Tadi aku membayar {item} dari dompet sendiri, 14rb	{item} tadi pagi lunas dengan kas pribadiku	Aku sudah keluarkan dana sendiri untuk {item} di toko
+pembayaran	sabun mandi	Aku habis bayar {item} di minimarket dari uangku sendiri	{item} sudah terbeli hari ini, saldo pribadi kepotong	Tadi kasir mengambil uangku untuk pembayaran {item}
+pembayaran	susu kotak	Aku baru membeli {item}, sudah mengeluarkan 10rb dari uang sendiri	Uangku tadi keluar bayar {item} pas sarapan	{item} sudah kubayar di kasir menggunakan dompet pribadi
+pembayaran	kopi sachet	Hari ini aku telah bayar {item} dari uang sendiri di kios	{item} terbeli kemarin, biaya keluar dari kas pribadiku	Saldo aku berkurang setelah beli {item} barusan
+pembayaran	roti tawar	Aku beli {item} di pasar pagi tadi dan sudah membayar sendiri	{item} tadi kontan 20rb, dari uang sakuku	Aku telah melunasi {item} di kasir dengan uang pribadi
+pembayaran	sapu lantai	Aku membayar {item} dengan cash sendiri sore tadi	Pengeluaran nyata di toko kemarin untuk {item}; sudah kubayar	{item} lunas barusan, memakai rekeningku
+pembayaran	rice cooker	Aku benar-benar telah lunas beli {item} dari saldo sendiri	Dana pribadiku keluar beli {item} saat pindah kos	Kemarin aku bayar penuh {item} menggunakan uang sendiri
+pembayaran	timbangan dapur	Kemarin aku melunasi {item} pakai transfer pribadi	{item} telah kubayar pagi tadi dengan duit sendiri	Dana rekening pribadiku terpakai buat membeli {item}
+pembayaran	lampu tidur	Aku belanja {item} kemarin dan bayar tunai dari dompet sendiri	Biaya {item} sudah terpotong dari saldo pribadiku	Aku telah mengeluarkan uang pribadi untuk {item} tadi malam
+pembayaran	set sendok	Baru kubeli {item} di toko perabot pakai uang sendiri	{item} tadi lunas dibayar olehku kontan	Dana pribadi keluar saat aku membeli {item} tadi pagi
+pembayaran	teko listrik	Aku telah membayar {item} dengan rekening pribadi sendiri	{item} dibeli tadi siang dan sudah kubayar penuh	Biaya {item} 130 ribu keluar dari uangku kemarin
+pembayaran	piring makan	Aku tadi bayar {item} di pasar, bukan dibayari	{item} lunas kemarin pakai dompet sendiri	Aku mengeluarkan biaya dari kas pribadiku untuk {item}
+pembayaran	pulpen	Tadi siang aku habis 6rb uangku membeli {item}	{item} sudah kubayar di toko dengan uang sendiri	Aku baru saja mengeluarkan kas pribadi buat {item}
+pembayaran	buku gambar	Aku tadi membeli {item} dengan uang saku pribadi dan membayar selesai	{item} lunas dibayar dari kantongku tadi	Duit sendiri 15rb terpakai barusan untuk {item}
+pembayaran	pensil warna	Aku telah bayar {item} di toko alat gambar dari uang tabungan sendiri	{item} kemarin kubayar 45rb dengan cash pribadi	Uang saku sendiri sudah terpakai untuk {item} tadi
+pembayaran	penghapus	Aku baru habis bayar {item} di warung pakai uang sendiri	{item} tadi kebeli 5rb, kas pribadiku berkurang	Aku telah membayar {item} tadi pakai dompet pribadi
+pembayaran	sabun cuci	Uang sendiri tadi keluar untuk {item} dari kios	Aku sudah bayar {item} tunai di pasar kemarin	{item} lunas, uang pribadi yang terpakai tadi
+pembayaran	sereal	Aku membayar {item} saat belanja pagi ini dari saldo rekening sendiri	{item} tadi kubeli dan sudah mengalami pengeluaran pribadi	Dana sendiri keluar membeli {item} hari ini

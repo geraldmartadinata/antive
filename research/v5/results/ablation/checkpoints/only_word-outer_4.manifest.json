@@ -1,0 +1,35 @@
+{
+  "archive": "only_word-outer_4.zip",
+  "archive_bytes": 255699,
+  "archive_sha256": "677e4430f63c222c0d632fbbbd5c2c6d5e4fdcea78823ea4768da6a838bffa56",
+  "fold": 4,
+  "kind": "fold",
+  "members": {
+    "only_word/outer_4/background_raw.json": {
+      "bytes": 144091,
+      "sha256": "f65db101da9121d0185fd934acde43838b7d92af2e041c989ea2b253d748d6e6"
+    },
+    "only_word/outer_4/complete.json": {
+      "bytes": 1616,
+      "sha256": "06cfa39f22bd826a396340a49ea8160ea1d9b1c41e2a328be0150eddbaf2a4a3"
+    },
+    "only_word/outer_4/grid.json": {
+      "bytes": 3114,
+      "sha256": "e24fbb0345f910aa6553c741ffce390cd0efeaa0172cbb3e21770eb1702e84aa"
+    },
+    "only_word/outer_4/inner_oof.jsonl": {
+      "bytes": 638530,
+      "sha256": "b58b630f01dbf3c970c7d5dd535fefb4cf8f20fa5953bd060eda3300c184c025"
+    },
+    "only_word/outer_4/model_raw.json": {
+      "bytes": 643046,
+      "sha256": "d8c5e04c5c69827f3fc88971156b08ec8964b591eb3f4faf90a9a634d66c23e9"
+    },
+    "only_word/outer_4/outer_eval.jsonl": {
+      "bytes": 160751,
+      "sha256": "6477ca360c3ee2af89af3e48738d0f8c4b9b3db8c2e63f2104173027386c996f"
+    }
+  },
+  "schema": 1,
+  "system": "only_word"
+}

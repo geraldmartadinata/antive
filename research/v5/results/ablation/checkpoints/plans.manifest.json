@@ -1,0 +1,27 @@
+{
+  "archive": "plans.zip",
+  "archive_bytes": 62597,
+  "archive_sha256": "62f1c281b121ee9a149b16714998597d0428b870f87e57319ddde8ded50ead7d",
+  "fold": null,
+  "kind": "plans",
+  "members": {
+    "plans/LC10.json": {
+      "bytes": 50563,
+      "sha256": "54c6f0249e850025cf496772f63f23d505699056ca47b05835b6f7926593ce9b"
+    },
+    "plans/LC25.json": {
+      "bytes": 90178,
+      "sha256": "8d0a865a2e848963c96999f77b57c0362e65c4c413aaafb1424487e5dcf78463"
+    },
+    "plans/LC50.json": {
+      "bytes": 156223,
+      "sha256": "37fcb34429956d5f6edaaba35a168f089f6a5f5c4ac86c669707a7a7452e3f88"
+    },
+    "plans/base.json": {
+      "bytes": 316611,
+      "sha256": "5357b97d6dbfa350b9b0181e335b1cbd24894126ebaa8c6aa5e78f36d958294f"
+    }
+  },
+  "schema": 1,
+  "system": null
+}
