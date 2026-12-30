@@ -9,7 +9,8 @@ import math
 import unicodedata
 
 from . import antive_shap as e
-from ..ml import universal_intent as universal
+from ..ml import guarded
+from .. import extract
 
 # Fixed, disjoint reporting partition. This does not remove feature dependence
 # or change the interventional SHAP game into conditional or grouped SHAP.
@@ -76,6 +77,19 @@ NOTES = {
     "information_not_action": "Ada pertanyaan informasi, bukan tindakan yang jelas.",
     "explicit_settlement": "Ada isyarat pembayaran sendiri yang sudah dilakukan.",
     "explicit_plan": "Ada isyarat rencana pembelian.",
+    # U3 and draft rules are not SHAP features. Expose only allowlisted codes,
+    # never raw matched text or the user's extracted fields.
+    "memory_or_status": "Memeriksa ingatan atau status belum mengonfirmasi pembayaran.",
+    "payer_not_verified": "Pihak yang mengeluarkan uang belum terverifikasi.",
+    "transaksi_perlu_konfirmasi": "Konfirmasi pihak yang membayar dan status transaksi.",
+    "waktu_ambigu": "Waktu dan status pembelian belum jelas.",
+    "lebih_dari_satu_kejadian": "Pisahkan beberapa peristiwa pembelian.",
+    "rencana_eksplisit": "Ada rencana pembelian yang dinyatakan.",
+    "waktu_atau_status": "Waktu atau penyelesaian transaksi belum jelas.",
+    "pascabeli": "Ada isyarat pembelian yang sudah terjadi.",
+    "model_rencana": "Bacaan model adalah rencana pembelian.",
+    "pascabeli_perlu_konfirmasi": "Status pembelian yang diduga sudah terjadi perlu dikonfirmasi.",
+    "pilihan_barang": "Pilih satu barang dan harga sebelum melanjutkan.",
 }
 
 
@@ -105,7 +119,7 @@ def _step(stage, before, after, rule):
                 rule=rule, note=NOTES[rule])
 
 
-def _decision(t, classes, out):
+def _decision(t, classes, out, draft):
     """Check raw model, threshold and V4 against the separately executed policy."""
     top = max(classes, key=lambda key: classes[key]["softmax"])
     thresholds = e.model()["thresholds"]
@@ -117,18 +131,25 @@ def _decision(t, classes, out):
         raise ArithmeticError("Jejak aturan tidak sesuai dengan model dasar.")
     key = ("clarify_argmax" if top == "clarify" else "below_threshold"
            if top != threshold else "at_or_above_threshold")
-    u1, final = out["u1_intent"], out["intent"]
+    u1, u2, u3 = out["u1_intent"], out["u2_intent"], out["intent"]
+    final = draft["intent"]
+    if (draft["requires_confirmation"] is not True or draft["transaction_written"] is not False
+            or draft["intent_reason"] not in NOTES):
+        raise ArithmeticError("Keputusan draf belum aman atau kode aturan tidak dikenal.")
     steps = [
         _step("threshold", top, threshold, key),
         _step("v4", threshold, prior, out["v4_gate"]),
         _step("u1", prior, u1, out["u1_policy"]),
-        _step("u2", u1, final, out["u2_policy"]),
+        _step("u2", u1, u2, out["u2_policy"]),
+        _step("u3", u2, u3, out["u3_policy"]),
+        _step("draft", u3, final, draft["intent_reason"]),
     ]
     if out["policy"] not in NOTES or out["reason"] not in NOTES:
         raise ArithmeticError("Kode keputusan tidak dikenal.")
     return dict(raw_argmax=top, raw_softmax=classes[top]["softmax"], threshold=thresholds.get(top),
-                after_threshold=threshold, v4_intent=prior, u1_intent=u1, final_intent=final,
-                policy=out["policy"], reason=out["reason"], final_differs=top != final,
+                after_threshold=threshold, v4_intent=prior, u1_intent=u1, u2_intent=u2,
+                u3_intent=u3, final_intent=final, policy=out["policy"], reason=draft["intent_reason"],
+                model_reason=out["reason"], final_differs=top != final,
                 steps=steps, requires_confirmation=True, transaction_written=False)
 
 
@@ -146,16 +167,20 @@ def explain_contrast(text, *, target=None, foil=None, limit=3):
         raise ValueError("Pilih dua kelas berbeda atau kosongkan keduanya.")
     if not isinstance(text, str) or not 0 < len(text) <= e.core.base.MAX_CHARS:
         raise ValueError("Masukkan satu kalimat sepanjang 1–500 karakter.")
-    t = unicodedata.normalize("NFKC", text).strip()
+    t = " ".join(unicodedata.normalize("NFKC", text).split())
     if (not 0 < len(t) <= e.core.base.MAX_CHARS or
             any(0xD800 <= ord(c) <= 0xDFFF for c in t)):
         raise ValueError("Teks setelah normalisasi tidak valid.")
-    # Score only if the exact original input passed the public adapter.
-    out = universal.predict_intent(text)
+    # Match the public parser's normalized input. Check the same sensitive
+    # input rejection before model execution; never use an FX-bypassed draft.
+    if extract.SENSITIVE_INPUT.search(t):
+        raise ValueError("Masukan sensitif tidak boleh dijelaskan.")
+    out = guarded.predict_intent(t)
     if not out["model_ready"]:
         raise ValueError("Masukan ditolak atau model tidak siap. Tidak ada logit yang dijelaskan.")
     classes = e.class_explanations(t, limit=1)
-    decision = _decision(t, classes, out)
+    draft = extract.parse(t)
+    decision = _decision(t, classes, out, draft)
     default = target is None
     if default:
         target, foil = sorted(classes, key=lambda key: -classes[key]["softmax"])[:2]
@@ -203,7 +228,7 @@ def format_contrast(report):
             name = "Ambang" if step["stage"] == "threshold" else step["stage"].upper()
             lines.append(f"{name}: {LABELS[step['before']]} -> {LABELS[step['after']]} "
                          f"({step['rule']}). {step['note']}")
-        elif step["stage"] in ("u1", "u2") and step["rule"] != "pass":
+        elif step["stage"] in ("u1", "u2", "u3", "draft") and step["rule"] != "pass":
             lines.append(f"{step['stage'].upper()} mempertahankan {LABELS[step['after']]} "
                          f"({step['rule']}). {step['note']}")
     if not any(step["changed"] for step in d["steps"]):
