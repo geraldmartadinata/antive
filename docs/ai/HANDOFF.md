@@ -85,3 +85,5 @@ A1 B0/B1/B2/L1, A2 L2/L3 + 10 ablations and learning curves, A3 fold-local calib
 - A6 independent raw member & scaled artifact restoration; 200 threshold-grid cells, 300 posterior rows, 21 paired intervals per fold. B2/L1 folds1–2, L2 folds1–4. Some outer NLL worsens and pre-guard false expense nonzero; retain negatives. Source be687280b3bbde61065b67892a8a4eac506fdd41.
 
 - A6 independent exact remote restores folds3–5, primary_summary CI and paired deltas recounted; 1500 unique heldout rows each. B0 rules .365705, B1 raw .826789, gate .780943; B2 raw .873833, L1 raw .908911. Raw model vs HTTP not interchangeable. Source 5b6495fb8817ce784e1bb12b7a5d85813ed07910.
+
+- A5 actual development HTTP traces 484398f1a863abf6e4198a833750ca4b2a920a8d merged, A6 independent per-stage confusion/13 grouped bootstrap, IDs, transition counts and SHAP; L2 full n1500 HTTP .8021409 CI [.773839,.828136], FE0/1000, 1500/1500 SHAP parity. Threshold→V4 guard harms73 fixes5. Partial B1/B2/L1 only. Root candidate audit harness 12/12, absent manifest fails closed exit2 no output. Waiting complete all systems verification before selection.
