@@ -90,3 +90,27 @@ required. Input is only opened after exact code/artifact checks. No output
 overwrite; candidate source must be reviewed for other egress routes beyond
 ordinary Python sockets, DNS, and no-network ASGI. CI is wide for n=60; do not
 claim superiority unless paired delta CI lower bound is positive.
+
+## Exact local runtime reconstruction (rejected experiments)
+
+For each experiment, evaluation/runtime-bundle-manifest.json records a
+scoped local Git bundle SHA, prerequisite public commit, exact local candidate
+commit/tree and allowed changed-file hashes. For E1 the detailed commit
+metadata is in evaluation/runtime-reconstruction.json; for E2/E3 it is in
+the bundle manifest's refs. Each failed candidate bundle is encrypted in
+private retention, not a duplicate public model archive. Exact source-only
+reconstruction was executed for all three full-fit evaluation commits.
+
+Select the full candidate's receipt object (not the entire list) into a
+temporary JSON file. Fetch the exact public parent and source_commit.
+Recover the pinned portable model, SHAP background and original training
+manifest from the corresponding A1/A3 artifact archive. Then:
+
+    python -m research.v4c.reconstruct_runtime --record <one-receipt.json> --model <model_v4c.json> --background <background_v4c.json> --training-manifest <manifest.json>
+
+The script verifies every input hash, deterministically recreates the exact
+manifest and candidate Git tree, derives the existing public v4fix author
+identity, reconstructs the original commit object SHA, and writes a local-only
+ref. It never pushes, trains, or accesses human_val. Do not claim a different
+connector-created commit has the original SHA. If the exact required artifacts
+cannot be recovered, report it rather than rerunning the consumed validation.

@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "scope": "Exact rejected E3 evaluation Git bundle; public prerequisite V4fix",
+  "base": "c359c31559994da42b400b2b0e9afc6de024addc",
+  "sha256": "b35233171717337342af45c48d4be6db99842e87014f76a88184a07c28e47f75",
+  "bytes": 1461223,
+  "refs": [
+    {
+      "ref": "refs/a5-private/E3-full",
+      "commit": "5b1a848cae23a3a848c3a1496ab486c8d4a91e2c",
+      "parent": "c359c31559994da42b400b2b0e9afc6de024addc",
+      "tree": "a789842c213330896dc37cfde451fe5be0eba3f3",
+      "changed_files": {
+        "docs/ai/V4C_PROTOCOL.md": {
+          "sha256": "42975a1329a0190bcad4f7f071547e06fcd2c6e0af8b93b80f6cae15a5005b12",
+          "bytes": 12901
+        },
+        "research/v4c/configs/frozen_candidate.json": {
+          "sha256": "8b814713239879eb440d6da492022c2cd6175d303b002b25f9a0be29e7920272",
+          "bytes": 2197
+        },
+        "research/v4c/evaluate_development.py": {
+          "sha256": "3cf239a179f0e0c7b6152f336ca947a93985fa99a87bf3ae307f58ce17f4a88e",
+          "bytes": 10655
+        },
+        "research/v4c/evaluate_locked.py": {
+          "sha256": "5a5a124aef9a40200dda001fca96f83007d7331f12d8c4f56ad19aa9eb722afe",
+          "bytes": 33835
+        },
+        "research/v4c/make_manifest.py": {
+          "sha256": "b663d453e0ee5f011206296053b67c468a5609dd177102a33f7d6122b9f62109",
+          "bytes": 1642
+        },
+        "research/v4c/oof_http.py": {
+          "sha256": "ed04d6f9cb20b4541409e5ca7bf8e413565c9245673867c3335e2c039d77343d",
+          "bytes": 14236
+        },
+        "research/v4c/private-model/background_v4c.json": {
+          "sha256": "7c258b7375b72a917870d08e47b480d5bf8b908d9922c4a39c1062b5c63881d3",
+          "bytes": 1078636
+        },
+        "research/v4c/private-model/eval_manifest.json": {
+          "sha256": "8b814713239879eb440d6da492022c2cd6175d303b002b25f9a0be29e7920272",
+          "bytes": 2197
+        },
+        "research/v4c/private-model/model_v4c.json": {
+          "sha256": "b3e330a76f92680829e4d4a6c521317eda5285f1cc848bbdca843cf87bf9ef69",
+          "bytes": 3518560
+        },
+        "research/v4c/private-model/training_manifest.json": {
+          "sha256": "7ac3484fa293af6aa3a03a885370e61818fb801faae3961003044d32a7db10f9",
+          "bytes": 3371
+        },
+        "research/v4c/private_oof.py": {
+          "sha256": "cad05f5481ce88cad614912c51df17e129eac90bcc15d362b00c57c53443afe9",
+          "bytes": 11467
+        },
+        "research/v4c/runtime.py": {
+          "sha256": "87c5d6d2ee3e4c95574904764c22e82f1daf1fcbd7e5fd51c02dfa121f6823f9",
+          "bytes": 5315
+        },
+        "research/v5/shap/audit_regression.py": {
+          "sha256": "2589b52862c6885da06b17dc46b3b14ec0d01465b3a50e7f87816109c23e56bc",
+          "bytes": 11612
+        },
+        "research/v5/src/eval_metrics.py": {
+          "sha256": "079d83874aecf095bb838e1e4681ecfff010384354ade4e18bb2d09009330a56",
+          "bytes": 6927
+        }
+      },
+      "candidate_id": "E3-full",
+      "source_commit": "75316adbf3b181ecef23097b653ef5e811943712",
+      "author_date": "1798639321 +0700",
+      "committer_date": "1798639321 +0700",
+      "message": "Private evaluation snapshot E3-full (never push)",
+      "canonical_manifest_alias": true
+    }
+  ],
+  "bundle_verify_exit": 0,
+  "changed_path_allowlist_pass": true,
+  "human_data_or_cache_included": false,
+  "privacy_note": "Portable artifact scan separate; private encrypted retention for failed candidate.",
+  "reconstruction_full": {
+    "verified_exact_commit": "5b1a848cae23a3a848c3a1496ab486c8d4a91e2c",
+    "verified_exact_tree": "a789842c213330896dc37cfde451fe5be0eba3f3",
+    "exit": 0,
+    "source_only_recipe": "research/v4c/reconstruct_runtime.py"
+  }
+}

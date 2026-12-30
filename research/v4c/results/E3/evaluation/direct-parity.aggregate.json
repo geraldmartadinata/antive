@@ -1,0 +1,139 @@
+{
+  "schema": 1,
+  "parent_experiment": "E1",
+  "thresholds": {
+    "expense": 0.6,
+    "purchase": 0.5
+  },
+  "n": 707,
+  "matching": 707,
+  "stage": "group_oof_direct_threshold_parity",
+  "all_folds": [
+    {
+      "schema": 1,
+      "parent_experiment": "E1",
+      "temperature": 1,
+      "stage": "group_oof_direct_threshold_parity",
+      "protocol_sha256": "42975a1329a0190bcad4f7f071547e06fcd2c6e0af8b93b80f6cae15a5005b12",
+      "fold_plan_sha256": "e6d4bbbb2a2723a61d749f0c134f2614224b357c8aabe9d07f9af9bf72df4b4b",
+      "human_dev_sha256": "5edac08e83d4fb96f165e3d20c5139ee61d1f73d35b35bae09e8f13379af04ee",
+      "colloquial_sha256": "e317539405374e62242ff8e8cac0d028a43550bd7c67a74899b9d802234b8569",
+      "v4fix_sha": "c359c31559994da42b400b2b0e9afc6de024addc",
+      "e0_predictions_sha256": "1eab1dec201f33af5b4dd3e448a9c2bf539a21637a22de385e7dbd134d18b5a3",
+      "evaluation_day": "2026-12-30",
+      "evaluator_sha256": "5a5a124aef9a40200dda001fca96f83007d7331f12d8c4f56ad19aa9eb722afe",
+      "private_evaluator_sha256": "cad05f5481ce88cad614912c51df17e129eac90bcc15d362b00c57c53443afe9",
+      "fold": 1,
+      "n": 140,
+      "matching": 140,
+      "thresholds": {
+        "expense": 0.6,
+        "purchase": 0.5
+      },
+      "candidate_sha": "f22a3ac6417e7333a9caf3c9bdf0bcc57add0ee6",
+      "manifest_sha256": "64068a2f3d130cf392bb16a39518fc147b4ac303e6cd63db9c9c19488da54da9",
+      "predictions_sha256": "29f73dff5176b9a96dc77e3242b9a8e1760ce4c41d23b42737ae11b64854864b"
+    },
+    {
+      "schema": 1,
+      "parent_experiment": "E1",
+      "temperature": 1,
+      "stage": "group_oof_direct_threshold_parity",
+      "protocol_sha256": "42975a1329a0190bcad4f7f071547e06fcd2c6e0af8b93b80f6cae15a5005b12",
+      "fold_plan_sha256": "e6d4bbbb2a2723a61d749f0c134f2614224b357c8aabe9d07f9af9bf72df4b4b",
+      "human_dev_sha256": "5edac08e83d4fb96f165e3d20c5139ee61d1f73d35b35bae09e8f13379af04ee",
+      "colloquial_sha256": "e317539405374e62242ff8e8cac0d028a43550bd7c67a74899b9d802234b8569",
+      "v4fix_sha": "c359c31559994da42b400b2b0e9afc6de024addc",
+      "e0_predictions_sha256": "1eab1dec201f33af5b4dd3e448a9c2bf539a21637a22de385e7dbd134d18b5a3",
+      "evaluation_day": "2026-12-30",
+      "evaluator_sha256": "5a5a124aef9a40200dda001fca96f83007d7331f12d8c4f56ad19aa9eb722afe",
+      "private_evaluator_sha256": "cad05f5481ce88cad614912c51df17e129eac90bcc15d362b00c57c53443afe9",
+      "fold": 2,
+      "n": 141,
+      "matching": 141,
+      "thresholds": {
+        "expense": 0.6,
+        "purchase": 0.5
+      },
+      "candidate_sha": "109d447695c149e3580609328a5810bad4463ba2",
+      "manifest_sha256": "3a4cbe366127532f95f8ffe177a23f07b46219f681ed14c194e70674d1cd1cf2",
+      "predictions_sha256": "29f73dff5176b9a96dc77e3242b9a8e1760ce4c41d23b42737ae11b64854864b"
+    },
+    {
+      "schema": 1,
+      "parent_experiment": "E1",
+      "temperature": 1,
+      "stage": "group_oof_direct_threshold_parity",
+      "protocol_sha256": "42975a1329a0190bcad4f7f071547e06fcd2c6e0af8b93b80f6cae15a5005b12",
+      "fold_plan_sha256": "e6d4bbbb2a2723a61d749f0c134f2614224b357c8aabe9d07f9af9bf72df4b4b",
+      "human_dev_sha256": "5edac08e83d4fb96f165e3d20c5139ee61d1f73d35b35bae09e8f13379af04ee",
+      "colloquial_sha256": "e317539405374e62242ff8e8cac0d028a43550bd7c67a74899b9d802234b8569",
+      "v4fix_sha": "c359c31559994da42b400b2b0e9afc6de024addc",
+      "e0_predictions_sha256": "1eab1dec201f33af5b4dd3e448a9c2bf539a21637a22de385e7dbd134d18b5a3",
+      "evaluation_day": "2026-12-30",
+      "evaluator_sha256": "5a5a124aef9a40200dda001fca96f83007d7331f12d8c4f56ad19aa9eb722afe",
+      "private_evaluator_sha256": "cad05f5481ce88cad614912c51df17e129eac90bcc15d362b00c57c53443afe9",
+      "fold": 3,
+      "n": 143,
+      "matching": 143,
+      "thresholds": {
+        "expense": 0.6,
+        "purchase": 0.5
+      },
+      "candidate_sha": "6517da5f76afdcc4e849178b1f2a2738c9a25893",
+      "manifest_sha256": "47e7817bc904011f0bac2c3a13659c5038eb25b4a53f99049bc47466c3b49bd5",
+      "predictions_sha256": "29f73dff5176b9a96dc77e3242b9a8e1760ce4c41d23b42737ae11b64854864b"
+    },
+    {
+      "schema": 1,
+      "parent_experiment": "E1",
+      "temperature": 1,
+      "stage": "group_oof_direct_threshold_parity",
+      "protocol_sha256": "42975a1329a0190bcad4f7f071547e06fcd2c6e0af8b93b80f6cae15a5005b12",
+      "fold_plan_sha256": "e6d4bbbb2a2723a61d749f0c134f2614224b357c8aabe9d07f9af9bf72df4b4b",
+      "human_dev_sha256": "5edac08e83d4fb96f165e3d20c5139ee61d1f73d35b35bae09e8f13379af04ee",
+      "colloquial_sha256": "e317539405374e62242ff8e8cac0d028a43550bd7c67a74899b9d802234b8569",
+      "v4fix_sha": "c359c31559994da42b400b2b0e9afc6de024addc",
+      "e0_predictions_sha256": "1eab1dec201f33af5b4dd3e448a9c2bf539a21637a22de385e7dbd134d18b5a3",
+      "evaluation_day": "2026-12-30",
+      "evaluator_sha256": "5a5a124aef9a40200dda001fca96f83007d7331f12d8c4f56ad19aa9eb722afe",
+      "private_evaluator_sha256": "cad05f5481ce88cad614912c51df17e129eac90bcc15d362b00c57c53443afe9",
+      "fold": 4,
+      "n": 140,
+      "matching": 140,
+      "thresholds": {
+        "expense": 0.6,
+        "purchase": 0.5
+      },
+      "candidate_sha": "97c2437793722785693834e1ac957717045bb9b0",
+      "manifest_sha256": "c4bbac9cd291f8548573ca1155542cc3de37d838d1f60c48023c3ccf856cf27d",
+      "predictions_sha256": "29f73dff5176b9a96dc77e3242b9a8e1760ce4c41d23b42737ae11b64854864b"
+    },
+    {
+      "schema": 1,
+      "parent_experiment": "E1",
+      "temperature": 1,
+      "stage": "group_oof_direct_threshold_parity",
+      "protocol_sha256": "42975a1329a0190bcad4f7f071547e06fcd2c6e0af8b93b80f6cae15a5005b12",
+      "fold_plan_sha256": "e6d4bbbb2a2723a61d749f0c134f2614224b357c8aabe9d07f9af9bf72df4b4b",
+      "human_dev_sha256": "5edac08e83d4fb96f165e3d20c5139ee61d1f73d35b35bae09e8f13379af04ee",
+      "colloquial_sha256": "e317539405374e62242ff8e8cac0d028a43550bd7c67a74899b9d802234b8569",
+      "v4fix_sha": "c359c31559994da42b400b2b0e9afc6de024addc",
+      "e0_predictions_sha256": "1eab1dec201f33af5b4dd3e448a9c2bf539a21637a22de385e7dbd134d18b5a3",
+      "evaluation_day": "2026-12-30",
+      "evaluator_sha256": "5a5a124aef9a40200dda001fca96f83007d7331f12d8c4f56ad19aa9eb722afe",
+      "private_evaluator_sha256": "cad05f5481ce88cad614912c51df17e129eac90bcc15d362b00c57c53443afe9",
+      "fold": 5,
+      "n": 143,
+      "matching": 143,
+      "thresholds": {
+        "expense": 0.6,
+        "purchase": 0.5
+      },
+      "candidate_sha": "e311f7c99921c4cd1af09cddceac0235658632d9",
+      "manifest_sha256": "2c2989a98748da0c210deef09717b689074b0b788e2f5001790a0fd13e216423",
+      "predictions_sha256": "29f73dff5176b9a96dc77e3242b9a8e1760ce4c41d23b42737ae11b64854864b"
+    }
+  ],
+  "privacy": "aggregate only; no human_val used"
+}

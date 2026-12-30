@@ -1,0 +1,7 @@
+{
+  "scope": "One E2 evaluation only",
+  "note": "A3's OOF-only threshold selector was already launched when timing pause instruction arrived; approximately 3s single-core overlap near launch possible. Full training paused. Warm predictor p95 is observed wall timing on shared host; no timing repeat, no human_val repeat.",
+  "human_val_p95_ms": 8.680154,
+  "all_observed_p95_under_50ms": true,
+  "receipt": "E2.complete.json"
+}
