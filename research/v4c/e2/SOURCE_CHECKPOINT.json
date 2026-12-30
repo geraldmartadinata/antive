@@ -1,0 +1,37 @@
+{
+  "runtime_commit": "54e859d00b50c17bf3c1fb4080e44d210374e05e",
+  "base_commit": "c359c31559994da42b400b2b0e9afc6de024addc",
+  "runtime_branch": "v4c-e2-runtime",
+  "source_sha256": "e20224e5b061e2d0b073bd0cb43b906ddd92dd1441b452970a2e192effe19715",
+  "test_sha256": "00a951af915f308553143459b03f4fff28e3974317817f35bf0d60ee50bd23f8",
+  "new_cues": 14,
+  "legacy_event_and_gate_byte_identical": true,
+  "feature_contract_tests": {
+    "total": 4,
+    "pass": 4,
+    "old_model_score_contrasts": 28
+  },
+  "bare_old_v4_loader": {
+    "status": "expected fail-closed",
+    "error": "Unexpected V4 extractor: signals.py",
+    "full_suite_total": 114,
+    "failures": 6,
+    "errors": 2,
+    "skipped": 1
+  },
+  "test_only_pin_overlay": {
+    "status": "passed",
+    "total": 114,
+    "passed": 113,
+    "skipped": 1,
+    "scope": "exact old model, source SHA verified before temporary EXTRACTOR_HASHES patch in harness; no weakening production source pin; not a candidate test"
+  },
+  "node": {
+    "total": 22,
+    "passed": 22
+  },
+  "fit": "not run; delegated A1",
+  "human_val": "not opened or assessed",
+  "deployment": "branch-local exact git.deploymentEnabled:false for v4c-e2-runtime; no manual deploy/promotion",
+  "scope": "source-only; no candidate model or release"
+}
