@@ -141,3 +141,10 @@ negative B2/L3 false-expense and historical V4 SHAP label mismatch.
   and final-label exact. Evidence research/v5/shap/final_l1/open_regression*
   with compressed exact report and summary; no locked/freeze. Retain
   negative result, don't tune gate. Benchmark separate.
+
+- A5 L1 operational check exit0: 3,509,912 bytes, p95 warm predictor
+  7.239076 ms (250 timed; 10 warmups), local HTTP p95 21.730269ms, 660/660
+  exact SHAP max1.776e-15; deletion positive 46/50, all 200 stability
+  pairs stored. Full source, hardware, results in research/v5/shap/final_l1/.
+  This does not override L1 open FE gate fail. Coordinator D06 next L2
+  fallback once only, same untuned regression/operational protocol.

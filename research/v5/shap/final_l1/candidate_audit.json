@@ -1,0 +1,267 @@
+{
+  "audit_source_sha256": "bd2030a878716463697a96e700d158e94371b4d986253a9c52b276993e093872",
+  "benchmark": {
+    "architecture": "x86_64",
+    "host": {
+      "concurrency": "one sequential A5 process; shared host other agents may run; no repeated/cherry-picked benchmark",
+      "cpu": "AMD EPYC 7763 64-Core Processor",
+      "load_after": [
+        0.96240234375,
+        1.8515625,
+        2.41064453125
+      ],
+      "load_before": [
+        1.04296875,
+        1.89794921875,
+        2.431640625
+      ],
+      "source_commit": "adbffe83804c469572e79936e823778aaaddd30b",
+      "visible_cpu_count": 9
+    },
+    "local_http": {
+      "bootstrap_resamples": 1000,
+      "bootstrap_seed": 1216,
+      "max_ms": 84.745628,
+      "n": 250,
+      "p50_ms": 11.457226,
+      "p95_bootstrap_ci95_ms": [
+        19.514067,
+        28.419855
+      ],
+      "p95_ms": 21.730269
+    },
+    "platform": "Linux",
+    "predictor": {
+      "bootstrap_resamples": 1000,
+      "bootstrap_seed": 1216,
+      "max_ms": 12.321894,
+      "n": 250,
+      "p50_ms": 3.296205,
+      "p95_bootstrap_ci95_ms": [
+        6.308925,
+        8.843933
+      ],
+      "p95_ms": 7.239076
+    },
+    "predictor_p95_gate_pass": true,
+    "python": "3.12.16",
+    "repeats": 5,
+    "timer": "perf_counter_ns; sequential CPU elapsed",
+    "warmup_excluded": 10
+  },
+  "candidate": {
+    "background_rows": 1500,
+    "candidate_id": "L1-C2-dev-final",
+    "feature_count": 29828,
+    "manifest_sha256": "0d7723dee203580f5b3e32c87525f231cb6f33b23e958ff2dbd798376d328ab1",
+    "model_files": [
+      {
+        "bytes": 2845499,
+        "path": "model_v5.json",
+        "sha256": "dba5e842afe78743e891b4da4316070da6261ce4975b5e48850a78b1779c6baf"
+      },
+      {
+        "bytes": 664413,
+        "path": "background_v5.json",
+        "sha256": "174ce24e9147e170391eb45fa477ff8286721369b0565f356c1beb803e091d9f"
+      }
+    ],
+    "model_sha256": "dba5e842afe78743e891b4da4316070da6261ce4975b5e48850a78b1779c6baf",
+    "size_gate_pass": true,
+    "total_model_bytes": 3509912
+  },
+  "deletion": {
+    "n": 50,
+    "paired_difference": {
+      "ci95": [
+        2.6824308879648564,
+        3.653797111264627
+      ],
+      "mean": 3.1681139996147416,
+      "n": 50
+    },
+    "random_other_drop": {
+      "ci95": [
+        0.28214638864781116,
+        0.6155388082711084
+      ],
+      "mean": 0.4488425984594598,
+      "n": 50
+    },
+    "top_drop": {
+      "ci95": [
+        3.161116405404738,
+        4.072796790743665
+      ],
+      "mean": 3.6169565980742013,
+      "n": 50
+    },
+    "top_outperformed_random": {
+      "count": 46,
+      "n": 50,
+      "proportion": 0.92,
+      "wilson_ci95": [
+        0.8116149745493629,
+        0.9684509967442093
+      ]
+    }
+  },
+  "http_shap_parity": {
+    "max_additive_error": 1.7763568394002505e-15,
+    "n": 660,
+    "n_matching": 660
+  },
+  "release_decision": "Operational checks only; independent locked evaluation still required.",
+  "scope": "open synthetic development examples, not locked/generalization",
+  "stability": {
+    "amount": {
+      "abs_margin_delta": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n": 50
+      },
+      "draft_label_changes": {
+        "count": 0,
+        "n": 50,
+        "proportion": 0.0,
+        "wilson_ci95": [
+          0,
+          0.07135003417431873
+        ]
+      },
+      "group_phi_l1": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "n": 50
+      },
+      "n": 50,
+      "raw_label_changes": {
+        "count": 0,
+        "n": 50,
+        "proportion": 0.0,
+        "wilson_ci95": [
+          0,
+          0.07135003417431873
+        ]
+      }
+    },
+    "item": {
+      "abs_margin_delta": {
+        "ci95": [
+          0.05192178813459017,
+          0.08218171473095753
+        ],
+        "mean": 0.06705175143277385,
+        "n": 50
+      },
+      "draft_label_changes": {
+        "count": 0,
+        "n": 50,
+        "proportion": 0.0,
+        "wilson_ci95": [
+          0,
+          0.07135003417431873
+        ]
+      },
+      "group_phi_l1": {
+        "ci95": [
+          0.051921788134590065,
+          0.08218171473095738
+        ],
+        "mean": 0.06705175143277373,
+        "n": 50
+      },
+      "n": 50,
+      "raw_label_changes": {
+        "count": 0,
+        "n": 50,
+        "proportion": 0.0,
+        "wilson_ci95": [
+          0,
+          0.07135003417431873
+        ]
+      }
+    },
+    "negation": {
+      "abs_margin_delta": {
+        "ci95": [
+          5.523055418689844,
+          6.954703799648743
+        ],
+        "mean": 6.2388796091692935,
+        "n": 50
+      },
+      "draft_label_changes": {
+        "count": 50,
+        "n": 50,
+        "proportion": 1.0,
+        "wilson_ci95": [
+          0.9286499658256813,
+          1
+        ]
+      },
+      "group_phi_l1": {
+        "ci95": [
+          5.565998555619062,
+          6.981030091419099
+        ],
+        "mean": 6.2735143235190804,
+        "n": 50
+      },
+      "n": 50,
+      "raw_label_changes": {
+        "count": 38,
+        "n": 50,
+        "proportion": 0.76,
+        "wilson_ci95": [
+          0.6258705062480763,
+          0.8570274759812779
+        ]
+      }
+    },
+    "time": {
+      "abs_margin_delta": {
+        "ci95": [
+          6.606560505377632,
+          7.086393553971328
+        ],
+        "mean": 6.84647702967448,
+        "n": 50
+      },
+      "draft_label_changes": {
+        "count": 50,
+        "n": 50,
+        "proportion": 1.0,
+        "wilson_ci95": [
+          0.9286499658256813,
+          1
+        ]
+      },
+      "group_phi_l1": {
+        "ci95": [
+          6.612299559494635,
+          7.092770100247978
+        ],
+        "mean": 6.852534829871306,
+        "n": 50
+      },
+      "n": 50,
+      "raw_label_changes": {
+        "count": 25,
+        "n": 50,
+        "proportion": 0.5,
+        "wilson_ci95": [
+          0.36644286412332855,
+          0.6335571358766714
+        ]
+      }
+    }
+  },
+  "template_source_sha256": "46df9a7a9803928339c8853e71dbc899f307670277e725843e283feb2795397f"
+}
