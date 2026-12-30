@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "raw_complete_sha256": "7b9514627477b4973c1bb3772802dc5408d8eed22c218e9006885ff11ed6ba78",
+  "calibration_sha256": "48b783fd8ed7fbc4f3c23ac0382b920a59e0b3977e6ce7dac8627d2f9c931433",
+  "n_train_oof": 1500,
+  "families": 300,
+  "dev_n": 150,
+  "dev_families": 30,
+  "grid_cells": 200,
+  "dev_paired_ci_checks": 21,
+  "temperature": 0.8096070778971628,
+  "thresholds": {
+    "purchase": 0.6,
+    "expense": 0.85
+  },
+  "scaled_model_sha256": "3fb6da255762cf27a2aec010089b66fd429c5f06924263ee01fba7eb3a978c98",
+  "scaled_background_sha256": "5bcc588239836c21e2e5177b1b2ce876f9d340e99e631b2490b1ae81b7735027",
+  "candidate_bytes": 252555,
+  "dev_raw": 0.8799999999999999,
+  "dev_threshold": 0.8485073754587745,
+  "archive_sha256": "6e1ce9c135244d06e8b451e1ac53af21103af5407976ea15070f72ea38ff4c79"
+}

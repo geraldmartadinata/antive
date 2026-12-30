@@ -1,0 +1,92 @@
+{
+  "status": "PASS_RECOUNT",
+  "release_false_expense_gate": false,
+  "regression_rows": {
+    "old150": {
+      "n": 150,
+      "nonexpense": 100,
+      "v4_fe": 0,
+      "v5_fe": 0,
+      "v4_f1": 0.841036543515744,
+      "v5_f1": 0.7765439785987732,
+      "shap": {
+        "additive": 150,
+        "bypasses": 0,
+        "matching": 150,
+        "max_error": 8.881784197001252e-16,
+        "model_scored": 150,
+        "present": 150
+      },
+      "new_false_expense_ids": []
+    },
+    "recovered466": {
+      "n": 466,
+      "nonexpense": 311,
+      "v4_fe": 0,
+      "v5_fe": 1,
+      "v4_f1": 0.8816752167445011,
+      "v5_f1": 0.8219722132933319,
+      "shap": {
+        "additive": 466,
+        "bypasses": 0,
+        "matching": 466,
+        "max_error": 1.7763568394002505e-15,
+        "model_scored": 466,
+        "present": 466
+      },
+      "new_false_expense_ids": [
+        "dev-012-clarify"
+      ]
+    },
+    "u3_120": {
+      "n": 120,
+      "nonexpense": 80,
+      "v4_fe": 0,
+      "v5_fe": 0,
+      "v4_f1": 0.9751015783716205,
+      "v5_f1": 0.9667682450382872,
+      "shap": {
+        "additive": 120,
+        "bypasses": 0,
+        "matching": 120,
+        "max_error": 1.7763568394002505e-15,
+        "model_scored": 120,
+        "present": 120
+      },
+      "new_false_expense_ids": []
+    },
+    "new_dev150": {
+      "n": 150,
+      "nonexpense": 100,
+      "v4_fe": 0,
+      "v5_fe": 2,
+      "v4_f1": 0.7463940976940343,
+      "v5_f1": 0.8052796396493399,
+      "shap": {
+        "additive": 150,
+        "bypasses": 0,
+        "matching": 150,
+        "max_error": 8.881784197001252e-16,
+        "model_scored": 150,
+        "present": 150
+      },
+      "new_false_expense_ids": [
+        "C071-1",
+        "C071-4"
+      ]
+    }
+  },
+  "paired_checks": 20,
+  "candidate_audit_sha256": "a8d5e43c88393738f4ca229b1153deaa227509455f6af7ed73e1ae8c00671338",
+  "regression_gzip_sha256": "52f7f4c803f7d7eca849b7b491c68500a90c411db0dcc47daad97195101147ee",
+  "latency_n": 250,
+  "predictor_p95_ms": 24.875754,
+  "local_http_p95_ms": 88.531485,
+  "model_bytes": 252555,
+  "candidate_shap_operational": {
+    "max_additive_error": 1.7763568394002505e-15,
+    "n": 660,
+    "n_matching": 660
+  },
+  "note": "Recount recorded rows/latencies, no fresh inference. All failure rows retained; no locked data."
+}
