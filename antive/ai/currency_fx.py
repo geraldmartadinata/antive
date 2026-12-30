@@ -73,13 +73,41 @@ def _amount(raw, currency):
     if val<=0 or (currency=='JPY' and val!=val.to_integral_value()):return
     return val
 
+def _dong_is_particle(text, token, numbers):
+    """Disambiguate the Indonesian particle, retaining plausible currency use.
+
+    Adjacent bare numbers and explicit Vietnam qualifiers are unsafe; a number
+    explicitly marked IDR (or Indonesian shorthand rb/jt) is not a VND amount.
+    """
+    if token[0].casefold() != 'dong':
+        return False
+    before, after = text[:token.start()], text[token.end():]
+    if re.search(r'\b(?:vietnam|vietnamese|vnd)\s*$', before, re.I) or re.match(
+            r'\s*(?:vietnam|vietnamese|vnd)\b', after, re.I):
+        return False
+    for n in numbers:
+        adjacent = (n.end() <= token.start() and not text[n.end():token.start()].strip()
+                    or token.end() <= n.start() and not text[token.end():n.start()].strip())
+        if not adjacent:
+            continue
+        domestic = (
+            re.search(r'\b(?:rp\.?|idr)\s*$', text[:n.start()], re.I)
+            or re.search(r'\b(?:ribu|juta)\s*$', n[0], re.I)
+            or re.match(r'\s*(?:rb|jt|ribu|juta|rupiah|idr)\b', text[n.end():], re.I)
+        )
+        if not domestic:
+            return False
+    return True
+
+
 def inspect_fx(text, *, today=None):
     """Return none / clarify (must not reinterpret numbers as IDR) / ok draft with span."""
     if not isinstance(text,str): return _out('none')
-    toks=list(_TOKENS.finditer(text))
+    numbers=list(_NUMBER.finditer(text))
+    toks=[t for t in _TOKENS.finditer(text) if not _dong_is_particle(text,t,numbers)]
     if not toks: return _out('none')
     if len(text)>2000: return _out('clarify','too_long')
-    numbers=list(_NUMBER.finditer(text)); links=[]
+    links=[]
     for t in toks:
         nearby=[i for i,n in enumerate(numbers) if ((n.end()<=t.start() and not text[n.end():t.start()].strip()) or (t.end()<=n.start() and not text[t.end():n.start()].strip()))]
         if len(nearby)!=1: return _out('clarify','amount_or_currency_unclear')

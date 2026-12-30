@@ -20,3 +20,5 @@ Antrean `docs/ai/QUEUE.md` dibuat, gelombang pertama siap. Agent memakai brief d
 - 162 new synthetic development slot cases at research/v5/slots/dev_slots.csv (not locked data). Frozen FX day 2026-12-20. Baseline actual HTTP: price 132/143, tenor 56/74; wrong price 2/162, wrong tenor 1/162. Field-only interest 62/62; no HTTP interest DTO.
 - Reproduce: python -m research.v5.slots.generate; python -m research.v5.slots.evaluate --output /tmp/slots.json (from root). No training, model weights unchanged.
 - Next: narrow FX dong correction, ambiguous foreign-price item recovery, explicit year/multiplier tenor and interjection regression.
+
+A4 step 1: tests before fix 5 failures / 2 methods; after fix 2/2 + historical FX 4/4. HTTP price 138/143 after dong, wrong remains 2/162. Six rows recovered; no VND/ambiguous bare dong auto-conversion. See research/v5/slots/step_dong.json. Next unsafe FX item-only recovery.
