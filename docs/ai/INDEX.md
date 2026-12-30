@@ -62,3 +62,5 @@
 - [Replacement group baseline07](../../research/v5/ocr_cord_confirmation/replacement/groups/baseline/group-07.jsonl) — 7/24 complete, 125 units, SHA256 `6b59c1441ff55522c6170433eba5005f5c14123ebefda3149fc758b8249a0ee1`; mechanics only, no scores.
 
 - [Replacement group baseline08](../../research/v5/ocr_cord_confirmation/replacement/groups/baseline/group-08.jsonl) — 8/24 complete, 125 units, SHA256 `929911a00403a22999b4b97c919a1af93b0c44e84c64291b231f43f5a054050e`; mechanics only, no scores.
+
+- [Replacement group baseline09](../../research/v5/ocr_cord_confirmation/replacement/groups/baseline/group-09.jsonl) — 9/24 complete, 125 units, SHA256 `00ff5b1fa4ad0f3508733c34740b7c8393efa9cdece8e02c3d51d2246d97375c`; mechanics only, no scores.
