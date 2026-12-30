@@ -26,7 +26,34 @@ python -B -m research.v5.src.ablation --execute --gate1-commit "$GATE" --corpus-
 python -B -m research.v5.src.ablation --summarize --gate1-commit "$GATE" --corpus-sha256 "$CORPUS" --protocol-sha256 "$PROTOCOL" --output /tmp/antive-v5-full-ablation --reference-output /tmp/antive-v5-full-raw --figure-dir /tmp/antive-v5-full-figures
 ```
 
-Use the original source SHA that generated the fit if source hashes later change. Calibration uses the existing A3 inner-only outputs and final refit/freeze procedure documented under its own source/README; no threshold selection on the locked set. The replay deliberately does not expose a flag to open that set.
+Use the original source SHA that generated the fit if source hashes later change. For every primary candidate fold, regenerate temperature, thresholds and scaled artifacts from the exact fresh raw fold. The following assumes the earlier Bash variables and outputs exist:
+
+```sh
+for system in B2 L1 L2 L3; do
+  raw=/tmp/antive-v5-full-raw
+  if [ "$system" = L2 ] || [ "$system" = L3 ]; then raw=/tmp/antive-v5-full-ablation; fi
+  for fold in 1 2 3 4 5; do
+    python -B -m research.v5.src.calibration_checkpoint --source "$raw/$system/outer_$fold" --plan /tmp/antive-v5-full-raw/fold_plan.json --system "$system" --fold "$fold" --output-dir /tmp/antive-v5-full-calibration --artifact-dir /tmp/antive-v5-full-scaled
+  done
+done
+```
+
+Final candidate refit, preserving the rejected L1 and the single preregistered L2 fallback separately:
+
+```sh
+for system in L1 L2; do
+  if [ "$system" = L1 ]; then c=2; sel=9de9da3b695857c37e92727f00bbddf97556d178; file=research/v5/configs/final_selection.json
+  else c=0.5; sel=33f70392b4e6d927b8332378149922916bda0f03; file=research/v5/configs/final_selection_fallback_L2.json; fi
+  raw=/tmp/antive-v5-final-raw-$system
+  for fold in 1 2 3 4 5; do
+    python -B -m research.v5.src.final_fit --gate1-commit "$GATE" --corpus-sha256 "$CORPUS" --protocol-sha256 "$PROTOCOL" --selection-commit "$sel" --selection-file "$file" --system "$system" --C "$c" --output "$raw" --fold "$fold"
+  done
+  python -B -m research.v5.src.final_fit --gate1-commit "$GATE" --corpus-sha256 "$CORPUS" --protocol-sha256 "$PROTOCOL" --selection-commit "$sel" --selection-file "$file" --system "$system" --C "$c" --output "$raw" --assemble
+  python -B -m research.v5.src.calibration_final --raw "$raw" --selection-commit "$sel" --selection-file "$file" --output /tmp/antive-v5-final-cal-$system --candidate-dir /tmp/antive-v5-final-cal-$system/candidate
+done
+```
+
+The final fit reproduces the authorized research procedure, not a deployment; it does not select thresholds on the locked set. The replay deliberately does not expose a flag to open that set.
 
 ## Independent primary evidence
 

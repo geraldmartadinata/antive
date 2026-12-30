@@ -12,6 +12,7 @@ def stats(m):
     return {'macro_f1':f1,'accuracy':div(tp.sum(axis=-1),n),'mean_cost':div((m*COST).sum(axis=(-2,-1)),n),'false_expense_rate':div(pred[...,1]-tp[...,1],n-gold[...,1]),**{label+'_recall':recall[...,i] for i,label in enumerate(LABELS)}}
 
 def main():
+    if not __debug__:raise RuntimeError("Evidence checks require Python assertions enabled; do not run with -O")
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--root',type=Path,required=True);a=p.parse_args()
     report=a.root/'pooled_http.json';assert sha(report)==report.with_suffix('.sha256').read_text().strip();ref=json.loads(report.read_bytes())
     rows={};points={};sim={}

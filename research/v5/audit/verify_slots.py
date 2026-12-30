@@ -13,6 +13,7 @@ def wilson(k,n):
     z=1.959963984540054;p=k/n;h=z/(1+z*z/n)*math.sqrt(p*(1-p)/n+z*z/(4*n*n));c=(p+z*z/(2*n))/(1+z*z/n)
     return [round(max(0,c-h),6),round(min(1,c+h),6)]
 def main():
+    if not __debug__:raise RuntimeError("Evidence checks require Python assertions enabled; do not run with -O")
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--root',type=Path,required=True);a=p.parse_args()
     file=a.root/'dev_slots.csv';gold={r['id']:r for r in csv.DictReader(file.open(encoding='utf8'))};assert len(gold)==162
     checked=0;results={};previous={}
