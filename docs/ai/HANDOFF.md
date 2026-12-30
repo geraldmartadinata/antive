@@ -105,3 +105,5 @@ A1 B0/B1/B2/L1, A2 L2/L3 + 10 ablations and learning curves, A3 fold-local calib
 - A6 exact verification package for 30 raw+20 calibrated folds, 4 pooled, 25 local actual HTTP D06 selection, independent C2. Preserve separate source and tests. HTTP final remote paired verification supplemental checkpoint pending. Source 53c079385142d052748287d276ef96a33db04160.
 
 - RESULTS.md WIP primary data and CI, CLAIMS rows, primary_http.csv figure. All primary evidence integrated; no final M5 claims. Waiting ablations/curves, final candidate and QA.
+
+- A3 final crossfit 5/5 durable source branch 5b25e9f7; selective calibration_final.py wrapper copied from exact Git blob fdbed741f9d6735eb7cdc5064333fb9c758ca649 to allow clean integrated final export. A3 assembling and calibrating, no frozen manifest yet.
