@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "source_commit": "a8e31058d46e6037a48500130e80051fa8a37393",
+  "git_clean_before_after": true,
+  "python": {
+    "command": "python -B -m unittest discover -s tests -v",
+    "exit_code": 0,
+    "ran": 157,
+    "passed": 156,
+    "skipped": 1,
+    "seconds": 41.135,
+    "raw_log_sha256": "d10911ce605319813116f2404c4bb18c1620595bd883eaa666a4e76d0c1321a7",
+    "public_log_gzip_sha256": "d8262283631c8342714ced5f8e52623ec11c038f8c8f2b295a07b1cb7a38c0ec",
+    "sanitization": "one absolute Python site-packages location replaced by a portable placeholder"
+  },
+  "node": {
+    "command": "node --test tests/test_impulse_reflection.cjs tests/test_receipt_ocr.cjs",
+    "exit_code": 0,
+    "ran": 22,
+    "passed": 22,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 3.178900566,
+    "raw_log_sha256": "cdc4b4ae235fa475279bf232987d3198ee7bdf95b4de47c5c204bb4da1524f07",
+    "public_log_gzip_sha256": "8deffd1fee5e4763cb5992cfc0369795aac3aec6dd570fc9709df3a87f35dab8"
+  },
+  "scope": "synthetic tests only; not a release acceptance; both candidate open false-expense gates failed"
+}
