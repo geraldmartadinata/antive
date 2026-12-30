@@ -1,5 +1,6 @@
-# A1 handoff — M2.1 folds 1–5 complete
-- G1 gate 710dc60a674f278e93ad538f01f9c7760bdea774; corpus dd23e638b6809d978b5cfb85a00129f8fd1bc29ce54024a8da05f806c894e878; protocol 49bc19df663d31f14738c924ff1f8a68e33d4f8742e1a3c245e8d828409c9aa5.
-- Done B0/B1/B2/L1 through fold 5; raw results in research/v5/results/oof/FOLD_STATUS.md + checkpoints ZIP/manifest. Raw metrics not HTTP/calibrated. A3 calibrated using inner OOF only, A5 HTTP, A2 L2/L3 and ablation.
-- Restore and verify via `python -B -m research.v5.src.ablation_checkpoint --root research/v5/results/oof restore-all`. M2.1 raw complete; wait independently calibrated full stage results and coordinator architecture selection with command in TRAINING_DESIGN; clean frozen baseline 65cabdb. Source integration 4f06a43.
-- No locked data, no main writes, no final selection.
+# A1 handoff — M2.1 raw done; single-block ablations starting
+- G1 commit 710dc60a; dataset dd23e638...; protocol 49bc19df...; all 20 primary system/fold checkpoint packages pushed.
+- New `research/v5/results/oof/primary_summary.json` pools 1500 exact OOF rows, 300 families, per-class and paired 5000 family-bootstrap CI; raw B0 rules/B1 raw, threshold, V4 guard/B2 and L1 raw distinct. Reproduce after restoring via `python -B -m research.v5.src.summarize_primary --output research/v5/results/oof/primary_summary.json`; source hashes included. Full HTTP/calibration pending A3/A5.
+- Parent assigned only_character/word/sequence/context/event ×5, A2 runner source integration b486a450571a9b32ef7f68af47404b319bafb733. Plan SHA 5357b97d6dbfa350b9b0181e335b1cbd24894126ebaa8c6aa5e78f36d958294f matches primary. No model architecture/C selected yet. 
+- Run after G1: `python -B -m research.v5.src.ablation --execute --systems only_character,only_word,only_sequence,only_context,only_event --outer-fold 1 --gate1-commit 710dc60a674f278e93ad538f01f9c7760bdea774 --corpus-sha256 dd23e638b6809d978b5cfb85a00129f8fd1bc29ce54024a8da05f806c894e878 --protocol-sha256 49bc19df663d31f14738c924ff1f8a68e33d4f8742e1a3c245e8d828409c9aa5`, repeat folds2–5, pack checkpoint each via shared A2 helper.
+- No set terkunci, no main changes, no final refit until coordinator D06 decision.
