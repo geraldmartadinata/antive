@@ -1,0 +1,344 @@
+{
+  "changed_report_fields": [
+    "model_sha256"
+  ],
+  "environment": {
+    "joblib": "1.5.3",
+    "numpy": "2.3.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "scipy": "1.17.0",
+    "sklearn": "1.8.0",
+    "threadpoolctl": "3.6.0",
+    "threadpools": [
+      {
+        "architecture": "Haswell",
+        "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libscipy_openblas",
+        "threading_layer": "pthreads",
+        "user_api": "blas",
+        "version": "0.3.30"
+      },
+      {
+        "architecture": "Haswell",
+        "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-6cdc3b4a.so",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libscipy_openblas",
+        "threading_layer": "pthreads",
+        "user_api": "blas",
+        "version": "0.3.30"
+      },
+      {
+        "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scikit_learn.libs/libgomp-e985bcbb.so.1.0.0",
+        "internal_api": "openmp",
+        "num_threads": 1,
+        "prefix": "libgomp",
+        "user_api": "openmp",
+        "version": null
+      }
+    ]
+  },
+  "files": {
+    "dev_metrics.json": {
+      "byte_equal": false,
+      "original_sha256": "20fc7882d6ec0a89717ee27344276758da92ffe298fcf79dee42aac3de066048",
+      "original_size": 7184,
+      "reproduced_sha256": "ab1d6f94339971cfbce2260d4e05bad3a8a1a7a8eeb4b427d0dbdbfcfe2a29cb",
+      "reproduced_size": 7184
+    },
+    "development.csv": {
+      "byte_equal": true,
+      "original_sha256": "3878e07b8118ebab69ded214bf361f8afa9bcc9cd333e11af8d44975a2b2e0d7",
+      "original_size": 48091,
+      "reproduced_sha256": "3878e07b8118ebab69ded214bf361f8afa9bcc9cd333e11af8d44975a2b2e0d7",
+      "reproduced_size": 48091
+    },
+    "fit.csv": {
+      "byte_equal": true,
+      "original_sha256": "4bb6b006edffe3438d9aa69301d69fdc8af752b368c9987caaab48d0e580823b",
+      "original_size": 397508,
+      "reproduced_sha256": "4bb6b006edffe3438d9aa69301d69fdc8af752b368c9987caaab48d0e580823b",
+      "reproduced_size": 397508
+    },
+    "grid.csv": {
+      "byte_equal": true,
+      "original_sha256": "eb5a98816824f66d439c46f5f1b7e520095d57e357fdd5d69ab244bcb4fd015e",
+      "original_size": 9718,
+      "reproduced_sha256": "eb5a98816824f66d439c46f5f1b7e520095d57e357fdd5d69ab244bcb4fd015e",
+      "reproduced_size": 9718
+    },
+    "model_v4.json": {
+      "byte_equal": false,
+      "original_sha256": "e8271d20c0f372944a4e50b33a3eea2444093e221257714a356b322007858032",
+      "original_size": 2835853,
+      "reproduced_sha256": "33bff12d0fba9e7e4f6b33304120ac9af7dc642b582529936065b2c6d62c2f68",
+      "reproduced_size": 2835742
+    },
+    "predictions_dev.csv": {
+      "byte_equal": true,
+      "original_sha256": "1ccdc1d9e0a01f4ad3bad28fbbc67d0ae4792d4b836759cc9f242d57b01d9283",
+      "original_size": 59786,
+      "reproduced_sha256": "1ccdc1d9e0a01f4ad3bad28fbbc67d0ae4792d4b836759cc9f242d57b01d9283",
+      "reproduced_size": 59786
+    }
+  },
+  "max_coef_abs_diff_by_block": [
+    1.2073675392798577e-14,
+    6.189493362285248e-14,
+    1.2559397966072083e-13,
+    1.176836406102666e-13,
+    1.2734258092450546e-13
+  ],
+  "max_dev_probability_difference": 1.1746159600534156e-13,
+  "max_idf_abs_diff_by_block": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "max_intercept_abs_diff": 4.873879078104437e-14,
+  "new_config": {
+    "C": 2.0,
+    "eligible": true,
+    "expense": 0.55,
+    "f1": 0.919329,
+    "fp": 0,
+    "objective": 0.953768,
+    "purchase": 0.7,
+    "recall": 0.903226,
+    "scales": [
+      0.7,
+      0.95,
+      1.3,
+      1.05,
+      1.15
+    ]
+  },
+  "new_dev_metrics": {
+    "ID_student": {
+      "accuracy": 1.0,
+      "confusion": [
+        [
+          10,
+          0,
+          0
+        ],
+        [
+          0,
+          10,
+          0
+        ],
+        [
+          0,
+          0,
+          10
+        ]
+      ],
+      "fpr": 0.0,
+      "macro_f1": 1.0,
+      "n": 30,
+      "nonexpense": 20,
+      "recall": 1.0,
+      "wrong_expense": 0
+    },
+    "ID_worker": {
+      "accuracy": 1.0,
+      "confusion": [
+        [
+          10,
+          0,
+          0
+        ],
+        [
+          0,
+          10,
+          0
+        ],
+        [
+          0,
+          0,
+          10
+        ]
+      ],
+      "fpr": 0.0,
+      "macro_f1": 1.0,
+      "n": 30,
+      "nonexpense": 20,
+      "recall": 1.0,
+      "wrong_expense": 0
+    },
+    "all": {
+      "accuracy": 0.918455,
+      "confusion": [
+        [
+          143,
+          0,
+          13
+        ],
+        [
+          13,
+          140,
+          2
+        ],
+        [
+          10,
+          0,
+          145
+        ]
+      ],
+      "fpr": 0.0,
+      "macro_f1": 0.919329,
+      "n": 466,
+      "nonexpense": 311,
+      "recall": 0.903226,
+      "wrong_expense": 0
+    },
+    "legacy_dev": {
+      "accuracy": 0.906404,
+      "confusion": [
+        [
+          123,
+          0,
+          13
+        ],
+        [
+          13,
+          120,
+          2
+        ],
+        [
+          10,
+          0,
+          125
+        ]
+      ],
+      "fpr": 0.0,
+      "macro_f1": 0.907536,
+      "n": 406,
+      "nonexpense": 271,
+      "recall": 0.888889,
+      "wrong_expense": 0
+    }
+  },
+  "old_dev_metrics": {
+    "ID_student": {
+      "accuracy": 1.0,
+      "confusion": [
+        [
+          10,
+          0,
+          0
+        ],
+        [
+          0,
+          10,
+          0
+        ],
+        [
+          0,
+          0,
+          10
+        ]
+      ],
+      "fpr": 0.0,
+      "macro_f1": 1.0,
+      "n": 30,
+      "nonexpense": 20,
+      "recall": 1.0,
+      "wrong_expense": 0
+    },
+    "ID_worker": {
+      "accuracy": 1.0,
+      "confusion": [
+        [
+          10,
+          0,
+          0
+        ],
+        [
+          0,
+          10,
+          0
+        ],
+        [
+          0,
+          0,
+          10
+        ]
+      ],
+      "fpr": 0.0,
+      "macro_f1": 1.0,
+      "n": 30,
+      "nonexpense": 20,
+      "recall": 1.0,
+      "wrong_expense": 0
+    },
+    "all": {
+      "accuracy": 0.918455,
+      "confusion": [
+        [
+          143,
+          0,
+          13
+        ],
+        [
+          13,
+          140,
+          2
+        ],
+        [
+          10,
+          0,
+          145
+        ]
+      ],
+      "fpr": 0.0,
+      "macro_f1": 0.919329,
+      "n": 466,
+      "nonexpense": 311,
+      "recall": 0.903226,
+      "wrong_expense": 0
+    },
+    "legacy_dev": {
+      "accuracy": 0.906404,
+      "confusion": [
+        [
+          123,
+          0,
+          13
+        ],
+        [
+          13,
+          120,
+          2
+        ],
+        [
+          10,
+          0,
+          125
+        ]
+      ],
+      "fpr": 0.0,
+      "macro_f1": 0.907536,
+      "n": 406,
+      "nonexpense": 271,
+      "recall": 0.888889,
+      "wrong_expense": 0
+    }
+  },
+  "original_script_sha256": "bb92263cf1b99a60ec828461bb6284e8eea85d04c08d334f81372a6b953f9dbf",
+  "runtime_parity": "466/466 reported by original script; exit0",
+  "scope": "exact archived script rerun in isolated temporary output. Development only, not independent holdout",
+  "source_gate": "710dc60a674f278e93ad538f01f9c7760bdea774",
+  "vocabulary_counts": [
+    19229,
+    7969,
+    1670,
+    177,
+    529
+  ]
+}
