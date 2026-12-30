@@ -40,3 +40,5 @@ A4 stage/slice audit utility ready: exact frozen corpus/plan, verified fold hash
 A4 drop_* fit start authorized G1. Worktree source f65166f828f1943bec06982f5bdf4aab88c04f0d; plan-only confirmed 1500/300 families, five folds 300 eval each; base SHA5357b97d6dbfa350b9b0181e335b1cbd24894126ebaa8c6aa5e78f36d958294f. Execute A2 ablation runner with exact Gate1/corpus/protocol signatures, one CPU thread. Exclusive five systems: drop_character, drop_word, drop_sequence, drop_context, drop_event, each outer1–5. Pack/verify one portable checkpoint per fold and append manifest status; no locked data, no main. Reuse verified fold if interrupted.
 
 A4 verified drop_character-outer_1 ZIP d6a06644608ad60eb5d981f7726ac1cee7a97eb8ec2965f262b6c83e3c153432 size 331725; six members hash-checked. Resume with A2 pack/restore and work next missing fold. No locked data; source f65166f, G1 frozen.
+
+A4 verified drop_word-outer_1 ZIP 270212bf540bf35f94eefced130803820b0cb40a61a0c6a852659859aee2f47a size 731115; six members hash-checked. Resume with A2 pack/restore and work next missing fold. No locked data; source f65166f, G1 frozen.
