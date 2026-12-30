@@ -23,7 +23,7 @@ reference differences. Do not attribute app changes wholly to new weights.
 
 Stages: raw, threshold, V4 guard, U1, U2, U3, extract, draft, HTTP.
 Report per-stage support, 3-class macro-F1/accuracy, false expense and
-denominator, intervals via shared A3 metrics (5000 family-stratified
+denominator, intervals via shared A3 metrics (5000 family-cluster
 bootstrap, seed1216; Wilson for proportions), per-class precision/recall/F1,
 cost, coverage, risk, adjacent correct→wrong and wrong→correct with
 comparable denominator; descriptive HTTP slice metrics. Preserve
@@ -41,3 +41,16 @@ No slot labels exist in this intent corpus; do not synthesize slot errors.
 All output includes exact input/model/calibration/script hashes and source
 commit. A completion digest companion authenticates a resumed report;
 different input or altered checkpoint fails closed.
+
+After all 25 HTTP fold reports and digest markers exist, pool:
+```sh
+python -m research.v5.shap.aggregate_folds --fold-root <fold-report-directory> \
+  --corpus <G1-intent_corpus.csv> --plan <fold_plan.json> --output <pooled.json>
+```
+Validates exact 1500 common outer cases/300 families in each system and
+all checkpoint digests, same app commit for candidates, frozen V4 baseline.
+Reports pooled HTTP metrics and paired candidate−B1 differences in
+macro-F1, accuracy, mean cost, class recall and false-expense rate using
+5000 identical family-cluster bootstrap draws (seed1216). Development
+architecture order: lower false-expense count, lower cost, higher macro-F1.
+This is not the locked release decision.
