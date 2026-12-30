@@ -28,3 +28,8 @@ Catatan sumber: [recovery manifest](../../research/v5/wip/archive/RECOVERY.md); 
 ## Sumber yang tersedia dan yang hilang
 
 T1 ditemukan tepat: V4 fit, 466 dev, train.py, dependensi, model dan acuan SHAP, grid/metrics/predictions, U3 fixture serta 97 skenario XGBoost. Arsip telah diverifikasi byte hash, bukan hasil pelatihan ulang. T1 belum ditemukan dari arsip yang tersedia: 72 uji dan label slot, tambahan 240 V4b dan model/acuan V4b, skrip+fixture OCR 40×5. Status publikasi: hanya member sintetis yang diperiksa; ZIP asli dan laporan pribadi tidak diterbitkan. Sebelum G1 jangan jalankan training. Catatan recovery menjelaskan metode pencarian.
+
+
+### Penutup M0.1
+
+Fit, dev, skrip, model V4, runtime pendamping V3, hasil historis grid/dev, U3 120 dan hasil, 97 skenario XGB + kode/model/hasil: TERVERIFIKASI member asli dan dipasang sebagai arsip. 72 + slot, V4b 240/bobot/latar, OCR rotasi 40×5: TIDAK DITEMUKAN dalam Git/Library/riwayat/arsip yang dapat diakses (bukan set V5 terkunci). A3 secara independen mengonfirmasi hash 11 berkas dan konfigurasi 6×20, objective .953768. Tidak menyatakan percobaan telah dijalankan ulang. A6 dan koordinator verifikasi clone kemudian. Lanjut G1 hanya setelah syarat M0/M1 dipenuhi.
