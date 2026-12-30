@@ -15,3 +15,7 @@ Tanggal: 2026-12-30. Branch integrasi: `ml-v5`. Jangan merge/push main, force pu
 4. Push setiap tugas dan checkpoint maksimal 15 menit. Semua angka harus punya bukti; jangan mengaku hasil eksperimen yang belum dijalankan.
 
 Antrean `docs/ai/QUEUE.md` dibuat, gelombang pertama siap. Agent memakai brief dokumen tugas, tidak memakai set terkunci dan tidak melakukan training sebelum G1.
+
+## A6 · M0 audit independen (branch ml-v5-a6)
+
+Reproduksi 150 fixture publik dan enumerasi Regret Lab ada di `research/v5/audit/README.md`, dua skrip, dua JSON replay, dan `PRODUCTION_SMOKE.json`. Raw V4 138/150 macro-F1 .919663, guard U3 langsung 132/150 .8800197, HTTP 126/150 .841037; semua draf stateless. T5/T7/T9/T10 cocok; T3 SHAP 92.3292% tiga blok handcrafted, training T3/T4 menunggu Gerbang 1. Tidak ada training dan set terkunci tidak dibaca. Lanjutkan review 100 baris A2 dan evaluator A3 dari clone bersih ketika keduanya siap; kemudian M4 OCR setelah koordinasi.
