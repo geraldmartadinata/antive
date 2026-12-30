@@ -147,3 +147,5 @@ A1 B0/B1/B2/L1, A2 L2/L3 + 10 ablations and learning curves, A3 fold-local calib
 - A4 exact pinned diff main unchanged, 117 ZIP 631 safe hashed members, 125250 repeated synthetic prediction rows, 13870 text fields screened no recognized PII/secret patterns, two fictional demo assets regenerated identical, max changed2.85MB; inherited history not scanned. Incremental fallback audit next. Source 7124d47ae3872d4627f3a5b9b254652a12f4f903.
 
 - L2 technical card draft + wrapper independent review merged A1 ba04cbcea2127a093cf3eacc4a508498084b1bba; 2060 IDFs unchanged, 6180 coeff+3 intercept exactly raw/T, means alignment exact, 252555 B. Train OOF pre-guard threshold F1 .867793 FE5/1000; dev pre-guard .88→.848507, FE2/100. Actual fallback regression and operational QA pending A5. No deployment claim.
+
+- A6 independent remote calibrated artifact verify_final exit0, exact scaled model/background bytes 252555 total; T .8096070778971628, threshold .60/.85. Actual A5 open regression preliminary FAIL: recovered4661/311 and new dev2/100 vs V4 zero. No further candidate, no production. Source b605c543364a2a741c3586fe01f60f190568b3bb.
