@@ -137,3 +137,5 @@ A1 B0/B1/B2/L1, A2 L2/L3 + 10 ablations and learning curves, A3 fold-local calib
 - A6 all75 remote restores exact, 17 systems bootstraps, final L1 raw 5/5 and calibrated byte reconstruction exact; independent verification supports evidence not release. Strict final replay update and fallback due next. Source 94fd8cf6321d90aafc6b03445a31788d149553be.
 
 - A4 independent four actual L1 false-expense cases replay source bdf1fa0, exact text+guard failure diagnosis; docs/ai/ERROR_ANALYSIS added links to 50 manual OOF reviews/283 errors and 4 final failures. No patch/relabel. Root integrated Python suite 157 run,156 pass,1 legacy skip, exit0 at 992707b.
+
+- A6 generalized one-command replay and L1 negative QA ef89be2d5f17e92543d9cf48b9c14df8f7cd51a4 merged. Partial integrated evidence 39 checks (75 ablation restore, 272 paired interval checks, primary/HTTP, baseline figures, OCR/Regret, slot 16,524 row-slot checks, L1 final raw/cal). Actual L1 regression safety gate FALSE, p95/size/SHAP evidence PASS. Strict final awaits only L2 fallback actual artifacts & QA then clean clone replay. Root 157 Python tests 156 pass/1 skip, Node22/22 at 992707b, G1 hashes unchanged.

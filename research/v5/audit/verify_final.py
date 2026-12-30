@@ -1,5 +1,5 @@
 """Recount final crossfit calibration and verify exact portable candidate bytes."""
-import argparse,csv,hashlib,json,math,zipfile
+import argparse,csv,hashlib,json,math,zipfile,subprocess
 from pathlib import Path
 from collections import Counter
 from random import Random
@@ -22,11 +22,18 @@ def restore_assembled(source,destination):
         for name in ('complete.json','config.json','final_oof.jsonl'):(dest/name).write_bytes((folder/name).read_bytes())
     return manifest['archive_sha256']
 
-def check_final(raw,report_root,candidate,corpus):
+def check_final(raw,report_root,candidate,corpus,system,c):
     report=json.loads((report_root/'final_export_report.json').read_bytes());path=report_root/'full_train_calibration.json';cal=json.loads(path.read_bytes());plan=json.loads((raw/'final_plan.json').read_bytes());marker=json.loads((raw/'complete.json').read_bytes());identity=marker['identity']
     assert report['raw_complete_sha256']==sha(raw/'complete.json') and report['raw_identity']==identity and report['raw_files']==marker['files'] and report['calibration_report_sha256']==sha(path)
-    assert all(sha(raw/name)==h for name,h in marker['files'].items()) and identity['system']=='L1' and identity['C']==2
+    assert all(sha(raw/name)==h for name,h in marker['files'].items()) and identity['system']==system and identity['C']==c and report['selection']['system']==system and report['selection']['C']==c
     assert sha(corpus)==report['selection']['corpus_sha256']==identity['corpus_sha256']
+    repo=corpus.resolve().parents[3];selection=report['selection_commit'];assert selection==identity['selection_commit']
+    selection_path='research/v5/configs/final_selection.json' if system=='L1' else 'research/v5/configs/final_selection_fallback_L2.json'
+    subprocess.run(['git','-C',str(repo),'merge-base','--is-ancestor',selection,'HEAD'],check=True)
+    blob=subprocess.check_output(['git','-C',str(repo),'show',f'{selection}:{selection_path}'])
+    assert hashlib.sha256(blob).hexdigest()==identity['selection_sha256'] and json.loads(blob)==report['selection']
+    assert sha(repo/'docs/ai/EVAL_PROTOCOL.md')==identity['protocol_sha256']==report['selection']['protocol_sha256']
+
     gold={r['id']:r for r in csv.DictReader(corpus.open(encoding='utf8'))};train={i:r for i,r in gold.items() if r['split']=='train'};dev={i:r for i,r in gold.items() if r['split']=='dev'}
     assert len(train)==1500 and len(dev)==150 and plan['id_family']=={i:r['family_id'] for i,r in train.items()}
     ph=sha(raw/'final_plan.json');assert ph==identity['final_plan_sha256']==report['final_plan_sha256']==cal['input_sha256']['fold_plan']
@@ -37,12 +44,12 @@ def check_final(raw,report_root,candidate,corpus):
         assert not gf(tr)&gf(te) and gf(tr)==set(part['train_families']) and gf(te)==set(part['eval_families'])
         assert (len(tr),len(te),len(gf(tr)),len(gf(te)))==(1200,300,240,60)
         assert group_hash(gf(tr))==part['train_group_sha256'] and group_hash(gf(te))==part['heldout_group_sha256']
-        folder=raw/f'crossfit_{k}';cm=json.loads((folder/'complete.json').read_bytes());assert cm['identity']['plan_sha256']==ph and cm['identity']['fold']==k and cm['identity']['C']==2
+        folder=raw/f'crossfit_{k}';cm=json.loads((folder/'complete.json').read_bytes());assert cm['identity']['plan_sha256']==ph and cm['identity']['fold']==k and cm['identity']['C']==c
         assert all(sha(folder/n)==h for n,h in cm['files'].items())
         file=folder/'final_oof.jsonl';assert sha(file)==identity['crossfit_fold_sha256'][str(k)];rows=read(file)
         assert Counter(r['id'] for r in rows)==Counter(part['eval_ids'])
         for r in rows:
-            g=train[r['id']];assert (r['gold'],r['family_id'])==(g['label'],g['family_id']) and r['phase']=='final_oof' and r['system']=='L1' and r['fold_plan_sha256']==ph
+            g=train[r['id']];assert (r['gold'],r['family_id'])==(g['label'],g['family_id']) and r['phase']=='final_oof' and r['system']==system and r['fold_plan_sha256']==ph
         combined.extend(rows)
     assert len(combined)==1500 and {r['id'] for r in combined}==set(train) and combined==read(raw/'full_train_oof.jsonl') and sha(raw/'full_train_oof.jsonl')==cal['input_sha256']['final_oof']
     z,y=logits(combined);t=report['temperature'];assert t==cal['temperature_fit_final_oof']['temperature'] and abs(math.log(t/optimal_t(z,y)))<1e-5
@@ -89,5 +96,6 @@ def check_final(raw,report_root,candidate,corpus):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     for k in ('archive','destination','reports','candidate','corpus'):p.add_argument('--'+k,type=Path,required=True)
-    a=p.parse_args();archive=restore_assembled(a.archive,a.destination);r=check_final(a.destination,a.reports,a.candidate,a.corpus);r['archive_sha256']=archive;print(json.dumps(r,indent=2))
+    p.add_argument('--system',choices=('L1','L2'),default='L1');p.add_argument('--c',type=float,default=2.)
+    a=p.parse_args();archive=restore_assembled(a.archive,a.destination);r=check_final(a.destination,a.reports,a.candidate,a.corpus,a.system,a.c);r['archive_sha256']=archive;print(json.dumps(r,indent=2))
 if __name__=='__main__':main()

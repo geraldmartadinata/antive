@@ -80,9 +80,17 @@ def main():
             run('baseline_layer_replay','research.v5.src.ablation_baseline_comparison','--gate1-commit',GATE,'--corpus-sha256',CORPUS,'--protocol-sha256',PROTOCOL,'--input',corpus,'--oof',raw,'--ablation',ab,'--figures',fig)
             exact(res/'ablation/baseline_layer_comparison.json',ab/'baseline_layer_comparison.json')
             exact(ROOT/'research/v5/figures/baseline_layers.csv',fig/'baseline_layers.csv')
-    finalraw=res/'final_raw/L1';finalreport=res/'final';candidate=finalreport/'candidate'
-    if require('final crossfit/raw archive and calibrated candidate',all((finalraw/x).is_file() for x in ('assembled_raw.zip','assembled_raw.manifest.json')) and (finalreport/'final_export_report.json').is_file() and (candidate/'model_v5.json').is_file()):
-        run('final_calibrated','research.v5.audit.verify_final','--archive',finalraw,'--destination',out/'final_raw','--reports',finalreport,'--candidate',candidate,'--corpus',corpus)
+    # Both candidates retain separate release decisions; a failed gate is valid negative evidence.
+    candidate_reviews={}
+    for system,c,location in (('L1',2.,'final'),('L2',.5,'final_fallback_L2')):
+        finalraw=res/'final_raw'/system;finalreport=res/location;candidate=finalreport/'candidate';qa=ROOT/'research/v5/shap'/('final_'+system.lower())
+        if require(f'{system} final crossfit/raw archive and calibrated candidate',all((finalraw/x).is_file() for x in ('assembled_raw.zip','assembled_raw.manifest.json')) and (finalreport/'final_export_report.json').is_file() and (candidate/'model_v5.json').is_file()):
+            run('final_calibrated_'+system,'research.v5.audit.verify_final','--archive',finalraw,'--destination',out/('final_raw_'+system),'--reports',finalreport,'--candidate',candidate,'--corpus',corpus,'--system',system,'--c',c)
+        if require(f'{system} open regression and operational QA',all((qa/x).is_file() for x in ('open_regression.json.gz','open_regression_summary.json','candidate_audit.json','candidate_benchmark.csv','candidate_pairs.csv','candidate_deletion.csv')) and (candidate/'model_v5.json').is_file()):
+            run('candidate_qa_'+system,'research.v5.audit.verify_candidate_qa','--root',ROOT,'--report-dir',qa,'--candidate',candidate)
+            candidate_reviews[system]=read(out/('candidate_qa_'+system+'.json'))['release_false_expense_gate']
+    if require('slot extraction six archived reports',(ROOT/'research/v5/slots/final.json').is_file()):
+        run('slots','research.v5.audit.verify_slots','--root',ROOT/'research/v5/slots')
     if require('OCR synthetic raw log',all((ocr/x).is_file() for x in ('checkpoint.jsonl','fixture_manifest.json','summary.json'))):
         meta,*rows=[json.loads(s) for s in (ocr/'checkpoint.jsonl').read_text().splitlines()];manifest=read(ocr/'fixture_manifest.json');summary=read(ocr/'summary.json');assert sha(ocr/'fixture_manifest.json')==meta['dataset_sha256'] and meta==summary['metadata']
         keys={(x['id'],x['angle']):(x['sha256'],x['total']) for x in manifest};assert len(keys)==len(rows)==280
@@ -98,6 +106,6 @@ def main():
         for name in ('results.json','summary.csv','sensitivity.csv'):exact(regret/name,target/name)
         assert gzip.decompress((regret/'sessions.csv.gz').read_bytes())==(target/'sessions.csv').read_bytes()
         checks['regret']={'sha256':sha(target/'results.json'),'sessions_sha256':sha(target/'sessions.csv')}
-    summary={'status':'PARTIAL' if missing else 'PASS','source_commit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),'scope':'archived synthetic evidence, no fresh model inference or refit','checks':checks,'missing':missing}
+    summary={'status':'PARTIAL' if missing else 'PASS','source_commit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),'scope':'archived synthetic evidence, no fresh model inference or refit','candidate_open_false_expense_gate':candidate_reviews,'checks':checks,'missing':missing}
     (out/'reproduction.json').write_text(json.dumps(summary,indent=2)+'\n');print(json.dumps({'status':summary['status'],'output':str(out),'verified':len(checks),'missing':missing},indent=2))
 if __name__=='__main__':main()
