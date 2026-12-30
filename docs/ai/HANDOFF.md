@@ -67,3 +67,5 @@ L2 fallback crossfit 2/5 complete n300 from source46939e7 and selection33f70392.
 L2 fallback crossfit 3/5 complete n300 from source46939e7 and selection33f70392. Same Gate1, no locked/freeze; next --fold 4 with same command.
 
 L2 fallback crossfit 4/5 complete n300 from source46939e7 and selection33f70392. Same Gate1, no locked/freeze; next --fold 5 with same command.
+
+L2 fallback crossfit 5/5 complete n300 from source46939e7 and selection33f70392. Same Gate1, no locked/freeze; next --assemble with same command.
