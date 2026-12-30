@@ -108,3 +108,7 @@ Continue next outer fold (both independent LC25/LC50 fits), restore-all before r
 A2 LC25-outer_4: COMPLETE, C=0.5, raw macro-F1=0.853458, false-expense=10/200, archive SHA256 79f53acb43b83cd195c07cef3d14dadc5f4fd9351df39615c69e2967ec57cfea (317665 B), exact raw members and blob checked.
 A2 LC50-outer_4: COMPLETE, C=0.5, raw macro-F1=0.867058, false-expense=9/200, archive SHA256 1c545dc5d69a9633a46828becaff541aef59eb197a4c36513071c45300ab2b56 (552631 B), exact raw members and blob checked.
 Continue next outer fold (both independent LC25/LC50 fits), restore-all before resuming a new checkout.
+
+A2 LC25-outer_5: COMPLETE, C=0.1, raw macro-F1=0.842961, false-expense=10/200, archive SHA256 10213bf52516c67831d60505d7dda25a42fcd4db6b38d5ff913b67a59b17910f (324813 B), exact raw members and blob checked.
+A2 LC50-outer_5: COMPLETE, C=10, raw macro-F1=0.877066, false-expense=5/200, archive SHA256 306fabddfd9c04c0cf9c6ec0115005ec1f836478ed1aef602e75a913e0c735c6 (556633 B), exact raw members and blob checked.
+Continue next outer fold (both independent LC25/LC50 fits), restore-all before resuming a new checkout.
