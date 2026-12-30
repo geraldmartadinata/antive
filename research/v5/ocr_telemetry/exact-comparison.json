@@ -1,0 +1,55 @@
+{
+  "scope": "M4 280 fictional images, baseline stable checkpoint fields; no real receipts",
+  "baseline_checkpoint_sha256": "e08488d54f9222923e8b4a84eed01b9eb6dd676307ecad134057275661ec5013",
+  "replay_checkpoint_sha256": "b8378da64d0e7d25e5e1f97b7c0e42131588c82a018d01e143b200045d9104b2",
+  "baseline_source_sha256": "2fdf6de7926132f1877850054c7eee6bfebdcb6145b5a033ddae3ec5c20afd12",
+  "patched_source_sha256": "7a69ac44289126885fcd1880fb8d27d84438488f7a357039e4acb48113b90b37",
+  "same_models_versions_threads_manifest": true,
+  "fixture_manifest_sha256": "c5432f920138d77ccc9565b747128d0c35d7e13ed7a4bbb762f97d7cf6f3a9d6",
+  "stable_fields": [
+    "id",
+    "angle",
+    "sha256",
+    "gold",
+    "estimate_degrees",
+    "lines",
+    "before",
+    "after",
+    "before_status",
+    "after_status"
+  ],
+  "excluded_only": "ocr_seconds (timing); source_sha256 intentionally changes in header",
+  "n": 280,
+  "exact_rows": 280,
+  "mismatch_rows": 0,
+  "baseline_canonical_sha256": "8bd397e32c9e4f4b33f0b15a4fc8ecb9cac8590ef9cfdd6b738de735bfee1ee3",
+  "replay_canonical_sha256": "8bd397e32c9e4f4b33f0b15a4fc8ecb9cac8590ef9cfdd6b738de735bfee1ee3",
+  "synthetic_mismatches": [],
+  "after_by_angle": {
+    "-10": {
+      "correct": 40
+    },
+    "-5": {
+      "correct": 40
+    },
+    "-2": {
+      "correct": 40
+    },
+    "0": {
+      "correct": 40
+    },
+    "2": {
+      "correct": 40
+    },
+    "5": {
+      "correct": 40
+    },
+    "10": {
+      "correct": 40
+    }
+  },
+  "same_price_before_after": 280,
+  "after_correct": 280,
+  "baseline_output_scope": "Archived fixture checkpoint has prices/statuses, line counts and angle estimates; no full OCR text/item or box arrays stored, so equality applies to all saved stable fields only.",
+  "exact": true
+}

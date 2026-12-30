@@ -1,0 +1,11 @@
+{"event": "offline_namespace_proof", "interfaces": ["lo"], "ipv4_routes": 0, "ipv6_usable_routes": 0, "ipv6_kernel_reject_placeholders": 2, "inherited_socket_fds": 0, "ORT_DISABLE_TELEMETRY_before_python": "1", "cpu_affinity": [7, 8], "thread_caps": {"OMP_NUM_THREADS": "2", "OPENBLAS_NUM_THREADS": "1", "MKL_NUM_THREADS": "1"}}
+<pinned-ocr-venv>/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+base_python_modules 20 tests 110
+...........s............................s.....................................ss.......Intent model unavailable. Using manual entry.
+Intent model unavailable. Using manual entry.
+.......................
+----------------------------------------------------------------------
+Ran 110 tests in 18.396s
+
+OK (skipped=4)

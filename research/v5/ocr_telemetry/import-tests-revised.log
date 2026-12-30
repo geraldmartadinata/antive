@@ -1,0 +1,9 @@
+{"event": "offline_namespace_proof", "interfaces": ["lo"], "ipv4_routes": 0, "ipv6_usable_routes": 0, "ipv6_kernel_reject_placeholders": 2, "inherited_socket_fds": 0, "ORT_DISABLE_TELEMETRY_before_python": "1", "cpu_affinity": [7, 8], "thread_caps": {"OMP_NUM_THREADS": "2", "OPENBLAS_NUM_THREADS": "1", "MKL_NUM_THREADS": "1"}}
+test_actual_dependency_imports_after_default_on_every_entrypoint (test_ocr_telemetry.TelemetryImportOrder.test_actual_dependency_imports_after_default_on_every_entrypoint) ... ok
+test_default_set_when_ocr_module_imports_without_dependency (test_ocr_telemetry.TelemetryImportOrder.test_default_set_when_ocr_module_imports_without_dependency) ... ok
+test_explicit_environment_setting_is_preserved (test_ocr_telemetry.TelemetryImportOrder.test_explicit_environment_setting_is_preserved) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 22.423s
+
+OK

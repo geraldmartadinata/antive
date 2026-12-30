@@ -1,0 +1,31 @@
+{"event": "offline_namespace_proof", "interfaces": ["lo"], "ipv4_routes": 0, "ipv6_usable_routes": 0, "ipv6_kernel_reject_placeholders": 2, "inherited_socket_fds": 0, "ORT_DISABLE_TELEMETRY_before_python": "1", "cpu_affinity": [7, 8], "thread_caps": {"OMP_NUM_THREADS": "2", "OPENBLAS_NUM_THREADS": "1", "MKL_NUM_THREADS": "1"}}
+✔ new reflections score urge and pressure independently of planning (3.511966ms)
+✔ saved checks keep the index they were shown with (1.464363ms)
+✔ the same strong urge scores differently depending on the other answers (13.814019ms)
+✔ no single answer decides the band on any path (2212.670386ms)
+✔ a more impulsive answer never lowers the index (3435.114922ms)
+✔ payment and funding answers stay out of the index (0.567008ms)
+✔ shoes that broke today are an urgent need, not a high impulse signal (10.22082ms)
+✔ an urgent need stays low on every path and every item is asked once (174.303276ms)
+✔ accepts both printed rupiah conventions and rejects mixed grouping (16.991903ms)
+✔ uses a verified checkout total rather than financing or subtotal (59.775215ms)
+✔ offers conflicting invoice amounts without filling a draft (15.17441ms)
+✔ shows the order total alone when the reader also sees unpaired adjustments and prices (25.409116ms)
+✔ prefers the server's labeled total even if the same amount initially looked like an item price (23.074447ms)
+✔ suggests an explicit rupiah total if OCR missed one grouping dot (0.407079ms)
+✔ asks for basket confirmation when an invoice lists several items (0.363158ms)
+✔ classifies displayed promotion prices without using discounts or monthly payments (0.422669ms)
+✔ retains the scale in compact promotion prices (8.904665ms)
+✔ preserves ringgit cents and asks for confirmation on a Malaysian invoice (7.351945ms)
+✔ uses the ringgit marker when a second OCR pass reads the currency header (0.315219ms)
+✔ keeps currencies mixed on the same invoice out of implicit MYR conversion (0.245868ms)
+✔ does not interpret a number with unknown currency as rupiah (0.165299ms)
+✔ uses a readable edition prefix beside a detached OCR icon (6.919077ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9569.467966

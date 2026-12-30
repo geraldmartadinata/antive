@@ -1,0 +1,250 @@
+{
+  "scope": "production telemetry opt-out archival proposal; no branch, PR, main, merge, Vercel deployment, CORD data, or real receipt access",
+  "base_commit": "176eb5332d204e23765d06d79ebf6f3573d43a84",
+  "base_ocr_sha256": "2fdf6de7926132f1877850054c7eee6bfebdcb6145b5a033ddae3ec5c20afd12",
+  "patched_ocr_sha256": "7a69ac44289126885fcd1880fb8d27d84438488f7a357039e4acb48113b90b37",
+  "production_patch_sha256": "c7870de6a37f9eb658fec4434baf2278031fffd4ae4c15259737271891faaa8c",
+  "telemetry_test_sha256": "ec88025328a72ca1fc22035a492d3e73e74d5d78fc77bfa96075c2847f106693",
+  "production_source_diff": "Four added lines only: import os, comment, default environment setter, blank line; reverse yields exact previous source.",
+  "patch_fresh_apply_exit": 0,
+  "patch_fresh_apply_byte_identical": true,
+  "upstream_documentation": "https://github.com/microsoft/onnxruntime/blob/v1.32.0/docs/Privacy.md#disabling-telemetry",
+  "runtime_import_sites": [
+    "antive/ocr.py:_reader lazy from rapidocr import RapidOCR"
+  ],
+  "entrypoint_import_proof": {
+    "fresh_processes": [
+      "antive.ocr",
+      "app",
+      "backend.main",
+      "antive.ai.local"
+    ],
+    "actual_rapidocr_and_onnxruntime_import_observed_before_loader_value": "1",
+    "direct_ocr_and_consent_http_real_synthetic_path": true,
+    "http_no_store": true,
+    "explicit_env_override_preserved": true,
+    "all_four_route_assertions_pass": true,
+    "unittest_total": 3,
+    "pass": 3,
+    "exit": 0,
+    "probe_history": "Initial constructor-only test did not load lazy ONNX engine; revised stronger proof reads generated fictional PNG via actual direct/API path. No production source change after setter."
+  },
+  "offline_namespace": {
+    "method": "unshare --user --map-root-user --net, fail-closed procfs checks",
+    "proof_by_execution": {
+      "benchmark.log": {
+        "event": "offline_namespace_proof",
+        "interfaces": [
+          "lo"
+        ],
+        "ipv4_routes": 0,
+        "ipv6_usable_routes": 0,
+        "ipv6_kernel_reject_placeholders": 2,
+        "inherited_socket_fds": 0,
+        "ORT_DISABLE_TELEMETRY_before_python": "1",
+        "cpu_affinity": [
+          7,
+          8
+        ],
+        "thread_caps": {
+          "OMP_NUM_THREADS": "2",
+          "OPENBLAS_NUM_THREADS": "1",
+          "MKL_NUM_THREADS": "1"
+        }
+      },
+      "import-tests-revised.log": {
+        "event": "offline_namespace_proof",
+        "interfaces": [
+          "lo"
+        ],
+        "ipv4_routes": 0,
+        "ipv6_usable_routes": 0,
+        "ipv6_kernel_reject_placeholders": 2,
+        "inherited_socket_fds": 0,
+        "ORT_DISABLE_TELEMETRY_before_python": "1",
+        "cpu_affinity": [
+          7,
+          8
+        ],
+        "thread_caps": {
+          "OMP_NUM_THREADS": "2",
+          "OPENBLAS_NUM_THREADS": "1",
+          "MKL_NUM_THREADS": "1"
+        }
+      },
+      "base-python-tests.log": {
+        "event": "offline_namespace_proof",
+        "interfaces": [
+          "lo"
+        ],
+        "ipv4_routes": 0,
+        "ipv6_usable_routes": 0,
+        "ipv6_kernel_reject_placeholders": 2,
+        "inherited_socket_fds": 0,
+        "ORT_DISABLE_TELEMETRY_before_python": "1",
+        "cpu_affinity": [
+          7,
+          8
+        ],
+        "thread_caps": {
+          "OMP_NUM_THREADS": "2",
+          "OPENBLAS_NUM_THREADS": "1",
+          "MKL_NUM_THREADS": "1"
+        }
+      },
+      "node-path-python-regression.log": {
+        "event": "offline_namespace_proof",
+        "interfaces": [
+          "lo"
+        ],
+        "ipv4_routes": 0,
+        "ipv6_usable_routes": 0,
+        "ipv6_kernel_reject_placeholders": 2,
+        "inherited_socket_fds": 0,
+        "ORT_DISABLE_TELEMETRY_before_python": "1",
+        "cpu_affinity": [
+          7,
+          8
+        ],
+        "thread_caps": {
+          "OMP_NUM_THREADS": "2",
+          "OPENBLAS_NUM_THREADS": "1",
+          "MKL_NUM_THREADS": "1"
+        }
+      },
+      "node-tests.log": {
+        "event": "offline_namespace_proof",
+        "interfaces": [
+          "lo"
+        ],
+        "ipv4_routes": 0,
+        "ipv6_usable_routes": 0,
+        "ipv6_kernel_reject_placeholders": 2,
+        "inherited_socket_fds": 0,
+        "ORT_DISABLE_TELEMETRY_before_python": "1",
+        "cpu_affinity": [
+          7,
+          8
+        ],
+        "thread_caps": {
+          "OMP_NUM_THREADS": "2",
+          "OPENBLAS_NUM_THREADS": "1",
+          "MKL_NUM_THREADS": "1"
+        }
+      }
+    },
+    "executed_launcher_sha256": "2f54f3fd8927d97aceb850d52f6ed43e0692719dcbee0028f3cc73db87eb45e4",
+    "portable_launcher_sha256": "5e9bfb440b9c8c0ed87ef009ce96ce1e51fed1e892e8bc921f354e6d45729a2c",
+    "gate_sha256": "83888729db6226236e0a795bc6f7f406d78066cc3d8a0e14060d0d8b0b3efa11",
+    "known_ort_telemetry_files_in_dedicated_home": 0,
+    "caveat": "Offline namespace prevents egress in these tests; not a production network audit. IPv6 only two RTF_REJECT loopback placeholders."
+  },
+  "fixtures": {
+    "source_commit": "6f01b7cc611e564c0064b6a7cf629c8bd0623781",
+    "fixture_manifest_sha256": "c5432f920138d77ccc9565b747128d0c35d7e13ed7a4bbb762f97d7cf6f3a9d6",
+    "byte_identical_manifest": true,
+    "font_sha256": {
+      "DejaVuSans.ttf": "57f73e11f51999432bf7ab22ce55b6f945d5eca1bf824404cfa9ec2e3718c84e",
+      "DejaVuSans-Bold.ttf": "a4c5bc453ca281d90ea079e596da7ae0dfeb5777497c29ec254e76d97ff6f890"
+    },
+    "images_verified_by_replay": 280,
+    "versions_models_threads": {
+      "dataset_sha256": "c5432f920138d77ccc9565b747128d0c35d7e13ed7a4bbb762f97d7cf6f3a9d6",
+      "source_sha256": "7a69ac44289126885fcd1880fb8d27d84438488f7a357039e4acb48113b90b37",
+      "rapidocr": "3.10.1",
+      "onnxruntime": "1.32.0",
+      "pillow": "12.3.0",
+      "numpy": "2.6.0",
+      "threads": 2,
+      "model_files": {
+        "PP-OCRv6_det_small.onnx": "090f04abcd9d9a7498bc4ebf677e4cb9bdce1fe4197ddb7e529f1ef44e1ff94f",
+        "PP-OCRv6_rec_small.onnx": "6f327246b50388f3c176ae304bd95767ea6dc0c9ae92153ef8cbe210b3c14884",
+        "ch_ppocr_mobile_v2.0_cls_mobile.onnx": "e47acedf663230f8863ff1ab0e64dd2d82b838fceb5957146dab185a89d6215c"
+      }
+    }
+  },
+  "exact_benchmark_comparison": {
+    "scope": "M4 280 fictional images, baseline stable checkpoint fields; no real receipts",
+    "baseline_checkpoint_sha256": "e08488d54f9222923e8b4a84eed01b9eb6dd676307ecad134057275661ec5013",
+    "replay_checkpoint_sha256": "b8378da64d0e7d25e5e1f97b7c0e42131588c82a018d01e143b200045d9104b2",
+    "baseline_source_sha256": "2fdf6de7926132f1877850054c7eee6bfebdcb6145b5a033ddae3ec5c20afd12",
+    "patched_source_sha256": "7a69ac44289126885fcd1880fb8d27d84438488f7a357039e4acb48113b90b37",
+    "same_models_versions_threads_manifest": true,
+    "fixture_manifest_sha256": "c5432f920138d77ccc9565b747128d0c35d7e13ed7a4bbb762f97d7cf6f3a9d6",
+    "stable_fields": [
+      "id",
+      "angle",
+      "sha256",
+      "gold",
+      "estimate_degrees",
+      "lines",
+      "before",
+      "after",
+      "before_status",
+      "after_status"
+    ],
+    "excluded_only": "ocr_seconds (timing); source_sha256 intentionally changes in header",
+    "n": 280,
+    "exact_rows": 280,
+    "mismatch_rows": 0,
+    "baseline_canonical_sha256": "8bd397e32c9e4f4b33f0b15a4fc8ecb9cac8590ef9cfdd6b738de735bfee1ee3",
+    "replay_canonical_sha256": "8bd397e32c9e4f4b33f0b15a4fc8ecb9cac8590ef9cfdd6b738de735bfee1ee3",
+    "synthetic_mismatches": [],
+    "after_by_angle": {
+      "-10": {
+        "correct": 40
+      },
+      "-5": {
+        "correct": 40
+      },
+      "-2": {
+        "correct": 40
+      },
+      "0": {
+        "correct": 40
+      },
+      "2": {
+        "correct": 40
+      },
+      "5": {
+        "correct": 40
+      },
+      "10": {
+        "correct": 40
+      }
+    },
+    "same_price_before_after": 280,
+    "after_correct": 280,
+    "baseline_output_scope": "Archived fixture checkpoint has prices/statuses, line counts and angle estimates; no full OCR text/item or box arrays stored, so equality applies to all saved stable fields only.",
+    "exact": true
+  },
+  "comparison_report_sha256": "52f462f0ee512699e775adad8e7b29e37d31ec884b755e2e9dfd99dd3b1f5de9",
+  "actual_benchmark_exit": 0,
+  "comparison_exit": 0,
+  "normal_tests": {
+    "base_python_modules": 20,
+    "base_total_unique": 110,
+    "base_initial_pass": 106,
+    "base_initial_skipped": 4,
+    "three_node_path_skips_rerun_pass": 3,
+    "remaining_optional_XGBoost_artifact_skip": 1,
+    "base_final_pass": 109,
+    "new_telemetry_pass": 3,
+    "python_unique_total": 113,
+    "python_total_pass": 112,
+    "python_total_skip": 1,
+    "python_exit": 0,
+    "node_total": 22,
+    "node_pass": 22,
+    "node_exit": 0
+  },
+  "raw_log_sha256": {
+    "benchmark.log": "3687699721f212d46f936ac5fb580c10eb43ebbba5d59cbd86c1ca7639c1171c",
+    "import-tests-revised.log": "189161f2ab270ed62f67d9ddfd5795df19efdae68bbf7efe43e65ca4e9a946e3",
+    "base-python-tests.log": "6e4aadadb1a9d64194a1c498c0627889314e5244cf92ae41edd6248319d731ea",
+    "node-path-python-regression.log": "1793ca13b3f07daa78d56e12b81302d31e0ff1af8fd09d3a25a8346022aed4d3",
+    "node-tests.log": "0e4d1e4f0b71709c6ff532314a811e9df1a2c4284a0d015585d904a06dcb9652"
+  },
+  "logs": "Archived logs have only sandbox path placeholders substituted; outcomes unchanged.",
+  "deployment_status": "not deployed; require owner confirmation of production base and express approval before production branch/PR/merge/deploy"
+}

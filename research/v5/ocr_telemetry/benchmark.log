@@ -1,0 +1,101 @@
+{"event": "offline_namespace_proof", "interfaces": ["lo"], "ipv4_routes": 0, "ipv6_usable_routes": 0, "ipv6_kernel_reject_placeholders": 2, "inherited_socket_fds": 0, "ORT_DISABLE_TELEMETRY_before_python": "1", "cpu_affinity": [7, 8], "thread_caps": {"OMP_NUM_THREADS": "2", "OPENBLAS_NUM_THREADS": "1", "MKL_NUM_THREADS": "1"}}
+20/280 completed
+40/280 completed
+60/280 completed
+80/280 completed
+100/280 completed
+120/280 completed
+140/280 completed
+160/280 completed
+180/280 completed
+200/280 completed
+220/280 completed
+240/280 completed
+260/280 completed
+280/280 completed
+{
+  "metadata": {
+    "dataset_sha256": "c5432f920138d77ccc9565b747128d0c35d7e13ed7a4bbb762f97d7cf6f3a9d6",
+    "source_sha256": "7a69ac44289126885fcd1880fb8d27d84438488f7a357039e4acb48113b90b37",
+    "rapidocr": "3.10.1",
+    "onnxruntime": "1.32.0",
+    "pillow": "12.3.0",
+    "numpy": "2.6.0",
+    "threads": 2,
+    "model_files": {
+      "PP-OCRv6_det_small.onnx": "090f04abcd9d9a7498bc4ebf677e4cb9bdce1fe4197ddb7e529f1ef44e1ff94f",
+      "PP-OCRv6_rec_small.onnx": "6f327246b50388f3c176ae304bd95767ea6dc0c9ae92153ef8cbe210b3c14884",
+      "ch_ppocr_mobile_v2.0_cls_mobile.onnx": "e47acedf663230f8863ff1ab0e64dd2d82b838fceb5957146dab185a89d6215c"
+    }
+  },
+  "complete": true,
+  "n": 280,
+  "checks": {
+    "0": {
+      "n": 40,
+      "before_status": {
+        "correct": 40
+      },
+      "after_status": {
+        "correct": 40
+      }
+    },
+    "-2": {
+      "n": 40,
+      "before_status": {
+        "correct": 40
+      },
+      "after_status": {
+        "correct": 40
+      }
+    },
+    "2": {
+      "n": 40,
+      "before_status": {
+        "correct": 40
+      },
+      "after_status": {
+        "correct": 40
+      }
+    },
+    "-5": {
+      "n": 40,
+      "before_status": {
+        "empty": 40
+      },
+      "after_status": {
+        "correct": 40
+      }
+    },
+    "5": {
+      "n": 40,
+      "before_status": {
+        "empty": 40
+      },
+      "after_status": {
+        "correct": 40
+      }
+    },
+    "-10": {
+      "n": 40,
+      "before_status": {
+        "empty": 10,
+        "wrong": 30
+      },
+      "after_status": {
+        "correct": 40
+      }
+    },
+    "10": {
+      "n": 40,
+      "before_status": {
+        "empty": 40
+      },
+      "after_status": {
+        "correct": 40
+      }
+    }
+  },
+  "acceptance": true,
+  "note": "Each image recognized once using RapidOCR, both geometries parsed from identical OCR boxes; timings include detector+recognizer, not production wall time."
+}
