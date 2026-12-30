@@ -32,7 +32,7 @@ Status: WAITING/READY/RUNNING/REVIEW/DONE/BLOCKED. Setiap tugas satu pemilik, se
 | C1 | Korpus informal 600+ / 200+ keluarga | C0 | RUNNING | A2 | 20.25 | 1 | research/v4c/data | >=200/kelas, pola kontras, provenance, no leakage | pending |
 | C2 | Runner E0/E1 dan OOF | C0 | RUNNING | A1 | 20.25 | 1 | research/v4c/src | Source/tests only until G-C0; no human_val | pending |
 | C3 | Selektor E3 OOF | C0 | RUNNING | A3 | 20.25 | 1 | research/v4c/src | HTTP FE<=E0; recall lalu F1; tie deterministic | d09cbe1 (14 tests pass, actual OOF pending) |
-| C4 | Evaluator, slot annotation & SHAP | C0 | RUNNING | A5 | 20.25 | 1 | research/v4c/evaluate_locked.py; eval source/tests | 60/20 locked, aggregate only, sole human_val scorer | pending |
+| C4 | Evaluator, slot annotation & SHAP | C0 | RUNNING | A5 | 20.25 | 1 | research/v4c/evaluate_locked.py; eval source/tests | 60/20 locked, aggregate only, sole human_val scorer | b6b6f41 (synthetic smoke pass) |
 | C5 | Audit independen | C0 | RUNNING | A6 | 20.25 | 1 | research/v4c/audit | Audit protokol, SHA, split dan nanti clean clone | 162d270 (scaffold only) |
 | G-C0 | Bekukan protokol dan laporkan A–C + V4F | C0,C5,V4F | WAITING | Koordinator | — | 0 | DECISIONS; HANDOFF | Commit hash protokol sebelum fit; PR & tabel terkirim | pending |
 | E0 | V4 asli + parser fix | G-C0,C4 | WAITING | A1/A5 | — | 0 | research/v4c/results | Benchmark semua set, satu human_val eval | pending |
