@@ -13,6 +13,7 @@ from antive.ai import extract, web
 from antive.ai.explain import antive_shap as shap
 from antive.ai.ml import antive_intent as core
 from research.v5.src import runtime
+from research.v5.shap import audit_candidate
 
 
 def _sha(path):
@@ -139,6 +140,41 @@ class IsolatedCandidateTests(unittest.TestCase):
             self.assertEqual(runtime._raw_label([.5,.5,.5]),"clarify")
             self.assertEqual(runtime._raw_label([.1,.4500000000000001,.45]),"expense")
         self.assertIs(core.base.decide,original_decide)
+
+    def test_audit_candidate_structural_harness_without_training(self):
+        info=audit_candidate.candidate_info(self.manifest,root=self.root)
+        self.assertEqual(info["candidate_id"],"synthetic-structure-only-not-trained")
+        self.assertEqual(info["model_sha256"],_sha(self.model_path))
+        self.assertEqual(info["total_model_bytes"],self.model_path.stat().st_size+self.background_path.stat().st_size)
+        self.assertTrue(info["size_gate_pass"])
+        with runtime.evaluation_context(self.manifest,root=self.root), TestClient(app) as client:
+            http=audit_candidate.HttpAudit(client,info["model_sha256"])
+            base="Saya mau membeli buku Rp25000, bayar tunai."
+            pair=audit_candidate.pair_audit(http,"amount",base,"Saya mau membeli buku Rp35000, bayar tunai.")
+            self.assertAlmostEqual(pair["abs_margin_delta"],0.0)
+            self.assertEqual(pair["draft_base"],"purchase")
+            self.assertEqual(http.n,2)
+            deletion=audit_candidate.deletion_audit(base)
+            self.assertIn(deletion["deleted_token"],base.split())
+            timing,rows=audit_candidate.benchmark(http,[base],warmup=1,repeats=2)
+            self.assertEqual(timing["predictor"]["n"],2)
+            self.assertEqual(timing["local_http"]["n"],2)
+            self.assertEqual(timing["warmup_excluded"],1)
+            self.assertEqual(len(rows),2)
+            self.assertEqual(http.n,5)
+            self.assertLessEqual(http.max_error,1e-10)
+        # Fixture evidence only; no model-quality claim or benchmark artifact.
+        self.assertFalse((self.root/"candidate_audit.json").exists())
+
+    def test_audit_candidate_fails_missing_manifest_before_output(self):
+        output=self.root/"no-output-on-failure"
+        with patch("sys.argv",["audit_candidate","--manifest",str(self.root/"absent.json"),
+                               "--output-dir",str(output)]):
+            with self.assertRaises(SystemExit) as exc:
+                audit_candidate.main()
+            self.assertEqual(exc.exception.code,2)
+        self.assertFalse(output.exists())
+        self.assertEqual(audit_candidate.nearest_rank([3,1,2,4],.75),3)
 
     def test_exception_restores_context(self):
         original = core.load_model

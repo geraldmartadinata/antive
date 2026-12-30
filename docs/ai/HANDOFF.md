@@ -56,3 +56,15 @@ fabricated inference. Candidate fixture only, no learned weights or frozen
 manifest. 10/10 runtime, 5/5 SHAP tests pass. Full suite 111 prior to extra
 tie test: 110 pass/1 existing skip. V4 restoration tested before/after.
 V4 perturbation CSV writer now LF for byte-identical clean-clone rerun.
+
+A5 candidate audit harness pre-G1: `research/v5/shap/CANDIDATE_PROTOCOL.md`
+and `audit_candidate.py` (requires valid frozen manifest). Uses the
+preregistered 50 deletion + 200 pairs; actual local ASGI SHAP label parity,
+model artifact bytes/hashes, warm CPU predictor nearest-rank p95
+(10 excluded warmups, 250 timed requests; separate local HTTP latency).
+Structural tests 12/12 pass. Temporary untrained fixture in-memory run
+verified 660 HTTP invariants; no candidate metrics or results persisted.
+Real CLI without frozen candidate exits 2 and creates no files. After
+G1/M2 freeze run `python -m research.v5.shap.audit_candidate --output-dir /tmp/antive-v5-audit`
+then independently verify and report actual results, never substitute V4
+or fixture metrics.
