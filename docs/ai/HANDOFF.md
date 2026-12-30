@@ -1,4 +1,6 @@
-# A1 handoff — primary pooled complete; only_* folds 1–5 complete
-- G1 710dc60a, corpus dd23e638..., protocol 49bc19df..., primary raw checkpoints + pooled summary all complete under research/v5/results/oof.
-- Done five single-block variants through outer fold 5; exact deterministic archives/manifests under research/v5/results/ablation/checkpoints/only_*. Raw F1 rows in ONLY_BLOCK_STATUS.md, A2 combines L1 comparison and bootstrap. Same base plan SHA5357b97d..., ablation runner integration b486a45.
-- Restore shared helper --root research/v5/results/ablation restore-all. All single-block variants 25 folds complete; await A2 aggregate and D06 choice; ablation command in previous handoff from 5b6495f. No set terkunci, main unchanged, no final refit before coordinator D06 decision.
+# A1 handoff — independent ablation aggregation verified
+
+- G1 710dc60a; A1 primary all 20 folds and only-block all 25 folds saved; original V4 archive recovery complete where verifiable.
+- Independent audit 95 exact archives; 17 ablation and 7 baseline-layer rows, 1,152 scalar metric cells exact match, plus confusion matrices. See research/v5/wip/ABLATION_AUDIT_A1.md.
+- Next: technical V5 model card draft after final A3 calibration artifact verified. No fit or locked test by A1. Coordinator owns merge into ml-v5, never main.
+- Restore: python -B -m research.v5.src.ablation_checkpoint --root research/v5/results/oof restore-all ; likewise with research/v5/results/ablation. A2 report paths are under research/v5/results/ablation. Model final_fit.py uses selection commit 9de9da3b and per-fold checkpoints (A3 executes).
