@@ -41,3 +41,6 @@ Six synthetic unit tests passed; three-system actual offline HTTP smoke (six row
 
 ### A5 E0 — one-shot development validation COMPLETE
 Protocol 42975a13..., evaluator f40791d4..., v4fix c359c315. Five set /api/parse checks succeeded exit 0. human_val 44/60, F1 .723563, expense recall 9/18=.50, FE2/42, SHAP60/60, predictor p95 56.117ms on shared CPU (do not rerun or treat as candidate acceptance). Old150 F1 .880020 FE0/100, recovered466 .893865 FE0/311, U3 120 .983332 FE0/80, new150 .746394 FE0/100. Aggregate SHA 0d7e1996...; receipt.started + completed saved. E0 private cache 0600 excluded from repository; A5 alone can reuse it for E1–E3 paired CIs, never rerun E0 human_val. No raw CSV, row IDs or per-row results pushed. Next wait E1/E2 trained artifacts and protocol OOF grouped manifests.
+
+### A5 E0 held-new selection checkpoint
+New standalone E0 full-HTTP evaluator pinned to the prefit selection plan hash e6d4bbbb..., training-only source hashes. Aggregate and private labels only; no human_val. Next invoke exact c359c315 on 707 new rows, 240 families. No training data or private row diagnostics committed.
