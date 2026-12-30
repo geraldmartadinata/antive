@@ -24,3 +24,6 @@ Antrean `docs/ai/QUEUE.md` dibuat, gelombang pertama siap. Agent memakai brief d
 - Protokol studi impulsivitas M4.3 dibuat (dokumen saja, belum ada studi/fit); menunggu review independen. Keputusan awal D01–D05 dicatat.
 
 - CLAIMS.csv WIP 73 klaim angka; sumber dan status dibedakan; tidak menyalin dokumen pribadi. Lengkapi/exact replay setelah A1/A6 review. INDEX tersedia.
+
+- M0.2 review PASS: merge A6 commit a3165e4c59715fa759e268733e6a6ab131d63ebd; sumber `research/v5/audit/replay_v4.json`, `replay_regret.json`. Root menjalankan ulang pada worktree exact A6: semua stage scores dan 150 row traces identik; Regret JSON identik kecuali field base_commit (baseline vs checkout audit). T2/T5/T7/T8/T9/T10 terbukti dengan batas yang dicatat; T3/T4 fit ditunda sampai G1. M4.3 A6 review PASS; n=293.154→294, attrition 368/group, 736, presisi .0499763; sebelum studi minta preregistrasi ambang false alarm/calibration dan missing bounds, belum ada studi.
+- V4 artifact root SHA e8271d20c0f372944a4e50b33a3eea2444093e221257714a356b322007858032; 5 vocab 19229/7969/1670/177/529 = 29574. Threshold 0.55 expense, 0.70 purchase. A6 mulai OCR synthetic.

@@ -1,0 +1,21 @@
+{
+  "base_commit": "0dce08a619627cc749bdd462251b762d2e6179aa",
+  "node": "v24.24.0",
+  "scenario": "Sepatu; no promo options",
+  "terminal_paths": 243,
+  "unique_question_sets": [
+    [
+      "first_use|planning|replacement|trend_survives|urge",
+      243
+    ]
+  ],
+  "unique_orders": 2,
+  "decision_nodes": 121,
+  "nodes_with_multiple_candidates": 30,
+  "multi_candidate_fraction": 0.24793388429752067,
+  "controlled_urge_delta_path_count": 243,
+  "controlled_urge_delta_distribution": {
+    "0": 81,
+    "43": 162
+  }
+}
