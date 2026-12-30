@@ -111,3 +111,5 @@ A1 B0/B1/B2/L1, A2 L2/L3 + 10 ablations and learning curves, A3 fold-local calib
 - A1 25 only_* folds, ZIP+member hashes exact. A1 independent aggregate check (all systems) passed; A6 strict integrated replay pending. Source dcedc1de8a979df8656a8347243201f9c5903306.
 
 - A2 15 LC10/25/50 grouped fold fits, LC100 reuse L1. A2 raw result archives remote exact. Curve early nonmonotonic; A6 replay pending. Source 1095848d22088ade1b5d977fa96b81294a219e0c.
+
+- A4 25 drop_* exact remote checkpoints; temporary ref failure recovered without force. A2 pooled all 75 local + L1 reference verified, A1 independent 816 scalar estimates. A6 strict clean clone restore still pending. A4 L1 manual error review ongoing. Source 9c0aa1da93a1682d58936eec14e12851492dbed3.
