@@ -127,3 +127,5 @@ A1 B0/B1/B2/L1, A2 L2/L3 + 10 ablations and learning curves, A3 fold-local calib
 - M2 ablation/curve complete: all75 remote +5 L1 reused; A1 816 and A6 272 interval independent checks; direct links in RESULTS. Final L1 operational p95 7.239ms, size3,509,912, SHAP660/660 but regression safety FAIL. Preserve actual negative report, one D06 fallback L2 before freeze. M5 still pending no locked.
 
 - A1 independently verified 29,828 feature vocab, coefficients/intercept exact raw/T, background unchanged; actual L1 rejected by open regression. Draft not final L2 card. Source 456dc498562c730ba5374075c9cd0539e61013c5.
+
+- A4 reviewed 50 distinct synthetic errors from complete 1500 OOF; 45 gold supported /5 ambiguous noted without relabel. 283 finals; origins raw102 threshold78 V4 gate75 U2 3 U3 6 extractor19. No locked; additional final 4 regression failure analysis pending. Source c903b8e515c0118c0c63fbb77e4ef8bedff040af.
