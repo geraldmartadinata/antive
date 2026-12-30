@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "status": "PASS_PREFIT",
+  "runtime_commit": "54e859d00b50c17bf3c1fb4080e44d210374e05e",
+  "parent": "c359c31559994da42b400b2b0e9afc6de024addc",
+  "signals_sha256": "e20224e5b061e2d0b073bd0cb43b906ddd92dd1441b452970a2e192effe19715",
+  "original_signals_sha256": "e4e9d204b9cf0637989207d18c4f9f3d80a8aaf56a5718e4bfbd4a0f455e6605",
+  "tests_sha256": "00a951af915f308553143459b03f4fff28e3974317817f35bf0d60ee50bd23f8",
+  "existing_functions_changed": [
+    "features"
+  ],
+  "new_functions": [
+    "colloquial_cues"
+  ],
+  "unchanged_functions": [
+    "event",
+    "gate",
+    "normalized"
+  ],
+  "unchanged_blob_paths": [
+    "antive/ai/ml/antive_intent/__init__.py",
+    "antive/ai/ml/antive_intent/model_v4.json",
+    "antive/ai/explain/background.json",
+    "antive/ai/ml/guarded.py",
+    "antive/ai/extract.py",
+    "antive/ai/drafts.py"
+  ],
+  "tests": {
+    "n": 4,
+    "pass": 4,
+    "exit": 0,
+    "scope": "matching exact source/test bytes overlay checkout, not full clean ref"
+  },
+  "plan_manifest_sha256": "acc83fae6c593bc80d90b94f3b8730963ead39fb1872892cd64afffd8c2aae2d",
+  "full_plan_sha256": "4764a69abfa79b49f3f49e927d1a9ea87635e92b00648d25d4c6c9336aed8a75",
+  "selection_plan_sha256": "e6d4bbbb2a2723a61d749f0c134f2614224b357c8aabe9d07f9af9bf72df4b4b",
+  "full_fit_sha256": "95d8727e34e20eac6b28aa45d3766cc78571b1bbbd78cde9d3d7ceb13af56252",
+  "plan_compare": {
+    "plan_bytes_identical": true,
+    "selection_bytes_identical": true,
+    "changed_manifest_fields": [
+      "experiment",
+      "runtime"
+    ],
+    "recipe_unchanged": true,
+    "source_hashes_unchanged": true,
+    "thresholds": {
+      "expense": 0.55,
+      "purchase": 0.7
+    }
+  },
+  "scope": "No val access, no source-text output, no E2 training or eval by A6."
+}

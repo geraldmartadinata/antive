@@ -1,0 +1,153 @@
+{
+  "private_plan_metadata": {
+    "experiment": "E2",
+    "protocol": {
+      "path": "docs/ai/V4C_PROTOCOL.md",
+      "sha256": "42975a1329a0190bcad4f7f071547e06fcd2c6e0af8b93b80f6cae15a5005b12",
+      "commit": "2dddd0cfcc95f2c3ef1199c11b90dc2d0b1cc994"
+    },
+    "runtime": {
+      "commit": "54e859d00b50c17bf3c1fb4080e44d210374e05e",
+      "core_sha256": "3ceb0af0afdd0439ea96b2b7774833eaae7b902179afec5c24c4df62559d19e0",
+      "signals_sha256": "e20224e5b061e2d0b073bd0cb43b906ddd92dd1441b452970a2e192effe19715",
+      "v4_model_sha256": "e8271d20c0f372944a4e50b33a3eea2444093e221257714a356b322007858032",
+      "v4_background_sha256": "91fe00408f3dde689926de62dda0a59745e3a97db6439a718af96130995ce9b3"
+    },
+    "recipe": {
+      "schema": "antive-id-v4.0",
+      "scales": [
+        0.7,
+        0.95,
+        1.3,
+        1.05,
+        1.15
+      ],
+      "C": 2,
+      "seed": 1216,
+      "min_document_frequency": 2,
+      "max_iter": 500,
+      "tol": 0.00001,
+      "sample_weight_original_ID_prefix": 3,
+      "sample_weight_other": 1,
+      "tfidf": "sublinear_tf=True; L2 per block; fit only on fold training",
+      "thresholds": {
+        "expense": 0.55,
+        "purchase": 0.7
+      },
+      "group_folds": 5,
+      "fold_scope": "legacy V4 fit fixed; only new augmentation families held out"
+    },
+    "runner_sha256": "a193904c8bd8c40130861ee07dc350915ec053a5e12d9f511e4b5255427541ed",
+    "source_hashes": {
+      "research/v5/wip/archive/v4/training/fit.csv": "4bb6b006edffe3438d9aa69301d69fdc8af752b368c9987caaab48d0e580823b",
+      "research/v4c/data/human_dev.csv": "5edac08e83d4fb96f165e3d20c5139ee61d1f73d35b35bae09e8f13379af04ee",
+      "research/v4c/data/colloquial_train.csv": "e317539405374e62242ff8e8cac0d028a43550bd7c67a74899b9d802234b8569"
+    },
+    "fit_n": 4796,
+    "fit_sha256": "95d8727e34e20eac6b28aa45d3766cc78571b1bbbd78cde9d3d7ceb13af56252",
+    "cohorts": {
+      "legacy": 4089,
+      "human_dev": 60,
+      "colloquial_train": 647
+    },
+    "labels": {
+      "clarify": 1616,
+      "expense": 1590,
+      "purchase": 1590
+    },
+    "family_count": 727,
+    "fold_counts": {
+      "0": 4089,
+      "1": 140,
+      "2": 141,
+      "3": 143,
+      "4": 140,
+      "5": 143
+    },
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "sklearn": "1.8.0",
+    "plan_sha256": "4764a69abfa79b49f3f49e927d1a9ea87635e92b00648d25d4c6c9336aed8a75",
+    "selection_plan_sha256": "e6d4bbbb2a2723a61d749f0c134f2614224b357c8aabe9d07f9af9bf72df4b4b"
+  },
+  "folds": [
+    {
+      "fold": 0,
+      "n": 4089,
+      "families": 487,
+      "label_counts": {
+        "clarify": 1378,
+        "expense": 1356,
+        "purchase": 1355
+      },
+      "human_dev_n": 0,
+      "colloquial_n": 0
+    },
+    {
+      "fold": 1,
+      "n": 140,
+      "families": 47,
+      "label_counts": {
+        "purchase": 48,
+        "clarify": 47,
+        "expense": 45
+      },
+      "human_dev_n": 11,
+      "colloquial_n": 129
+    },
+    {
+      "fold": 2,
+      "n": 141,
+      "families": 48,
+      "label_counts": {
+        "purchase": 47,
+        "expense": 47,
+        "clarify": 47
+      },
+      "human_dev_n": 13,
+      "colloquial_n": 128
+    },
+    {
+      "fold": 3,
+      "n": 143,
+      "families": 48,
+      "label_counts": {
+        "clarify": 48,
+        "purchase": 46,
+        "expense": 49
+      },
+      "human_dev_n": 11,
+      "colloquial_n": 132
+    },
+    {
+      "fold": 4,
+      "n": 140,
+      "families": 48,
+      "label_counts": {
+        "purchase": 47,
+        "clarify": 48,
+        "expense": 45
+      },
+      "human_dev_n": 12,
+      "colloquial_n": 128
+    },
+    {
+      "fold": 5,
+      "n": 143,
+      "families": 49,
+      "label_counts": {
+        "purchase": 47,
+        "clarify": 48,
+        "expense": 48
+      },
+      "human_dev_n": 13,
+      "colloquial_n": 130
+    }
+  ],
+  "family_multi_fold_count": 0,
+  "private_plan_json_sha256": "acc83fae6c593bc80d90b94f3b8730963ead39fb1872892cd64afffd8c2aae2d",
+  "exact_e1_plan_and_selection_byte_equality": true,
+  "prefit_no_training_or_validation_access": true,
+  "publication_scope": "Aggregate plan metadata only; E2 reuses the exact E1 held family assignments and fitting rows."
+}

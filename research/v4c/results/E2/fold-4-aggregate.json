@@ -1,0 +1,76 @@
+{
+  "bytes": 1378550,
+  "encrypted_sha256": "9b2a8d99c6c6d88622ce8bafe24c4e51674cfacdadc419e2357b8c83a9c300c4",
+  "zip_sha256": "f7c852a985f01baecd11b618ffe90a8b0a9978a42e715e6147f95244999154d7",
+  "archive_members": 4,
+  "authenticated_roundtrip": true,
+  "manifest": {
+    "experiment": "E2",
+    "fold": 4,
+    "plan_sha256": "4764a69abfa79b49f3f49e927d1a9ea87635e92b00648d25d4c6c9336aed8a75",
+    "protocol": {
+      "path": "docs/ai/V4C_PROTOCOL.md",
+      "sha256": "42975a1329a0190bcad4f7f071547e06fcd2c6e0af8b93b80f6cae15a5005b12",
+      "commit": "2dddd0cfcc95f2c3ef1199c11b90dc2d0b1cc994"
+    },
+    "runtime": {
+      "commit": "54e859d00b50c17bf3c1fb4080e44d210374e05e",
+      "core_sha256": "3ceb0af0afdd0439ea96b2b7774833eaae7b902179afec5c24c4df62559d19e0",
+      "signals_sha256": "e20224e5b061e2d0b073bd0cb43b906ddd92dd1441b452970a2e192effe19715",
+      "v4_model_sha256": "e8271d20c0f372944a4e50b33a3eea2444093e221257714a356b322007858032",
+      "v4_background_sha256": "91fe00408f3dde689926de62dda0a59745e3a97db6439a718af96130995ce9b3"
+    },
+    "fit_n": 4656,
+    "held_n": 140,
+    "fit_sha256": "022b42281248aee5268c285ad2160daa1c338de97d3062112eb78198d15d72a9",
+    "fit_family_count": 679,
+    "held_family_count": 48,
+    "fit_labels": {
+      "clarify": 1568,
+      "expense": 1545,
+      "purchase": 1543
+    },
+    "held_labels": {
+      "purchase": 47,
+      "clarify": 48,
+      "expense": 45
+    },
+    "iterations": [
+      48
+    ],
+    "features_per_block": [
+      23783,
+      9121,
+      1834,
+      180,
+      841
+    ],
+    "portable_parity_n": 140,
+    "portable_max_probability_delta": 5.551115123125783e-16,
+    "model_background_bytes": 4469162,
+    "candidate_id": "E2-fold-4",
+    "model_path": "research/v4c/results/E2/folds/fold-4/model_v4c.json",
+    "background_path": "research/v4c/results/E2/folds/fold-4/background_v4c.json",
+    "model_bytes": 4469162,
+    "artifacts": {
+      "background_v4c.json": {
+        "bytes": 1045119,
+        "sha256": "e1ed370b1ed6b4950a9eafb1330be2796d5d062ede57ef7197b3aac3169f1679"
+      },
+      "model_v4c.json": {
+        "bytes": 3424043,
+        "sha256": "6e08b05a0ebcced07a56e8763ce21ce2ad72813fb69d7fefa6e3d2275eb06b81"
+      },
+      "predictions.csv": {
+        "bytes": 21500,
+        "sha256": "b41696d3091c25b0584c194b261d0b8598d99a51169cc9db3ae4c847585cf707"
+      }
+    }
+  },
+  "manifest_sha256": "dc830470d8eefe53e26d931fbc46d675bd532ca3117d51dab6c3a36282db8d1a",
+  "elapsed_seconds": 10.426,
+  "training_exit_code": 0,
+  "encrypted_archive_private_library_verified": true,
+  "encryption": "AES-256-GCM; header ANTIVE-V4C-AESGCM1 then LF, 12-byte nonce, ciphertext/tag; AAD antive-v4c-E2-fold-4-checkpoint-v1; key restricted/private, not in git",
+  "publication_scope": "Aggregate checkpoint hashes/counts only. No model vocabulary, raw input or OOF row results published; no validation input opened."
+}

@@ -1,0 +1,38 @@
+{
+  "archive_bytes": 1400785,
+  "archive_sha256": "a90fe78acbb0747c20b3058903c66f2c87d96ebe8ee7dfd80b3b4201fad4bdef",
+  "bytes": {
+    "background_v4c.json": 1078636,
+    "manifest.json": 3371,
+    "model_v4c.json": 3518560
+  },
+  "members": [
+    "background_v4c.json",
+    "manifest.json",
+    "model_v4c.json"
+  ],
+  "sha256": {
+    "background_v4c.json": "7c258b7375b72a917870d08e47b480d5bf8b908d9922c4a39c1062b5c63881d3",
+    "manifest.json": "7ac3484fa293af6aa3a03a885370e61818fb801faae3961003044d32a7db10f9",
+    "model_v4c.json": "b3e330a76f92680829e4d4a6c521317eda5285f1cc848bbdca843cf87bf9ef69"
+  },
+  "strict_diff": {
+    "background_byte_inverse_exact": true,
+    "background_values_except_model_sha256_equal": true,
+    "changed_fields": [
+      "thresholds.expense",
+      "thresholds.purchase",
+      "background.model_sha256"
+    ],
+    "features_per_block": [
+      24823,
+      9445,
+      1875,
+      182,
+      545
+    ],
+    "model_byte_inverse_exact": true,
+    "model_values_except_thresholds_equal": true,
+    "new_fit": false
+  }
+}

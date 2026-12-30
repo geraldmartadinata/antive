@@ -1,0 +1,388 @@
+{
+  "schema": 1,
+  "experiment": "E3",
+  "stage": "threshold_selection_grouped_http_oof",
+  "status": "SELECTED_DEVELOPMENT_ONLY",
+  "parent_experiment": "E1",
+  "temperature": 1,
+  "protocol_sha256": "42975a1329a0190bcad4f7f071547e06fcd2c6e0af8b93b80f6cae15a5005b12",
+  "fold_plan_sha256": "e6d4bbbb2a2723a61d749f0c134f2614224b357c8aabe9d07f9af9bf72df4b4b",
+  "predictions_sha256": "29f73dff5176b9a96dc77e3242b9a8e1760ce4c41d23b42737ae11b64854864b",
+  "n": 707,
+  "n_families": 240,
+  "source_counts": {
+    "colloquial_train": 647,
+    "human_dev": 60
+  },
+  "bypassed_predictor": 11,
+  "original_threshold_http_parity": 707,
+  "grid_values": [
+    0,
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.45,
+    0.5,
+    0.55,
+    0.6,
+    0.65,
+    0.7,
+    0.75,
+    0.8,
+    0.85,
+    0.9,
+    0.95,
+    1
+  ],
+  "selection_rule": "FE <= E0 HTTP; maximize expense recall, then exact macro-F1; ties higher expense then purchase threshold",
+  "label_order": [
+    "clarify",
+    "expense",
+    "purchase"
+  ],
+  "original_thresholds": {
+    "expense": 0.55,
+    "purchase": 0.7
+  },
+  "e0": {
+    "n": 707,
+    "correct": 574,
+    "accuracy": 0.8118811881188119,
+    "recall": {
+      "clarify": 0.9453781512605042,
+      "expense": 0.7435897435897436,
+      "purchase": 0.7446808510638298
+    },
+    "expense_correct": 174,
+    "gold_expense": 234,
+    "macro_f1": 0.8172592957031198,
+    "false_expense": 6,
+    "gold_non_expense": 473,
+    "false_expense_rate": 0.012684989429175475,
+    "coverage": 0.512022630834512,
+    "selective_risk": 0.03591160220994475,
+    "confusion": [
+      225,
+      6,
+      7,
+      60,
+      174,
+      0,
+      60,
+      0,
+      175
+    ],
+    "accuracy_ci95_wilson": [
+      0.7814171185827731,
+      0.838974382964747
+    ],
+    "false_expense_ci95_wilson": [
+      0.005826260752830378,
+      0.02739538666824876
+    ]
+  },
+  "selected": {
+    "thresholds": {
+      "expense": 0.6,
+      "purchase": 0.5
+    },
+    "feasible": true,
+    "n": 707,
+    "correct": 598,
+    "accuracy": 0.8458274398868458,
+    "recall": {
+      "clarify": 0.9327731092436975,
+      "expense": 0.7478632478632479,
+      "purchase": 0.8553191489361702
+    },
+    "expense_correct": 175,
+    "gold_expense": 234,
+    "macro_f1": 0.8490167263744209,
+    "false_expense": 6,
+    "gold_non_expense": 473,
+    "false_expense_rate": 0.012684989429175475,
+    "coverage": 0.5558698727015559,
+    "selective_risk": 0.043256997455470736,
+    "confusion": [
+      222,
+      6,
+      10,
+      58,
+      175,
+      1,
+      34,
+      0,
+      201
+    ],
+    "accuracy_ci95_wilson": [
+      0.8173464183361493,
+      0.8705706888219852
+    ],
+    "false_expense_ci95_wilson": [
+      0.005826260752830378,
+      0.02739538666824876
+    ]
+  },
+  "feasible_count": 441,
+  "note": "Selected OOF is tuning evidence, not human_val or release evidence; no calibrated-probability claim.",
+  "paired_bootstrap": {
+    "seed": 1216,
+    "replicates": 5000,
+    "valid": 5000,
+    "discarded_missing_gold_class": 0,
+    "n_families": 240,
+    "unit": "whole family, shared resampling E0/E3; descriptive after selection",
+    "ci95": {
+      "macro_f1": {
+        "e0": [
+          0.7871169728380936,
+          0.8465981576242866
+        ],
+        "e3": [
+          0.8209260844834615,
+          0.8760289025766468
+        ],
+        "delta_e3_minus_e0": [
+          0.018503135600273272,
+          0.046246309404460964
+        ]
+      },
+      "accuracy": {
+        "e0": [
+          0.7815558323080155,
+          0.8422535211267606
+        ],
+        "e3": [
+          0.8171589310829818,
+          0.8737592133926174
+        ],
+        "delta_e3_minus_e0": [
+          0.019829327125347112,
+          0.04929577464788726
+        ]
+      },
+      "expense_recall": {
+        "e0": [
+          0.6874939671814672,
+          0.8
+        ],
+        "e3": [
+          0.6907609250561568,
+          0.8043478260869565
+        ],
+        "delta_e3_minus_e0": [
+          0,
+          0.013274336283185861
+        ]
+      },
+      "purchase_recall": {
+        "e0": [
+          0.6851005721437511,
+          0.8008859800065552
+        ],
+        "e3": [
+          0.8064445076026715,
+          0.9004329004329005
+        ],
+        "delta_e3_minus_e0": [
+          0.07207111772789743,
+          0.1525456074524518
+        ]
+      },
+      "clarify_recall": {
+        "e0": [
+          0.9110148047759555,
+          0.9747899159663865
+        ],
+        "e3": [
+          0.8979570125922709,
+          0.9652211556559381
+        ],
+        "delta_e3_minus_e0": [
+          -0.02857142857142847,
+          0
+        ]
+      },
+      "false_expense_rate": {
+        "e0": [
+          0.0021691973969631237,
+          0.02586486789072992
+        ],
+        "e3": [
+          0.0021691973969631237,
+          0.02586486789072992
+        ],
+        "delta_e3_minus_e0": [
+          0,
+          0
+        ]
+      },
+      "coverage": {
+        "e0": [
+          0.4786309523809524,
+          0.5453257790368272
+        ],
+        "e3": [
+          0.5233380480905233,
+          0.5889849822901562
+        ],
+        "delta_e3_minus_e0": [
+          0.029787234042553234,
+          0.05891006392870977
+        ]
+      }
+    }
+  },
+  "parent_choice": {
+    "selected_parent": "E1",
+    "scope": "held-new family OOF only; original thresholds expense=.55 purchase=.70; no human_val",
+    "n": 707,
+    "family_count": 240,
+    "comparators_same_rows_e0": true,
+    "e0_fe_ceiling": 6,
+    "e0": {
+      "n": 707,
+      "correct": 574,
+      "accuracy": 0.8118811881188119,
+      "recall": {
+        "clarify": 0.9453781512605042,
+        "expense": 0.7435897435897436,
+        "purchase": 0.7446808510638298
+      },
+      "expense_correct": 174,
+      "gold_expense": 234,
+      "macro_f1": 0.8172592957031198,
+      "false_expense": 6,
+      "gold_non_expense": 473,
+      "false_expense_rate": 0.012684989429175475,
+      "coverage": 0.512022630834512,
+      "selective_risk": 0.03591160220994475,
+      "confusion": [
+        225,
+        6,
+        7,
+        60,
+        174,
+        0,
+        60,
+        0,
+        175
+      ],
+      "accuracy_ci95_wilson": [
+        0.7814171185827731,
+        0.838974382964747
+      ],
+      "false_expense_ci95_wilson": [
+        0.005826260752830378,
+        0.02739538666824876
+      ]
+    },
+    "original_candidates": {
+      "E1": {
+        "feasible": true,
+        "http": {
+          "n": 707,
+          "correct": 591,
+          "accuracy": 0.8359264497878359,
+          "recall": {
+            "clarify": 0.9453781512605042,
+            "expense": 0.7478632478632479,
+            "purchase": 0.8127659574468085
+          },
+          "expense_correct": 175,
+          "gold_expense": 234,
+          "macro_f1": 0.8402145291929188,
+          "false_expense": 6,
+          "gold_non_expense": 473,
+          "false_expense_rate": 0.012684989429175475,
+          "coverage": 0.536067892503536,
+          "selective_risk": 0.03430079155672823,
+          "confusion": [
+            225,
+            6,
+            7,
+            59,
+            175,
+            0,
+            44,
+            0,
+            191
+          ],
+          "accuracy_ci95_wilson": [
+            0.8068257895167047,
+            0.861396349338334
+          ],
+          "false_expense_ci95_wilson": [
+            0.005826260752830378,
+            0.02739538666824876
+          ]
+        },
+        "protocol_sha256": "42975a1329a0190bcad4f7f071547e06fcd2c6e0af8b93b80f6cae15a5005b12",
+        "fold_plan_sha256": "e6d4bbbb2a2723a61d749f0c134f2614224b357c8aabe9d07f9af9bf72df4b4b",
+        "predictions_sha256": "29f73dff5176b9a96dc77e3242b9a8e1760ce4c41d23b42737ae11b64854864b"
+      },
+      "E2": {
+        "feasible": true,
+        "http": {
+          "n": 707,
+          "correct": 591,
+          "accuracy": 0.8359264497878359,
+          "recall": {
+            "clarify": 0.9369747899159664,
+            "expense": 0.7435897435897436,
+            "purchase": 0.825531914893617
+          },
+          "expense_correct": 174,
+          "gold_expense": 234,
+          "macro_f1": 0.8400062550177324,
+          "false_expense": 6,
+          "gold_non_expense": 473,
+          "false_expense_rate": 0.012684989429175475,
+          "coverage": 0.5417256011315418,
+          "selective_risk": 0.0391644908616188,
+          "confusion": [
+            223,
+            6,
+            9,
+            60,
+            174,
+            0,
+            41,
+            0,
+            194
+          ],
+          "accuracy_ci95_wilson": [
+            0.8068257895167047,
+            0.861396349338334
+          ],
+          "false_expense_ci95_wilson": [
+            0.005826260752830378,
+            0.02739538666824876
+          ]
+        },
+        "protocol_sha256": "42975a1329a0190bcad4f7f071547e06fcd2c6e0af8b93b80f6cae15a5005b12",
+        "fold_plan_sha256": "e6d4bbbb2a2723a61d749f0c134f2614224b357c8aabe9d07f9af9bf72df4b4b",
+        "predictions_sha256": "1fb55bcb4f6fa0239e1b596ac4d5254c2ff553d922c8a51a3ff465a790829484"
+      }
+    },
+    "feasible_parents": [
+      "E1",
+      "E2"
+    ],
+    "v4fix_sha": "c359c31559994da42b400b2b0e9afc6de024addc",
+    "e0_predictions_sha256": "1eab1dec201f33af5b4dd3e448a9c2bf539a21637a22de385e7dbd134d18b5a3",
+    "evaluation_day": "2026-12-30"
+  },
+  "direct_http_parity_status": "PENDING_A5_ALL_HELD_NEW",
+  "full_report_sha256": "075ec56be7764d37e41396c0281e31ad35c2576108f75d414edead5212388aaa",
+  "full_report_uncompressed_bytes": 430924,
+  "full_report_gzip_sha256": "ba50512947b043170268ff7d235c108a221e5d35278243adacbf6149de9f29fd",
+  "full_report_gzip_bytes": 14082,
+  "grid_rows": 441,
+  "source_code_commit": "d09cbe17d394f1a4d8e99187c4d2d7f0d7e4d9f9"
+}

@@ -1,0 +1,776 @@
+{
+  "schema": 1,
+  "status": "PASS_AUDIT; E1_RELEASE_REJECTED",
+  "development": {
+    "aggregate_sha256": "1766b11efa416dc9a0ba3a427062c5d0e74fcd33c7c6434c02c443226c8eb0a2",
+    "all_numeric_gates_pass": false,
+    "candidate_commit": "cfb637c17415a7bcf24ca70e8eed2cb49ffb3a61",
+    "candidate_manifest_sha256": "7329d575917a509e058fae254823bf75475b0b9d69fb94fd99752b200a892223",
+    "checks": 604,
+    "failures": [],
+    "gates": {
+      "human_val": {
+        "expense_recall_up_10pp": false,
+        "false_expense_no_increase": false,
+        "macro_f1_higher": true,
+        "model_bytes_under_10MB": true,
+        "no_recall_drop_over_5pp": true,
+        "shap_additivity_and_final_label": true,
+        "warm_predictor_p95_under_50ms": true
+      },
+      "new_dev150": {
+        "false_expense_no_increase": false,
+        "macro_f1_drop_at_most_2pp": true,
+        "model_bytes_under_10MB": true,
+        "shap_additivity_and_final_label": true,
+        "warm_predictor_p95_under_50ms": true
+      },
+      "old150": {
+        "false_expense_no_increase": true,
+        "macro_f1_drop_at_most_2pp": true,
+        "model_bytes_under_10MB": true,
+        "shap_additivity_and_final_label": true,
+        "warm_predictor_p95_under_50ms": true
+      },
+      "recovered466": {
+        "false_expense_no_increase": true,
+        "macro_f1_drop_at_most_2pp": true,
+        "model_bytes_under_10MB": true,
+        "shap_additivity_and_final_label": true,
+        "warm_predictor_p95_under_50ms": true
+      },
+      "u3_120": {
+        "false_expense_no_increase": true,
+        "macro_f1_drop_at_most_2pp": true,
+        "model_bytes_under_10MB": true,
+        "shap_additivity_and_final_label": true,
+        "warm_predictor_p95_under_50ms": true
+      }
+    },
+    "point": {
+      "human_val": {
+        "E0": {
+          "accuracy": 0.7333333333333333,
+          "correct": 44,
+          "false_expense": 2,
+          "macro_f1": 0.7235632183908046,
+          "model_bytes": 3493065,
+          "n": 60,
+          "nonexpense": 42,
+          "p95": 56.117465,
+          "recall": {
+            "clarify": 0.9130434782608695,
+            "expense": 0.5,
+            "purchase": 0.7368421052631579
+          },
+          "shap": {
+            "additivity_ok": 60,
+            "final_label_matches": 60,
+            "n_model_scored": 60,
+            "present": 60
+          }
+        },
+        "candidate": {
+          "accuracy": 0.7333333333333333,
+          "correct": 44,
+          "false_expense": 3,
+          "macro_f1": 0.7246913580246913,
+          "model_bytes": 4597197,
+          "n": 60,
+          "nonexpense": 42,
+          "p95": 5.464089,
+          "recall": {
+            "clarify": 0.8695652173913043,
+            "expense": 0.5,
+            "purchase": 0.7894736842105263
+          },
+          "shap": {
+            "additivity_ok": 60,
+            "final_label_matches": 60,
+            "n_model_scored": 60,
+            "present": 60
+          }
+        },
+        "paired": {
+          "accuracy": {
+            "ci95": [
+              -0.050000000000000044,
+              0.04999999999999993
+            ],
+            "delta": 0
+          },
+          "bootstrap": {
+            "replicates": 5000,
+            "seed": 1216,
+            "unit": "gold-stratified row"
+          },
+          "clarify_recall": {
+            "ci95": [
+              -0.13043478260869568,
+              0
+            ],
+            "delta": -0.04347826086956519
+          },
+          "expense_recall": {
+            "ci95": [
+              0,
+              0
+            ],
+            "delta": 0
+          },
+          "improved": 1,
+          "label_changed": 2,
+          "macro_f1": {
+            "ci95": [
+              -0.042150522998013196,
+              0.047515525324855874
+            ],
+            "delta": 0.0011281396338866934
+          },
+          "n": 60,
+          "purchase_recall": {
+            "ci95": [
+              0,
+              0.1578947368421053
+            ],
+            "delta": 0.052631578947368474
+          },
+          "worsened": 1
+        }
+      },
+      "new_dev150": {
+        "E0": {
+          "accuracy": 0.74,
+          "correct": 111,
+          "false_expense": 0,
+          "macro_f1": 0.7463940976940343,
+          "model_bytes": 3493065,
+          "n": 150,
+          "nonexpense": 100,
+          "p95": 15.278964,
+          "recall": {
+            "clarify": 0.94,
+            "expense": 0.68,
+            "purchase": 0.6
+          },
+          "shap": {
+            "additivity_ok": 150,
+            "final_label_matches": 150,
+            "n_model_scored": 150,
+            "present": 150
+          }
+        },
+        "candidate": {
+          "accuracy": 0.7533333333333333,
+          "correct": 113,
+          "false_expense": 1,
+          "macro_f1": 0.7588329134636763,
+          "model_bytes": 4597197,
+          "n": 150,
+          "nonexpense": 100,
+          "p95": 7.550964,
+          "recall": {
+            "clarify": 0.96,
+            "expense": 0.7,
+            "purchase": 0.6
+          },
+          "shap": {
+            "additivity_ok": 150,
+            "final_label_matches": 150,
+            "n_model_scored": 150,
+            "present": 150
+          }
+        },
+        "paired": {
+          "accuracy": {
+            "ci95": [
+              -0.040000000000000036,
+              0.06666666666666665
+            ],
+            "delta": 0.013333333333333308
+          },
+          "bootstrap": {
+            "replicates": 5000,
+            "seed": 1216,
+            "unit": "family_id"
+          },
+          "clarify_recall": {
+            "ci95": [
+              -0.07999999999999996,
+              0.1333333333333333
+            ],
+            "delta": 0.020000000000000018
+          },
+          "expense_recall": {
+            "ci95": [
+              0,
+              0.06666666666666665
+            ],
+            "delta": 0.019999999999999907
+          },
+          "improved": 7,
+          "label_changed": 12,
+          "macro_f1": {
+            "ci95": [
+              -0.04461817028998324,
+              0.07047116771902545
+            ],
+            "delta": 0.012438815769642009
+          },
+          "n": 150,
+          "purchase_recall": {
+            "ci95": [
+              -0.12727272727272732,
+              0.12727272727272732
+            ],
+            "delta": 0
+          },
+          "worsened": 5
+        }
+      },
+      "old150": {
+        "E0": {
+          "accuracy": 0.88,
+          "correct": 132,
+          "false_expense": 0,
+          "macro_f1": 0.8800197346106011,
+          "model_bytes": 3493065,
+          "n": 150,
+          "nonexpense": 100,
+          "p95": 8.89528,
+          "recall": {
+            "clarify": 1,
+            "expense": 0.7,
+            "purchase": 0.94
+          },
+          "shap": {
+            "additivity_ok": 150,
+            "final_label_matches": 150,
+            "n_model_scored": 150,
+            "present": 150
+          }
+        },
+        "candidate": {
+          "accuracy": 0.88,
+          "correct": 132,
+          "false_expense": 0,
+          "macro_f1": 0.8800197346106011,
+          "model_bytes": 4597197,
+          "n": 150,
+          "nonexpense": 100,
+          "p95": 4.793504,
+          "recall": {
+            "clarify": 1,
+            "expense": 0.7,
+            "purchase": 0.94
+          },
+          "shap": {
+            "additivity_ok": 150,
+            "final_label_matches": 150,
+            "n_model_scored": 150,
+            "present": 150
+          }
+        },
+        "paired": {
+          "accuracy": {
+            "ci95": [
+              0,
+              0
+            ],
+            "delta": 0
+          },
+          "bootstrap": {
+            "replicates": 5000,
+            "seed": 1216,
+            "unit": "family_id"
+          },
+          "clarify_recall": {
+            "ci95": [
+              0,
+              0
+            ],
+            "delta": 0
+          },
+          "expense_recall": {
+            "ci95": [
+              0,
+              0
+            ],
+            "delta": 0
+          },
+          "improved": 0,
+          "label_changed": 0,
+          "macro_f1": {
+            "ci95": [
+              0,
+              0
+            ],
+            "delta": 0
+          },
+          "n": 150,
+          "purchase_recall": {
+            "ci95": [
+              0,
+              0
+            ],
+            "delta": 0
+          },
+          "worsened": 0
+        }
+      },
+      "recovered466": {
+        "E0": {
+          "accuracy": 0.8927038626609443,
+          "correct": 416,
+          "false_expense": 0,
+          "macro_f1": 0.8938650924566417,
+          "model_bytes": 3493065,
+          "n": 466,
+          "nonexpense": 311,
+          "p95": 13.342154,
+          "recall": {
+            "clarify": 0.9166666666666666,
+            "expense": 0.832258064516129,
+            "purchase": 0.9290322580645162
+          },
+          "shap": {
+            "additivity_ok": 466,
+            "final_label_matches": 466,
+            "n_model_scored": 466,
+            "present": 466
+          }
+        },
+        "candidate": {
+          "accuracy": 0.8927038626609443,
+          "correct": 416,
+          "false_expense": 0,
+          "macro_f1": 0.893954764081995,
+          "model_bytes": 4597197,
+          "n": 466,
+          "nonexpense": 311,
+          "p95": 14.641906,
+          "recall": {
+            "clarify": 0.9230769230769231,
+            "expense": 0.8258064516129032,
+            "purchase": 0.9290322580645162
+          },
+          "shap": {
+            "additivity_ok": 466,
+            "final_label_matches": 466,
+            "n_model_scored": 466,
+            "present": 466
+          }
+        },
+        "paired": {
+          "accuracy": {
+            "ci95": [
+              -0.006250653765690356,
+              0.0064516129032257145
+            ],
+            "delta": 0
+          },
+          "bootstrap": {
+            "replicates": 5000,
+            "seed": 1216,
+            "unit": "family_id"
+          },
+          "clarify_recall": {
+            "ci95": [
+              0,
+              0.02238805970149249
+            ],
+            "delta": 0.0064102564102564985
+          },
+          "expense_recall": {
+            "ci95": [
+              -0.022222222222222254,
+              0
+            ],
+            "delta": -0.006451612903225823
+          },
+          "improved": 1,
+          "label_changed": 3,
+          "macro_f1": {
+            "ci95": [
+              -0.006205345207943272,
+              0.006428076791068343
+            ],
+            "delta": 0.00008967162535333806
+          },
+          "n": 466,
+          "purchase_recall": {
+            "ci95": [
+              0,
+              0
+            ],
+            "delta": 0
+          },
+          "worsened": 1
+        }
+      },
+      "u3_120": {
+        "E0": {
+          "accuracy": 0.9833333333333333,
+          "correct": 118,
+          "false_expense": 0,
+          "macro_f1": 0.9833320310465177,
+          "model_bytes": 3493065,
+          "n": 120,
+          "nonexpense": 80,
+          "p95": 6.535805,
+          "recall": {
+            "clarify": 0.975,
+            "expense": 0.975,
+            "purchase": 1
+          },
+          "shap": {
+            "additivity_ok": 120,
+            "final_label_matches": 120,
+            "n_model_scored": 120,
+            "present": 120
+          }
+        },
+        "candidate": {
+          "accuracy": 0.9833333333333333,
+          "correct": 118,
+          "false_expense": 0,
+          "macro_f1": 0.9833320310465177,
+          "model_bytes": 4597197,
+          "n": 120,
+          "nonexpense": 80,
+          "p95": 7.243937,
+          "recall": {
+            "clarify": 0.975,
+            "expense": 0.975,
+            "purchase": 1
+          },
+          "shap": {
+            "additivity_ok": 120,
+            "final_label_matches": 120,
+            "n_model_scored": 120,
+            "present": 120
+          }
+        },
+        "paired": {
+          "accuracy": {
+            "ci95": [
+              0,
+              0
+            ],
+            "delta": 0
+          },
+          "bootstrap": {
+            "replicates": 5000,
+            "seed": 1216,
+            "unit": "family_id"
+          },
+          "clarify_recall": {
+            "ci95": [
+              0,
+              0
+            ],
+            "delta": 0
+          },
+          "expense_recall": {
+            "ci95": [
+              0,
+              0
+            ],
+            "delta": 0
+          },
+          "improved": 0,
+          "label_changed": 0,
+          "macro_f1": {
+            "ci95": [
+              0,
+              0
+            ],
+            "delta": 0
+          },
+          "n": 120,
+          "purchase_recall": {
+            "ci95": [
+              0,
+              0
+            ],
+            "delta": 0
+          },
+          "worsened": 0
+        }
+      }
+    },
+    "scope": "Aggregate only; no val or private row cache read; no rerun."
+  },
+  "grouped_oof": {
+    "checks": 223,
+    "failures": [],
+    "points": {
+      "1": {
+        "baseline": {
+          "n": 140,
+          "correct": 114,
+          "f1": 0.8190518376025109,
+          "fe": 2,
+          "nonexpense": 95,
+          "recall": {
+            "purchase": 0.6875,
+            "expense": 0.8444444444444444,
+            "clarify": 0.9148936170212766
+          }
+        },
+        "candidate": {
+          "n": 140,
+          "correct": 116,
+          "f1": 0.8331550802139037,
+          "fe": 2,
+          "nonexpense": 95,
+          "recall": {
+            "purchase": 0.7291666666666666,
+            "expense": 0.8444444444444444,
+            "clarify": 0.9148936170212766
+          }
+        }
+      },
+      "2": {
+        "baseline": {
+          "n": 141,
+          "correct": 115,
+          "f1": 0.8202324898938942,
+          "fe": 2,
+          "nonexpense": 94,
+          "recall": {
+            "purchase": 0.8085106382978723,
+            "expense": 0.723404255319149,
+            "clarify": 0.9148936170212766
+          }
+        },
+        "candidate": {
+          "n": 141,
+          "correct": 117,
+          "f1": 0.8333238982487662,
+          "fe": 2,
+          "nonexpense": 94,
+          "recall": {
+            "purchase": 0.851063829787234,
+            "expense": 0.723404255319149,
+            "clarify": 0.9148936170212766
+          }
+        }
+      },
+      "3": {
+        "baseline": {
+          "n": 143,
+          "correct": 110,
+          "f1": 0.7753688647997591,
+          "fe": 2,
+          "nonexpense": 94,
+          "recall": {
+            "purchase": 0.7608695652173914,
+            "expense": 0.6122448979591837,
+            "clarify": 0.9375
+          }
+        },
+        "candidate": {
+          "n": 143,
+          "correct": 112,
+          "f1": 0.7884982581952279,
+          "fe": 2,
+          "nonexpense": 94,
+          "recall": {
+            "purchase": 0.8043478260869565,
+            "expense": 0.6122448979591837,
+            "clarify": 0.9375
+          }
+        }
+      },
+      "4": {
+        "baseline": {
+          "n": 140,
+          "correct": 112,
+          "f1": 0.8055555555555557,
+          "fe": 0,
+          "nonexpense": 95,
+          "recall": {
+            "purchase": 0.6595744680851063,
+            "expense": 0.7777777777777778,
+            "clarify": 0.9583333333333334
+          }
+        },
+        "candidate": {
+          "n": 140,
+          "correct": 120,
+          "f1": 0.8612935595694217,
+          "fe": 0,
+          "nonexpense": 95,
+          "recall": {
+            "purchase": 0.8085106382978723,
+            "expense": 0.8,
+            "clarify": 0.9583333333333334
+          }
+        }
+      },
+      "5": {
+        "baseline": {
+          "n": 143,
+          "correct": 123,
+          "f1": 0.8640973630831642,
+          "fe": 0,
+          "nonexpense": 95,
+          "recall": {
+            "purchase": 0.8085106382978723,
+            "expense": 0.7708333333333334,
+            "clarify": 1
+          }
+        },
+        "candidate": {
+          "n": 143,
+          "correct": 126,
+          "f1": 0.8839879797453977,
+          "fe": 0,
+          "nonexpense": 95,
+          "recall": {
+            "purchase": 0.8723404255319149,
+            "expense": 0.7708333333333334,
+            "clarify": 1
+          }
+        }
+      },
+      "pooled": {
+        "baseline": {
+          "n": 707,
+          "correct": 574,
+          "f1": 0.8172592957031197,
+          "fe": 6,
+          "nonexpense": 473,
+          "recall": {
+            "purchase": 0.7446808510638298,
+            "expense": 0.7435897435897436,
+            "clarify": 0.9453781512605042
+          }
+        },
+        "candidate": {
+          "n": 707,
+          "correct": 591,
+          "f1": 0.8402145291929188,
+          "fe": 6,
+          "nonexpense": 473,
+          "recall": {
+            "purchase": 0.8127659574468085,
+            "expense": 0.7478632478632479,
+            "clarify": 0.9453781512605042
+          }
+        }
+      }
+    },
+    "pooled_paired": {
+      "n": 707,
+      "macro_f1": {
+        "ci95": [
+          0.013126833894926882,
+          0.03412464250053336
+        ],
+        "delta": 0.02295523348979911
+      },
+      "accuracy": {
+        "ci95": [
+          0.014064697609001416,
+          0.035512626487133055
+        ],
+        "delta": 0.024045261669023987
+      },
+      "purchase_recall": {
+        "ci95": [
+          0.03797468354430378,
+          0.10169491525423724
+        ],
+        "delta": 0.06808510638297871
+      },
+      "expense_recall": {
+        "ci95": [
+          0,
+          0.013159343844191996
+        ],
+        "delta": 0.004273504273504258
+      },
+      "clarify_recall": {
+        "ci95": [
+          0,
+          0
+        ],
+        "delta": 0
+      },
+      "bootstrap": {
+        "replicates": 5000,
+        "seed": 1216,
+        "unit": "family_id"
+      },
+      "improved": 17,
+      "worsened": 0,
+      "label_changed": 17
+    },
+    "scope": "Aggregate only; no private OOF prediction rows or human_val read"
+  },
+  "exact_bundle": {
+    "bundle_sha256": "dd5ff5a57d5a9a8823b9875f7acb1a492c043323d3edf326ef08f7300a9cc560",
+    "bundle_bytes": 8255662,
+    "all_ref_metadata_match": true,
+    "changed_file_hashes_total": 78,
+    "refs": [
+      {
+        "ref": "refs/a5-private/E1-fold1",
+        "commit": "f22a3ac6417e7333a9caf3c9bdf0bcc57add0ee6",
+        "all_changed_files_match": 13,
+        "parent_match": true,
+        "tree_match": true,
+        "artifact_model_bg_training_manifest_match": true
+      },
+      {
+        "ref": "refs/a5-private/E1-fold2",
+        "commit": "109d447695c149e3580609328a5810bad4463ba2",
+        "all_changed_files_match": 13,
+        "parent_match": true,
+        "tree_match": true,
+        "artifact_model_bg_training_manifest_match": true
+      },
+      {
+        "ref": "refs/a5-private/E1-fold3",
+        "commit": "6517da5f76afdcc4e849178b1f2a2738c9a25893",
+        "all_changed_files_match": 13,
+        "parent_match": true,
+        "tree_match": true,
+        "artifact_model_bg_training_manifest_match": true
+      },
+      {
+        "ref": "refs/a5-private/E1-fold4",
+        "commit": "97c2437793722785693834e1ac957717045bb9b0",
+        "all_changed_files_match": 13,
+        "parent_match": true,
+        "tree_match": true,
+        "artifact_model_bg_training_manifest_match": true
+      },
+      {
+        "ref": "refs/a5-private/E1-fold5",
+        "commit": "e311f7c99921c4cd1af09cddceac0235658632d9",
+        "all_changed_files_match": 13,
+        "parent_match": true,
+        "tree_match": true,
+        "artifact_model_bg_training_manifest_match": true
+      },
+      {
+        "ref": "refs/a5-private/E1-full",
+        "commit": "cfb637c17415a7bcf24ca70e8eed2cb49ffb3a61",
+        "all_changed_files_match": 13,
+        "parent_match": true,
+        "tree_match": true,
+        "artifact_model_bg_training_manifest_match": true
+      }
+    ],
+    "model_bg_training_manifest_match_all": true
+  },
+  "limitations": [
+    "Metrics computed from aggregate/confusion, not private prediction rows; paired/group bootstrap intervals supplied by A5, not independently reconstructed",
+    "E1 model and data artifact audit separately in E1_PORTABLE_REVIEW",
+    "A5 one-time human_val only; no repeated eval",
+    "Model latency observed on shared local CPU; not controlled speed comparison"
+  ]
+}
