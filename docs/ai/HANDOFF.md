@@ -112,3 +112,6 @@ Continue next outer fold (both independent LC25/LC50 fits), restore-all before r
 A2 LC25-outer_5: COMPLETE, C=0.1, raw macro-F1=0.842961, false-expense=10/200, archive SHA256 10213bf52516c67831d60505d7dda25a42fcd4db6b38d5ff913b67a59b17910f (324813 B), exact raw members and blob checked.
 A2 LC50-outer_5: COMPLETE, C=10, raw macro-F1=0.877066, false-expense=5/200, archive SHA256 306fabddfd9c04c0cf9c6ec0115005ec1f836478ed1aef602e75a913e0c735c6 (556633 B), exact raw members and blob checked.
 Continue next outer fold (both independent LC25/LC50 fits), restore-all before resuming a new checkout.
+
+## A2 M2.2 aggregate COMPLETE (raw OOF)
+25 A2 +25 A1 only_* +25 A4 drop_* exact archives durable, all 150 ZIP+manifest Git blob hashes verified against remote branches. 75 ablation/curve folds +5 L1 reference restored and identity checked, 1500 OOF IDs/300 families, 5000 paired label-stratified cluster bootstrap. A1 independently matched 816+336 scalar metric cells exactly, A6 clean replay pending. Results `research/v5/results/ablation/SUMMARY.md`, JSON and CSV figures; raw L1 macroF1 .908911 vs rules .365705, Δ+.543206 CI[.518298,.567326], L2 .887179, L3 .909466. Raw data only (not calibrated or HTTP). LC .861853/.859064/.885474/.908911. Full reproducibility commands in SUMMARY. No locked access or release change.
