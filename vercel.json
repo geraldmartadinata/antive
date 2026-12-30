@@ -1,4 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": "fastapi"
+  "framework": "fastapi",
+  "git": {
+    "deploymentEnabled": {
+      "ml-v5": false,
+      "ml-v5-a*": false
+    }
+  }
 }
