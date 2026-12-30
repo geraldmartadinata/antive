@@ -1,13 +1,16 @@
 """Tests of locked-evaluator contract, using ONLY fictional development input."""
 import csv
+from hashlib import sha256
 import json
 from pathlib import Path
 import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
-from research.v5.evaluate_locked import ROOT, V4_SHA, evaluate_slots, read_cases, checked_manifest
+from research.v5 import evaluate_locked as evaluator
+from research.v5.evaluate_locked import ROOT, V4_SHA, evaluate_slots, read_cases, read_snapshot, checked_manifest, detached_checkout
 from research.v5.src.eval_metrics import paired_delta, summarize, wilson
 
 
@@ -60,6 +63,32 @@ class EvalMetricsTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 read_cases(p)
 
+    def test_detached_checkout_excludes_untracked_importable_source(self):
+        with tempfile.TemporaryDirectory() as d:
+            repo = Path(d)/"repo"
+            repo.mkdir()
+            def git(*args):
+                return subprocess.check_output(["git","-C",str(repo),*args],text=True,stderr=subprocess.DEVNULL).strip()
+            git("init","-q")
+            (repo/"tracked.py").write_text("x=1\n")
+            git("add","tracked.py")
+            git("-c","user.name=Eval fixture","-c","user.email=fixture@example.invalid","commit","-qm","fixture")
+            sha=git("rev-parse","HEAD")
+            (repo/"untracked.py").write_text("raise RuntimeError('untracked')\n")
+            with detached_checkout(repo,sha) as clean:
+                self.assertTrue((clean/"tracked.py").is_file())
+                self.assertFalse((clean/"untracked.py").exists())
+
+    def test_snapshot_preserves_exact_bytes(self):
+        with tempfile.TemporaryDirectory() as d:
+            f=Path(d)/"case.csv"
+            original=(ROOT/"research/v5/src/eval_smoke.csv").read_bytes()
+            f.write_bytes(original)
+            digest,cases=read_snapshot(f)
+            f.write_bytes(b"changed")
+            self.assertEqual(digest,sha256(original).hexdigest())
+            self.assertEqual(len(cases),6)
+
     def test_missing_candidate_fails_closed(self):
         with tempfile.TemporaryDirectory() as d:
             with self.assertRaisesRegex(ValueError,"Frozen V5 not available"):
@@ -67,6 +96,23 @@ class EvalMetricsTests(unittest.TestCase):
 
 
 class RealV4Smoke(unittest.TestCase):
+    def test_input_mutation_during_actual_evaluation_keeps_original_digest(self):
+        fixture=ROOT/"research/v5/src/eval_smoke.csv"
+        original=fixture.read_bytes()
+        real_run=evaluator.run_system
+        with tempfile.TemporaryDirectory() as d:
+            source=Path(d)/"synthetic.csv"
+            output=Path(d)/"out.json"
+            source.write_bytes(original)
+            def run_and_mutate(root,system,cases,evaluator_source=None):
+                source.write_bytes(b"intentionally changed during evaluation")
+                return real_run(root,system,cases,evaluator_source)
+            with patch.object(evaluator,"run_system",run_and_mutate):
+                self.assertEqual(evaluator.main(["--input",str(source),"--systems","v4","--output",str(output)]),0)
+            report=json.loads(output.read_bytes())
+            self.assertEqual(report["input_sha256"],sha256(original).hexdigest())
+            self.assertEqual(report["n"],6)
+
     def test_actual_asgi_through_frozen_checkout(self):
         fixture = ROOT/"research/v5/src/eval_smoke.csv"
         with tempfile.TemporaryDirectory() as d:

@@ -5,13 +5,14 @@ Only Claude/owner should run the locked file; use synthetic development for smok
 """
 from __future__ import annotations
 import argparse
-from contextlib import nullcontext
+from contextlib import ExitStack, contextmanager, nullcontext
 import csv
 from collections import Counter
 from datetime import date
 from hashlib import sha256
 from importlib.metadata import version
 import json
+from io import StringIO
 from math import isfinite
 import os
 from pathlib import Path
@@ -55,8 +56,9 @@ def number(value, field):
     return int(value)
 
 
-def read_cases(path):
-    with path.open(encoding="utf-8-sig", newline="") as stream:
+def parse_cases(raw):
+    """Parse the exact captured bytes, not a subsequent read of a mutable file."""
+    with StringIO(raw.decode("utf-8-sig"), newline="") as stream:
         reader = csv.DictReader(stream)
         fields = reader.fieldnames or []
         if len(fields) != len(set(fields)) or not REQUIRED <= set(fields) <= REQUIRED | {"family_id"}:
@@ -87,6 +89,30 @@ def read_cases(path):
     if not cases or (any(x["family_id"] for x in cases) and not all(x["family_id"] for x in cases)):
         raise ValueError("CSV empty, or family_id missing on some rows")
     return cases
+
+
+def read_snapshot(path):
+    raw = path.read_bytes()
+    return sha256(raw).hexdigest(), parse_cases(raw)
+
+
+def read_cases(path):
+    return read_snapshot(path)[1]
+
+
+@contextmanager
+def detached_checkout(source, sha):
+    """Run an exact tracked commit; untracked working-directory files cannot enter."""
+    git(source, "cat-file", "-e", sha+"^{commit}")
+    with tempfile.TemporaryDirectory(prefix="antive-eval-") as tmp:
+        checkout = Path(tmp)/"checkout"
+        git(source,"worktree","add","--detach",str(checkout),sha)
+        try:
+            if git(checkout,"rev-parse","HEAD") != sha or git(checkout,"status","--porcelain"):
+                raise ValueError("Detached evaluation checkout is not exact and clean")
+            yield checkout
+        finally:
+            git(source,"worktree","remove",str(checkout))
 
 
 def artifact_path(root, relative):
@@ -329,8 +355,9 @@ def run_worker(root, system):
             "rows":rows}
 
 
-def run_system(root, system, cases):
-    command = [sys.executable, "-B", str(Path(__file__).resolve()), "--_worker", system, "--_root", str(root)]
+def run_system(root, system, cases, evaluator_source=None):
+    script = evaluator_source or Path(__file__).resolve()
+    command = [sys.executable, "-I", "-B", str(script), "--_worker", system, "--_root", str(root)]
     child = subprocess.run(command, cwd=root, input=json.dumps(cases, ensure_ascii=False), text=True,
                            stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     if child.returncode:
@@ -413,33 +440,39 @@ def main(argv=None):
     selected = args.systems.split(",")
     if not selected or len(selected)!=len(set(selected)) or any(s not in ("v4","v5") for s in selected):
         parser.error("systems must be v4, v5, or v4,v5; no duplicates")
+    if args.locked and set(selected)!={"v4","v5"}:
+        parser.error("Locked run requires both frozen V4 and V5")
     try:
-        # Fail before opening locked input if candidate does not exist.
-        if "v5" in selected:
-            checked_manifest(ROOT)
-        cases = read_cases(args.input)
-        labels = Counter(c["label"] for c in cases)
-        locked_shape = len(cases)==120 and all(labels.get(k)==40 for k in LABELS)
-        if args.locked and not locked_shape:
-            raise ValueError("Locked evaluation requires exactly 120 rows, 40 per class")
-        results = {}
-        for system in selected:
-            if system == "v4":
-                # Exact immutable baseline, independent of edited V5 checkout; no remote downloads.
-                git(ROOT, "cat-file", "-e", V4_SHA+"^{commit}")
-                with tempfile.TemporaryDirectory(prefix="antive-v4-baseline-") as tmp:
-                    worktree = Path(tmp)/"checkout"
-                    git(ROOT,"worktree","add","--detach",str(worktree),V4_SHA)
-                    try:
-                        result = run_system(worktree,system,cases)
-                    finally:
-                        git(ROOT,"worktree","remove",str(worktree))
-            else:
-                result = run_system(ROOT,system,cases)
-            results[system] = system_report(result)
+        with ExitStack() as stack:
+            # Freeze the evaluator + V5 runtime in an exact clean checkout before reading held-out input.
+            candidate_checkout = None
+            evaluator = Path(__file__).resolve()
+            if "v5" in selected:
+                checked_manifest(ROOT)
+                candidate_sha = git(ROOT,"rev-parse","HEAD")
+                candidate_checkout = stack.enter_context(detached_checkout(ROOT,candidate_sha))
+                checked_manifest(candidate_checkout)
+                evaluator = candidate_checkout/"research/v5/evaluate_locked.py"
+                if digest(evaluator) != digest(Path(__file__)):
+                    raise ValueError("Current evaluator differs from frozen commit")
+            input_hash, cases = read_snapshot(args.input)
+            labels = Counter(c["label"] for c in cases)
+            locked_shape = len(cases)==120 and all(labels.get(k)==40 for k in LABELS)
+            if args.locked and not locked_shape:
+                raise ValueError("Locked evaluation requires exactly 120 rows, 40 per class")
+            results = {}
+            evaluator_hash = digest(evaluator)
+            for system in selected:
+                if system == "v4":
+                    # Exact immutable baseline, independent of edited V5 checkout; no remote downloads.
+                    with detached_checkout(ROOT,V4_SHA) as worktree:
+                        result = run_system(worktree,system,cases,evaluator)
+                else:
+                    result = run_system(candidate_checkout,system,cases,evaluator)
+                results[system] = system_report(result)
         paired = paired_delta(results["v4"]["rows"],results["v5"]["rows"]) if set(results)=={"v4","v5"} else None
-        report = {"schema":1,"endpoint":ENDPOINT,"set_name":args.set_name,"input_sha256":digest(args.input),
-                  "evaluator_sha256":digest(Path(__file__)),"evaluation_day":DAY.isoformat(),
+        report = {"schema":1,"endpoint":ENDPOINT,"set_name":args.set_name,"input_sha256":input_hash,
+                  "evaluator_sha256":evaluator_hash,"evaluation_day":DAY.isoformat(),
                   "labels":LABELS,"counts":dict(labels),"n":len(cases),"locked_shape":locked_shape,
                   "locked_invocation":args.locked,"systems":results,"paired":paired,
                   "gates":gates(results,paired,locked_shape),
