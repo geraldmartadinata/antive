@@ -18,5 +18,9 @@ G1 gate 710dc60a. Dataset 1500 train, 5 grouped outer folds. Corpus SHA dd23e638
 | 4 | B1 | — | 0.7991158 | 0/200 | 238/300 |
 | 4 | B2 | 5 | 0.8978292 | 16/200 | 270/300 |
 | 4 | L1 | 1 | 0.8937828 | 9/200 | 268/300 |
+| 5 | B0 | — | 0.3220632 | 148/200 | 123/300 |
+| 5 | B1 | — | 0.7591660 | 0/200 | 226/300 |
+| 5 | B2 | 1 | 0.9070402 | 4/200 | 272/300 |
+| 5 | L1 | 2 | 0.9012042 | 2/200 | 270/300 |
 
 Restore all via shared A2 helper: `python -B -m research.v5.src.ablation_checkpoint --root research/v5/results/oof restore-all`. Every zipped member exact sha/size; fold_plan committed directly. All completed fold outputs verified by packer. No candidate promoted/frozen.
