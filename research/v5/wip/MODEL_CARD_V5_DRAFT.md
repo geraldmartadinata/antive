@@ -1,6 +1,6 @@
 # MODEL_CARD_V5 — technical draft (development only)
 
-Status: L1-C2 selected by D06; final raw fit observed. NOT a release, production, or locked-evaluation claim. Coordinator integrates after A3 final calibration and A5 freeze; replace pending calibration fields from exact artifact evidence, not estimated values.
+Status: L1-C2 selected by D06; calibrated development candidate exported and independently hash/scale checked. NOT a release, production, or locked-evaluation claim. Coordinator owns final freeze and release gates.
 
 ## Intended use
 Classify a text input into purchase, expense or clarify so downstream confirmation/extraction rules can form a draft. Neither the intent classification nor SHAP is a probability of impulsivity, regret or financial wellbeing. A user-confirmed draft is required; avoid automatic transactions. Clarify abstention is intentional; the highest cost error is an expense draft from a nonexpense input.
@@ -18,7 +18,16 @@ Final architecture/C fixed first. Five crossfit folds on the 1500 train rows: ea
 - model_raw.json: 2,845,749 bytes, SHA256 279d7cc2dd192fc15a1ebc5214d85e9abc148fe4e0696123b45c5ad086a5ed1a.
 - background_raw.json: 664,413 bytes, SHA256 9a29b93b62a0beabb1e60981cb556f06b3b29a18240f0f56ffa19fcaa8c1b11e.
 - Vocabulary block dimensions 19,941 / 7,827 / 1,421 / 155 / 484 (=29,828); raw portable max absolute logit parity error 6.217249e-15 on checked validation rows.
-- Raw placeholder thresholds expense .55 / purchase .70 are not final. A3 fits temperature and thresholds from final train OOF only; divides coefficients/intercept by T, does not alter feature IDFs/background means; rebinds reference to scaled model hash. Final calibrated artifact hashes, temperature and thresholds: pending verified A3 export. Never substitute placeholder thresholds.
+- Raw placeholder thresholds expense .55 / purchase .70 are not final. A3 fit temperature and thresholds from final train OOF only; divides coefficients/intercept by T, does not alter feature IDFs/background means; rebinds reference to scaled model hash.
+
+## Final calibrated candidate (development only)
+A3 export commit 39fa9862867a6682c03c0a5b2c8b537e1b6c7931. Temperature T=.976617700350258; selected expense threshold .85, purchase threshold .55; unclear falls back to clarify. Temperature optimization NLL .25832153 → .25822654, small improvement on calibration-training OOF. Threshold grid .50 to .95 step .05 on each nonclarify class, minimum cost then macro-F1 and conservative thresholds. OOF threshold-fit results (not unbiased estimate, no HTTP): macro F1 .899235206, mean cost .14, coverage .6026667, 3/1000 false expense. D06 outer complete HTTP validation and this calibration training output are distinct. Do not compare as if both were held-out candidate performance.
+- research/v5/results/final/candidate/model_v5.json: 2,845,499 bytes, SHA256 dba5e842afe78743e891b4da4316070da6261ce4975b5e48850a78b1779c6baf.
+- candidate/background_v5.json: 664,413 bytes, SHA256 174ce24e9147e170391eb45fa477ff8286721369b0565f356c1beb803e091d9f. Total model + reference 3,509,912 bytes.
+- candidate/calibration_export.json SHA b33521778ccd6293f20b5f66884d962d26474dd5e54b6f932431597a89734fe2.
+- final_export_report.json SHA 5b5d4bc4a639403260efdaf56e219237c574825f5bcf8170dd571d0cb7bf7d46.
+- full_train_calibration.json SHA a81d4c31017c0724de9417cb899c65e4e1b92b108781138df06e8b1e214adb83.
+Independent A1 verification recalculated the four export file hashes above, all 29,828 feature IDFs and vocabulary order unchanged, each of 89,484 coefficient entries and three intercepts equals raw/T exactly (maximum discrepancy 0), background means byte-equivalent as parsed arrays and n=1500, correct model hash binding. No frozen manifest yet at export checkpoint; G2 coordinator only.
 
 ## Reproduce
 Python 3.12.16, NumPy2.3.5, SciPy1.17.0, sklearn1.8.0 (pinned requirements-ml.txt). Run only in the authorized development branch containing G1 and D06 commits. Use single-thread BLAS env. Per-fold checkpoint and push then assemble:
@@ -42,7 +51,14 @@ python -B -m research.v5.src.final_fit \
   --selection-commit 9de9da3b695857c37e92727f00bbddf97556d178 \
   --system L1 --C 2 --output research/v5/results/final_raw/L1 --assemble
 ```
-Resume from exact complete hashes rather than re-fit. Do not run against different corpus/protocol or main. A3 handles final calibration command separately.
+Resume from exact complete hashes rather than re-fit. Do not run against different corpus/protocol or main. Then reproduce the calibrated export (only from verified final raw checkpoints):
+```bash
+python -B -m research.v5.src.calibration_final \
+  --raw research/v5/results/final_raw/L1 \
+  --selection-commit 9de9da3b695857c37e92727f00bbddf97556d178 \
+  --output research/v5/results/final \
+  --candidate-dir research/v5/results/final/candidate
+```
 
 ## Limitations
 All training/evaluation data synthetic and curated, likely correlated through author style despite family split. No real-world rate, fairness or calibration across demographic/population groups established. OOF arms share same held-out IDs, and model choice uses those development outcomes. Zero false-expense observations on selection data not a guarantee of zero live errors. Raw classifier and end-to-end draft behavior intentionally differ because guard/extractor/HTTP layers. Need release gate on untouched locked set, historical regression, slots, OCR, SHAP faithfulness, package/latency and deployed endpoint evidence; no deployment or locked gate confirmed here. Use explicit uncertainty UI, fallback clarification, user confirmation, no financial/psychological claims.
