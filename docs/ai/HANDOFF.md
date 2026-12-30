@@ -5,7 +5,7 @@ Tanggal: 2026-12-30. Branch penelitian: `ml-v5`. **V4 tetap production**. Jangan
 ## Status terakhir
 
 - M0–M4, M5.1 selesai. Gerbang 1: `710dc60a674f278e93ad538f01f9c7760bdea774`. Korpus 1.650 sintetis (1.500 train/150 dev; family-grouped), semua fold/checkpoint dan bukti audit ada di `research/v5/`. Audit 43/43 replay; 156 Python lulus, 1 skip bawaan; Node 22/22; synthetic OCR 280/280. Refit lengkap tidak diulang; replay arsip lengkap.
-- M5.2 diterima sebagai **hasil penelitian negatif** (bukan kelayakan release). Claude/pemilik melaporkan locked set 120, 40 per label, dan input SHA-256 `e98de26214a1817079e6f065422c08365cf5f0fd8843505600493b136381e461`. Audit agregat 425/425 aritmetika cocok, tetapi input privat/CI bootstrap individu tidak diakses. V4 F1 .681833 (82/120), V5 L2 .625542 (77/120); FE V4 3/80, V5 2/80; recall expense 45%→30%; selisih F1 -.056291 CI95 [-.123667,.007103] dilaporkan Claude. Empat syarat locked gagal. L1/L2 sudah gagal open regression sebelum locked.
+- M5.2 diterima sebagai **hasil penelitian negatif** (bukan kelayakan release). Claude/pemilik melaporkan 120 kalimat uji yang ditulis manusia, 40 per label, dan input SHA-256 `e98de26214a1817079e6f065422c08365cf5f0fd8843505600493b136381e461`. Audit agregat 425/425 aritmetika cocok, tetapi input privat/CI bootstrap individu tidak diakses. V4 F1 .681833 (82/120), V5 L2 .625542 (77/120); FE V4 3/80, V5 2/80; recall expense 45%→30%; selisih F1 -.056291 CI95 [-.123667,.007103] dilaporkan Claude. Empat syarat locked gagal. L1/L2 sudah gagal open regression sebelum locked.
 - Freeze penelitian **`a8e31058d46e6037a48500130e80051fa8a37393`**, manifest SHA256 `3a6e79dc509e69aa064e80521e93a944cc32b80d1e63fba0745c4f0e810360e7`. Model L2 252.555 byte, p95 predictor locked 4.303688ms pada CPU evaluator Claude, SHAP 120/120. Ini bukan bukti perbaikan akurasi atau latensi produksi. Seluruh 64 pin tetap identik.
 - Main baseline `65cabdb553c9c162741453dcf3ae2f29c1e6fa25`. Tidak ada promosi model V5; **set terkunci sudah dikonsumsi dan tidak boleh menjadi holdout lagi**.
 - Histori lengkap dipindahkan ke [WORKLOG.md](WORKLOG.md) tanpa membuang log. Ringkasan dan tautan: [INDEX.md](INDEX.md), [RESULTS.md](RESULTS.md), [QUEUE.md](QUEUE.md), [MODEL_CARD_V5.md](MODEL_CARD_V5.md), [LOCKED_AGGREGATE_REVIEW.md](../../research/v5/audit/LOCKED_AGGREGATE_REVIEW.md). Agregat pemilik/Claude di `research/v5/results/locked/hasil-uji-terkunci-agregat.json`.
@@ -14,11 +14,21 @@ Tanggal: 2026-12-30. Branch penelitian: `ml-v5`. **V4 tetap production**. Jangan
 
 1. Verifikasi bukti arsip (tanpa fit/holdout): `python -B -m research.v5.audit.reproduce --output /tmp/antive-evidence-replay`.
 2. Tes aplikasi: `python -m unittest discover -s tests -v` dan `node --test tests/test_impulse_reflection.cjs tests/test_receipt_ocr.cjs`.
-3. V4-fixes (jika pemilik menyetujui): branch terpisah dari main dengan perubahan aplikasi yang diseleksi, model/ambang V4 identik, uji empat set regresi terbuka, PR tanpa merge. Hasil tambahan 85/120 dari laporan Claude hanya eksploratif; jangan gunakan ulang locked set.
+3. V4-fixes (pemilik sudah menyetujui): branch terpisah dari main dengan perubahan aplikasi yang diseleksi, model/ambang V4 identik, uji empat set regresi terbuka, PR tanpa merge. Hasil tambahan 85/120 dari laporan Claude hanya eksploratif; jangan gunakan ulang locked set.
 4. V6 (jika pemilik menyetujui): proposal saja, tidak melatih. Butuh data bahasa manusia dan holdout baru yang dibuat orang lain. Keputusan desain/training selanjutnya melewati persetujuan terpisah.
 5. Commit/push per tugas, maksimal 15 menit selama aktif; checkpoint per fold panjang. Catat bukti, SHA, kekurangan, dan perintah resume di HANDOFF; pindahkan histori ke WORKLOG. Tidak memublikasikan data pribadi, raw locked, struk asli, maupun kredensial.
 
 **Tindak lanjut disetujui pemilik (20:24 WIB):** PR `v4-fixes` dari main (tanpa merge), V4c E0–E3 dengan protokol pra-pelatihan. A2 data/protokol, A4 PR, A5 evaluator; A1 runner, A3 threshold, A6 independent QA. Jangan gunakan hasil resmi V5 sebagai holdout kembali. Lihat QUEUE dan D08; tunggu protokol dipin sebelum train.
 
+Instruksi bahasa laporan: gunakan istilah “120 kalimat uji yang ditulis manusia”; asal-usul metode sekali di DATA_CARD dan metode, pengujian dengan penulis di luar tim dicatat di LIMITATIONS. Jangan klaim banyak pengguna atau kelompok usia. Queue V4c tercatat; PR checkpoint 76a2bdb, regresi sedang berjalan.
 
-- A6 audit scaffolding: `research/v4c/audit/verify_v4c.py` standard-library aggregate privacy/duplicate/hash, matrices/Wilson/gates/group plan and self-test (exit 0), `research/v4c/audit/PRETRAIN_CHECKLIST.md`. A2 protocol/data delivery still pending. No val rows printed, no eval or fit. Resume independent audit against exact committed A2 data/protocol; no training authorization from checklist alone.
+A6 checkpoint 162d270: audit script + pretrain checklist; self-test PASS. A2 draft/data still pending; no training allowed.
+
+A3 checkpoint d09cbe1: E3 thresholds source, 14/14 synthetic tests, primary references; no data or model fitting. Actual threshold selection awaits verified new-family OOF and protocol.
+
+A5 checkpoint b6b6f41: locked evaluator and runtime; 6 synthetic HTTP cases, 4/4 SHAP per system. No human_val accessed, dev suite/OOF replay pending.
+
+A1 checkpoint da883bb: original legacy fit fixed each fold; new family folds isolated. Four static tests PASS, no fitting until G-C0.
+
+
+A6 initial V4c protocol/data independent audit PASS: exact protocol SHA db263dc0, 3 exact data SHA/projection, 120 unique family/ID/text, 60+60 each19P18E23C, 7 corrections, 3,600 cross-split and 1,402,800 historical pair comparisons, 9/9 sources agree, zero recognized privacy pattern/near≥.8. Evidence research/v4c/audit/PRETRAIN_DATA_REVIEW.{json,md}, read-only verification exit0. E0 exact PR head still needs pin; full E1 corpus and fold/lineage audit before first fit. No val evaluation.
