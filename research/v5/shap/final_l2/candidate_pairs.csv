@@ -1,0 +1,201 @@
+kind,base,altered,target,foil,raw_base,raw_altered,draft_base,draft_altered,raw_label_change,draft_label_change,base_margin,altered_margin,abs_margin_delta,group_phi_l1
+item,aku mau beli sepatu 275rb besok,aku mau beli sandal 275rb besok,purchase,clarify,purchase,purchase,purchase,purchase,0,0,4.8293815562631375,4.8293815562631375,0.0,0.0
+amount,aku mau beli sepatu 275rb besok,aku mau beli sepatu 395rb besok,purchase,clarify,purchase,purchase,purchase,purchase,0,0,4.8293815562631375,4.8293815562631375,0.0,0.0
+negation,aku mau beli sepatu 275rb besok,aku tidak mau beli sepatu 275rb besok,purchase,clarify,purchase,purchase,purchase,clarify,0,1,4.8293815562631375,0.9396503685495343,3.889731187713603,3.8897311877136036
+time,besok aku beli sepatu 275rb,tadi aku beli sepatu 275rb,purchase,expense,purchase,expense,purchase,expense,1,1,1.1405229782643238,-6.043147396120011,7.183670374384334,7.183670374384334
+item,aku mau beli buku 45rb besok,aku mau beli pensil 45rb besok,purchase,clarify,purchase,purchase,purchase,purchase,0,0,4.8293815562631375,4.8293815562631375,0.0,0.0
+amount,aku mau beli buku 45rb besok,aku mau beli buku 65rb besok,purchase,clarify,purchase,purchase,purchase,purchase,0,0,4.8293815562631375,4.8293815562631375,0.0,0.0
+negation,aku mau beli buku 45rb besok,aku tidak mau beli buku 45rb besok,purchase,clarify,purchase,purchase,purchase,clarify,0,1,4.8293815562631375,0.9396503685495343,3.889731187713603,3.8897311877136036
+time,besok aku beli buku 45rb,tadi aku beli buku 45rb,purchase,expense,purchase,expense,purchase,expense,1,1,1.1405229782643238,-6.043147396120011,7.183670374384334,7.183670374384334
+item,aku mau beli laptop 4jt besok,aku mau beli tablet 4jt besok,purchase,clarify,purchase,purchase,purchase,purchase,0,0,4.8293815562631375,4.8293815562631375,0.0,0.0
+amount,aku mau beli laptop 4jt besok,aku mau beli laptop 6jt besok,purchase,clarify,purchase,purchase,purchase,purchase,0,0,4.8293815562631375,4.8293815562631375,0.0,0.0
+negation,aku mau beli laptop 4jt besok,aku tidak mau beli laptop 4jt besok,purchase,clarify,purchase,purchase,purchase,clarify,0,1,4.8293815562631375,0.9396503685495343,3.889731187713603,3.8897311877136036
+time,besok aku beli laptop 4jt,tadi aku beli laptop 4jt,purchase,expense,purchase,expense,purchase,expense,1,1,1.1405229782643238,-6.043147396120011,7.183670374384334,7.183670374384334
+item,aku mau beli tas 250rb besok,aku mau beli jaket 250rb besok,purchase,clarify,purchase,purchase,purchase,purchase,0,0,4.8293815562631375,4.8293815562631375,0.0,0.0
+amount,aku mau beli tas 250rb besok,aku mau beli tas 320rb besok,purchase,clarify,purchase,purchase,purchase,purchase,0,0,4.8293815562631375,4.8293815562631375,0.0,0.0
+negation,aku mau beli tas 250rb besok,aku tidak mau beli tas 250rb besok,purchase,clarify,purchase,purchase,purchase,clarify,0,1,4.8293815562631375,0.9396503685495343,3.889731187713603,3.8897311877136036
+time,besok aku beli tas 250rb,tadi aku beli tas 250rb,purchase,expense,purchase,expense,purchase,expense,1,1,1.1405229782643238,-6.043147396120011,7.183670374384334,7.183670374384334
+item,aku mau beli kopi 32rb besok,aku mau beli teh 32rb besok,purchase,clarify,purchase,purchase,purchase,purchase,0,0,4.8293815562631375,4.8293815562631375,0.0,0.0
+amount,aku mau beli kopi 32rb besok,aku mau beli kopi 48rb besok,purchase,clarify,purchase,purchase,purchase,purchase,0,0,4.8293815562631375,4.8293815562631375,0.0,0.0
+negation,aku mau beli kopi 32rb besok,aku tidak mau beli kopi 32rb besok,purchase,clarify,purchase,purchase,purchase,clarify,0,1,4.8293815562631375,0.9396503685495343,3.889731187713603,3.8897311877136036
+time,besok aku beli kopi 32rb,tadi aku beli kopi 32rb,purchase,expense,purchase,expense,purchase,expense,1,1,1.1405229782643238,-6.043147396120011,7.183670374384334,7.183670374384334
+item,gue pengen pesan sepatu seharga 275rb,gue pengen pesan sandal seharga 275rb,purchase,clarify,purchase,purchase,purchase,purchase,0,0,2.9137344476628217,2.9137344476628217,0.0,0.0
+amount,gue pengen pesan sepatu seharga 275rb,gue pengen pesan sepatu seharga 395rb,purchase,clarify,purchase,purchase,purchase,purchase,0,0,2.9137344476628217,2.9137344476628217,0.0,0.0
+negation,gue pengen pesan sepatu seharga 275rb,gue nggak pengen pesan sepatu seharga 275rb,purchase,clarify,purchase,clarify,purchase,clarify,1,1,2.9137344476628217,-0.371721800142079,3.285456247804901,3.2854562478049005
+time,aku pesan sepatu 275rb nanti,aku pesan sepatu 275rb kemarin,purchase,expense,purchase,expense,purchase,clarify,1,1,2.7460990058381856,-1.8853620562043036,4.631461062042489,4.631461062042489
+item,gue pengen pesan buku seharga 45rb,gue pengen pesan pensil seharga 45rb,purchase,clarify,purchase,purchase,purchase,purchase,0,0,2.9137344476628217,2.9137344476628217,0.0,0.0
+amount,gue pengen pesan buku seharga 45rb,gue pengen pesan buku seharga 65rb,purchase,clarify,purchase,purchase,purchase,purchase,0,0,2.9137344476628217,2.9137344476628217,0.0,0.0
+negation,gue pengen pesan buku seharga 45rb,gue nggak pengen pesan buku seharga 45rb,purchase,clarify,purchase,clarify,purchase,clarify,1,1,2.9137344476628217,-0.371721800142079,3.285456247804901,3.2854562478049005
+time,aku pesan buku 45rb nanti,aku pesan buku 45rb kemarin,purchase,expense,purchase,expense,purchase,clarify,1,1,2.7460990058381856,-1.8853620562043036,4.631461062042489,4.631461062042489
+item,gue pengen pesan laptop seharga 4jt,gue pengen pesan tablet seharga 4jt,purchase,clarify,purchase,purchase,purchase,purchase,0,0,2.9137344476628217,2.9137344476628217,0.0,0.0
+amount,gue pengen pesan laptop seharga 4jt,gue pengen pesan laptop seharga 6jt,purchase,clarify,purchase,purchase,purchase,purchase,0,0,2.9137344476628217,2.9137344476628217,0.0,0.0
+negation,gue pengen pesan laptop seharga 4jt,gue nggak pengen pesan laptop seharga 4jt,purchase,clarify,purchase,clarify,purchase,clarify,1,1,2.9137344476628217,-0.371721800142079,3.285456247804901,3.2854562478049005
+time,aku pesan laptop 4jt nanti,aku pesan laptop 4jt kemarin,purchase,expense,purchase,expense,purchase,clarify,1,1,2.7460990058381856,-1.8853620562043036,4.631461062042489,4.631461062042489
+item,gue pengen pesan tas seharga 250rb,gue pengen pesan jaket seharga 250rb,purchase,clarify,purchase,purchase,purchase,purchase,0,0,2.9137344476628217,2.9137344476628217,0.0,0.0
+amount,gue pengen pesan tas seharga 250rb,gue pengen pesan tas seharga 320rb,purchase,clarify,purchase,purchase,purchase,purchase,0,0,2.9137344476628217,2.9137344476628217,0.0,0.0
+negation,gue pengen pesan tas seharga 250rb,gue nggak pengen pesan tas seharga 250rb,purchase,clarify,purchase,clarify,purchase,clarify,1,1,2.9137344476628217,-0.371721800142079,3.285456247804901,3.2854562478049005
+time,aku pesan tas 250rb nanti,aku pesan tas 250rb kemarin,purchase,expense,purchase,expense,purchase,clarify,1,1,2.7460990058381856,-1.8853620562043036,4.631461062042489,4.631461062042489
+item,gue pengen pesan kopi seharga 32rb,gue pengen pesan teh seharga 32rb,purchase,clarify,purchase,purchase,purchase,purchase,0,0,2.9137344476628217,2.9137344476628217,0.0,0.0
+amount,gue pengen pesan kopi seharga 32rb,gue pengen pesan kopi seharga 48rb,purchase,clarify,purchase,purchase,purchase,purchase,0,0,2.9137344476628217,2.9137344476628217,0.0,0.0
+negation,gue pengen pesan kopi seharga 32rb,gue nggak pengen pesan kopi seharga 32rb,purchase,clarify,purchase,clarify,purchase,clarify,1,1,2.9137344476628217,-0.371721800142079,3.285456247804901,3.2854562478049005
+time,aku pesan kopi 32rb nanti,aku pesan kopi 32rb kemarin,purchase,expense,purchase,expense,purchase,clarify,1,1,2.7460990058381856,-1.8853620562043036,4.631461062042489,4.631461062042489
+item,rencana saya mau beli sepatu 275rb,rencana saya mau beli sandal 275rb,purchase,clarify,purchase,purchase,purchase,purchase,0,0,4.972572166993477,4.972572166993477,0.0,0.0
+amount,rencana saya mau beli sepatu 275rb,rencana saya mau beli sepatu 395rb,purchase,clarify,purchase,purchase,purchase,purchase,0,0,4.972572166993477,4.972572166993477,0.0,0.0
+negation,rencana saya mau beli sepatu 275rb,rencana saya bukan mau beli sepatu 275rb,purchase,clarify,purchase,purchase,purchase,clarify,0,1,4.972572166993477,0.646237555516735,4.326334611476742,4.326334611476742
+time,aku bayar sepatu 275rb besok,aku bayar sepatu 275rb tadi,expense,purchase,expense,expense,clarify,expense,0,1,1.526889835069988,8.847318405435061,7.320428570365073,7.320428570365073
+item,rencana saya mau beli buku 45rb,rencana saya mau beli pensil 45rb,purchase,clarify,purchase,purchase,purchase,purchase,0,0,4.972572166993477,4.972572166993477,0.0,0.0
+amount,rencana saya mau beli buku 45rb,rencana saya mau beli buku 65rb,purchase,clarify,purchase,purchase,purchase,purchase,0,0,4.972572166993477,4.972572166993477,0.0,0.0
+negation,rencana saya mau beli buku 45rb,rencana saya bukan mau beli buku 45rb,purchase,clarify,purchase,purchase,purchase,clarify,0,1,4.972572166993477,0.646237555516735,4.326334611476742,4.326334611476742
+time,aku bayar buku 45rb besok,aku bayar buku 45rb tadi,expense,purchase,expense,expense,clarify,expense,0,1,1.526889835069988,8.847318405435061,7.320428570365073,7.320428570365073
+item,rencana saya mau beli laptop 4jt,rencana saya mau beli tablet 4jt,purchase,clarify,purchase,purchase,purchase,purchase,0,0,4.972572166993477,4.972572166993477,0.0,0.0
+amount,rencana saya mau beli laptop 4jt,rencana saya mau beli laptop 6jt,purchase,clarify,purchase,purchase,purchase,purchase,0,0,4.972572166993477,4.972572166993477,0.0,0.0
+negation,rencana saya mau beli laptop 4jt,rencana saya bukan mau beli laptop 4jt,purchase,clarify,purchase,purchase,purchase,clarify,0,1,4.972572166993477,0.646237555516735,4.326334611476742,4.326334611476742
+time,aku bayar laptop 4jt besok,aku bayar laptop 4jt tadi,expense,purchase,expense,expense,clarify,expense,0,1,1.526889835069988,8.847318405435061,7.320428570365073,7.320428570365073
+item,rencana saya mau beli tas 250rb,rencana saya mau beli jaket 250rb,purchase,clarify,purchase,purchase,purchase,purchase,0,0,4.972572166993477,4.972572166993477,0.0,0.0
+amount,rencana saya mau beli tas 250rb,rencana saya mau beli tas 320rb,purchase,clarify,purchase,purchase,purchase,purchase,0,0,4.972572166993477,4.972572166993477,0.0,0.0
+negation,rencana saya mau beli tas 250rb,rencana saya bukan mau beli tas 250rb,purchase,clarify,purchase,purchase,purchase,clarify,0,1,4.972572166993477,0.646237555516735,4.326334611476742,4.326334611476742
+time,aku bayar tas 250rb besok,aku bayar tas 250rb tadi,expense,purchase,expense,expense,clarify,expense,0,1,1.526889835069988,8.847318405435061,7.320428570365073,7.320428570365073
+item,rencana saya mau beli kopi 32rb,rencana saya mau beli teh 32rb,purchase,clarify,purchase,purchase,purchase,purchase,0,0,4.972572166993477,4.972572166993477,0.0,0.0
+amount,rencana saya mau beli kopi 32rb,rencana saya mau beli kopi 48rb,purchase,clarify,purchase,purchase,purchase,purchase,0,0,4.972572166993477,4.972572166993477,0.0,0.0
+negation,rencana saya mau beli kopi 32rb,rencana saya bukan mau beli kopi 32rb,purchase,clarify,purchase,purchase,purchase,clarify,0,1,4.972572166993477,0.646237555516735,4.326334611476742,4.326334611476742
+time,aku bayar kopi 32rb besok,aku bayar kopi 32rb tadi,expense,purchase,expense,expense,clarify,expense,0,1,1.526889835069988,8.847318405435061,7.320428570365073,7.320428570365073
+item,mau checkout sepatu 275rb minggu depan,mau checkout sandal 275rb minggu depan,purchase,clarify,purchase,purchase,purchase,purchase,0,0,7.086466949628084,7.086466949628084,0.0,0.0
+amount,mau checkout sepatu 275rb minggu depan,mau checkout sepatu 395rb minggu depan,purchase,clarify,purchase,purchase,purchase,purchase,0,0,7.086466949628084,7.086466949628084,0.0,0.0
+negation,mau checkout sepatu 275rb minggu depan,gak mau checkout sepatu 275rb minggu depan,purchase,clarify,purchase,purchase,purchase,clarify,0,1,7.086466949628084,1.2497581963892017,5.836708753238883,5.836708753238883
+time,minggu depan aku checkout sepatu 275rb,kemarin aku checkout sepatu 275rb,expense,purchase,expense,expense,clarify,expense,0,1,0.4425443557884975,5.477921880265683,5.035377524477186,5.035377524477185
+item,mau checkout buku 45rb minggu depan,mau checkout pensil 45rb minggu depan,purchase,clarify,purchase,purchase,purchase,purchase,0,0,7.086466949628084,7.086466949628084,0.0,0.0
+amount,mau checkout buku 45rb minggu depan,mau checkout buku 65rb minggu depan,purchase,clarify,purchase,purchase,purchase,purchase,0,0,7.086466949628084,7.086466949628084,0.0,0.0
+negation,mau checkout buku 45rb minggu depan,gak mau checkout buku 45rb minggu depan,purchase,clarify,purchase,purchase,purchase,clarify,0,1,7.086466949628084,1.2497581963892017,5.836708753238883,5.836708753238883
+time,minggu depan aku checkout buku 45rb,kemarin aku checkout buku 45rb,expense,purchase,expense,expense,clarify,expense,0,1,0.4425443557884975,5.477921880265683,5.035377524477186,5.035377524477185
+item,mau checkout laptop 4jt minggu depan,mau checkout tablet 4jt minggu depan,purchase,clarify,purchase,purchase,purchase,purchase,0,0,7.086466949628084,7.086466949628084,0.0,0.0
+amount,mau checkout laptop 4jt minggu depan,mau checkout laptop 6jt minggu depan,purchase,clarify,purchase,purchase,purchase,purchase,0,0,7.086466949628084,7.086466949628084,0.0,0.0
+negation,mau checkout laptop 4jt minggu depan,gak mau checkout laptop 4jt minggu depan,purchase,clarify,purchase,purchase,purchase,clarify,0,1,7.086466949628084,1.2497581963892017,5.836708753238883,5.836708753238883
+time,minggu depan aku checkout laptop 4jt,kemarin aku checkout laptop 4jt,expense,purchase,expense,expense,clarify,expense,0,1,0.4425443557884975,5.477921880265683,5.035377524477186,5.035377524477185
+item,mau checkout tas 250rb minggu depan,mau checkout jaket 250rb minggu depan,purchase,clarify,purchase,purchase,purchase,purchase,0,0,7.086466949628084,7.086466949628084,0.0,0.0
+amount,mau checkout tas 250rb minggu depan,mau checkout tas 320rb minggu depan,purchase,clarify,purchase,purchase,purchase,purchase,0,0,7.086466949628084,7.086466949628084,0.0,0.0
+negation,mau checkout tas 250rb minggu depan,gak mau checkout tas 250rb minggu depan,purchase,clarify,purchase,purchase,purchase,clarify,0,1,7.086466949628084,1.2497581963892017,5.836708753238883,5.836708753238883
+time,minggu depan aku checkout tas 250rb,kemarin aku checkout tas 250rb,expense,purchase,expense,expense,clarify,expense,0,1,0.4425443557884975,5.477921880265683,5.035377524477186,5.035377524477185
+item,mau checkout kopi 32rb minggu depan,mau checkout teh 32rb minggu depan,purchase,clarify,purchase,purchase,purchase,purchase,0,0,7.086466949628084,7.086466949628084,0.0,0.0
+amount,mau checkout kopi 32rb minggu depan,mau checkout kopi 48rb minggu depan,purchase,clarify,purchase,purchase,purchase,purchase,0,0,7.086466949628084,7.086466949628084,0.0,0.0
+negation,mau checkout kopi 32rb minggu depan,gak mau checkout kopi 32rb minggu depan,purchase,clarify,purchase,purchase,purchase,clarify,0,1,7.086466949628084,1.2497581963892017,5.836708753238883,5.836708753238883
+time,minggu depan aku checkout kopi 32rb,kemarin aku checkout kopi 32rb,expense,purchase,expense,expense,clarify,expense,0,1,0.4425443557884975,5.477921880265683,5.035377524477186,5.035377524477185
+item,aku lagi pengin ambil sepatu 275rb di toko,aku lagi pengin ambil sandal 275rb di toko,purchase,clarify,purchase,purchase,purchase,purchase,0,0,4.588496775468724,4.588496775468724,0.0,0.0
+amount,aku lagi pengin ambil sepatu 275rb di toko,aku lagi pengin ambil sepatu 395rb di toko,purchase,clarify,purchase,purchase,purchase,purchase,0,0,4.588496775468724,4.588496775468724,0.0,0.0
+negation,aku lagi pengin ambil sepatu 275rb di toko,aku lagi tidak pengin ambil sepatu 275rb di toko,purchase,clarify,purchase,clarify,purchase,clarify,1,1,4.588496775468724,-0.07437897824601869,4.662875753714743,4.662875753714744
+time,aku ambil sepatu 275rb lusa,aku ambil sepatu 275rb tadi,purchase,expense,purchase,expense,purchase,expense,1,1,1.9728356851325186,-4.819495758451387,6.7923314435839055,6.7923314435839055
+item,aku lagi pengin ambil buku 45rb di toko,aku lagi pengin ambil pensil 45rb di toko,purchase,clarify,purchase,purchase,purchase,purchase,0,0,4.588496775468724,4.588496775468724,0.0,0.0
+amount,aku lagi pengin ambil buku 45rb di toko,aku lagi pengin ambil buku 65rb di toko,purchase,clarify,purchase,purchase,purchase,purchase,0,0,4.588496775468724,4.588496775468724,0.0,0.0
+negation,aku lagi pengin ambil buku 45rb di toko,aku lagi tidak pengin ambil buku 45rb di toko,purchase,clarify,purchase,clarify,purchase,clarify,1,1,4.588496775468724,-0.07437897824601869,4.662875753714743,4.662875753714744
+time,aku ambil buku 45rb lusa,aku ambil buku 45rb tadi,purchase,expense,purchase,expense,purchase,expense,1,1,1.9728356851325186,-4.819495758451387,6.7923314435839055,6.7923314435839055
+item,aku lagi pengin ambil laptop 4jt di toko,aku lagi pengin ambil tablet 4jt di toko,purchase,clarify,purchase,purchase,purchase,purchase,0,0,4.588496775468724,4.588496775468724,0.0,0.0
+amount,aku lagi pengin ambil laptop 4jt di toko,aku lagi pengin ambil laptop 6jt di toko,purchase,clarify,purchase,purchase,purchase,purchase,0,0,4.588496775468724,4.588496775468724,0.0,0.0
+negation,aku lagi pengin ambil laptop 4jt di toko,aku lagi tidak pengin ambil laptop 4jt di toko,purchase,clarify,purchase,clarify,purchase,clarify,1,1,4.588496775468724,-0.07437897824601869,4.662875753714743,4.662875753714744
+time,aku ambil laptop 4jt lusa,aku ambil laptop 4jt tadi,purchase,expense,purchase,expense,purchase,expense,1,1,1.9728356851325186,-4.819495758451387,6.7923314435839055,6.7923314435839055
+item,aku lagi pengin ambil tas 250rb di toko,aku lagi pengin ambil jaket 250rb di toko,purchase,clarify,purchase,purchase,purchase,purchase,0,0,4.588496775468724,4.588496775468724,0.0,0.0
+amount,aku lagi pengin ambil tas 250rb di toko,aku lagi pengin ambil tas 320rb di toko,purchase,clarify,purchase,purchase,purchase,purchase,0,0,4.588496775468724,4.588496775468724,0.0,0.0
+negation,aku lagi pengin ambil tas 250rb di toko,aku lagi tidak pengin ambil tas 250rb di toko,purchase,clarify,purchase,clarify,purchase,clarify,1,1,4.588496775468724,-0.07437897824601869,4.662875753714743,4.662875753714744
+time,aku ambil tas 250rb lusa,aku ambil tas 250rb tadi,purchase,expense,purchase,expense,purchase,expense,1,1,1.9728356851325186,-4.819495758451387,6.7923314435839055,6.7923314435839055
+item,aku lagi pengin ambil kopi 32rb di toko,aku lagi pengin ambil teh 32rb di toko,purchase,clarify,purchase,purchase,purchase,purchase,0,0,4.588496775468724,4.588496775468724,0.0,0.0
+amount,aku lagi pengin ambil kopi 32rb di toko,aku lagi pengin ambil kopi 48rb di toko,purchase,clarify,purchase,purchase,purchase,purchase,0,0,4.588496775468724,4.588496775468724,0.0,0.0
+negation,aku lagi pengin ambil kopi 32rb di toko,aku lagi tidak pengin ambil kopi 32rb di toko,purchase,clarify,purchase,clarify,purchase,clarify,1,1,4.588496775468724,-0.07437897824601869,4.662875753714743,4.662875753714744
+time,aku ambil kopi 32rb lusa,aku ambil kopi 32rb tadi,purchase,expense,purchase,expense,purchase,expense,1,1,1.9728356851325186,-4.819495758451387,6.7923314435839055,6.7923314435839055
+item,aku sudah bayar sepatu 275rb tunai,aku sudah bayar sandal 275rb tunai,expense,clarify,expense,expense,expense,expense,0,0,7.428385622555758,7.428385622555758,0.0,0.0
+amount,aku sudah bayar sepatu 275rb tunai,aku sudah bayar sepatu 395rb tunai,expense,clarify,expense,expense,expense,expense,0,0,7.428385622555758,7.428385622555758,0.0,0.0
+negation,aku sudah bayar sepatu 275rb tunai,aku belum bayar sepatu 275rb tunai,expense,clarify,expense,clarify,expense,clarify,1,1,7.428385622555758,-3.411439483267386,10.839825105823143,10.839825105823145
+time,nanti aku bayar sepatu 275rb tunai,kemarin aku bayar sepatu 275rb tunai,expense,purchase,expense,expense,clarify,expense,0,1,1.945624048966684,9.25622231097119,7.310598262004506,7.310598262004505
+item,aku sudah bayar buku 45rb tunai,aku sudah bayar pensil 45rb tunai,expense,clarify,expense,expense,expense,expense,0,0,7.428385622555758,7.428385622555758,0.0,0.0
+amount,aku sudah bayar buku 45rb tunai,aku sudah bayar buku 65rb tunai,expense,clarify,expense,expense,expense,expense,0,0,7.428385622555758,7.428385622555758,0.0,0.0
+negation,aku sudah bayar buku 45rb tunai,aku belum bayar buku 45rb tunai,expense,clarify,expense,clarify,expense,clarify,1,1,7.428385622555758,-3.411439483267386,10.839825105823143,10.839825105823145
+time,nanti aku bayar buku 45rb tunai,kemarin aku bayar buku 45rb tunai,expense,purchase,expense,expense,clarify,expense,0,1,1.945624048966684,9.25622231097119,7.310598262004506,7.310598262004505
+item,aku sudah bayar laptop 4jt tunai,aku sudah bayar tablet 4jt tunai,expense,clarify,expense,expense,expense,expense,0,0,7.428385622555758,7.428385622555758,0.0,0.0
+amount,aku sudah bayar laptop 4jt tunai,aku sudah bayar laptop 6jt tunai,expense,clarify,expense,expense,expense,expense,0,0,7.428385622555758,7.428385622555758,0.0,0.0
+negation,aku sudah bayar laptop 4jt tunai,aku belum bayar laptop 4jt tunai,expense,clarify,expense,clarify,expense,clarify,1,1,7.428385622555758,-3.411439483267386,10.839825105823143,10.839825105823145
+time,nanti aku bayar laptop 4jt tunai,kemarin aku bayar laptop 4jt tunai,expense,purchase,expense,expense,clarify,expense,0,1,1.945624048966684,9.25622231097119,7.310598262004506,7.310598262004505
+item,aku sudah bayar tas 250rb tunai,aku sudah bayar jaket 250rb tunai,expense,clarify,expense,expense,expense,expense,0,0,7.428385622555758,7.428385622555758,0.0,0.0
+amount,aku sudah bayar tas 250rb tunai,aku sudah bayar tas 320rb tunai,expense,clarify,expense,expense,expense,expense,0,0,7.428385622555758,7.428385622555758,0.0,0.0
+negation,aku sudah bayar tas 250rb tunai,aku belum bayar tas 250rb tunai,expense,clarify,expense,clarify,expense,clarify,1,1,7.428385622555758,-3.411439483267386,10.839825105823143,10.839825105823145
+time,nanti aku bayar tas 250rb tunai,kemarin aku bayar tas 250rb tunai,expense,purchase,expense,expense,clarify,expense,0,1,1.945624048966684,9.25622231097119,7.310598262004506,7.310598262004505
+item,aku sudah bayar kopi 32rb tunai,aku sudah bayar teh 32rb tunai,expense,clarify,expense,expense,expense,expense,0,0,7.428385622555758,7.428385622555758,0.0,0.0
+amount,aku sudah bayar kopi 32rb tunai,aku sudah bayar kopi 48rb tunai,expense,clarify,expense,expense,expense,expense,0,0,7.428385622555758,7.428385622555758,0.0,0.0
+negation,aku sudah bayar kopi 32rb tunai,aku belum bayar kopi 32rb tunai,expense,clarify,expense,clarify,expense,clarify,1,1,7.428385622555758,-3.411439483267386,10.839825105823143,10.839825105823145
+time,nanti aku bayar kopi 32rb tunai,kemarin aku bayar kopi 32rb tunai,expense,purchase,expense,expense,clarify,expense,0,1,1.945624048966684,9.25622231097119,7.310598262004506,7.310598262004505
+item,barusan gue beli sepatu 275rb,barusan gue beli sandal 275rb,expense,purchase,expense,expense,expense,expense,0,0,6.043147396120011,6.043147396120011,0.0,0.0
+amount,barusan gue beli sepatu 275rb,barusan gue beli sepatu 395rb,expense,purchase,expense,expense,expense,expense,0,0,6.043147396120011,6.043147396120011,0.0,0.0
+negation,barusan gue beli sepatu 275rb,barusan gue batal beli sepatu 275rb,expense,purchase,expense,clarify,expense,clarify,1,1,6.043147396120011,1.7442818945654923,4.298865501554518,4.298865501554518
+time,nanti gue beli sepatu 275rb,barusan gue beli sepatu 275rb,purchase,expense,purchase,expense,purchase,expense,1,1,1.6546669972618864,-6.043147396120011,7.697814393381897,7.697814393381897
+item,barusan gue beli buku 45rb,barusan gue beli pensil 45rb,expense,purchase,expense,expense,expense,expense,0,0,6.043147396120011,6.043147396120011,0.0,0.0
+amount,barusan gue beli buku 45rb,barusan gue beli buku 65rb,expense,purchase,expense,expense,expense,expense,0,0,6.043147396120011,6.043147396120011,0.0,0.0
+negation,barusan gue beli buku 45rb,barusan gue batal beli buku 45rb,expense,purchase,expense,clarify,expense,clarify,1,1,6.043147396120011,1.7442818945654923,4.298865501554518,4.298865501554518
+time,nanti gue beli buku 45rb,barusan gue beli buku 45rb,purchase,expense,purchase,expense,purchase,expense,1,1,1.6546669972618864,-6.043147396120011,7.697814393381897,7.697814393381897
+item,barusan gue beli laptop 4jt,barusan gue beli tablet 4jt,expense,purchase,expense,expense,expense,expense,0,0,6.043147396120011,6.043147396120011,0.0,0.0
+amount,barusan gue beli laptop 4jt,barusan gue beli laptop 6jt,expense,purchase,expense,expense,expense,expense,0,0,6.043147396120011,6.043147396120011,0.0,0.0
+negation,barusan gue beli laptop 4jt,barusan gue batal beli laptop 4jt,expense,purchase,expense,clarify,expense,clarify,1,1,6.043147396120011,1.7442818945654923,4.298865501554518,4.298865501554518
+time,nanti gue beli laptop 4jt,barusan gue beli laptop 4jt,purchase,expense,purchase,expense,purchase,expense,1,1,1.6546669972618864,-6.043147396120011,7.697814393381897,7.697814393381897
+item,barusan gue beli tas 250rb,barusan gue beli jaket 250rb,expense,purchase,expense,expense,expense,expense,0,0,6.043147396120011,6.043147396120011,0.0,0.0
+amount,barusan gue beli tas 250rb,barusan gue beli tas 320rb,expense,purchase,expense,expense,expense,expense,0,0,6.043147396120011,6.043147396120011,0.0,0.0
+negation,barusan gue beli tas 250rb,barusan gue batal beli tas 250rb,expense,purchase,expense,clarify,expense,clarify,1,1,6.043147396120011,1.7442818945654923,4.298865501554518,4.298865501554518
+time,nanti gue beli tas 250rb,barusan gue beli tas 250rb,purchase,expense,purchase,expense,purchase,expense,1,1,1.6546669972618864,-6.043147396120011,7.697814393381897,7.697814393381897
+item,barusan gue beli kopi 32rb,barusan gue beli teh 32rb,expense,purchase,expense,expense,expense,expense,0,0,6.043147396120011,6.043147396120011,0.0,0.0
+amount,barusan gue beli kopi 32rb,barusan gue beli kopi 48rb,expense,purchase,expense,expense,expense,expense,0,0,6.043147396120011,6.043147396120011,0.0,0.0
+negation,barusan gue beli kopi 32rb,barusan gue batal beli kopi 32rb,expense,purchase,expense,clarify,expense,clarify,1,1,6.043147396120011,1.7442818945654923,4.298865501554518,4.298865501554518
+time,nanti gue beli kopi 32rb,barusan gue beli kopi 32rb,purchase,expense,purchase,expense,purchase,expense,1,1,1.6546669972618864,-6.043147396120011,7.697814393381897,7.697814393381897
+item,aku udah transfer 275rb buat sepatu,aku udah transfer 275rb buat sandal,expense,clarify,expense,expense,expense,expense,0,0,7.980957010237282,7.980957010237282,0.0,0.0
+amount,aku udah transfer 275rb buat sepatu,aku udah transfer 395rb buat sepatu,expense,clarify,expense,expense,expense,expense,0,0,7.980957010237282,7.980957010237282,0.0,0.0
+negation,aku udah transfer 275rb buat sepatu,aku belum transfer 275rb buat sepatu,expense,clarify,expense,clarify,expense,clarify,1,1,7.980957010237282,-1.0800731568763946,9.061030167113676,9.061030167113676
+time,besok aku transfer 275rb buat sepatu,tadi aku transfer 275rb buat sepatu,expense,purchase,expense,expense,clarify,expense,0,1,1.3972226546095186,8.567257533090464,7.170034878480945,7.170034878480945
+item,aku udah transfer 45rb buat buku,aku udah transfer 45rb buat pensil,expense,clarify,expense,expense,expense,expense,0,0,7.980957010237282,7.980957010237282,0.0,0.0
+amount,aku udah transfer 45rb buat buku,aku udah transfer 65rb buat buku,expense,clarify,expense,expense,expense,expense,0,0,7.980957010237282,7.980957010237282,0.0,0.0
+negation,aku udah transfer 45rb buat buku,aku belum transfer 45rb buat buku,expense,clarify,expense,clarify,expense,clarify,1,1,7.980957010237282,-1.0800731568763946,9.061030167113676,9.061030167113676
+time,besok aku transfer 45rb buat buku,tadi aku transfer 45rb buat buku,expense,purchase,expense,expense,clarify,expense,0,1,1.3972226546095186,8.567257533090464,7.170034878480945,7.170034878480945
+item,aku udah transfer 4jt buat laptop,aku udah transfer 4jt buat tablet,expense,clarify,expense,expense,expense,expense,0,0,7.980957010237282,7.980957010237282,0.0,0.0
+amount,aku udah transfer 4jt buat laptop,aku udah transfer 6jt buat laptop,expense,clarify,expense,expense,expense,expense,0,0,7.980957010237282,7.980957010237282,0.0,0.0
+negation,aku udah transfer 4jt buat laptop,aku belum transfer 4jt buat laptop,expense,clarify,expense,clarify,expense,clarify,1,1,7.980957010237282,-1.0800731568763946,9.061030167113676,9.061030167113676
+time,besok aku transfer 4jt buat laptop,tadi aku transfer 4jt buat laptop,expense,purchase,expense,expense,clarify,expense,0,1,1.3972226546095186,8.567257533090464,7.170034878480945,7.170034878480945
+item,aku udah transfer 250rb buat tas,aku udah transfer 250rb buat jaket,expense,clarify,expense,expense,expense,expense,0,0,7.980957010237282,7.980957010237282,0.0,0.0
+amount,aku udah transfer 250rb buat tas,aku udah transfer 320rb buat tas,expense,clarify,expense,expense,expense,expense,0,0,7.980957010237282,7.980957010237282,0.0,0.0
+negation,aku udah transfer 250rb buat tas,aku belum transfer 250rb buat tas,expense,clarify,expense,clarify,expense,clarify,1,1,7.980957010237282,-1.0800731568763946,9.061030167113676,9.061030167113676
+time,besok aku transfer 250rb buat tas,tadi aku transfer 250rb buat tas,expense,purchase,expense,expense,clarify,expense,0,1,1.3972226546095186,8.567257533090464,7.170034878480945,7.170034878480945
+item,aku udah transfer 32rb buat kopi,aku udah transfer 32rb buat teh,expense,clarify,expense,expense,expense,expense,0,0,7.980957010237282,7.980957010237282,0.0,0.0
+amount,aku udah transfer 32rb buat kopi,aku udah transfer 48rb buat kopi,expense,clarify,expense,expense,expense,expense,0,0,7.980957010237282,7.980957010237282,0.0,0.0
+negation,aku udah transfer 32rb buat kopi,aku belum transfer 32rb buat kopi,expense,clarify,expense,clarify,expense,clarify,1,1,7.980957010237282,-1.0800731568763946,9.061030167113676,9.061030167113676
+time,besok aku transfer 32rb buat kopi,tadi aku transfer 32rb buat kopi,expense,purchase,expense,expense,clarify,expense,0,1,1.3972226546095186,8.567257533090464,7.170034878480945,7.170034878480945
+item,saya tadi melunasi sepatu senilai 275rb,saya tadi melunasi sandal senilai 275rb,expense,clarify,expense,expense,expense,expense,0,0,6.556502876649017,6.556502876649017,0.0,0.0
+amount,saya tadi melunasi sepatu senilai 275rb,saya tadi melunasi sepatu senilai 395rb,expense,clarify,expense,expense,expense,expense,0,0,6.556502876649017,6.556502876649017,0.0,0.0
+negation,saya tadi melunasi sepatu senilai 275rb,saya tadi gagal melunasi sepatu senilai 275rb,expense,clarify,expense,clarify,expense,clarify,1,1,6.556502876649017,-0.5228524314413496,7.079355308090367,7.079355308090366
+time,besok saya lunasi sepatu senilai 275rb,tadi saya lunasi sepatu senilai 275rb,expense,purchase,expense,expense,clarify,expense,0,1,1.9461844283770222,8.716239614556734,6.770055186179712,6.770055186179713
+item,saya tadi melunasi buku senilai 45rb,saya tadi melunasi pensil senilai 45rb,expense,clarify,expense,expense,expense,expense,0,0,6.556502876649017,6.556502876649017,0.0,0.0
+amount,saya tadi melunasi buku senilai 45rb,saya tadi melunasi buku senilai 65rb,expense,clarify,expense,expense,expense,expense,0,0,6.556502876649017,6.556502876649017,0.0,0.0
+negation,saya tadi melunasi buku senilai 45rb,saya tadi gagal melunasi buku senilai 45rb,expense,clarify,expense,clarify,expense,clarify,1,1,6.556502876649017,-0.5228524314413496,7.079355308090367,7.079355308090366
+time,besok saya lunasi buku senilai 45rb,tadi saya lunasi buku senilai 45rb,expense,purchase,expense,expense,clarify,expense,0,1,1.9461844283770222,8.716239614556734,6.770055186179712,6.770055186179713
+item,saya tadi melunasi laptop senilai 4jt,saya tadi melunasi tablet senilai 4jt,expense,clarify,expense,expense,expense,expense,0,0,6.556502876649017,6.556502876649017,0.0,0.0
+amount,saya tadi melunasi laptop senilai 4jt,saya tadi melunasi laptop senilai 6jt,expense,clarify,expense,expense,expense,expense,0,0,6.556502876649017,6.556502876649017,0.0,0.0
+negation,saya tadi melunasi laptop senilai 4jt,saya tadi gagal melunasi laptop senilai 4jt,expense,clarify,expense,clarify,expense,clarify,1,1,6.556502876649017,-0.5228524314413496,7.079355308090367,7.079355308090366
+time,besok saya lunasi laptop senilai 4jt,tadi saya lunasi laptop senilai 4jt,expense,purchase,expense,expense,clarify,expense,0,1,1.9461844283770222,8.716239614556734,6.770055186179712,6.770055186179713
+item,saya tadi melunasi tas senilai 250rb,saya tadi melunasi jaket senilai 250rb,expense,clarify,expense,expense,expense,expense,0,0,6.556502876649017,6.556502876649017,0.0,0.0
+amount,saya tadi melunasi tas senilai 250rb,saya tadi melunasi tas senilai 320rb,expense,clarify,expense,expense,expense,expense,0,0,6.556502876649017,6.556502876649017,0.0,0.0
+negation,saya tadi melunasi tas senilai 250rb,saya tadi gagal melunasi tas senilai 250rb,expense,clarify,expense,clarify,expense,clarify,1,1,6.556502876649017,-0.5228524314413496,7.079355308090367,7.079355308090366
+time,besok saya lunasi tas senilai 250rb,tadi saya lunasi tas senilai 250rb,expense,purchase,expense,expense,clarify,expense,0,1,1.9461844283770222,8.716239614556734,6.770055186179712,6.770055186179713
+item,saya tadi melunasi kopi senilai 32rb,saya tadi melunasi teh senilai 32rb,expense,clarify,expense,expense,expense,expense,0,0,6.556502876649017,6.556502876649017,0.0,0.0
+amount,saya tadi melunasi kopi senilai 32rb,saya tadi melunasi kopi senilai 48rb,expense,clarify,expense,expense,expense,expense,0,0,6.556502876649017,6.556502876649017,0.0,0.0
+negation,saya tadi melunasi kopi senilai 32rb,saya tadi gagal melunasi kopi senilai 32rb,expense,clarify,expense,clarify,expense,clarify,1,1,6.556502876649017,-0.5228524314413496,7.079355308090367,7.079355308090366
+time,besok saya lunasi kopi senilai 32rb,tadi saya lunasi kopi senilai 32rb,expense,purchase,expense,expense,clarify,expense,0,1,1.9461844283770222,8.716239614556734,6.770055186179712,6.770055186179713
+item,kemarin aku bayar 275rb untuk sepatu,kemarin aku bayar 275rb untuk sandal,expense,clarify,expense,expense,expense,expense,0,0,8.23507307269192,8.23507307269192,0.0,0.0
+amount,kemarin aku bayar 275rb untuk sepatu,kemarin aku bayar 395rb untuk sepatu,expense,clarify,expense,expense,expense,expense,0,0,8.23507307269192,8.23507307269192,0.0,0.0
+negation,kemarin aku bayar 275rb untuk sepatu,kemarin aku tidak bayar 275rb untuk sepatu,expense,clarify,expense,clarify,expense,clarify,1,1,8.23507307269192,-0.24918014929927956,8.4842532219912,8.4842532219912
+time,besok aku bayar 275rb untuk sepatu,kemarin aku bayar 275rb untuk sepatu,expense,purchase,expense,expense,clarify,expense,0,1,1.3972226546095186,8.567257533090464,7.170034878480945,7.170034878480945
+item,kemarin aku bayar 45rb untuk buku,kemarin aku bayar 45rb untuk pensil,expense,clarify,expense,expense,expense,expense,0,0,8.23507307269192,8.23507307269192,0.0,0.0
+amount,kemarin aku bayar 45rb untuk buku,kemarin aku bayar 65rb untuk buku,expense,clarify,expense,expense,expense,expense,0,0,8.23507307269192,8.23507307269192,0.0,0.0
+negation,kemarin aku bayar 45rb untuk buku,kemarin aku tidak bayar 45rb untuk buku,expense,clarify,expense,clarify,expense,clarify,1,1,8.23507307269192,-0.24918014929927956,8.4842532219912,8.4842532219912
+time,besok aku bayar 45rb untuk buku,kemarin aku bayar 45rb untuk buku,expense,purchase,expense,expense,clarify,expense,0,1,1.3972226546095186,8.567257533090464,7.170034878480945,7.170034878480945
+item,kemarin aku bayar 4jt untuk laptop,kemarin aku bayar 4jt untuk tablet,expense,clarify,expense,expense,expense,expense,0,0,8.23507307269192,8.23507307269192,0.0,0.0
+amount,kemarin aku bayar 4jt untuk laptop,kemarin aku bayar 6jt untuk laptop,expense,clarify,expense,expense,expense,expense,0,0,8.23507307269192,8.23507307269192,0.0,0.0
+negation,kemarin aku bayar 4jt untuk laptop,kemarin aku tidak bayar 4jt untuk laptop,expense,clarify,expense,clarify,expense,clarify,1,1,8.23507307269192,-0.24918014929927956,8.4842532219912,8.4842532219912
+time,besok aku bayar 4jt untuk laptop,kemarin aku bayar 4jt untuk laptop,expense,purchase,expense,expense,clarify,expense,0,1,1.3972226546095186,8.567257533090464,7.170034878480945,7.170034878480945
+item,kemarin aku bayar 250rb untuk tas,kemarin aku bayar 250rb untuk jaket,expense,clarify,expense,expense,expense,expense,0,0,8.23507307269192,8.23507307269192,0.0,0.0
+amount,kemarin aku bayar 250rb untuk tas,kemarin aku bayar 320rb untuk tas,expense,clarify,expense,expense,expense,expense,0,0,8.23507307269192,8.23507307269192,0.0,0.0
+negation,kemarin aku bayar 250rb untuk tas,kemarin aku tidak bayar 250rb untuk tas,expense,clarify,expense,clarify,expense,clarify,1,1,8.23507307269192,-0.24918014929927956,8.4842532219912,8.4842532219912
+time,besok aku bayar 250rb untuk tas,kemarin aku bayar 250rb untuk tas,expense,purchase,expense,expense,clarify,expense,0,1,1.3972226546095186,8.567257533090464,7.170034878480945,7.170034878480945
+item,kemarin aku bayar 32rb untuk kopi,kemarin aku bayar 32rb untuk teh,expense,clarify,expense,expense,expense,expense,0,0,8.23507307269192,8.23507307269192,0.0,0.0
+amount,kemarin aku bayar 32rb untuk kopi,kemarin aku bayar 48rb untuk kopi,expense,clarify,expense,expense,expense,expense,0,0,8.23507307269192,8.23507307269192,0.0,0.0
+negation,kemarin aku bayar 32rb untuk kopi,kemarin aku tidak bayar 32rb untuk kopi,expense,clarify,expense,clarify,expense,clarify,1,1,8.23507307269192,-0.24918014929927956,8.4842532219912,8.4842532219912
+time,besok aku bayar 32rb untuk kopi,kemarin aku bayar 32rb untuk kopi,expense,purchase,expense,expense,clarify,expense,0,1,1.3972226546095186,8.567257533090464,7.170034878480945,7.170034878480945

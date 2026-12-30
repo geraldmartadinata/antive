@@ -148,3 +148,20 @@ negative B2/L3 false-expense and historical V4 SHAP label mismatch.
   pairs stored. Full source, hardware, results in research/v5/shap/final_l1/.
   This does not override L1 open FE gate fail. Coordinator D06 next L2
   fallback once only, same untuned regression/operational protocol.
+
+- A5 last D06 fallback L2 C=.5 actual open regression **FAIL** (exit1):
+  V4 zero FE each set; L2 old150 0/100, recovered466 1/311,
+  U3 0/80, G1 dev150 2/100. Three raw expense false positives pass
+  threshold and all guards. SHAP additive/final label exact 886/886.
+  Full report and summary research/v5/shap/final_l2/open_regression*.
+  No candidate qualified for release; no further fit/tuning; V4 stays.
+  Coordinator may freeze one rejected artifact research-only for owner
+  and Claude external locked evaluation, never as release approval.
+
+- A5 L2 operational check exit0: 252,555 bytes, warm predictor p95
+  24.875754ms (250 timed, 10 excluded warmups), local HTTP p95
+  88.531485ms, max predictor 302.3485ms kept; shared-host timing.
+  660/660 exact candidate SHAP max1.776e-15, deletion 45/50 positive
+  mean Δ2.935924, 200 perturbation pairs. Full exact files at
+  research/v5/shap/final_l2/. L2 remains release-rejected; no more fit,
+  thresholds/guards unchanged, no locked access.
