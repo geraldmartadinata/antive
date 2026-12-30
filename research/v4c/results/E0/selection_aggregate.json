@@ -1,0 +1,291 @@
+{
+  "schema": 1,
+  "scope": "grouped held-new development-training baseline, not human_val",
+  "stage": "E0_selection_HTTP",
+  "protocol_sha256": "42975a1329a0190bcad4f7f071547e06fcd2c6e0af8b93b80f6cae15a5005b12",
+  "fold_plan_sha256": "e6d4bbbb2a2723a61d749f0c134f2614224b357c8aabe9d07f9af9bf72df4b4b",
+  "human_dev_sha256": "5edac08e83d4fb96f165e3d20c5139ee61d1f73d35b35bae09e8f13379af04ee",
+  "colloquial_sha256": "e317539405374e62242ff8e8cac0d028a43550bd7c67a74899b9d802234b8569",
+  "evaluator_commit": "f628cc97290a02eaf209af754e442a6f38c21824",
+  "evaluator_sha256": "5a5a124aef9a40200dda001fca96f83007d7331f12d8c4f56ad19aa9eb722afe",
+  "selection_evaluator_sha256": "6746fe6fe85aba75c3a5025576b6338d1c1c2601b2f9048f8976c09b00f252f3",
+  "v4fix_sha": "c359c31559994da42b400b2b0e9afc6de024addc",
+  "n": 707,
+  "families": 240,
+  "fold_counts": {
+    "1": 140,
+    "2": 141,
+    "3": 143,
+    "4": 140,
+    "5": 143
+  },
+  "e0_predictions_sha256": "1eab1dec201f33af5b4dd3e448a9c2bf539a21637a22de385e7dbd134d18b5a3",
+  "aggregate": {
+    "system": "v4fix",
+    "commit": "c359c31559994da42b400b2b0e9afc6de024addc",
+    "artifacts": {
+      "candidate_id": "v4fix",
+      "artifacts": {
+        "antive/ai/ml/antive_intent/model_v4.json": {
+          "sha256": "e8271d20c0f372944a4e50b33a3eea2444093e221257714a356b322007858032",
+          "bytes": 2835853
+        },
+        "antive/ai/explain/background.json": {
+          "sha256": "91fe00408f3dde689926de62dda0a59745e3a97db6439a718af96130995ce9b3",
+          "bytes": 657212
+        }
+      },
+      "model_bytes": 3493065
+    },
+    "environment": {
+      "python": "3.12.16",
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "cpu": "AMD EPYC 7763 64-Core Processor",
+      "cpu_count": 9,
+      "fastapi": "0.141.1",
+      "httpx": "0.28.1",
+      "pydantic": "2.13.4"
+    },
+    "fx": {
+      "day": "2026-12-30",
+      "as_of": "2026-12-18",
+      "age_days": 12,
+      "source_url": "https://www.ecb.europa.eu/stats/exchange/eurofxref/shared/pdf/2026/12/20261218.pdf",
+      "source_sha256": "bf6c0b6907250d33bc4776b4211d3204214acda4b11bd08e369aeaf9f2e07095",
+      "per_eur": {
+        "EUR": "1",
+        "IDR": "19717.36",
+        "USD": "1.0704",
+        "GBP": "0.83648",
+        "JPY": "172.87",
+        "CNY": "7.1757"
+      },
+      "max_age_days": 7
+    },
+    "timings": {
+      "predictor_cpu_warm": {
+        "n": 696,
+        "p50_ms": 3.8747534999999997,
+        "p95_ms": 9.830595
+      },
+      "asgi_wall_warm": {
+        "n": 707,
+        "p50_ms": 22.144314,
+        "p95_ms": 44.224465
+      },
+      "note": "p95 is observed elapsed time for warm predictor call on CPU; not network"
+    },
+    "metrics": {
+      "http": {
+        "n": 707,
+        "n_total": 707,
+        "n_bypassed": 0,
+        "correct": 574,
+        "accuracy": 0.8118811881188119,
+        "accuracy_ci95_wilson": [
+          0.7814171185827731,
+          0.838974382964747
+        ],
+        "macro_f1": 0.8172592957031197,
+        "macro_f1_ci95": [
+          0.7866312486783068,
+          0.8449078037262608
+        ],
+        "false_expense": 6,
+        "gold_non_expense": 473,
+        "false_expense_rate": 0.012684989429175475,
+        "false_expense_ci95_wilson": [
+          0.005826260752830378,
+          0.02739538666824876
+        ],
+        "confusion": [
+          [
+            175,
+            0,
+            60
+          ],
+          [
+            0,
+            174,
+            60
+          ],
+          [
+            7,
+            6,
+            225
+          ]
+        ],
+        "per_class": {
+          "purchase": {
+            "n_gold": 235,
+            "n_predicted": 182,
+            "precision": {
+              "value": 0.9615384615384616,
+              "ci95": [
+                0.9277024298310561,
+                0.9893048128342246
+              ],
+              "ci95_wilson": [
+                0.9227498708439823,
+                0.9812464767207012
+              ]
+            },
+            "recall": {
+              "value": 0.7446808510638298,
+              "ci95": [
+                0.6846422314430614,
+                0.7983539094650206
+              ],
+              "ci95_wilson": [
+                0.6853062701135384,
+                0.7961846760891229
+              ]
+            },
+            "f1": {
+              "value": 0.8393285371702638,
+              "ci95": [
+                0.7969141629177378,
+                0.8758839195042589
+              ]
+            }
+          },
+          "expense": {
+            "n_gold": 234,
+            "n_predicted": 180,
+            "precision": {
+              "value": 0.9666666666666667,
+              "ci95": [
+                0.9340659340659341,
+                0.9941176470588236
+              ],
+              "ci95_wilson": [
+                0.9291956595913273,
+                0.9846352090151671
+              ]
+            },
+            "recall": {
+              "value": 0.7435897435897436,
+              "ci95": [
+                0.6875,
+                0.7975708502024291
+              ],
+              "ci95_wilson": [
+                0.684023087864843,
+                0.7952877966430731
+              ]
+            },
+            "f1": {
+              "value": 0.8405797101449275,
+              "ci95": [
+                0.8009947192783013,
+                0.8761916548797737
+              ]
+            }
+          },
+          "clarify": {
+            "n_gold": 238,
+            "n_predicted": 345,
+            "precision": {
+              "value": 0.6521739130434783,
+              "ci95": [
+                0.6038225933031043,
+                0.6985074626865672
+              ],
+              "ci95_wilson": [
+                0.6004900154089196,
+                0.7005063178679988
+              ]
+            },
+            "recall": {
+              "value": 0.9453781512605042,
+              "ci95": [
+                0.9102564102564102,
+                0.9757085020242915
+              ],
+              "ci95_wilson": [
+                0.9088031403977274,
+                0.9678042082090342
+              ]
+            },
+            "f1": {
+              "value": 0.7718696397941681,
+              "ci95": [
+                0.7331081081081081,
+                0.8071444658944659
+              ]
+            }
+          }
+        },
+        "mean_cost": 0.2743988684582744,
+        "coverage": 0.512022630834512,
+        "selective_risk": 0.03591160220994475,
+        "mean_cost_ci95": [
+          0.19801944938083552,
+          0.3672409883026974
+        ],
+        "coverage_ci95": [
+          0.4774011299435028,
+          0.5451977401129944
+        ],
+        "selective_risk_ci95": [
+          0.016084715631317116,
+          0.058823529411764705
+        ],
+        "bootstrap": {
+          "replicates": 5000,
+          "seed": 1216,
+          "unit": "family_id"
+        }
+      }
+    },
+    "slots": {
+      "item": {
+        "n_annotated": 0,
+        "n_unannotated": 707,
+        "correct": 0,
+        "missing": 0,
+        "wrong_fill": 0,
+        "accuracy": null,
+        "accuracy_ci95_wilson": null,
+        "wrong_fill_ci95_wilson": null
+      },
+      "price": {
+        "n_annotated": 0,
+        "n_unannotated": 707,
+        "correct": 0,
+        "missing": 0,
+        "wrong_fill": 0,
+        "accuracy": null,
+        "accuracy_ci95_wilson": null,
+        "wrong_fill_ci95_wilson": null
+      },
+      "payment_method": {
+        "n_annotated": 0,
+        "n_unannotated": 707,
+        "correct": 0,
+        "missing": 0,
+        "wrong_fill": 0,
+        "accuracy": null,
+        "accuracy_ci95_wilson": null,
+        "wrong_fill_ci95_wilson": null
+      },
+      "months": {
+        "n_annotated": 0,
+        "n_unannotated": 707,
+        "correct": 0,
+        "missing": 0,
+        "wrong_fill": 0,
+        "accuracy": null,
+        "accuracy_ci95_wilson": null,
+        "wrong_fill_ci95_wilson": null
+      }
+    },
+    "shap": {
+      "n_model_scored": 696,
+      "present": 696,
+      "additivity_ok": 696,
+      "final_label_matches": 696
+    }
+  },
+  "privacy": "aggregate only; no human_val or per-row data published"
+}

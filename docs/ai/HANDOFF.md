@@ -44,3 +44,6 @@ Protocol 42975a13..., evaluator f40791d4..., v4fix c359c315. Five set /api/parse
 
 ### A5 E0 held-new selection checkpoint
 New standalone E0 full-HTTP evaluator pinned to the prefit selection plan hash e6d4bbbb..., training-only source hashes. Aggregate and private labels only; no human_val. Next invoke exact c359c315 on 707 new rows, 240 families. No training data or private row diagnostics committed.
+
+### A5 E0 held-new selection COMPLETE
+Actual HTTP 707 rows/240 families, 574 correct, macro F1 .8172593, FE6/473, expense recall .7435897; 696/696 scored SHAP additive + final label. Aggregate SHA 7b081401..., private row table SHA 1eab1dec..., owner-only. No human_val access. Private OOF wrapper supports exact local-only fold commits, reuses cached E0 labels and private training-root; synthetic 6-case replay parity verified. Next E1/E2 held-fold HTTP and native threshold parity; only aggregate receipts pushed.
