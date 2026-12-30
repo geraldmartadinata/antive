@@ -1,0 +1,36 @@
+[
+  {
+    "case": "sampel-1.jpg",
+    "sha256": "860cdb49c27742efef48a4ba83dc614f357661f3ec539082be10d0d4b65ef3bd",
+    "http": 200,
+    "correct_total": true,
+    "expected_total": 126500,
+    "cache_control": "no-store",
+    "expected_item": "Parfum Melati",
+    "item_match": true
+  },
+  {
+    "case": "sampel-2.jpg",
+    "sha256": "a9035e2e52fc68aec7e7c49f4edeeca43468becbdf42046f4241611df0786e5c",
+    "http": 200,
+    "correct_total": true,
+    "expected_total": 204500,
+    "cache_control": "no-store",
+    "expected_item": "Mouse Nirkabel",
+    "item_match": true
+  },
+  {
+    "case": "L01R01_+05.png",
+    "sha256": "deb873a37047aeafaa1dac0b4407e102809e6a561dfdb403bdf1eb579c5d36c5",
+    "http": 200,
+    "correct_total": true,
+    "expected_total": 47000,
+    "cache_control": "no-store",
+    "expected_item": null,
+    "item_match": null
+  },
+  {
+    "case": "consent_absent",
+    "http": 403
+  }
+]
