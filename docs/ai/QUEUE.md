@@ -31,7 +31,7 @@ Status: WAITING/READY/RUNNING/REVIEW/DONE/BLOCKED. Setiap tugas satu pemilik, se
 | C0 | Data manusia split dan protokol | M5.2 | DONE | A2 | 20.25 | 1 | research/v4c/data; docs/ai/V4C_PROTOCOL.md | SHA, privasi, 60/60, sumber primer, pretrain protocol | 3496efd; final protocol 42975a13, explicit owner public CSV approval 20.46 |
 | C1 | Korpus informal 600+ / 200+ keluarga | C0 | DONE | A2 | 20.25 | 1 | research/v4c/data | >=200/kelas, pola kontras, provenance, no leakage | fdb4c6b synthetic corpus 647, 239 families and independent audit |
 | C2 | Runner E0/E1 dan OOF | C0 | DONE | A1 | 20.25 | 1 | research/v4c/src | Source/tests only until G-C0; no human_val | 2c6a539 baseline and runner PASS |
-| C3 | Selektor E3 OOF | C0 | RUNNING | A3 | 20.25 | 1 | research/v4c/src | HTTP FE<=E0; recall lalu F1; tie deterministic | d09cbe1 (14 tests pass, actual OOF pending) |
+| C3 | Selektor E3 OOF | C0 | DONE | A3 | 20.25 | 1 | research/v4c/thresholds.py, select_e3.py | HTTP FE<=E0; recall lalu F1; tie deterministic | f697e172; grid441/441, direct707/707, A6 49d41309 |
 | C4 | Evaluator, slot annotation & SHAP | C0 | DONE | A5 | 20.25 | 1 | research/v4c/evaluate_locked.py; eval source/tests | 60/20 locked, aggregate only, sole human_val scorer | f40791d synthetic unit and HTTP parity PASS |
 | C5 | Audit independen | C0 | DONE | A6 | 20.25 | 1 | research/v4c/audit | Audit protokol, SHA, split dan nanti clean clone | 8b3adffa final restore 13 ZIP/39 members, 8/8 SHA, 20 matrices PASS |
 | G-C0 | Bekukan protokol dan laporkan A–C + V4F | C0,C5,V4F | DONE | Koordinator | — | 0 | DECISIONS; HANDOFF | Commit hash protokol sebelum fit; PR & tabel terkirim | 2dddd0c protocol pinned, PR #8 and report delivered; raw integration separate |
