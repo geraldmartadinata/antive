@@ -15,3 +15,6 @@ Tanggal: 2026-12-30. Branch integrasi: `ml-v5`. Jangan merge/push main, force pu
 4. Push setiap tugas dan checkpoint maksimal 15 menit. Semua angka harus punya bukti; jangan mengaku hasil eksperimen yang belum dijalankan.
 
 Antrean `docs/ai/QUEUE.md` dibuat, gelombang pertama siap. Agent memakai brief dokumen tugas, tidak memakai set terkunci dan tidak melakukan training sebelum G1.
+
+## A2 data checkpoint
+Label guide M1 dan data card WIP tersimpan. Riset grouped CV sudah dilakukan. Langkah berikut: susun keluarga dan corpus, pemisahan grup, audit exact/near duplicate, kemudian review independen A6. Tidak ada fit atau set terkunci.
