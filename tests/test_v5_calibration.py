@@ -128,17 +128,25 @@ class CalibrationMathTests(unittest.TestCase):
         self.assertEqual(len(reliability_csv(probability_metrics(rows),probability_metrics(rows,2.)).splitlines()),21)
 
     def test_scale_portable_and_rebind_background(self):
-        raw={"schema":"toy","labels":["clarify","expense","purchase"],"intercept":[1.,2.,3.],
+        raw={"schema":"antive-id-v4.0","labels":["clarify","expense","purchase"],"intercept":[1.,2.,3.],
              "blocks":[{"vocab":{"token":[2.,4.,6.,8.]}}]+[{"vocab":{}} for _ in range(4)]}
         scaled=scale_portable_artifact(raw,2.,{"expense":.55,"purchase":.7})
         self.assertEqual(scaled["intercept"],[.5,1.,1.5])
         self.assertEqual(scaled["blocks"][0]["vocab"]["token"],[2.,2.,3.,4.])
         self.assertEqual(raw["blocks"][0]["vocab"]["token"],[2.,4.,6.,8.])
         self.assertEqual(scaled["calibration"]["exact_tie_order"],list(TIE_ORDER))
+        with self.assertRaises(ValueError):
+            scale_portable_artifact({**raw,"schema":"wrong"},2.,{"expense":.55,"purchase":.7})
+        with self.assertRaises(ValueError):
+            scale_portable_artifact({**raw,"labels":["purchase","expense","clarify"]},2.,{"expense":.55,"purchase":.7})
+        with self.assertRaises(ValueError):
+            scale_portable_artifact(scaled,2.,{"expense":.55,"purchase":.7})
         bg={"n":12,"model_sha256":"a"*64,"means":[[.2],[],[],[],[]]}
         rebound=rebind_background(bg,"a"*64,"b"*64,scaled)
         self.assertEqual(rebound["model_sha256"],"b"*64)
         self.assertEqual(rebound["means"],bg["means"])
+        with self.assertRaises(ValueError):
+            rebind_background({**bg,"means":[[1.1],[],[],[],[]]},"a"*64,"b"*64,scaled)
         with self.assertRaises(ValueError):
             rebind_background(bg,"c"*64,"b"*64,scaled)
         with tempfile.TemporaryDirectory() as d:

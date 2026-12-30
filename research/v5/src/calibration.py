@@ -481,13 +481,19 @@ def scale_portable_artifact(raw,temperature,thresholds):
     if not isfinite(temperature) or temperature<=0:
         raise ValueError("Temperature must be positive finite")
     artifact=deepcopy(raw)
-    labels=artifact["labels"]
+    labels=artifact.get("labels")
+    if artifact.get("schema")!="antive-id-v4.0" or tuple(labels or [])!=("clarify","expense","purchase"):
+        raise ValueError("Portable model schema or labels do not match V5 runtime")
+    if artifact.get("calibration",{}).get("original_logits_scaled"):
+        raise ValueError("Refuse repeated temperature scaling")
     check_logits(artifact["intercept"],tuple(labels))
     if len(artifact["blocks"])!=5 or set(thresholds)!={"expense","purchase"} or any(t not in THRESHOLDS for t in thresholds.values()):
         raise ValueError("Expected five linear blocks and preregistered thresholds")
     artifact["intercept"]=[x/temperature for x in artifact["intercept"]]
+    if not any(isinstance(block,dict) and block.get("vocab") for block in artifact["blocks"]):
+        raise ValueError("Portable model needs at least one feature")
     for block in artifact["blocks"]:
-        if not isinstance(block.get("vocab"),dict):
+        if not isinstance(block,dict) or not isinstance(block.get("vocab"),dict):
             raise ValueError("Invalid portable vocab")
         for token,values in block["vocab"].items():
             if len(values)!=4 or not isfinite(values[0]) or values[0]<=0:
@@ -510,7 +516,7 @@ def rebind_background(raw_background, raw_model_sha, scaled_model_sha, scaled_ar
         raise ValueError("Expected five aligned background blocks")
     for block,values in zip(scaled_artifact["blocks"],means,strict=True):
         if not isinstance(values,list) or len(values)!=len(block["vocab"]) or any(
-                isinstance(x,bool) or not isinstance(x,(int,float)) or not isfinite(x) or x<0 for x in values):
+                isinstance(x,bool) or not isinstance(x,(int,float)) or not isfinite(x) or not 0<=x<=1 for x in values):
             raise ValueError("Invalid background means/shape")
     rebound=deepcopy(raw_background)
     # Historical background schema has only feature means. Never blindly keep a stale logit field.
