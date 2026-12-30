@@ -1,0 +1,35 @@
+{
+  "archive": "drop_word-outer_3.zip",
+  "archive_bytes": 731420,
+  "archive_sha256": "d63301dde023a43cd28a001de718ade93e9e7bcedcca61f480995c85bbd999e2",
+  "fold": 3,
+  "kind": "fold",
+  "members": {
+    "drop_word/outer_3/background_raw.json": {
+      "bytes": 439117,
+      "sha256": "23689f2b1ecb3e73d587b8d8932b0c1cb81b8cb07aaf2d517e528986cb568212"
+    },
+    "drop_word/outer_3/complete.json": {
+      "bytes": 1622,
+      "sha256": "bad2cdba53b9dae1dd5da449daff2f738b97a8834892b3d3fc18d9a09448474f"
+    },
+    "drop_word/outer_3/grid.json": {
+      "bytes": 3088,
+      "sha256": "4e5b73c489e397cd87987a152e9a15bebfe2be9d1b8314ebdfcfeb0b15ddb72c"
+    },
+    "drop_word/outer_3/inner_oof.jsonl": {
+      "bytes": 636780,
+      "sha256": "72b6e86a1263d9473ed29167fa174fc2dc23a82171f57b274af0d16e8a8c0179"
+    },
+    "drop_word/outer_3/model_raw.json": {
+      "bytes": 1859425,
+      "sha256": "8587bb8035a81ef5f5ba101eece73785a3936dbfbc53b23894416d0f0a874083"
+    },
+    "drop_word/outer_3/outer_eval.jsonl": {
+      "bytes": 160320,
+      "sha256": "3faa54421acfc6de7fc43b612a887c53834ce5a864bd447a29cc858feab0c2f3"
+    }
+  },
+  "schema": 1,
+  "system": "drop_word"
+}
