@@ -7,5 +7,10 @@ Same fixed 5 grouped outer folds, 6 C grid and inner selection as L1; five syste
 | 1 | only_event | 0.5 | 0.7745475 | 16/200 | 234/300 |
 | 1 | only_sequence | 0.1 | 0.8735468 | 5/200 | 262/300 |
 | 1 | only_word | 0.5 | 0.8238144 | 14/200 | 248/300 |
+| 2 | only_character | 5 | 0.8916472 | 13/200 | 268/300 |
+| 2 | only_context | 0.5 | 0.8510981 | 8/200 | 255/300 |
+| 2 | only_event | 0.1 | 0.8324817 | 13/200 | 249/300 |
+| 2 | only_sequence | 0.5 | 0.9133597 | 5/200 | 274/300 |
+| 2 | only_word | 2 | 0.9013443 | 11/200 | 271/300 |
 
 Restore exact members with shared helper: `python -B -m research.v5.src.ablation_checkpoint --root research/v5/results/ablation restore-all`. A2 owns base/curve plan archives. No locked data or candidate promotion.
