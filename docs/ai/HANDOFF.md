@@ -115,3 +115,5 @@ A1 B0/B1/B2/L1, A2 L2/L3 + 10 ablations and learning curves, A3 fold-local calib
 - A4 25 drop_* exact remote checkpoints; temporary ref failure recovered without force. A2 pooled all 75 local + L1 reference verified, A1 independent 816 scalar estimates. A6 strict clean clone restore still pending. A4 L1 manual error review ongoing. Source 9c0aa1da93a1682d58936eec14e12851492dbed3.
 
 - A6 independent remote full HTTP/paired QA and one-command replay progress from 2c856a5a500c1ef3c08cc4e2f081460ab7365a73. 75/75 ablation archives subsequently independently restored exact; A1 reaggregate all 17 rows/816 scalar/CI cells exact, A6 rechecked 272 intervals exact. Final strict replay after aggregate files and final candidate evidence integration.
+
+- A1 rehashed 95 raw ZIPs, 17 systems 816 scalar/CI exact and 7-layer336 cells; A6 272 intervals and all75 remote restores separately verified. Source 4b50ffc063c89f76e2773e50d137e22f5e7022a2.
