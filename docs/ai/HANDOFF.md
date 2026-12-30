@@ -135,3 +135,5 @@ A1 B0/B1/B2/L1, A2 L2/L3 + 10 ablations and learning curves, A3 fold-local calib
 - A6 independent exact 886 ID/gold/family rows, 20 paired deltas, FE Wilson/IDs, p95 nearest-rank & bootstrap, perturbation/size/checks. L1 operational 7.239ms p95, 3,509,912 bytes, 660/660 SHAP exact but old dev2/311 and new dev2/100 FE vs V4 zero: rejected. No locked/freeze. D06 next ranked fallback active. Source b992d8f855ff53992e923f28a3da73eca4e92975.
 
 - A6 all75 remote restores exact, 17 systems bootstraps, final L1 raw 5/5 and calibrated byte reconstruction exact; independent verification supports evidence not release. Strict final replay update and fallback due next. Source 94fd8cf6321d90aafc6b03445a31788d149553be.
+
+- A4 independent four actual L1 false-expense cases replay source bdf1fa0, exact text+guard failure diagnosis; docs/ai/ERROR_ANALYSIS added links to 50 manual OOF reviews/283 errors and 4 final failures. No patch/relabel. Root integrated Python suite 157 run,156 pass,1 legacy skip, exit0 at 992707b.
