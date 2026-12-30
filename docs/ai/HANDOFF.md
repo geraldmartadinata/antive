@@ -37,3 +37,5 @@ A2 final V4C_PROTOCOL.md revision 3496efd, hash 42975a1329a0190bcad4f7f071547e06
 A5 f40791d: final evaluator, six unit tests, three-system synthetic smoke and OOF parity pass. A1/A5 E0 privately running after user requested A–C report delivered. Exact protocol 42975a13 and PR c359c315. No raw publication until explicit owner confirmation.
 
 A4 E2 feature checkpoint 510076e; exact source-only runtime 54e859d, 14 contextual cues only fifth feature block, legacy event/gate byte-identical, 28 synthetic contrast examples no human_dev verbatim. No fit or human_val, branch auto-deploy disabled. Candidate loader must validate new signals pin; no loosened production model guard.
+
+A1 E0 no-fit reproduction pass (2c6a539), clean exact protocol and PR, 4/4 tests, manifest exact model/background and thresholds. A5 human_val eval pending, no fit or raw publication.
