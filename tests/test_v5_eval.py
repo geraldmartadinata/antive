@@ -89,6 +89,32 @@ class EvalMetricsTests(unittest.TestCase):
             self.assertEqual(digest,sha256(original).hexdigest())
             self.assertEqual(len(cases),6)
 
+    def test_manifest_references_are_distinct_hashed_tracked_files(self):
+        with tempfile.TemporaryDirectory() as d:
+            repo=Path(d)
+            def git(*args):
+                return subprocess.check_output(["git","-C",str(repo),*args],text=True,stderr=subprocess.DEVNULL).strip()
+            git("init","-q")
+            (repo/"research/v5/src").mkdir(parents=True)
+            (repo/"research/v5/configs").mkdir()
+            files={"model.json":"{}","background.json":"[]","research/v5/src/runtime.py":"# synthetic manifest only\n"}
+            for p,text in files.items():
+                (repo/p).write_text(text)
+            manifest={"candidate_id":"fixture","model_path":"model.json","background_path":"background.json",
+                      "artifacts":[{"path":p,"sha256":sha256((repo/p).read_bytes()).hexdigest()} for p in files],
+                      "model_bytes":["model.json","background.json"]}
+            path=repo/"research/v5/configs/frozen_candidate.json"
+            def commit_manifest():
+                path.write_text(json.dumps(manifest))
+                git("add",".")
+                git("-c","user.name=Eval fixture","-c","user.email=fixture@example.invalid","commit","-qm","fixture")
+            commit_manifest()
+            self.assertEqual(checked_manifest(repo)["model_bytes"],4)
+            manifest["background_path"]="model.json"
+            commit_manifest()
+            with self.assertRaisesRegex(ValueError,"distinct verified"):
+                checked_manifest(repo)
+
     def test_missing_candidate_fails_closed(self):
         with tempfile.TemporaryDirectory() as d:
             with self.assertRaisesRegex(ValueError,"Frozen V5 not available"):

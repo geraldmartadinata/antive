@@ -141,7 +141,7 @@ def checked_manifest(root):
     # The public branch may contain untracked development artifacts; they cannot be used as frozen V5.
     if subprocess.run(["git", "-C", str(root), "diff", "--quiet", "HEAD", "--"]).returncode != 0:
         raise ValueError("Frozen V5 requires clean tracked files")
-    git(root, "ls-files", "--error-unmatch", MANIFEST)
+    git(root, "ls-files", "--error-unmatch", "--", MANIFEST)
     files = {}
     resolved_seen = set()
     for entry in value["artifacts"]:
@@ -152,7 +152,7 @@ def checked_manifest(root):
         if path in resolved_seen or relative in files:
             raise ValueError("Duplicate artifact")
         resolved_seen.add(path)
-        git(root, "ls-files", "--error-unmatch", relative)
+        git(root, "ls-files", "--error-unmatch", "--", relative)
         if digest(path) != entry["sha256"]:
             raise ValueError("Frozen V5 artifact hash mismatch")
         files[relative] = {"sha256": entry["sha256"], "bytes": path.stat().st_size}
@@ -160,10 +160,14 @@ def checked_manifest(root):
     if (not model_files or any(not isinstance(p, str) for p in model_files)
             or len(set(model_files)) != len(model_files) or not set(model_files) <= set(files)):
         raise ValueError("model_bytes must be a nonempty, unique subset of verified artifacts")
+    references = [value.get("model_path"), value.get("background_path")]
+    if any(not isinstance(p, str) for p in references) or len(set(references)) != 2 or not set(references) <= set(model_files):
+        raise ValueError("model_path and background_path must be distinct verified model_bytes paths")
     if not (root / "research/v5/src/runtime.py").is_file() or "research/v5/src/runtime.py" not in files:
         raise ValueError("Frozen V5 runtime must exist and be hashed in manifest")
     return {"candidate_id": value["candidate_id"], "manifest_sha256": digest(manifest_path),
-            "artifacts": files, "model_bytes": sum(files[p]["bytes"] for p in model_files)}
+            "artifacts": files, "model_path": references[0], "background_path": references[1],
+            "model_bytes": sum(files[p]["bytes"] for p in model_files)}
 
 
 def normalize_slot(value, slot):
@@ -239,7 +243,7 @@ def evidence(case, trace, payload, system):
                         and isfinite(margin) and isfinite(reconstructed) and abs(margin-reconstructed) <= 1e-10)
         shap_final = decision.get("final_intent")
     def safe_code(value):
-        return value if isinstance(value, str) and re.fullmatch(r"[a-zA-Z0-9_:-]{1,80}", value) else None
+        return value if isinstance(value, str) and re.fullmatch(r"[a-zA-Z0-9_+:\-]{1,80}", value) else None
     rules = {key: safe_code(model.get(key) if model else None)
              for key in ("v4_gate", "u1_policy", "u2_policy", "u3_policy")}
     rules.update(extract=safe_code(extracted.get("intent_reason") if extracted else None),
