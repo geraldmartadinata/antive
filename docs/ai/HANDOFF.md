@@ -15,3 +15,12 @@ Tanggal: 2026-12-30. Branch integrasi: `ml-v5`. Jangan merge/push main, force pu
 4. Push setiap tugas dan checkpoint maksimal 15 menit. Semua angka harus punya bukti; jangan mengaku hasil eksperimen yang belum dijalankan.
 
 Antrean `docs/ai/QUEUE.md` dibuat, gelombang pertama siap. Agent memakai brief dokumen tugas, tidak memakai set terkunci dan tidak melakukan training sebelum G1.
+
+## A5: SHAP and Regret Lab checkpoint
+- M3.2 T9 regression reproduced at base: 5/150 old open cases wrong panel
+  final label; corrected U3 + extractor decision trace. New 5/5 tests pass
+  locally; 144 available panels match 144/144, six FX bypasses have no
+  fabricated SHAP. No model fitting, no locked data, no app parser edits.
+- Run `python -B -m unittest discover -s tests -p test_v5_shap.py`.
+- M4.1 protocol predeclared in `research/v5/regret/PROTOCOL.md` before
+  simulation. Next implement/run audit-only JS comparison and sensitivity.
