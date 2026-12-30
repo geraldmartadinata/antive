@@ -1,0 +1,394 @@
+{
+  "status": "PASS_FUNCTIONAL_SMOKE_NOT_RELEASE",
+  "frozen_commit": "a8e31058d46e6037a48500130e80051fa8a37393",
+  "manifest_sha256": "3a6e79dc509e69aa064e80521e93a944cc32b80d1e63fba0745c4f0e810360e7",
+  "verified_manifest_artifacts": 64,
+  "release_status": "REJECTED_SAFETY_OPEN_REGRESSION; RESEARCH_EVALUATION_ONLY; KEEP_V4_PRODUCTION",
+  "fixture_sha256": "9f36b5ab8c3acf9e02fe51850609342e7aad0bab77007fede44e91a1cbc40bad",
+  "fixture_rows": 6,
+  "report_sha256": "8b2510a899c48f4169b13650ad2cfaf5b4419bbb8b428b0550653e008e4513d7",
+  "locked_invocation": false,
+  "gates": {
+    "status": "not_applicable",
+    "reason": "both systems and 120/40 class shape required"
+  },
+  "git_clean_before_after": true,
+  "actual_http_draft_requires_confirmation_no_transaction_writes": true,
+  "exit_code": 0,
+  "systems": {
+    "v4": {
+      "commit": "65cabdb553c9c162741453dcf3ae2f29c1e6fa25",
+      "model_bytes": 3493065,
+      "n_model_scored": 4,
+      "shap_exact_scored": 4,
+      "http": {
+        "n": 6,
+        "n_total": 6,
+        "n_bypassed": 0,
+        "correct": 5,
+        "accuracy": 0.8333333333333334,
+        "accuracy_ci95_wilson": [
+          0.43649717781352987,
+          0.9699466302516935
+        ],
+        "macro_f1": 0.8666666666666667,
+        "macro_f1_ci95": [
+          0.5238095238095238,
+          1.0
+        ],
+        "false_expense": 0,
+        "gold_non_expense": 5,
+        "false_expense_rate": 0.0,
+        "false_expense_ci95_wilson": [
+          0.0,
+          0.43448246478317476
+        ],
+        "confusion": [
+          [
+            2,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            2
+          ]
+        ],
+        "per_class": {
+          "purchase": {
+            "n_gold": 3,
+            "n_predicted": 2,
+            "precision": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ]
+            },
+            "recall": {
+              "value": 0.6666666666666666,
+              "ci95": [
+                0.0,
+                1.0
+              ]
+            },
+            "f1": {
+              "value": 0.8,
+              "ci95": [
+                0.0,
+                1.0
+              ]
+            }
+          },
+          "expense": {
+            "n_gold": 1,
+            "n_predicted": 1,
+            "precision": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ]
+            },
+            "recall": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ]
+            },
+            "f1": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ]
+            }
+          },
+          "clarify": {
+            "n_gold": 2,
+            "n_predicted": 3,
+            "precision": {
+              "value": 0.6666666666666666,
+              "ci95": [
+                0.4,
+                1.0
+              ]
+            },
+            "recall": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ]
+            },
+            "f1": {
+              "value": 0.8,
+              "ci95": [
+                0.5714285714285714,
+                1.0
+              ]
+            }
+          }
+        },
+        "mean_cost": 0.16666666666666666,
+        "coverage": 0.5,
+        "selective_risk": 0.0,
+        "mean_cost_ci95": [
+          0.0,
+          0.5
+        ],
+        "coverage_ci95": [
+          0.16666666666666666,
+          0.6666666666666666
+        ],
+        "selective_risk_ci95": [
+          0.0,
+          0.0
+        ],
+        "bootstrap": {
+          "replicates": 5000,
+          "seed": 1216,
+          "unit": "gold-stratified row"
+        }
+      },
+      "rows": [
+        {
+          "id": "D1",
+          "gold": "purchase",
+          "http": "purchase",
+          "model_scored": true,
+          "intent_source": "V4+guards"
+        },
+        {
+          "id": "D2",
+          "gold": "expense",
+          "http": "expense",
+          "model_scored": true,
+          "intent_source": "V4+guards"
+        },
+        {
+          "id": "D3",
+          "gold": "clarify",
+          "http": "clarify",
+          "model_scored": true,
+          "intent_source": "V4+guards"
+        },
+        {
+          "id": "D4",
+          "gold": "purchase",
+          "http": "purchase",
+          "model_scored": false,
+          "intent_source": null
+        },
+        {
+          "id": "D5",
+          "gold": "purchase",
+          "http": "clarify",
+          "model_scored": false,
+          "intent_source": "manual"
+        },
+        {
+          "id": "D6",
+          "gold": "clarify",
+          "http": "clarify",
+          "model_scored": true,
+          "intent_source": "V4+guards"
+        }
+      ]
+    },
+    "v5": {
+      "commit": "a8e31058d46e6037a48500130e80051fa8a37393",
+      "model_bytes": 252555,
+      "n_model_scored": 5,
+      "shap_exact_scored": 5,
+      "http": {
+        "n": 6,
+        "n_total": 6,
+        "n_bypassed": 0,
+        "correct": 6,
+        "accuracy": 1.0,
+        "accuracy_ci95_wilson": [
+          0.6096657120978346,
+          1.0
+        ],
+        "macro_f1": 1.0,
+        "macro_f1_ci95": [
+          1.0,
+          1.0
+        ],
+        "false_expense": 0,
+        "gold_non_expense": 5,
+        "false_expense_rate": 0.0,
+        "false_expense_ci95_wilson": [
+          0.0,
+          0.43448246478317476
+        ],
+        "confusion": [
+          [
+            3,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            2
+          ]
+        ],
+        "per_class": {
+          "purchase": {
+            "n_gold": 3,
+            "n_predicted": 3,
+            "precision": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ]
+            },
+            "recall": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ]
+            },
+            "f1": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ]
+            }
+          },
+          "expense": {
+            "n_gold": 1,
+            "n_predicted": 1,
+            "precision": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ]
+            },
+            "recall": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ]
+            },
+            "f1": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ]
+            }
+          },
+          "clarify": {
+            "n_gold": 2,
+            "n_predicted": 2,
+            "precision": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ]
+            },
+            "recall": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ]
+            },
+            "f1": {
+              "value": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ]
+            }
+          }
+        },
+        "mean_cost": 0.0,
+        "coverage": 0.6666666666666666,
+        "selective_risk": 0.0,
+        "mean_cost_ci95": [
+          0.0,
+          0.0
+        ],
+        "coverage_ci95": [
+          0.6666666666666666,
+          0.6666666666666666
+        ],
+        "selective_risk_ci95": [
+          0.0,
+          0.0
+        ],
+        "bootstrap": {
+          "replicates": 5000,
+          "seed": 1216,
+          "unit": "gold-stratified row"
+        }
+      },
+      "rows": [
+        {
+          "id": "D1",
+          "gold": "purchase",
+          "http": "purchase",
+          "model_scored": true,
+          "intent_source": "V5+guards"
+        },
+        {
+          "id": "D2",
+          "gold": "expense",
+          "http": "expense",
+          "model_scored": true,
+          "intent_source": "V5+guards"
+        },
+        {
+          "id": "D3",
+          "gold": "clarify",
+          "http": "clarify",
+          "model_scored": true,
+          "intent_source": "V5+guards"
+        },
+        {
+          "id": "D4",
+          "gold": "purchase",
+          "http": "purchase",
+          "model_scored": false,
+          "intent_source": null
+        },
+        {
+          "id": "D5",
+          "gold": "purchase",
+          "http": "purchase",
+          "model_scored": true,
+          "intent_source": "V5+guards"
+        },
+        {
+          "id": "D6",
+          "gold": "clarify",
+          "http": "clarify",
+          "model_scored": true,
+          "intent_source": "V5+guards"
+        }
+      ]
+    }
+  }
+}

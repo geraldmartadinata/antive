@@ -1,0 +1,949 @@
+{
+  "status": "PASS",
+  "source_commit": "283682069d3ae4c8b78a833ebcfd264826da7b76",
+  "scope": "archived synthetic evidence, no fresh model inference or refit",
+  "candidate_open_false_expense_gate": {
+    "L1": false,
+    "L2": false
+  },
+  "checks": {
+    "restore_raw": {
+      "n": 20,
+      "archives": {
+        "B0-outer_1.zip": "ba876be0fa288580aa67faeb76b00054bf548c5615912463ee67044752be5cda",
+        "B0-outer_2.zip": "691a15a34d39e1d824ee53fe6af611b81bb9862e4e3925fb2f251382fc0f0b6e",
+        "B0-outer_3.zip": "8c97c48bb7c839d33bdd2a135d01ad18b1d64ae2efbd2d7b6efc3a12145fda2b",
+        "B0-outer_4.zip": "eb541a97fa32fcdaa2a16d438e3abbf2cc20c7f1adf7c595fc1645c00979d771",
+        "B0-outer_5.zip": "d4fc4e028e4142285b73a1b1793f9b4b6ef4465d92023f1a41a93d3f59ee5f31",
+        "B1-outer_1.zip": "ad935f9aa9b02ee89bcd8af8a48c0d849496352516442ce08725d0b3f5a259aa",
+        "B1-outer_2.zip": "4be93fc34cf78ddb72c1acad460b5f74dc009ba27877f5fa50e3fca483ff3a8d",
+        "B1-outer_3.zip": "599c0ac7b6bd2bac2ce13180bfa4fa2412f70d96a13f7556c9bd55729c5c10cf",
+        "B1-outer_4.zip": "0ae1aec61f18a237c30516571cd7eeb801b29b2a38a9f2c9f28ac344c8e5782a",
+        "B1-outer_5.zip": "1c14f0474f89b0438c9117be56d9f0ce1669a563a0758a788a3dd311ab404a4f",
+        "B2-outer_1.zip": "e3d41295cde747d825521239f0d317806e0c572307ba5101ad4632d97cce8769",
+        "B2-outer_2.zip": "e13bcab714dfbe6dcbf074e420229acda6c25217c7157c1acf2799ce337abf36",
+        "B2-outer_3.zip": "0ccfbb57ada7d395b1cd5d6b03610e7ea0220a6d06b783bcde5e14deebd9bef5",
+        "B2-outer_4.zip": "3d83f1d2a719780b4d90c469f63892b08182e8ec84a5e7492af509300bc06593",
+        "B2-outer_5.zip": "c4e2c9c982c2db573d10234f1f569983dd460596634ea2668d41a4d6b6cd780b",
+        "L1-outer_1.zip": "18a5d152fb289c2c804f0436089c1c32f4a82b1b24ad0a9e28bb9125b2e03632",
+        "L1-outer_2.zip": "e0d72964a939a46695f06d976095e81d969d204d036b413335e8d3a9553a9abb",
+        "L1-outer_3.zip": "b29690754af65b85847000e9e0c3cb7c319578bee30cf504a13d82e9011b215c",
+        "L1-outer_4.zip": "b01ae6b617936ac1b9265a63b50b05cb508ccd164377d5fadca8d639e5b8a2c2",
+        "L1-outer_5.zip": "cfb0d5110d6c8c5aa6e74f7e942201bce487fdf77177b083e91432c503a00f71"
+      }
+    },
+    "restore_ablation": {
+      "n": 76,
+      "archives": {
+        "L2-outer_1.zip": "3021858f63a896d763e7ef2fe8b6c24996d96d4e09df457ce802fb2fcb35e9e6",
+        "L2-outer_2.zip": "d103f5c8b6a7b509a4b420db34a235bf29077ded6085f05a8a487355097cf334",
+        "L2-outer_3.zip": "1804203ec4227b251690b5b0c3d52594d697aa5ad6853773b2a13b3ba00b058f",
+        "L2-outer_4.zip": "a0ae26aafb7fbf8e76f2568957ce11ebf48118bba3356411e737a2026c421aa8",
+        "L2-outer_5.zip": "4b96dd96b3af5f30f7e9b67cd6b37137e88dc2a82050c9277b904864899abd52",
+        "L3-outer_1.zip": "254a81996a987620201cf3e0158e62327a5acaf1f3c5ef5e96515cd90a2fa4b8",
+        "L3-outer_2.zip": "663c16189a8fefa4ab0a4e5038d2f0e8dc1b3d8fcd44a62d3e53c61b70f4232e",
+        "L3-outer_3.zip": "813be29e9bdefd3b41e20bcbc984db9d0d4bb66e843006e3d8cbd8a6ceac7ab8",
+        "L3-outer_4.zip": "75fa4acf8fb54c8c44d226378096e3759dfb2f6ca2cf1b95832eec5f9a204e79",
+        "L3-outer_5.zip": "c8e1c649b8fa2afcc7dc74488a35020cf01d483b326ef1cdb3ef8baa12ea3161",
+        "LC10-outer_1.zip": "733898a1642d84ba7e222217085b12e902bd1f2a00bb6205baf94628c21a80d7",
+        "LC10-outer_2.zip": "264009f65a307e35d6f9046298fd0374ba5fb723e092cf41a2c3bfff849d9d71",
+        "LC10-outer_3.zip": "0878a61e3bed60cabc94ece66acfb78bfbb2a6bcadb1e13a6e0a0d14352a6143",
+        "LC10-outer_4.zip": "cb3915b9a252d9c23be446189ee7394479f2d1b87da8195428b64d002b4ad4db",
+        "LC10-outer_5.zip": "a91ee714a50834a0ff6759bbacdc713d90b1da6ee553edad8570d7c1eefc8393",
+        "LC25-outer_1.zip": "9ebf769c63405653a3505bc0afc6823d870521c759c5fd24c3ea734b3ebbbb8c",
+        "LC25-outer_2.zip": "d1fd9b37842559af79fd79acda2263ef1eb87eb6cdf3ddf7de8548e7b7647107",
+        "LC25-outer_3.zip": "6fbf5abef4d4c3d7832cc341430dedb7fcb18a6183a74526296121834bfcbe72",
+        "LC25-outer_4.zip": "79f53acb43b83cd195c07cef3d14dadc5f4fd9351df39615c69e2967ec57cfea",
+        "LC25-outer_5.zip": "10213bf52516c67831d60505d7dda25a42fcd4db6b38d5ff913b67a59b17910f",
+        "LC50-outer_1.zip": "d7e7bbb6457645168a1bb4bee4f077808e1cba473fbc75157b6e8c4527116c8e",
+        "LC50-outer_2.zip": "e46faac785128798f080410310d367c9e0ef56efb37aba14c3fb22edfc25a019",
+        "LC50-outer_3.zip": "7a24d9bc3a4e70464be08707d12939eab5cfc14b6ad31861758e5e21ef679bdf",
+        "LC50-outer_4.zip": "1c545dc5d69a9633a46828becaff541aef59eb197a4c36513071c45300ab2b56",
+        "LC50-outer_5.zip": "306fabddfd9c04c0cf9c6ec0115005ec1f836478ed1aef602e75a913e0c735c6",
+        "drop_character-outer_1.zip": "d6a06644608ad60eb5d981f7726ac1cee7a97eb8ec2965f262b6c83e3c153432",
+        "drop_character-outer_2.zip": "0d99b798d3271e64be61503afa4f26f92bb53b18e0e999f3f56b526b367d35d1",
+        "drop_character-outer_3.zip": "96aa5f6bcfbe8f12c25cbef2bc0d37e1e9e3cb0df54a604f4a8bcc7be708316e",
+        "drop_character-outer_4.zip": "ee0aa54f8a15d294a6aa0d9f842137608e2a57308b67cc543f942a5edea624fa",
+        "drop_character-outer_5.zip": "59bac16ee4299d55000cdc496532cfe34009c8c50646abdbe084d78159bda720",
+        "drop_context-outer_1.zip": "f8d7ed7b91f676ddb061a3e1fdb4a1c23b01ec73b97cae5f64ae7d7956125725",
+        "drop_context-outer_2.zip": "0651734c942f64557e5765297fc9a86d5cc0ddccc5524de2156f42f9b176cbf8",
+        "drop_context-outer_3.zip": "d19eb59e3a3764849b5c424dbe480a9f42a30c8d237368a8539e8b7de4f3b04b",
+        "drop_context-outer_4.zip": "98a69593bed0684848e3cb21d2057aef4477a9139493c913244a4c92860cd2e3",
+        "drop_context-outer_5.zip": "e919bc7ceb422c5859b453bd0aaedaa9439ba2d771a380abd1cdff6f7edc5dc3",
+        "drop_event-outer_1.zip": "7f5006e3fed821578b4d020915ff714a949af1072da299549e22808b955ca5dd",
+        "drop_event-outer_2.zip": "d0edf6eefc6b552813e98cf67d6b68044a1220be9736109a59a01f7f5bde1e80",
+        "drop_event-outer_3.zip": "ecb3a6d7f11d3aa7186ca30afccbedc650a2db0ad1a41bb20bc2226c8ff8d87c",
+        "drop_event-outer_4.zip": "cf1244d6132e143f48b4b11b6d1898a09a9d921b3d02cb6fca349eb3c3e42590",
+        "drop_event-outer_5.zip": "7e24ef5d071b42852a28472f4fb3b51f5167295b716d951a50423ac443a8fb02",
+        "drop_sequence-outer_1.zip": "bc9a6e18f77700faad2140042dc4b338fa92f7e48b771e11cf301fdc5e731fd8",
+        "drop_sequence-outer_2.zip": "6e4215f7f97b021b3d3c2d9b6d6e03aa40023b0795e2e910919e0fdb061d031d",
+        "drop_sequence-outer_3.zip": "447311ccfd3e68cc9879e065aaccb998139a96b1173d2adc8f321b75cb6339e1",
+        "drop_sequence-outer_4.zip": "d49a4d4ae0a5178db304267f96d8e37c1712ddbc1ea71e909165d2cfee819582",
+        "drop_sequence-outer_5.zip": "fc99466e0f6a1e9551f919d736bcf176f828045513f245156c9c305d3eb84928",
+        "drop_word-outer_1.zip": "270212bf540bf35f94eefced130803820b0cb40a61a0c6a852659859aee2f47a",
+        "drop_word-outer_2.zip": "d2b6832121435b9d1d0e6703f0d1402f1f22665efc7615cc299fc3022d89cb8c",
+        "drop_word-outer_3.zip": "d63301dde023a43cd28a001de718ade93e9e7bcedcca61f480995c85bbd999e2",
+        "drop_word-outer_4.zip": "8bad25fa07624b7ab6610de5ea1ec23a2e0ec83b18535358ddc35e1ba72af45e",
+        "drop_word-outer_5.zip": "01ede548f6a5b58eb875c44cd24d8ecb00a3ede13f212fd03febdf11fceb521c",
+        "only_character-outer_1.zip": "03ecc4242e3f3bafdc595419a7301c25fdcdf6ce6b0deffcfc9c6201c4f38457",
+        "only_character-outer_2.zip": "3cafe155be7b1131b70614c46236fdd85f3e994002b1f4e124a58509b3fcbb70",
+        "only_character-outer_3.zip": "66dc23509790341525314a4f87dfd4949c8f088977076109ce6a772609988999",
+        "only_character-outer_4.zip": "6a45753b9f5506216ea55e3cdf08942dfb4e94a896ea8f36c42aa966d0a26294",
+        "only_character-outer_5.zip": "f90442b9af1172cb8a268950f2b8200e1f01199720964e32a5f10bd684c4b688",
+        "only_context-outer_1.zip": "6ce8c903c4573437c07edbb52a8cdf0306469f6b60bfa78e0dd36b6cf53be4b4",
+        "only_context-outer_2.zip": "f214e5087486185e91e25d88443ba359e90cb3284df6f8742a0b8c618f4b7d38",
+        "only_context-outer_3.zip": "1c4a57b9b69919444377baeb70eb131b189b4d60f87da6872076025a495c4785",
+        "only_context-outer_4.zip": "cdcdfb5595ca35ae4d5cb1d4efb3224cbd987bbd70d98bfe15f39d9fdfa57f1e",
+        "only_context-outer_5.zip": "c291d044c86b5295c69c3452a95dd364798f38e1add67052687aa0ba71f53cf0",
+        "only_event-outer_1.zip": "8e954a8446517e1b227e7b012e25acac8e437efa59c2675fbd3f08fd1a205c69",
+        "only_event-outer_2.zip": "a16b0280cd3973f053c3d43149c4621d2b04af13cc599be36cab8e53ea9b90be",
+        "only_event-outer_3.zip": "837ff63c882740a990f5550261f6fa417b7ea62448aaa8a6631c64a0024396cf",
+        "only_event-outer_4.zip": "e21a2a489c13407e5e0e16bea2ad3ac9994f30859a3d18d8875cb5a78543c274",
+        "only_event-outer_5.zip": "2c3b82fee0569d8a75170a595bec40fd02369f6ba42c44fc6a9990f39c4af21a",
+        "only_sequence-outer_1.zip": "9897a9ffa9280bdf24a96cc21b1e298492163b12b86cf8ea180f950aa9424878",
+        "only_sequence-outer_2.zip": "d952fb2693916808704de1b574d068e695d507d86886c4e65e2226e80aef91c9",
+        "only_sequence-outer_3.zip": "05a2dcdbc22a914fe29e755004b6ab685505cfcd698d231688ff2a9099a66a12",
+        "only_sequence-outer_4.zip": "beee518ad8fcb683b5c1f3f9a767aca19620d203f0f30f51163638fe67ba12c4",
+        "only_sequence-outer_5.zip": "f81d56bebf29e1c85b80a5c5645d32f4ede1b76a09725bf184e00e8205fee59b",
+        "only_word-outer_1.zip": "7be163f4aa368c0eb0d644565574064509241d07e5a6194e8f466f6694385901",
+        "only_word-outer_2.zip": "9ea583f50f9657d014ed652d81a6bad5018e36a205377415664d288162f6316b",
+        "only_word-outer_3.zip": "58708d2e2b06479fd20c3aa661dfd42eb8f96a22dba6fe943a739f860b6943e0",
+        "only_word-outer_4.zip": "677e4430f63c222c0d632fbbbd5c2c6d5e4fdcea78823ea4768da6a838bffa56",
+        "only_word-outer_5.zip": "c766b27d82b4beae4e7337bf9cf679285a1bc221a80ad1fe88035a273f439c22",
+        "plans.zip": "62f1c281b121ee9a149b16714998597d0428b870f87e57319ddde8ded50ead7d"
+      }
+    },
+    "restore_calibration": {
+      "n": 20,
+      "manifests": {
+        "B2-outer_1.manifest.json": "708efc49648f0689825c5e419e5057038d0ae927707b814c34d5befc93c853a1",
+        "B2-outer_2.manifest.json": "1f6d0579061c078e3be56865aa2dbe94f132c52a6b44b78b2ff1c59f89eeca4c",
+        "B2-outer_3.manifest.json": "acd60a9596a59af95a2e1bacfd37a756f956cc2b1732ec92ee7f98b71dc5c605",
+        "B2-outer_4.manifest.json": "f1b371aa60c9d1304141f9f11c50d4eab8e03452946d4d7234498d58ffd3828d",
+        "B2-outer_5.manifest.json": "5dd9557e8cdbede24f750d6c2d49b147edc817646d0c4468a5d03cb5c4a281a7",
+        "L1-outer_1.manifest.json": "739b739d50a4118d4684b03855fcab05efe3cd06a09365e69ff9533b373b8cf0",
+        "L1-outer_2.manifest.json": "d20170665181d4a1691e96ee80e1b58b47d1adfb11a9ad3b9f94d78177f9ea2c",
+        "L1-outer_3.manifest.json": "c18f982197d3de60c021d34114226e054faf12e0a4a60d2ff2227c3c1fb3651e",
+        "L1-outer_4.manifest.json": "7f095dc2c7f6a7a22ed5f2fd786bb03c75d7fc6f0dc12aa9e65dfa6891739b7e",
+        "L1-outer_5.manifest.json": "1a0657d75f666c4e18b5dd5df4cc5fa8563322e84a2d840adcf818c114ce96c1",
+        "L2-outer_1.manifest.json": "3744395ffd4a171787149d10e787d33fa00dc6b12c96235cbecdb58d85098072",
+        "L2-outer_2.manifest.json": "8401443960aefde389a47d9ba48046cf88378fe5b292d2dfc54d5cb7f6439884",
+        "L2-outer_3.manifest.json": "a5101982d9457dcbadceb2c8712dc65e65532b9d4c9d1120ab12ac99c6f45b34",
+        "L2-outer_4.manifest.json": "ea91a013b80ebe191b580e0479e31ff8d49d73901cf5261c80eb7dea86cbb34f",
+        "L2-outer_5.manifest.json": "c87957d7cd367b7759394da07827ba061084de29194ea4216f20ee763e2e9662",
+        "L3-outer_1.manifest.json": "e77caa985a1a676b30817250759f790baec47ea01b9e6fc31d5b09a4c355836a",
+        "L3-outer_2.manifest.json": "faa50a2403232ee19e0424c61415cd05026f2f13b0696452c4262159eb52210f",
+        "L3-outer_3.manifest.json": "8a6a7ba77c59f2658a86b9b0525a92a88d21bd6239787f75424b2594a7f73e99",
+        "L3-outer_4.manifest.json": "c8e6f65a9c121872a8a3fd959db58b9e2665a2bb9750a6e593fda1cf237b4706",
+        "L3-outer_5.manifest.json": "d748ce6d2c29206b1e4a1d29bdf00304860738529af5a745068fccfdff76b466"
+      }
+    },
+    "raw_folds": {
+      "sha256": "f3d69324add75ca686d8f7cae58e5d8ca47200363106b7f64dbe3fa0013b1d7a",
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "research.v5.audit.verify_fold",
+        "--repo",
+        "<clean-checkout>",
+        "--plan",
+        "<clean-checkout>/research/v5/results/oof/fold_plan.json",
+        "--folder",
+        "<new-output-dir>/raw/B0/outer_1",
+        "--folder",
+        "<new-output-dir>/raw/B0/outer_2",
+        "--folder",
+        "<new-output-dir>/raw/B0/outer_3",
+        "--folder",
+        "<new-output-dir>/raw/B0/outer_4",
+        "--folder",
+        "<new-output-dir>/raw/B0/outer_5",
+        "--folder",
+        "<new-output-dir>/raw/B1/outer_1",
+        "--folder",
+        "<new-output-dir>/raw/B1/outer_2",
+        "--folder",
+        "<new-output-dir>/raw/B1/outer_3",
+        "--folder",
+        "<new-output-dir>/raw/B1/outer_4",
+        "--folder",
+        "<new-output-dir>/raw/B1/outer_5",
+        "--folder",
+        "<new-output-dir>/raw/B2/outer_1",
+        "--folder",
+        "<new-output-dir>/raw/B2/outer_2",
+        "--folder",
+        "<new-output-dir>/raw/B2/outer_3",
+        "--folder",
+        "<new-output-dir>/raw/B2/outer_4",
+        "--folder",
+        "<new-output-dir>/raw/B2/outer_5",
+        "--folder",
+        "<new-output-dir>/raw/L1/outer_1",
+        "--folder",
+        "<new-output-dir>/raw/L1/outer_2",
+        "--folder",
+        "<new-output-dir>/raw/L1/outer_3",
+        "--folder",
+        "<new-output-dir>/raw/L1/outer_4",
+        "--folder",
+        "<new-output-dir>/raw/L1/outer_5",
+        "--folder",
+        "<new-output-dir>/ablation/L2/outer_1",
+        "--folder",
+        "<new-output-dir>/ablation/L2/outer_2",
+        "--folder",
+        "<new-output-dir>/ablation/L2/outer_3",
+        "--folder",
+        "<new-output-dir>/ablation/L2/outer_4",
+        "--folder",
+        "<new-output-dir>/ablation/L2/outer_5",
+        "--folder",
+        "<new-output-dir>/ablation/L3/outer_1",
+        "--folder",
+        "<new-output-dir>/ablation/L3/outer_2",
+        "--folder",
+        "<new-output-dir>/ablation/L3/outer_3",
+        "--folder",
+        "<new-output-dir>/ablation/L3/outer_4",
+        "--folder",
+        "<new-output-dir>/ablation/L3/outer_5"
+      ]
+    },
+    "raw_primary": {
+      "sha256": "eb071bb1f242800f766ded1968f72c47a054554dfb3e84f68600de44dc5d4c9d",
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "research.v5.audit.verify_raw_aggregate",
+        "--plan",
+        "<clean-checkout>/research/v5/results/oof/fold_plan.json",
+        "--raw",
+        "<new-output-dir>/raw",
+        "--summary",
+        "<clean-checkout>/research/v5/results/oof/primary_summary.json"
+      ]
+    },
+    "raw_l2_l3": {
+      "sha256": "3baa0d6c0794feff78f57ae764f76baeec286dd2b6e07f0cab1376763acd0134",
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "research.v5.audit.verify_raw_aggregate",
+        "--plan",
+        "<clean-checkout>/research/v5/results/oof/fold_plan.json",
+        "--raw",
+        "<new-output-dir>/ablation"
+      ]
+    },
+    "calibration_B2_1": {
+      "sha256": "34ff2a0ca41f02731d79ee3883795f5a317606af78533dcb4b8cb18cb8fda0b4",
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "research.v5.audit.verify_calibration",
+        "--plan",
+        "<clean-checkout>/research/v5/results/oof/fold_plan.json",
+        "--report",
+        "<new-output-dir>/calibration/B2/outer_1.json",
+        "--raw",
+        "<new-output-dir>/raw/B2/outer_1"
+      ]
+    },
+    "calibration_B2_2": {
+      "sha256": "1d0873545127e378829c33f365c0c0b7da3f41d25f1b51bc21b0e2fbf0c48104",
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "research.v5.audit.verify_calibration",
+        "--plan",
+        "<clean-checkout>/research/v5/results/oof/fold_plan.json",
+        "--report",
+        "<new-output-dir>/calibration/B2/outer_2.json",
+        "--raw",
+        "<new-output-dir>/raw/B2/outer_2"
+      ]
+    },
+    "calibration_B2_3": {
+      "sha256": "15030c3842ac0509630d3b2270363634f7a585bddebb00c3f87ada1015761aa8",
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "research.v5.audit.verify_calibration",
+        "--plan",
+        "<clean-checkout>/research/v5/results/oof/fold_plan.json",
+        "--report",
+        "<new-output-dir>/calibration/B2/outer_3.json",
+        "--raw",
+        "<new-output-dir>/raw/B2/outer_3"
+      ]
+    },
+    "calibration_B2_4": {
+      "sha256": "9d57fe2765b2e82bcd4f45fcc01f87abaf5ae0f1ac2558453339db319351e2d6",
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "research.v5.audit.verify_calibration",
+        "--plan",
+        "<clean-checkout>/research/v5/results/oof/fold_plan.json",
+        "--report",
+        "<new-output-dir>/calibration/B2/outer_4.json",
+        "--raw",
+        "<new-output-dir>/raw/B2/outer_4"
+      ]
+    },
+    "calibration_B2_5": {
+      "sha256": "e77e6eac10ffbb1186758eb85f08dfaaa43697fc473e1b89783a8cb34bc55e9d",
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "research.v5.audit.verify_calibration",
+        "--plan",
+        "<clean-checkout>/research/v5/results/oof/fold_plan.json",
+        "--report",
+        "<new-output-dir>/calibration/B2/outer_5.json",
+        "--raw",
+        "<new-output-dir>/raw/B2/outer_5"
+      ]
+    },
+    "aggregate_B2": {
+      "sha256": "352b574c63d7a8f5de6a8cd116d98bc7921c1d45430fab6729397c0c43c1cb52",
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "research.v5.audit.verify_calibration_aggregate",
+        "--plan",
+        "<clean-checkout>/research/v5/results/oof/fold_plan.json",
+        "--system",
+        "B2",
+        "--raw-root",
+        "<new-output-dir>/raw",
+        "--reports",
+        "<new-output-dir>/calibration",
+        "--aggregate",
+        "<clean-checkout>/research/v5/results/calibration/aggregate_B2.json"
+      ]
+    },
+    "calibration_L1_1": {
+      "sha256": "386cb4a63824ec7527da719f3f29ebf1d6197a93406732c13ce157592997a23d",
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "research.v5.audit.verify_calibration",
+        "--plan",
+        "<clean-checkout>/research/v5/results/oof/fold_plan.json",
+        "--report",
+        "<new-output-dir>/calibration/L1/outer_1.json",
+        "--raw",
+        "<new-output-dir>/raw/L1/outer_1"
+      ]
+    },
+    "calibration_L1_2": {
+      "sha256": "7c14eda7ce1260135f8883294ff8010d6510099b304a2cf4aa5524ad6038b518",
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "research.v5.audit.verify_calibration",
+        "--plan",
+        "<clean-checkout>/research/v5/results/oof/fold_plan.json",
+        "--report",
+        "<new-output-dir>/calibration/L1/outer_2.json",
+        "--raw",
+        "<new-output-dir>/raw/L1/outer_2"
+      ]
+    },
+    "calibration_L1_3": {
+      "sha256": "ceb9cf150c219a06b873a537eb3dfbe2c201039add28da7500ca83f6896687c1",
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "research.v5.audit.verify_calibration",
+        "--plan",
+        "<clean-checkout>/research/v5/results/oof/fold_plan.json",
+        "--report",
+        "<new-output-dir>/calibration/L1/outer_3.json",
+        "--raw",
+        "<new-output-dir>/raw/L1/outer_3"
+      ]
+    },
+    "calibration_L1_4": {
+      "sha256": "897f2e37d7ee7f5e3d1567752a38a0d47e0beebe83904fa355865880451cfa1b",
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "research.v5.audit.verify_calibration",
+        "--plan",
+        "<clean-checkout>/research/v5/results/oof/fold_plan.json",
+        "--report",
+        "<new-output-dir>/calibration/L1/outer_4.json",
+        "--raw",
+        "<new-output-dir>/raw/L1/outer_4"
+      ]
+    },
+    "calibration_L1_5": {
+      "sha256": "3fd4d22bde27cbe24b3b0929fdcff056f2861087c10df428c8ca1cdc390498ca",
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "research.v5.audit.verify_calibration",
+        "--plan",
+        "<clean-checkout>/research/v5/results/oof/fold_plan.json",
+        "--report",
+        "<new-output-dir>/calibration/L1/outer_5.json",
+        "--raw",
+        "<new-output-dir>/raw/L1/outer_5"
+      ]
+    },
+    "aggregate_L1": {
+      "sha256": "23d397718fd26c18a4e59fe22e9a45bd025f34c9aee1e831feca84d8c2c94fb3",
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "research.v5.audit.verify_calibration_aggregate",
+        "--plan",
+        "<clean-checkout>/research/v5/results/oof/fold_plan.json",
+        "--system",
+        "L1",
+        "--raw-root",
+        "<new-output-dir>/raw",
+        "--reports",
+        "<new-output-dir>/calibration",
+        "--aggregate",
+        "<clean-checkout>/research/v5/results/calibration/aggregate_L1.json"
+      ]
+    },
+    "calibration_L2_1": {
+      "sha256": "45cb0ff97edfc9e2f668c2b4a9cf9c064c082e2302c8f8d97f0cb7ecd93c6eab",
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "research.v5.audit.verify_calibration",
+        "--plan",
+        "<clean-checkout>/research/v5/results/oof/fold_plan.json",
+        "--report",
+        "<new-output-dir>/calibration/L2/outer_1.json",
+        "--raw",
+        "<new-output-dir>/ablation/L2/outer_1"
+      ]
+    },
+    "calibration_L2_2": {
+      "sha256": "eb1a8b1a676a044aa11ce49fea55e5bafafa741bcd4861fa8b99270dbb8bfdab",
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "research.v5.audit.verify_calibration",
+        "--plan",
+        "<clean-checkout>/research/v5/results/oof/fold_plan.json",
+        "--report",
+        "<new-output-dir>/calibration/L2/outer_2.json",
+        "--raw",
+        "<new-output-dir>/ablation/L2/outer_2"
+      ]
+    },
+    "calibration_L2_3": {
+      "sha256": "bda3380f49d3b1f7c2a38877c6429413702e35ceb54d2eb67ebd8ad30f110e2c",
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "research.v5.audit.verify_calibration",
+        "--plan",
+        "<clean-checkout>/research/v5/results/oof/fold_plan.json",
+        "--report",
+        "<new-output-dir>/calibration/L2/outer_3.json",
+        "--raw",
+        "<new-output-dir>/ablation/L2/outer_3"
+      ]
+    },
+    "calibration_L2_4": {
+      "sha256": "8e7ca5d47f44bfd3d3a7e9ec0676e011acfce846d80a50be08ec36de5113385c",
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "research.v5.audit.verify_calibration",
+        "--plan",
+        "<clean-checkout>/research/v5/results/oof/fold_plan.json",
+        "--report",
+        "<new-output-dir>/calibration/L2/outer_4.json",
+        "--raw",
+        "<new-output-dir>/ablation/L2/outer_4"
+      ]
+    },
+    "calibration_L2_5": {
+      "sha256": "09eb167c54578669cb251bff8a62ce2501083a4a55f4c4f1256303f77bfd9260",
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "research.v5.audit.verify_calibration",
+        "--plan",
+        "<clean-checkout>/research/v5/results/oof/fold_plan.json",
+        "--report",
+        "<new-output-dir>/calibration/L2/outer_5.json",
+        "--raw",
+        "<new-output-dir>/ablation/L2/outer_5"
+      ]
+    },
+    "aggregate_L2": {
+      "sha256": "bbd74ae6ecc33a1923993b29c7109880bfd42792102d7da0a20a2c66ea8f5d62",
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "research.v5.audit.verify_calibration_aggregate",
+        "--plan",
+        "<clean-checkout>/research/v5/results/oof/fold_plan.json",
+        "--system",
+        "L2",
+        "--raw-root",
+        "<new-output-dir>/ablation",
+        "--reports",
+        "<new-output-dir>/calibration",
+        "--aggregate",
+        "<clean-checkout>/research/v5/results/calibration/aggregate_L2.json"
+      ]
+    },
+    "calibration_L3_1": {
+      "sha256": "e0d894b36ccb888a053e46263be141cfe29d34cc7f6c31c511cbdebcaebce17b",
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "research.v5.audit.verify_calibration",
+        "--plan",
+        "<clean-checkout>/research/v5/results/oof/fold_plan.json",
+        "--report",
+        "<new-output-dir>/calibration/L3/outer_1.json",
+        "--raw",
+        "<new-output-dir>/ablation/L3/outer_1"
+      ]
+    },
+    "calibration_L3_2": {
+      "sha256": "c67e741f3a6ff4987766fddd5a1b3ec9b0fb7dc1976963646cba1a573f5dd767",
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "research.v5.audit.verify_calibration",
+        "--plan",
+        "<clean-checkout>/research/v5/results/oof/fold_plan.json",
+        "--report",
+        "<new-output-dir>/calibration/L3/outer_2.json",
+        "--raw",
+        "<new-output-dir>/ablation/L3/outer_2"
+      ]
+    },
+    "calibration_L3_3": {
+      "sha256": "01c912932515753a4731e7c1d3084ee90b0e316809237c9a16198c27fc85c5e1",
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "research.v5.audit.verify_calibration",
+        "--plan",
+        "<clean-checkout>/research/v5/results/oof/fold_plan.json",
+        "--report",
+        "<new-output-dir>/calibration/L3/outer_3.json",
+        "--raw",
+        "<new-output-dir>/ablation/L3/outer_3"
+      ]
+    },
+    "calibration_L3_4": {
+      "sha256": "db924625a2abcced1dd0e4df0f6fb9d8c407a06174f4f9e64e27c33526f362be",
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "research.v5.audit.verify_calibration",
+        "--plan",
+        "<clean-checkout>/research/v5/results/oof/fold_plan.json",
+        "--report",
+        "<new-output-dir>/calibration/L3/outer_4.json",
+        "--raw",
+        "<new-output-dir>/ablation/L3/outer_4"
+      ]
+    },
+    "calibration_L3_5": {
+      "sha256": "f313ac79ae2278994343e8957d389eda3dec4153950007bc67a2f59116de0b27",
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "research.v5.audit.verify_calibration",
+        "--plan",
+        "<clean-checkout>/research/v5/results/oof/fold_plan.json",
+        "--report",
+        "<new-output-dir>/calibration/L3/outer_5.json",
+        "--raw",
+        "<new-output-dir>/ablation/L3/outer_5"
+      ]
+    },
+    "aggregate_L3": {
+      "sha256": "d287f6dd2c0ed11e93ed077b545aedafe61a82c19933983ea73807bd0f32e18e",
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "research.v5.audit.verify_calibration_aggregate",
+        "--plan",
+        "<clean-checkout>/research/v5/results/oof/fold_plan.json",
+        "--system",
+        "L3",
+        "--raw-root",
+        "<new-output-dir>/ablation",
+        "--reports",
+        "<new-output-dir>/calibration",
+        "--aggregate",
+        "<clean-checkout>/research/v5/results/calibration/aggregate_L3.json"
+      ]
+    },
+    "calibration_paired": {
+      "sha256": "9dc90b69a1193f2fd66df129f1229ff04f7ec60dd73a21df935041d58de136e7",
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "research.v5.audit.verify_paired_calibration",
+        "--plan",
+        "<clean-checkout>/research/v5/results/oof/fold_plan.json",
+        "--raw-a1",
+        "<new-output-dir>/raw",
+        "--raw-a2",
+        "<new-output-dir>/ablation",
+        "--calib",
+        "<new-output-dir>/calibration",
+        "--report",
+        "<clean-checkout>/research/v5/results/calibration/paired_development.json"
+      ]
+    },
+    "http_folds": {
+      "sha256": "ecac4c0acb8dde14a77a9c83ebb6b908a1740d47e2ac40ac8aca1e79cd93c7c8",
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "research.v5.audit.verify_http",
+        "--corpus",
+        "<clean-checkout>/research/v5/data/intent_corpus.csv",
+        "--plan",
+        "<clean-checkout>/research/v5/results/oof/fold_plan.json",
+        "--raw-a1",
+        "<new-output-dir>/raw",
+        "--raw-a2",
+        "<new-output-dir>/ablation",
+        "--calib",
+        "<new-output-dir>/calibration",
+        "--source-repo",
+        "<clean-checkout>",
+        "--report",
+        "<clean-checkout>/research/v5/shap/folds/B1/outer_1.json",
+        "--report",
+        "<clean-checkout>/research/v5/shap/folds/B1/outer_2.json",
+        "--report",
+        "<clean-checkout>/research/v5/shap/folds/B1/outer_3.json",
+        "--report",
+        "<clean-checkout>/research/v5/shap/folds/B1/outer_4.json",
+        "--report",
+        "<clean-checkout>/research/v5/shap/folds/B1/outer_5.json",
+        "--report",
+        "<clean-checkout>/research/v5/shap/folds/B2/outer_1.json",
+        "--report",
+        "<clean-checkout>/research/v5/shap/folds/B2/outer_2.json",
+        "--report",
+        "<clean-checkout>/research/v5/shap/folds/B2/outer_3.json",
+        "--report",
+        "<clean-checkout>/research/v5/shap/folds/B2/outer_4.json",
+        "--report",
+        "<clean-checkout>/research/v5/shap/folds/B2/outer_5.json",
+        "--report",
+        "<clean-checkout>/research/v5/shap/folds/L1/outer_1.json",
+        "--report",
+        "<clean-checkout>/research/v5/shap/folds/L1/outer_2.json",
+        "--report",
+        "<clean-checkout>/research/v5/shap/folds/L1/outer_3.json",
+        "--report",
+        "<clean-checkout>/research/v5/shap/folds/L1/outer_4.json",
+        "--report",
+        "<clean-checkout>/research/v5/shap/folds/L1/outer_5.json",
+        "--report",
+        "<clean-checkout>/research/v5/shap/folds/L2/outer_1.json",
+        "--report",
+        "<clean-checkout>/research/v5/shap/folds/L2/outer_2.json",
+        "--report",
+        "<clean-checkout>/research/v5/shap/folds/L2/outer_3.json",
+        "--report",
+        "<clean-checkout>/research/v5/shap/folds/L2/outer_4.json",
+        "--report",
+        "<clean-checkout>/research/v5/shap/folds/L2/outer_5.json",
+        "--report",
+        "<clean-checkout>/research/v5/shap/folds/L3/outer_1.json",
+        "--report",
+        "<clean-checkout>/research/v5/shap/folds/L3/outer_2.json",
+        "--report",
+        "<clean-checkout>/research/v5/shap/folds/L3/outer_3.json",
+        "--report",
+        "<clean-checkout>/research/v5/shap/folds/L3/outer_4.json",
+        "--report",
+        "<clean-checkout>/research/v5/shap/folds/L3/outer_5.json"
+      ]
+    },
+    "http_pooled": {
+      "sha256": "88fa32a62e4d8a80fa29041a17ef60668a354812eb3ab791ff07541ee4e187ba",
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "research.v5.audit.verify_http_pooled",
+        "--root",
+        "<clean-checkout>/research/v5/shap/folds"
+      ]
+    },
+    "ablation_replay": {
+      "sha256": "00bd6644d715c53447a4c9033b8b2cd26e26a1f1494781929d8308030bc14f6d",
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "research.v5.src.ablation",
+        "--summarize",
+        "--gate1-commit",
+        "710dc60a674f278e93ad538f01f9c7760bdea774",
+        "--corpus-sha256",
+        "dd23e638b6809d978b5cfb85a00129f8fd1bc29ce54024a8da05f806c894e878",
+        "--protocol-sha256",
+        "49bc19df663d31f14738c924ff1f8a68e33d4f8742e1a3c245e8d828409c9aa5",
+        "--input",
+        "<clean-checkout>/research/v5/data/intent_corpus.csv",
+        "--output",
+        "<new-output-dir>/ablation",
+        "--reference-output",
+        "<new-output-dir>/raw",
+        "--figure-dir",
+        "<new-output-dir>/figures"
+      ]
+    },
+    "ablation_independent": {
+      "sha256": "b062a5324bccb31c88af4affe513ed367063569f8cd6c5a161391f5677bbd78e",
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "research.v5.audit.verify_ablation",
+        "--repo",
+        "<clean-checkout>",
+        "--raw-root",
+        "<new-output-dir>/raw",
+        "--ablation-root",
+        "<new-output-dir>/ablation",
+        "--report",
+        "<clean-checkout>/research/v5/results/ablation/raw_ablation_results.json"
+      ]
+    },
+    "baseline_layer_replay": {
+      "sha256": "3ed1b8ee2fd905a9261451c32752e0843de0e9adc405cde33f7fbf5b014db59b",
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "research.v5.src.ablation_baseline_comparison",
+        "--gate1-commit",
+        "710dc60a674f278e93ad538f01f9c7760bdea774",
+        "--corpus-sha256",
+        "dd23e638b6809d978b5cfb85a00129f8fd1bc29ce54024a8da05f806c894e878",
+        "--protocol-sha256",
+        "49bc19df663d31f14738c924ff1f8a68e33d4f8742e1a3c245e8d828409c9aa5",
+        "--input",
+        "<clean-checkout>/research/v5/data/intent_corpus.csv",
+        "--oof",
+        "<new-output-dir>/raw",
+        "--ablation",
+        "<new-output-dir>/ablation",
+        "--figures",
+        "<new-output-dir>/figures"
+      ]
+    },
+    "final_calibrated_L1": {
+      "sha256": "70d2b5beb6a987cb08eb349cfaf0afbb9fd4dcbe6a43d8396221863079e1cc95",
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "research.v5.audit.verify_final",
+        "--archive",
+        "<clean-checkout>/research/v5/results/final_raw/L1",
+        "--destination",
+        "<new-output-dir>/final_raw_L1",
+        "--reports",
+        "<clean-checkout>/research/v5/results/final",
+        "--candidate",
+        "<clean-checkout>/research/v5/results/final/candidate",
+        "--corpus",
+        "<clean-checkout>/research/v5/data/intent_corpus.csv",
+        "--system",
+        "L1",
+        "--c",
+        "2.0"
+      ]
+    },
+    "candidate_qa_L1": {
+      "sha256": "c6aa1ab1f56ba17b7d2e7c81ca240432b866a08006763d4c80776884505c4a00",
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "research.v5.audit.verify_candidate_qa",
+        "--root",
+        "<clean-checkout>",
+        "--report-dir",
+        "<clean-checkout>/research/v5/shap/final_l1",
+        "--candidate",
+        "<clean-checkout>/research/v5/results/final/candidate"
+      ]
+    },
+    "final_calibrated_L2": {
+      "sha256": "efeadf83635b913fb38566c56a7a4dd8747f34d6cc48319a9765231b5cf57f97",
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "research.v5.audit.verify_final",
+        "--archive",
+        "<clean-checkout>/research/v5/results/final_raw/L2",
+        "--destination",
+        "<new-output-dir>/final_raw_L2",
+        "--reports",
+        "<clean-checkout>/research/v5/results/final_fallback_L2",
+        "--candidate",
+        "<clean-checkout>/research/v5/results/final_fallback_L2/candidate",
+        "--corpus",
+        "<clean-checkout>/research/v5/data/intent_corpus.csv",
+        "--system",
+        "L2",
+        "--c",
+        "0.5"
+      ]
+    },
+    "candidate_qa_L2": {
+      "sha256": "f61a22b48f703211de8020ffa3a86e3435c88f155ff58be0547de5a13c9a0468",
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "research.v5.audit.verify_candidate_qa",
+        "--root",
+        "<clean-checkout>",
+        "--report-dir",
+        "<clean-checkout>/research/v5/shap/final_l2",
+        "--candidate",
+        "<clean-checkout>/research/v5/results/final_fallback_L2/candidate"
+      ]
+    },
+    "slots": {
+      "sha256": "34ccaa0b7116f644f8f5a063115354bd53799b6846f871e54fca3586dd9d69a8",
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "research.v5.audit.verify_slots",
+        "--root",
+        "<clean-checkout>/research/v5/slots"
+      ]
+    },
+    "ocr": {
+      "sha256": "e08488d54f9222923e8b4a84eed01b9eb6dd676307ecad134057275661ec5013",
+      "angles": {
+        "0": {
+          "n": 40,
+          "before_status": {
+            "correct": 40
+          },
+          "after_status": {
+            "correct": 40
+          }
+        },
+        "-2": {
+          "n": 40,
+          "before_status": {
+            "correct": 40
+          },
+          "after_status": {
+            "correct": 40
+          }
+        },
+        "2": {
+          "n": 40,
+          "before_status": {
+            "correct": 40
+          },
+          "after_status": {
+            "correct": 40
+          }
+        },
+        "-5": {
+          "n": 40,
+          "before_status": {
+            "empty": 40
+          },
+          "after_status": {
+            "correct": 40
+          }
+        },
+        "5": {
+          "n": 40,
+          "before_status": {
+            "empty": 40
+          },
+          "after_status": {
+            "correct": 40
+          }
+        },
+        "-10": {
+          "n": 40,
+          "before_status": {
+            "empty": 10,
+            "wrong": 30
+          },
+          "after_status": {
+            "correct": 40
+          }
+        },
+        "10": {
+          "n": 40,
+          "before_status": {
+            "empty": 40
+          },
+          "after_status": {
+            "correct": 40
+          }
+        }
+      }
+    },
+    "regret": {
+      "sha256": "d2ba94316eca2d220857ec362e817a2d15ee52aa7abf955b3035a13a55880dea",
+      "sessions_sha256": "e4f867f2765e385c5079e4e4b6f00b31d88400a488f5da49003794d523bd009f"
+    }
+  },
+  "missing": [],
+  "raw_reproduction_sha256": "761bd74a49f5940ae07398a05469893f5b73a38ba8a2da4a284e3423fa35a264",
+  "raw_log_sha256": "2e358bc0bbef0fa407b61c221445d46c2f08b979cae6982f7c92951b6ccf701e",
+  "git_clean_before_after": true,
+  "exit_code": 0
+}

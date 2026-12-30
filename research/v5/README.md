@@ -40,3 +40,5 @@ Strict fresh detached checkout on 2836820 verified 43 checks exit0, missing=[] (
 
 ## Claude/owner-only locked evaluation
 Checkout exact frozen manifest commit provided by coordinator. Verify private locked file SHA256 locally; then `python -m research.v5.evaluate_locked --input <private-locked.csv> --systems v4,v5 --locked --set-name owner_locked --output <private-output.json>`. Never add input or row-level output to this public repo (aggregate only with explicit approval). V4 baseline exact65cabdb, candidate L2 rejected research-only. The evaluator gives experimental evidence; no deployment or automatic release decision. Existing open regression safety criterion already false; no re-tuning or third candidate after output.
+
+Final independent verification: research-only freeze a8e31058 exact candidate all 64 hashes, clean actual synthetic fixture smoke exit0 and full Python157/Node22 test suite exit0. Only Claude owner-private locked input pending. Strict replay evidence in audit/REPRODUCTION_FINAL.json. No refit or release changes allowed after freeze.
