@@ -143,3 +143,5 @@ A1 B0/B1/B2/L1, A2 L2/L3 + 10 ablations and learning curves, A3 fold-local calib
 - L2 one fallback raw full refit/crossfit 5/5 integrated 65d07cc905f94a060b6a0eec2a76a745724531c8; A6 independent exact remote archive/member, all 1500 train OOF IDs/300 groups and separate dev150, G1 and D06 preserved. A3 reports calibrated 252555 bytes, T .8096071, purchase .60 expense .85 and exact new hashes, pending final export/QA. No locked/freeze/deployment. L1 failed kept.
 
 - A6 41-check clean partial replay exit0, all L1 negative, slot/OCR/Regret, raw/cal/ablations verified; L2 final QA pending strict. No gate relaxation. Source 21bd880c4163a797cb0a4f6ff417c8db46b3762b.
+
+- A4 exact pinned diff main unchanged, 117 ZIP 631 safe hashed members, 125250 repeated synthetic prediction rows, 13870 text fields screened no recognized PII/secret patterns, two fictional demo assets regenerated identical, max changed2.85MB; inherited history not scanned. Incremental fallback audit next. Source 7124d47ae3872d4627f3a5b9b254652a12f4f903.
