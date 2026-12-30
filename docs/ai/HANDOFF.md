@@ -17,3 +17,8 @@ Tanggal: 2026-12-30. Branch penelitian: `ml-v5`. **V4 tetap production**. Jangan
 3. V4-fixes (jika pemilik menyetujui): branch terpisah dari main dengan perubahan aplikasi yang diseleksi, model/ambang V4 identik, uji empat set regresi terbuka, PR tanpa merge. Hasil tambahan 85/120 dari laporan Claude hanya eksploratif; jangan gunakan ulang locked set.
 4. V6 (jika pemilik menyetujui): proposal saja, tidak melatih. Butuh data bahasa manusia dan holdout baru yang dibuat orang lain. Keputusan desain/training selanjutnya melewati persetujuan terpisah.
 5. Commit/push per tugas, maksimal 15 menit selama aktif; checkpoint per fold panjang. Catat bukti, SHA, kekurangan, dan perintah resume di HANDOFF; pindahkan histori ke WORKLOG. Tidak memublikasikan data pribadi, raw locked, struk asli, maupun kredensial.
+
+**Tindak lanjut disetujui pemilik (20:24 WIB):** PR `v4-fixes` dari main (tanpa merge), V4c E0–E3 dengan protokol pra-pelatihan. A2 data/protokol, A4 PR, A5 evaluator; A1 runner, A3 threshold, A6 independent QA. Jangan gunakan hasil resmi V5 sebagai holdout kembali. Lihat QUEUE dan D08; tunggu protokol dipin sebelum train.
+
+
+- A6 audit scaffolding: `research/v4c/audit/verify_v4c.py` standard-library aggregate privacy/duplicate/hash, matrices/Wilson/gates/group plan and self-test (exit 0), `research/v4c/audit/PRETRAIN_CHECKLIST.md`. A2 protocol/data delivery still pending. No val rows printed, no eval or fit. Resume independent audit against exact committed A2 data/protocol; no training authorization from checklist alone.

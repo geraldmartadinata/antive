@@ -177,3 +177,6 @@ Complete evidence for both final candidates: L1 false-expense 2/311 historical +
 ## M5.2 — 20.20 WIB, laporan terkunci diterima
 
 Agregat dan ringkasan dari pemilik/Claude masuk. A6 mengulang 425 pemeriksaan aritmetika matriks, mencocokkan 64 pin/ukuran blob dan SHA evaluator+manifest, tanpa membaca raw holdout. V4 .681833 F1; L2 .625542, FE3/80 vs2/80, recall expense 45%→30%. Gate release gagal. Rencana analisis/kelompok sensitivitas dan overlap berasal dari MD eksternal, tidak direkomputasi tanpa data privat. L1/L3 tidak diuji dan set ini dikonsumsi. Lihat `research/v5/audit/LOCKED_AGGREGATE_REVIEW.md`. Handoff terakhir dipisah dari log historis.
+
+### M5.2 final integration
+A1 exact aggregate and archive verification merged 3d274925; A3 locked results e4ec641; A6 audit c7aed562. Owner approved A–D at 20:24 WIB and replaced V6 proposal with V4c. No further V5 evaluation/training. PR v4-fixes and V4c development are separate from historic freeze.
