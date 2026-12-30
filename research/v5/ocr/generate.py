@@ -34,7 +34,7 @@ def money(n): return f'Rp{n:,}'.replace(',','.')
 def font(size, bold=False, font_dir=FONT_DIR):
     return ImageFont.truetype(str(font_dir/('DejaVuSans-Bold.ttf' if bold else 'DejaVuSans.ttf')),size)
 
-def render(c,angle=0,font_dir=FONT_DIR):
+def render(c,angle=0,font_dir=FONT_DIR, *, demo=False):
     # Realistic separated OCR boxes and price distractors by design, not a memorized sample layout.
     img=Image.new('RGB',(800,560),'white'); d=ImageDraw.Draw(img)
     header=('ANTIVE · CONTOH FIKTIF','BUKAN BUKTI PEMBAYARAN')
@@ -44,7 +44,7 @@ def render(c,angle=0,font_dir=FONT_DIR):
     d.text((45,116),header[1],font=font(19,False,font_dir),fill='#333333')
     d.line((40,151,760,151),fill='#909090',width=2)
     total_label=('Total Pembayaran','Total Dibayar','Grand Total','Total Tagihan')[LAYOUTS.index(c.layout)]
-    labels=[('Nama Barang',c.item),('Subtotal',money(c.price)),('Biaya Pengiriman',money(c.shipping)),('Diskon',f'-{money(c.discount)}'),(total_label,money(c.total))]
+    labels=[('Nama Barang:' if demo else 'Nama Barang',c.item),('Subtotal',money(c.price)),('Biaya Pengiriman',money(c.shipping)),('Diskon',f'-{money(c.discount)}'),(total_label,money(c.total))]
     for i,(label,value) in enumerate(labels):
         y=178+i*61 if c.layout in (LAYOUTS[0],LAYOUTS[1]) else 180+i*59
         is_total=i==len(labels)-1
@@ -56,8 +56,8 @@ def render(c,angle=0,font_dir=FONT_DIR):
     if angle: img=img.rotate(angle,resample=Image.Resampling.BICUBIC,expand=True,fillcolor='white')
     return img
 
-def bytes_for(c,angle=0,font_dir=FONT_DIR,fmt='PNG'):
-    b=BytesIO(); render(c,angle,font_dir).save(b,format=fmt,quality=93); return b.getvalue()
+def bytes_for(c,angle=0,font_dir=FONT_DIR,fmt='PNG', *, demo=False):
+    b=BytesIO(); render(c,angle,font_dir,demo=demo).save(b,format=fmt,quality=93); return b.getvalue()
 
 def main():
     p=ArgumentParser(description=__doc__);p.add_argument('--output',type=Path,required=True);p.add_argument('--font-dir',type=Path,default=FONT_DIR);p.add_argument('--demo-dir',type=Path);args=p.parse_args()
@@ -72,7 +72,7 @@ def main():
     if args.demo_dir:
         args.demo_dir.mkdir(parents=True,exist_ok=True)
         for i,c in enumerate((all_cases[6],all_cases[37]),1):
-            (args.demo_dir/f'sampel-{i}.jpg').write_bytes(bytes_for(c,0,args.font_dir,'JPEG'))
+            (args.demo_dir/f'sampel-{i}.jpg').write_bytes(bytes_for(c,0,args.font_dir,'JPEG',demo=True))
     print(f'{len(rows)} fictional images, {len(all_cases)} originals; angles {ANGLES}')
 
 if __name__=='__main__': main()
