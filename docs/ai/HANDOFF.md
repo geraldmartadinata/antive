@@ -1,6 +1,7 @@
-# A1 handoff — locked aggregate archive complete
+# A1 handoff — V4c E0/E1 runner source ready (not trained)
 
-- Exact owner-provided aggregate archived: `research/v5/results/locked/hasil-uji-terkunci-agregat.json` (69,661 bytes; SHA-256 `2c855d43bd6a7ee7a5dd86aa0e07482484c51ee1270e162d1122becb769e1bcb`). Verification metadata in `ARCHIVE_VERIFICATION.json` beside it.
-- Candidate `a8e31058d46e6037a48500130e80051fa8a37393`; production V4 `65cabdb553c9c162741453dcf3ae2f29c1e6fa25`; 64 aggregate artifact identities match frozen manifest and Git tree sizes. SHA-256 manifest/evaluator matched independently.
-- V4 HTTP macro-F1 .681833, V5 L2 .625542; false-expense 3/80 vs 2/80. Release rejected; retain V4. The 120-row locked input remains owner-held and has now been consumed. No raw locked rows were accessed or published. No further fit, thresholds, model edits, merge or deploy.
-- A1 done; coordinator merges only `research/v5/results/locked/*` into ml-v5 (keep centralized HANDOFF). Verify by fetching both aggregate archive and verification record at this branch HEAD.
+- Previous locked aggregate completed at 81f7d459; V5 remains rejected and no further fit.
+- `research/v4c/src/train.py`, `test_train.py`, `TRAINING.md`: exact V4 chosen recipe, five held-new-family folds (4089 old fixed in every fold), final fitting, exact V4 portable model/SHAP mean export, immutable per-fold checkpoints and separate selection plan. E0 identity no fit independent of colloquial generation.
+- 4/4 static tests passed (deterministic grouped plan, legacy fold=0, fixed recipe, human_val/combined file rejected). No training or real human data access. CPU dependency pins present: Python 3.12.16; NumPy 2.3.5, SciPy 1.17.0, sklearn 1.8.0.
+- Coordinator merge only `research/v4c/src/train.py`, `research/v4c/src/test_train.py`, `research/v4c/src/TRAINING.md`. Next: wait for committed protocol SHA/commit and A2 human_dev+colloquial immutable input hashes, A4 exact v4-fixes SHA. Run documented E0 baseline then plan, each fold separately and checkpoint before next. A5 exclusively handles human_val; A5/A3 actual HTTP OOF replay/threshold selection from new rows only.
+- This agent's attached workspace is read-only; connector can push code, local full fit requires an authorized writable cloud checkout (coordinator can run or assign). No main/force.
