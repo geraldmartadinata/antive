@@ -1,0 +1,23 @@
+{
+  "archive": "B0-outer_3.zip",
+  "archive_bytes": 3009,
+  "archive_sha256": "8c97c48bb7c839d33bdd2a135d01ad18b1d64ae2efbd2d7b6efc3a12145fda2b",
+  "fold": 3,
+  "kind": "fold",
+  "members": {
+    "B0/outer_3/complete.json": {
+      "bytes": 581,
+      "sha256": "8b21e5afec3712fd50567f3ecd2a36bb18b454d6bd957ab9c4b98ec64dfcd211"
+    },
+    "B0/outer_3/grid.json": {
+      "bytes": 640,
+      "sha256": "c8505b38cc63742c3e5b863af14317a60682060cb380a4c1f046654e45c70958"
+    },
+    "B0/outer_3/outer_eval.jsonl": {
+      "bytes": 145049,
+      "sha256": "8965336f745159fd7c0c0f7bc05918a13d892ccec37926c51c218bc164fea74a"
+    }
+  },
+  "schema": 1,
+  "system": "B0"
+}
