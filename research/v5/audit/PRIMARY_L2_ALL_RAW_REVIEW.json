@@ -1,0 +1,1984 @@
+{
+  "corpus_sha256": "dd23e638b6809d978b5cfb85a00129f8fd1bc29ce54024a8da05f806c894e878",
+  "folds": [
+    {
+      "files_checked": 2,
+      "fold": 1,
+      "marker_sha256": "b9f8e82e157172334415fa3b7074bf940a13ca0fc1ffe61dfe9cbde4c460c1f4",
+      "outer": {
+        "confusion": [
+          [
+            0,
+            90,
+            10
+          ],
+          [
+            0,
+            95,
+            5
+          ],
+          [
+            1,
+            63,
+            36
+          ]
+        ],
+        "correct": 131,
+        "false_expense": 153,
+        "labels": [
+          "clarify",
+          "expense",
+          "purchase"
+        ],
+        "macro_f1": 0.3409327345157444,
+        "mean_cost": 5.22,
+        "n": 300,
+        "nonexpense": 200
+      },
+      "source_files_checked": 0,
+      "stage": "rules_only",
+      "system": "B0"
+    },
+    {
+      "files_checked": 2,
+      "fold": 2,
+      "marker_sha256": "447b13a59eb91ca1a64c4267c57984a57a329862ef0e42852b3541d86834fb6e",
+      "outer": {
+        "confusion": [
+          [
+            0,
+            84,
+            16
+          ],
+          [
+            0,
+            92,
+            8
+          ],
+          [
+            2,
+            44,
+            54
+          ]
+        ],
+        "correct": 146,
+        "false_expense": 128,
+        "labels": [
+          "clarify",
+          "expense",
+          "purchase"
+        ],
+        "macro_f1": 0.3939138576779026,
+        "mean_cost": 4.46,
+        "n": 300,
+        "nonexpense": 200
+      },
+      "source_files_checked": 0,
+      "stage": "rules_only",
+      "system": "B0"
+    },
+    {
+      "files_checked": 2,
+      "fold": 3,
+      "marker_sha256": "8b21e5afec3712fd50567f3ecd2a36bb18b454d6bd957ab9c4b98ec64dfcd211",
+      "outer": {
+        "confusion": [
+          [
+            0,
+            93,
+            7
+          ],
+          [
+            0,
+            100,
+            0
+          ],
+          [
+            1,
+            57,
+            42
+          ]
+        ],
+        "correct": 142,
+        "false_expense": 150,
+        "labels": [
+          "clarify",
+          "expense",
+          "purchase"
+        ],
+        "macro_f1": 0.37839565356343874,
+        "mean_cost": 5.05,
+        "n": 300,
+        "nonexpense": 200
+      },
+      "source_files_checked": 0,
+      "stage": "rules_only",
+      "system": "B0"
+    },
+    {
+      "files_checked": 2,
+      "fold": 4,
+      "marker_sha256": "db625422a7276907a35f8b934212912cc8824e36e2856d65b773b795d12681eb",
+      "outer": {
+        "confusion": [
+          [
+            2,
+            86,
+            12
+          ],
+          [
+            1,
+            99,
+            0
+          ],
+          [
+            0,
+            57,
+            43
+          ]
+        ],
+        "correct": 144,
+        "false_expense": 143,
+        "labels": [
+          "clarify",
+          "expense",
+          "purchase"
+        ],
+        "macro_f1": 0.39087367651826094,
+        "mean_cost": 4.85,
+        "n": 300,
+        "nonexpense": 200
+      },
+      "source_files_checked": 0,
+      "stage": "rules_only",
+      "system": "B0"
+    },
+    {
+      "files_checked": 2,
+      "fold": 5,
+      "marker_sha256": "a1cf4f4504f89601c01f3fa4ee4c3ffa5cd0aab75114d7a4e06c0f47d67d616d",
+      "outer": {
+        "confusion": [
+          [
+            0,
+            85,
+            15
+          ],
+          [
+            2,
+            86,
+            12
+          ],
+          [
+            0,
+            63,
+            37
+          ]
+        ],
+        "correct": 123,
+        "false_expense": 148,
+        "labels": [
+          "clarify",
+          "expense",
+          "purchase"
+        ],
+        "macro_f1": 0.3220631906917872,
+        "mean_cost": 5.16,
+        "n": 300,
+        "nonexpense": 200
+      },
+      "source_files_checked": 0,
+      "stage": "rules_only",
+      "system": "B0"
+    },
+    {
+      "files_checked": 2,
+      "fold": 1,
+      "marker_sha256": "2b95c308019e0b80a8f5db3c7d7233894246893623766e9ba948c02b97493593",
+      "outer": {
+        "confusion": [
+          [
+            92,
+            0,
+            8
+          ],
+          [
+            28,
+            72,
+            0
+          ],
+          [
+            41,
+            0,
+            59
+          ]
+        ],
+        "correct": 223,
+        "false_expense": 0,
+        "labels": [
+          "clarify",
+          "expense",
+          "purchase"
+        ],
+        "macro_f1": 0.749592323861588,
+        "mean_cost": 0.2833333333333333,
+        "n": 300,
+        "nonexpense": 200
+      },
+      "raw_outer": {
+        "confusion": [
+          [
+            91,
+            0,
+            9
+          ],
+          [
+            16,
+            84,
+            0
+          ],
+          [
+            35,
+            1,
+            64
+          ]
+        ],
+        "correct": 239,
+        "false_expense": 1,
+        "labels": [
+          "clarify",
+          "expense",
+          "purchase"
+        ],
+        "macro_f1": 0.8000195389580571,
+        "mean_cost": 0.2633333333333333,
+        "n": 300,
+        "nonexpense": 200
+      },
+      "source_files_checked": 0,
+      "stage": "V4_guard",
+      "system": "B1"
+    },
+    {
+      "files_checked": 2,
+      "fold": 2,
+      "marker_sha256": "b362c98993d5813e342efa4f068bbcde77378352beb6282c0e2b4074f276483a",
+      "outer": {
+        "confusion": [
+          [
+            100,
+            0,
+            0
+          ],
+          [
+            32,
+            68,
+            0
+          ],
+          [
+            30,
+            1,
+            69
+          ]
+        ],
+        "correct": 237,
+        "false_expense": 1,
+        "labels": [
+          "clarify",
+          "expense",
+          "purchase"
+        ],
+        "macro_f1": 0.794886851257961,
+        "mean_cost": 0.24,
+        "n": 300,
+        "nonexpense": 200
+      },
+      "raw_outer": {
+        "confusion": [
+          [
+            98,
+            2,
+            0
+          ],
+          [
+            19,
+            81,
+            0
+          ],
+          [
+            23,
+            1,
+            76
+          ]
+        ],
+        "correct": 255,
+        "false_expense": 3,
+        "labels": [
+          "clarify",
+          "expense",
+          "purchase"
+        ],
+        "macro_f1": 0.8535792709705753,
+        "mean_cost": 0.24,
+        "n": 300,
+        "nonexpense": 200
+      },
+      "source_files_checked": 0,
+      "stage": "V4_guard",
+      "system": "B1"
+    },
+    {
+      "files_checked": 2,
+      "fold": 3,
+      "marker_sha256": "197832bef746d74b927d6e9a7dc8d0b45b7a539ad8286564d84337d22dd39f8c",
+      "outer": {
+        "confusion": [
+          [
+            96,
+            3,
+            1
+          ],
+          [
+            23,
+            75,
+            2
+          ],
+          [
+            32,
+            0,
+            68
+          ]
+        ],
+        "correct": 239,
+        "false_expense": 3,
+        "labels": [
+          "clarify",
+          "expense",
+          "purchase"
+        ],
+        "macro_f1": 0.8009861685614027,
+        "mean_cost": 0.31,
+        "n": 300,
+        "nonexpense": 200
+      },
+      "raw_outer": {
+        "confusion": [
+          [
+            96,
+            3,
+            1
+          ],
+          [
+            11,
+            87,
+            2
+          ],
+          [
+            23,
+            0,
+            77
+          ]
+        ],
+        "correct": 260,
+        "false_expense": 3,
+        "labels": [
+          "clarify",
+          "expense",
+          "purchase"
+        ],
+        "macro_f1": 0.8687092126451393,
+        "mean_cost": 0.24,
+        "n": 300,
+        "nonexpense": 200
+      },
+      "source_files_checked": 0,
+      "stage": "V4_guard",
+      "system": "B1"
+    },
+    {
+      "files_checked": 2,
+      "fold": 4,
+      "marker_sha256": "f8b56c786b2ee413b45e55d824c4d23d9939ef1d9f14cf53e777ac13923a29a4",
+      "outer": {
+        "confusion": [
+          [
+            97,
+            0,
+            3
+          ],
+          [
+            28,
+            72,
+            0
+          ],
+          [
+            31,
+            0,
+            69
+          ]
+        ],
+        "correct": 238,
+        "false_expense": 0,
+        "labels": [
+          "clarify",
+          "expense",
+          "purchase"
+        ],
+        "macro_f1": 0.7991157945736435,
+        "mean_cost": 0.21666666666666667,
+        "n": 300,
+        "nonexpense": 200
+      },
+      "raw_outer": {
+        "confusion": [
+          [
+            95,
+            0,
+            5
+          ],
+          [
+            22,
+            77,
+            1
+          ],
+          [
+            26,
+            0,
+            74
+          ]
+        ],
+        "correct": 246,
+        "false_expense": 0,
+        "labels": [
+          "clarify",
+          "expense",
+          "purchase"
+        ],
+        "macro_f1": 0.8247239078375298,
+        "mean_cost": 0.20333333333333334,
+        "n": 300,
+        "nonexpense": 200
+      },
+      "source_files_checked": 0,
+      "stage": "V4_guard",
+      "system": "B1"
+    },
+    {
+      "files_checked": 2,
+      "fold": 5,
+      "marker_sha256": "c71dc054e4a309f5af5a41b9ae519f786924cc6828f9dc53213977fda775c260",
+      "outer": {
+        "confusion": [
+          [
+            98,
+            0,
+            2
+          ],
+          [
+            36,
+            64,
+            0
+          ],
+          [
+            36,
+            0,
+            64
+          ]
+        ],
+        "correct": 226,
+        "false_expense": 0,
+        "labels": [
+          "clarify",
+          "expense",
+          "purchase"
+        ],
+        "macro_f1": 0.7591660227177908,
+        "mean_cost": 0.25333333333333335,
+        "n": 300,
+        "nonexpense": 200
+      },
+      "raw_outer": {
+        "confusion": [
+          [
+            93,
+            2,
+            5
+          ],
+          [
+            27,
+            73,
+            0
+          ],
+          [
+            32,
+            0,
+            68
+          ]
+        ],
+        "correct": 234,
+        "false_expense": 2,
+        "labels": [
+          "clarify",
+          "expense",
+          "purchase"
+        ],
+        "macro_f1": 0.7861693733370035,
+        "mean_cost": 0.2966666666666667,
+        "n": 300,
+        "nonexpense": 200
+      },
+      "source_files_checked": 0,
+      "stage": "V4_guard",
+      "system": "B1"
+    },
+    {
+      "background_bytes": 544794,
+      "files_checked": 5,
+      "fold": 1,
+      "grid_confusions_checked": 6,
+      "inner": {
+        "confusion": [
+          [
+            304,
+            51,
+            45
+          ],
+          [
+            18,
+            374,
+            8
+          ],
+          [
+            28,
+            13,
+            359
+          ]
+        ],
+        "correct": 1037,
+        "false_expense": 64,
+        "labels": [
+          "clarify",
+          "expense",
+          "purchase"
+        ],
+        "macro_f1": 0.8625015172831813,
+        "mean_cost": 0.6666666666666666,
+        "n": 1200,
+        "nonexpense": 800
+      },
+      "marker_sha256": "4dacc7de9e8993630f0af548904e8dc233943dc0257a7889f208c53dd968e5ac",
+      "model_bytes": 2294966,
+      "outer": {
+        "confusion": [
+          [
+            67,
+            13,
+            20
+          ],
+          [
+            6,
+            94,
+            0
+          ],
+          [
+            15,
+            1,
+            84
+          ]
+        ],
+        "correct": 245,
+        "false_expense": 14,
+        "labels": [
+          "clarify",
+          "expense",
+          "purchase"
+        ],
+        "macro_f1": 0.8133805076858893,
+        "mean_cost": 0.67,
+        "n": 300,
+        "nonexpense": 200
+      },
+      "reported_portable_max_logit_error": 1.5543122344752192e-15,
+      "selected_C": 0.5,
+      "source_files_checked": 4,
+      "stage": "raw_argmax",
+      "system": "B2"
+    },
+    {
+      "background_bytes": 543296,
+      "files_checked": 5,
+      "fold": 2,
+      "grid_confusions_checked": 6,
+      "inner": {
+        "confusion": [
+          [
+            284,
+            53,
+            63
+          ],
+          [
+            20,
+            370,
+            10
+          ],
+          [
+            37,
+            20,
+            343
+          ]
+        ],
+        "correct": 997,
+        "false_expense": 73,
+        "labels": [
+          "clarify",
+          "expense",
+          "purchase"
+        ],
+        "macro_f1": 0.8283451025027989,
+        "mean_cost": 0.7858333333333334,
+        "n": 1200,
+        "nonexpense": 800
+      },
+      "marker_sha256": "31b7a331606bfdda6211817f0cd504d049d45dc5ff12917e7d8002ab531b6edc",
+      "model_bytes": 2272673,
+      "outer": {
+        "confusion": [
+          [
+            78,
+            10,
+            12
+          ],
+          [
+            2,
+            98,
+            0
+          ],
+          [
+            3,
+            2,
+            95
+          ]
+        ],
+        "correct": 271,
+        "false_expense": 12,
+        "labels": [
+          "clarify",
+          "expense",
+          "purchase"
+        ],
+        "macro_f1": 0.9012222486206806,
+        "mean_cost": 0.49666666666666665,
+        "n": 300,
+        "nonexpense": 200
+      },
+      "reported_portable_max_logit_error": 3.1086244689504383e-15,
+      "selected_C": 2.0,
+      "source_files_checked": 4,
+      "stage": "raw_argmax",
+      "system": "B2"
+    },
+    {
+      "background_bytes": 543674,
+      "files_checked": 5,
+      "fold": 3,
+      "grid_confusions_checked": 6,
+      "inner": {
+        "confusion": [
+          [
+            309,
+            53,
+            38
+          ],
+          [
+            14,
+            380,
+            6
+          ],
+          [
+            37,
+            10,
+            353
+          ]
+        ],
+        "correct": 1042,
+        "false_expense": 63,
+        "labels": [
+          "clarify",
+          "expense",
+          "purchase"
+        ],
+        "macro_f1": 0.8668406127042924,
+        "mean_cost": 0.6458333333333334,
+        "n": 1200,
+        "nonexpense": 800
+      },
+      "marker_sha256": "cc7c03a3d60be59713fe51ce14ad83dfc7a793f0373311624dc40859f54980da",
+      "model_bytes": 2292735,
+      "outer": {
+        "confusion": [
+          [
+            77,
+            10,
+            13
+          ],
+          [
+            6,
+            94,
+            0
+          ],
+          [
+            14,
+            2,
+            84
+          ]
+        ],
+        "correct": 255,
+        "false_expense": 12,
+        "labels": [
+          "clarify",
+          "expense",
+          "purchase"
+        ],
+        "macro_f1": 0.8490463752402544,
+        "mean_cost": 0.5533333333333333,
+        "n": 300,
+        "nonexpense": 200
+      },
+      "reported_portable_max_logit_error": 1.3322676295501878e-15,
+      "selected_C": 0.5,
+      "source_files_checked": 4,
+      "stage": "raw_argmax",
+      "system": "B2"
+    },
+    {
+      "background_bytes": 539003,
+      "files_checked": 5,
+      "fold": 4,
+      "grid_confusions_checked": 6,
+      "inner": {
+        "confusion": [
+          [
+            309,
+            37,
+            54
+          ],
+          [
+            16,
+            375,
+            9
+          ],
+          [
+            44,
+            12,
+            344
+          ]
+        ],
+        "correct": 1028,
+        "false_expense": 49,
+        "labels": [
+          "clarify",
+          "expense",
+          "purchase"
+        ],
+        "macro_f1": 0.8554585132332008,
+        "mean_cost": 0.5708333333333333,
+        "n": 1200,
+        "nonexpense": 800
+      },
+      "marker_sha256": "0c2eab21473d4bd0769827aa04eb7a9999e52a371e9812143f32f790bd854272",
+      "model_bytes": 2247921,
+      "outer": {
+        "confusion": [
+          [
+            77,
+            16,
+            7
+          ],
+          [
+            3,
+            95,
+            2
+          ],
+          [
+            2,
+            0,
+            98
+          ]
+        ],
+        "correct": 270,
+        "false_expense": 16,
+        "labels": [
+          "clarify",
+          "expense",
+          "purchase"
+        ],
+        "macro_f1": 0.8978292277282592,
+        "mean_cost": 0.6166666666666667,
+        "n": 300,
+        "nonexpense": 200
+      },
+      "reported_portable_max_logit_error": 6.217248937900877e-15,
+      "selected_C": 5.0,
+      "source_files_checked": 4,
+      "stage": "raw_argmax",
+      "system": "B2"
+    },
+    {
+      "background_bytes": 539354,
+      "files_checked": 5,
+      "fold": 5,
+      "grid_confusions_checked": 6,
+      "inner": {
+        "confusion": [
+          [
+            305,
+            51,
+            44
+          ],
+          [
+            20,
+            377,
+            3
+          ],
+          [
+            34,
+            7,
+            359
+          ]
+        ],
+        "correct": 1041,
+        "false_expense": 58,
+        "labels": [
+          "clarify",
+          "expense",
+          "purchase"
+        ],
+        "macro_f1": 0.8658339783651572,
+        "mean_cost": 0.6091666666666666,
+        "n": 1200,
+        "nonexpense": 800
+      },
+      "marker_sha256": "97db9a5e8505c72874dc711aae09c53bbe4313b11f38b423a44fb0aaa5623108",
+      "model_bytes": 2266605,
+      "outer": {
+        "confusion": [
+          [
+            88,
+            4,
+            8
+          ],
+          [
+            8,
+            91,
+            1
+          ],
+          [
+            7,
+            0,
+            93
+          ]
+        ],
+        "correct": 272,
+        "false_expense": 4,
+        "labels": [
+          "clarify",
+          "expense",
+          "purchase"
+        ],
+        "macro_f1": 0.9070401621442933,
+        "mean_cost": 0.24666666666666667,
+        "n": 300,
+        "nonexpense": 200
+      },
+      "reported_portable_max_logit_error": 2.1094237467877974e-15,
+      "selected_C": 1.0,
+      "source_files_checked": 4,
+      "stage": "raw_argmax",
+      "system": "B2"
+    },
+    {
+      "background_bytes": 584720,
+      "files_checked": 5,
+      "fold": 1,
+      "grid_confusions_checked": 6,
+      "inner": {
+        "confusion": [
+          [
+            355,
+            18,
+            27
+          ],
+          [
+            17,
+            376,
+            7
+          ],
+          [
+            40,
+            6,
+            354
+          ]
+        ],
+        "correct": 1085,
+        "false_expense": 24,
+        "labels": [
+          "clarify",
+          "expense",
+          "purchase"
+        ],
+        "macro_f1": 0.9042871312712027,
+        "mean_cost": 0.31,
+        "n": 1200,
+        "nonexpense": 800
+      },
+      "marker_sha256": "51ce0453e9272fa161fe5a957f3b9eb32a8ba8109c902dda857ff82923632344",
+      "model_bytes": 2516504,
+      "outer": {
+        "confusion": [
+          [
+            87,
+            2,
+            11
+          ],
+          [
+            6,
+            94,
+            0
+          ],
+          [
+            15,
+            2,
+            83
+          ]
+        ],
+        "correct": 264,
+        "false_expense": 4,
+        "labels": [
+          "clarify",
+          "expense",
+          "purchase"
+        ],
+        "macro_f1": 0.8805678380420648,
+        "mean_cost": 0.27666666666666667,
+        "n": 300,
+        "nonexpense": 200
+      },
+      "reported_portable_max_logit_error": 6.217248937900877e-15,
+      "selected_C": 2.0,
+      "source_files_checked": 4,
+      "stage": "raw_argmax",
+      "system": "L1"
+    },
+    {
+      "background_bytes": 583629,
+      "files_checked": 5,
+      "fold": 2,
+      "grid_confusions_checked": 6,
+      "inner": {
+        "confusion": [
+          [
+            340,
+            26,
+            34
+          ],
+          [
+            21,
+            377,
+            2
+          ],
+          [
+            42,
+            4,
+            354
+          ]
+        ],
+        "correct": 1071,
+        "false_expense": 30,
+        "labels": [
+          "clarify",
+          "expense",
+          "purchase"
+        ],
+        "macro_f1": 0.8924505331151787,
+        "mean_cost": 0.3641666666666667,
+        "n": 1200,
+        "nonexpense": 800
+      },
+      "marker_sha256": "a4ca535fa5012f865db42d1b75e52313097027933ffae3a62d72848235f6d117",
+      "model_bytes": 2502337,
+      "outer": {
+        "confusion": [
+          [
+            94,
+            2,
+            4
+          ],
+          [
+            2,
+            97,
+            1
+          ],
+          [
+            0,
+            1,
+            99
+          ]
+        ],
+        "correct": 290,
+        "false_expense": 3,
+        "labels": [
+          "clarify",
+          "expense",
+          "purchase"
+        ],
+        "macro_f1": 0.9665906362545017,
+        "mean_cost": 0.14333333333333334,
+        "n": 300,
+        "nonexpense": 200
+      },
+      "reported_portable_max_logit_error": 7.993605777301127e-15,
+      "selected_C": 5.0,
+      "source_files_checked": 4,
+      "stage": "raw_argmax",
+      "system": "L1"
+    },
+    {
+      "background_bytes": 582883,
+      "files_checked": 5,
+      "fold": 3,
+      "grid_confusions_checked": 6,
+      "inner": {
+        "confusion": [
+          [
+            355,
+            15,
+            30
+          ],
+          [
+            23,
+            374,
+            3
+          ],
+          [
+            46,
+            7,
+            347
+          ]
+        ],
+        "correct": 1076,
+        "false_expense": 22,
+        "labels": [
+          "clarify",
+          "expense",
+          "purchase"
+        ],
+        "macro_f1": 0.8970308558809315,
+        "mean_cost": 0.29833333333333334,
+        "n": 1200,
+        "nonexpense": 800
+      },
+      "marker_sha256": "50971eccc77123b4aa59de79982a20d95b1e4e8a23b6b7e134d0b8f41fde6fef",
+      "model_bytes": 2521291,
+      "outer": {
+        "confusion": [
+          [
+            85,
+            9,
+            6
+          ],
+          [
+            2,
+            95,
+            3
+          ],
+          [
+            9,
+            0,
+            91
+          ]
+        ],
+        "correct": 271,
+        "false_expense": 9,
+        "labels": [
+          "clarify",
+          "expense",
+          "purchase"
+        ],
+        "macro_f1": 0.902906495931706,
+        "mean_cost": 0.4066666666666667,
+        "n": 300,
+        "nonexpense": 200
+      },
+      "reported_portable_max_logit_error": 4.440892098500626e-15,
+      "selected_C": 0.5,
+      "source_files_checked": 4,
+      "stage": "raw_argmax",
+      "system": "L1"
+    },
+    {
+      "background_bytes": 579432,
+      "files_checked": 5,
+      "fold": 4,
+      "grid_confusions_checked": 6,
+      "inner": {
+        "confusion": [
+          [
+            346,
+            20,
+            34
+          ],
+          [
+            20,
+            377,
+            3
+          ],
+          [
+            36,
+            4,
+            360
+          ]
+        ],
+        "correct": 1083,
+        "false_expense": 24,
+        "labels": [
+          "clarify",
+          "expense",
+          "purchase"
+        ],
+        "macro_f1": 0.9025179808251312,
+        "mean_cost": 0.31083333333333335,
+        "n": 1200,
+        "nonexpense": 800
+      },
+      "marker_sha256": "9848b9ee8d2a375bbfde6c301d7da68e565a42d8e48dae9630249f662828ed99",
+      "model_bytes": 2500329,
+      "outer": {
+        "confusion": [
+          [
+            89,
+            7,
+            4
+          ],
+          [
+            6,
+            94,
+            0
+          ],
+          [
+            13,
+            2,
+            85
+          ]
+        ],
+        "correct": 268,
+        "false_expense": 9,
+        "labels": [
+          "clarify",
+          "expense",
+          "purchase"
+        ],
+        "macro_f1": 0.8937828348747888,
+        "mean_cost": 0.39,
+        "n": 300,
+        "nonexpense": 200
+      },
+      "reported_portable_max_logit_error": 3.9968028886505635e-15,
+      "selected_C": 1.0,
+      "source_files_checked": 4,
+      "stage": "raw_argmax",
+      "system": "L1"
+    },
+    {
+      "background_bytes": 579604,
+      "files_checked": 5,
+      "fold": 5,
+      "grid_confusions_checked": 6,
+      "inner": {
+        "confusion": [
+          [
+            357,
+            23,
+            20
+          ],
+          [
+            21,
+            374,
+            5
+          ],
+          [
+            49,
+            5,
+            346
+          ]
+        ],
+        "correct": 1077,
+        "false_expense": 28,
+        "labels": [
+          "clarify",
+          "expense",
+          "purchase"
+        ],
+        "macro_f1": 0.8978551816345798,
+        "mean_cost": 0.3375,
+        "n": 1200,
+        "nonexpense": 800
+      },
+      "marker_sha256": "5ca5152cd84e88e5b1eee97a8dbce1f0d2a11661601fdc144b2a240667a34cae",
+      "model_bytes": 2496188,
+      "outer": {
+        "confusion": [
+          [
+            91,
+            2,
+            7
+          ],
+          [
+            9,
+            90,
+            1
+          ],
+          [
+            11,
+            0,
+            89
+          ]
+        ],
+        "correct": 270,
+        "false_expense": 2,
+        "labels": [
+          "clarify",
+          "expense",
+          "purchase"
+        ],
+        "macro_f1": 0.9012041803995157,
+        "mean_cost": 0.19,
+        "n": 300,
+        "nonexpense": 200
+      },
+      "reported_portable_max_logit_error": 7.993605777301127e-15,
+      "selected_C": 2.0,
+      "source_files_checked": 4,
+      "stage": "raw_argmax",
+      "system": "L1"
+    },
+    {
+      "background_bytes": 40044,
+      "files_checked": 5,
+      "fold": 1,
+      "grid_confusions_checked": 6,
+      "inner": {
+        "confusion": [
+          [
+            351,
+            17,
+            32
+          ],
+          [
+            26,
+            368,
+            6
+          ],
+          [
+            51,
+            7,
+            342
+          ]
+        ],
+        "correct": 1061,
+        "false_expense": 24,
+        "labels": [
+          "clarify",
+          "expense",
+          "purchase"
+        ],
+        "macro_f1": 0.884680697724176,
+        "mean_cost": 0.3325,
+        "n": 1200,
+        "nonexpense": 800
+      },
+      "marker_sha256": "ac593732b5f0c7e7c8552409f39051719f339ff4949434c4ec805a9a495d7371",
+      "model_bytes": 186889,
+      "outer": {
+        "confusion": [
+          [
+            84,
+            3,
+            13
+          ],
+          [
+            7,
+            93,
+            0
+          ],
+          [
+            13,
+            4,
+            83
+          ]
+        ],
+        "correct": 260,
+        "false_expense": 7,
+        "labels": [
+          "clarify",
+          "expense",
+          "purchase"
+        ],
+        "macro_f1": 0.8668227290916367,
+        "mean_cost": 0.38666666666666666,
+        "n": 300,
+        "nonexpense": 200
+      },
+      "reported_portable_max_logit_error": 3.552713678800501e-15,
+      "selected_C": 0.5,
+      "source_files_checked": 4,
+      "stage": "raw_argmax",
+      "system": "L2"
+    },
+    {
+      "background_bytes": 40451,
+      "files_checked": 5,
+      "fold": 2,
+      "grid_confusions_checked": 6,
+      "inner": {
+        "confusion": [
+          [
+            342,
+            22,
+            36
+          ],
+          [
+            25,
+            373,
+            2
+          ],
+          [
+            44,
+            7,
+            349
+          ]
+        ],
+        "correct": 1064,
+        "false_expense": 29,
+        "labels": [
+          "clarify",
+          "expense",
+          "purchase"
+        ],
+        "macro_f1": 0.8868300315985124,
+        "mean_cost": 0.3641666666666667,
+        "n": 1200,
+        "nonexpense": 800
+      },
+      "marker_sha256": "e22f33f54700d54efb35ca7eb40ca59f7484528da68eeef3bd2e0fb3717a4ffb",
+      "model_bytes": 189003,
+      "outer": {
+        "confusion": [
+          [
+            91,
+            2,
+            7
+          ],
+          [
+            3,
+            95,
+            2
+          ],
+          [
+            10,
+            1,
+            89
+          ]
+        ],
+        "correct": 275,
+        "false_expense": 3,
+        "labels": [
+          "clarify",
+          "expense",
+          "purchase"
+        ],
+        "macro_f1": 0.9169142404436522,
+        "mean_cost": 0.21,
+        "n": 300,
+        "nonexpense": 200
+      },
+      "reported_portable_max_logit_error": 3.1086244689504383e-15,
+      "selected_C": 0.5,
+      "source_files_checked": 4,
+      "stage": "raw_argmax",
+      "system": "L2"
+    },
+    {
+      "background_bytes": 39327,
+      "files_checked": 5,
+      "fold": 3,
+      "grid_confusions_checked": 6,
+      "inner": {
+        "confusion": [
+          [
+            357,
+            16,
+            27
+          ],
+          [
+            21,
+            374,
+            5
+          ],
+          [
+            54,
+            9,
+            337
+          ]
+        ],
+        "correct": 1068,
+        "false_expense": 25,
+        "labels": [
+          "clarify",
+          "expense",
+          "purchase"
+        ],
+        "macro_f1": 0.8902687428568997,
+        "mean_cost": 0.3283333333333333,
+        "n": 1200,
+        "nonexpense": 800
+      },
+      "marker_sha256": "63ade733a433ed194df340f9cf558a10fff588f14fe1f9c1a86217159eae6811",
+      "model_bytes": 183747,
+      "outer": {
+        "confusion": [
+          [
+            84,
+            9,
+            7
+          ],
+          [
+            5,
+            94,
+            1
+          ],
+          [
+            10,
+            0,
+            90
+          ]
+        ],
+        "correct": 268,
+        "false_expense": 9,
+        "labels": [
+          "clarify",
+          "expense",
+          "purchase"
+        ],
+        "macro_f1": 0.8931401296675946,
+        "mean_cost": 0.4066666666666667,
+        "n": 300,
+        "nonexpense": 200
+      },
+      "reported_portable_max_logit_error": 2.6645352591003757e-15,
+      "selected_C": 0.5,
+      "source_files_checked": 4,
+      "stage": "raw_argmax",
+      "system": "L2"
+    },
+    {
+      "background_bytes": 40547,
+      "files_checked": 5,
+      "fold": 4,
+      "grid_confusions_checked": 6,
+      "inner": {
+        "confusion": [
+          [
+            352,
+            20,
+            28
+          ],
+          [
+            21,
+            375,
+            4
+          ],
+          [
+            62,
+            7,
+            331
+          ]
+        ],
+        "correct": 1058,
+        "false_expense": 27,
+        "labels": [
+          "clarify",
+          "expense",
+          "purchase"
+        ],
+        "macro_f1": 0.8819678840923867,
+        "mean_cost": 0.35083333333333333,
+        "n": 1200,
+        "nonexpense": 800
+      },
+      "marker_sha256": "68529a6b29391437266e17e5caed7f4ba0b920ce6640f72aa4f1d9a0ea32448e",
+      "model_bytes": 191469,
+      "outer": {
+        "confusion": [
+          [
+            90,
+            5,
+            5
+          ],
+          [
+            8,
+            92,
+            0
+          ],
+          [
+            19,
+            3,
+            78
+          ]
+        ],
+        "correct": 260,
+        "false_expense": 8,
+        "labels": [
+          "clarify",
+          "expense",
+          "purchase"
+        ],
+        "macro_f1": 0.8673173679836821,
+        "mean_cost": 0.39,
+        "n": 300,
+        "nonexpense": 200
+      },
+      "reported_portable_max_logit_error": 2.220446049250313e-15,
+      "selected_C": 0.1,
+      "source_files_checked": 4,
+      "stage": "raw_argmax",
+      "system": "L2"
+    },
+    {
+      "background_bytes": 40368,
+      "files_checked": 5,
+      "fold": 5,
+      "grid_confusions_checked": 6,
+      "inner": {
+        "confusion": [
+          [
+            352,
+            26,
+            22
+          ],
+          [
+            29,
+            367,
+            4
+          ],
+          [
+            55,
+            5,
+            340
+          ]
+        ],
+        "correct": 1059,
+        "false_expense": 31,
+        "labels": [
+          "clarify",
+          "expense",
+          "purchase"
+        ],
+        "macro_f1": 0.883211073811596,
+        "mean_cost": 0.375,
+        "n": 1200,
+        "nonexpense": 800
+      },
+      "marker_sha256": "0489ed28093472591b7b144e028fddaa6ce255be02e6b560bb86547a8e42e07a",
+      "model_bytes": 188513,
+      "outer": {
+        "confusion": [
+          [
+            90,
+            2,
+            8
+          ],
+          [
+            9,
+            90,
+            1
+          ],
+          [
+            13,
+            0,
+            87
+          ]
+        ],
+        "correct": 267,
+        "false_expense": 2,
+        "labels": [
+          "clarify",
+          "expense",
+          "purchase"
+        ],
+        "macro_f1": 0.891437235271467,
+        "mean_cost": 0.20333333333333334,
+        "n": 300,
+        "nonexpense": 200
+      },
+      "reported_portable_max_logit_error": 3.552713678800501e-15,
+      "selected_C": 0.5,
+      "source_files_checked": 4,
+      "stage": "raw_argmax",
+      "system": "L2"
+    }
+  ],
+  "outer_partitions": [
+    {
+      "eval": 300,
+      "eval_classes": {
+        "clarify": 100,
+        "expense": 100,
+        "purchase": 100
+      },
+      "eval_families": 60,
+      "fold": 1,
+      "inner": [
+        {
+          "eval": 405,
+          "eval_classes": {
+            "clarify": 135,
+            "expense": 135,
+            "purchase": 135
+          },
+          "eval_families": 81,
+          "fold": 1,
+          "train": 795,
+          "train_classes": {
+            "clarify": 265,
+            "expense": 265,
+            "purchase": 265
+          },
+          "train_families": 159
+        },
+        {
+          "eval": 400,
+          "eval_classes": {
+            "clarify": 135,
+            "expense": 135,
+            "purchase": 130
+          },
+          "eval_families": 80,
+          "fold": 2,
+          "train": 800,
+          "train_classes": {
+            "clarify": 265,
+            "expense": 265,
+            "purchase": 270
+          },
+          "train_families": 160
+        },
+        {
+          "eval": 395,
+          "eval_classes": {
+            "clarify": 130,
+            "expense": 130,
+            "purchase": 135
+          },
+          "eval_families": 79,
+          "fold": 3,
+          "train": 805,
+          "train_classes": {
+            "clarify": 270,
+            "expense": 270,
+            "purchase": 265
+          },
+          "train_families": 161
+        }
+      ],
+      "train": 1200,
+      "train_classes": {
+        "clarify": 400,
+        "expense": 400,
+        "purchase": 400
+      },
+      "train_families": 240
+    },
+    {
+      "eval": 300,
+      "eval_classes": {
+        "clarify": 100,
+        "expense": 100,
+        "purchase": 100
+      },
+      "eval_families": 60,
+      "fold": 2,
+      "inner": [
+        {
+          "eval": 405,
+          "eval_classes": {
+            "clarify": 135,
+            "expense": 135,
+            "purchase": 135
+          },
+          "eval_families": 81,
+          "fold": 1,
+          "train": 795,
+          "train_classes": {
+            "clarify": 265,
+            "expense": 265,
+            "purchase": 265
+          },
+          "train_families": 159
+        },
+        {
+          "eval": 400,
+          "eval_classes": {
+            "clarify": 135,
+            "expense": 135,
+            "purchase": 130
+          },
+          "eval_families": 80,
+          "fold": 2,
+          "train": 800,
+          "train_classes": {
+            "clarify": 265,
+            "expense": 265,
+            "purchase": 270
+          },
+          "train_families": 160
+        },
+        {
+          "eval": 395,
+          "eval_classes": {
+            "clarify": 130,
+            "expense": 130,
+            "purchase": 135
+          },
+          "eval_families": 79,
+          "fold": 3,
+          "train": 805,
+          "train_classes": {
+            "clarify": 270,
+            "expense": 270,
+            "purchase": 265
+          },
+          "train_families": 161
+        }
+      ],
+      "train": 1200,
+      "train_classes": {
+        "clarify": 400,
+        "expense": 400,
+        "purchase": 400
+      },
+      "train_families": 240
+    },
+    {
+      "eval": 300,
+      "eval_classes": {
+        "clarify": 100,
+        "expense": 100,
+        "purchase": 100
+      },
+      "eval_families": 60,
+      "fold": 3,
+      "inner": [
+        {
+          "eval": 405,
+          "eval_classes": {
+            "clarify": 135,
+            "expense": 135,
+            "purchase": 135
+          },
+          "eval_families": 81,
+          "fold": 1,
+          "train": 795,
+          "train_classes": {
+            "clarify": 265,
+            "expense": 265,
+            "purchase": 265
+          },
+          "train_families": 159
+        },
+        {
+          "eval": 400,
+          "eval_classes": {
+            "clarify": 135,
+            "expense": 135,
+            "purchase": 130
+          },
+          "eval_families": 80,
+          "fold": 2,
+          "train": 800,
+          "train_classes": {
+            "clarify": 265,
+            "expense": 265,
+            "purchase": 270
+          },
+          "train_families": 160
+        },
+        {
+          "eval": 395,
+          "eval_classes": {
+            "clarify": 130,
+            "expense": 130,
+            "purchase": 135
+          },
+          "eval_families": 79,
+          "fold": 3,
+          "train": 805,
+          "train_classes": {
+            "clarify": 270,
+            "expense": 270,
+            "purchase": 265
+          },
+          "train_families": 161
+        }
+      ],
+      "train": 1200,
+      "train_classes": {
+        "clarify": 400,
+        "expense": 400,
+        "purchase": 400
+      },
+      "train_families": 240
+    },
+    {
+      "eval": 300,
+      "eval_classes": {
+        "clarify": 100,
+        "expense": 100,
+        "purchase": 100
+      },
+      "eval_families": 60,
+      "fold": 4,
+      "inner": [
+        {
+          "eval": 405,
+          "eval_classes": {
+            "clarify": 135,
+            "expense": 135,
+            "purchase": 135
+          },
+          "eval_families": 81,
+          "fold": 1,
+          "train": 795,
+          "train_classes": {
+            "clarify": 265,
+            "expense": 265,
+            "purchase": 265
+          },
+          "train_families": 159
+        },
+        {
+          "eval": 400,
+          "eval_classes": {
+            "clarify": 135,
+            "expense": 135,
+            "purchase": 130
+          },
+          "eval_families": 80,
+          "fold": 2,
+          "train": 800,
+          "train_classes": {
+            "clarify": 265,
+            "expense": 265,
+            "purchase": 270
+          },
+          "train_families": 160
+        },
+        {
+          "eval": 395,
+          "eval_classes": {
+            "clarify": 130,
+            "expense": 130,
+            "purchase": 135
+          },
+          "eval_families": 79,
+          "fold": 3,
+          "train": 805,
+          "train_classes": {
+            "clarify": 270,
+            "expense": 270,
+            "purchase": 265
+          },
+          "train_families": 161
+        }
+      ],
+      "train": 1200,
+      "train_classes": {
+        "clarify": 400,
+        "expense": 400,
+        "purchase": 400
+      },
+      "train_families": 240
+    },
+    {
+      "eval": 300,
+      "eval_classes": {
+        "clarify": 100,
+        "expense": 100,
+        "purchase": 100
+      },
+      "eval_families": 60,
+      "fold": 5,
+      "inner": [
+        {
+          "eval": 405,
+          "eval_classes": {
+            "clarify": 135,
+            "expense": 135,
+            "purchase": 135
+          },
+          "eval_families": 81,
+          "fold": 1,
+          "train": 795,
+          "train_classes": {
+            "clarify": 265,
+            "expense": 265,
+            "purchase": 265
+          },
+          "train_families": 159
+        },
+        {
+          "eval": 400,
+          "eval_classes": {
+            "clarify": 135,
+            "expense": 135,
+            "purchase": 130
+          },
+          "eval_families": 80,
+          "fold": 2,
+          "train": 800,
+          "train_classes": {
+            "clarify": 265,
+            "expense": 265,
+            "purchase": 270
+          },
+          "train_families": 160
+        },
+        {
+          "eval": 395,
+          "eval_classes": {
+            "clarify": 130,
+            "expense": 130,
+            "purchase": 135
+          },
+          "eval_families": 79,
+          "fold": 3,
+          "train": 805,
+          "train_classes": {
+            "clarify": 270,
+            "expense": 270,
+            "purchase": 265
+          },
+          "train_families": 161
+        }
+      ],
+      "train": 1200,
+      "train_classes": {
+        "clarify": 400,
+        "expense": 400,
+        "purchase": 400
+      },
+      "train_families": 240
+    }
+  ],
+  "plan_sha256": "5357b97d6dbfa350b9b0181e335b1cbd24894126ebaa8c6aa5e78f36d958294f",
+  "protocol_sha256": "49bc19df663d31f14738c924ff1f8a68e33d4f8742e1a3c245e8d828409c9aa5"
+}

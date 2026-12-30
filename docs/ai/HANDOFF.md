@@ -101,3 +101,5 @@ A1 B0/B1/B2/L1, A2 L2/L3 + 10 ablations and learning curves, A3 fold-local calib
 - A6 verified remote exact all 20 calibrated archives, four pooled 21 paired 5000-family CI checks. L1 raw .908911→threshold .878883 FE27→3/1000, pooled NLL .258618→.262222 CI delta includes0; ECE .018257→.012729 also inconclusive. Preserve negatives and do not conflate stage with HTTP. Source 00f5183e7a448d937e7165c3773d384bf04cf47e.
 
 - A6 independent exact remote 50 paired family CI checks, 10 comparisons on 1500/300 IDs. All results development; L1 full HTTP separate. Source 20919bb8bddb4e2575952d6e166b0b155d48e98c.
+
+- A6 exact verification package for 30 raw+20 calibrated folds, 4 pooled, 25 local actual HTTP D06 selection, independent C2. Preserve separate source and tests. HTTP final remote paired verification supplemental checkpoint pending. Source 53c079385142d052748287d276ef96a33db04160.

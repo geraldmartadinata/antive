@@ -1,0 +1,44 @@
+{
+  "a1_commit": "76c71c7111fad95fd1b4114ca8bdafc2365bf9f8",
+  "a2_commit": "f65166f828f1943bec06982f5bdf4aab88c04f0d",
+  "archives": [
+    {
+      "archive": "B0-outer_1.zip",
+      "sha256": "ba876be0fa288580aa67faeb76b00054bf548c5615912463ee67044752be5cda",
+      "members": 3,
+      "bytes": 3028
+    },
+    {
+      "archive": "B1-outer_1.zip",
+      "sha256": "ad935f9aa9b02ee89bcd8af8a48c0d849496352516442ce08725d0b3f5a259aa",
+      "members": 3,
+      "bytes": 13398
+    },
+    {
+      "archive": "B2-outer_1.zip",
+      "sha256": "e3d41295cde747d825521239f0d317806e0c572307ba5101ad4632d97cce8769",
+      "members": 6,
+      "bytes": 848765
+    },
+    {
+      "archive": "L1-outer_1.zip",
+      "sha256": "18a5d152fb289c2c804f0436089c1c32f4a82b1b24ad0a9e28bb9125b2e03632",
+      "members": 6,
+      "bytes": 929410
+    },
+    {
+      "archive": "L2-outer_1.zip",
+      "sha256": "3021858f63a896d763e7ef2fe8b6c24996d96d4e09df457ce802fb2fcb35e9e6",
+      "members": 6,
+      "bytes": 120616
+    },
+    {
+      "archive": "plans.zip",
+      "sha256": "62f1c281b121ee9a149b16714998597d0428b870f87e57319ddde8ded50ead7d",
+      "members": 4,
+      "bytes": 62597
+    }
+  ],
+  "comparisons": "Every restored member equals live raw checkpoint bytes (diff -r); independent parsed metrics equal, canonical sort_keys serialized bytes equal.",
+  "status": "PASS"
+}

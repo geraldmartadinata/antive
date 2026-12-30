@@ -1,0 +1,684 @@
+{
+  "corpus_sha256": "dd23e638b6809d978b5cfb85a00129f8fd1bc29ce54024a8da05f806c894e878",
+  "folds": [
+    {
+      "files_checked": 2,
+      "fold": 1,
+      "marker_sha256": "b9f8e82e157172334415fa3b7074bf940a13ca0fc1ffe61dfe9cbde4c460c1f4",
+      "outer": {
+        "confusion": [
+          [
+            0,
+            90,
+            10
+          ],
+          [
+            0,
+            95,
+            5
+          ],
+          [
+            1,
+            63,
+            36
+          ]
+        ],
+        "correct": 131,
+        "false_expense": 153,
+        "labels": [
+          "clarify",
+          "expense",
+          "purchase"
+        ],
+        "macro_f1": 0.3409327345157444,
+        "mean_cost": 5.22,
+        "n": 300,
+        "nonexpense": 200
+      },
+      "source_files_checked": 0,
+      "stage": "rules_only",
+      "system": "B0"
+    },
+    {
+      "files_checked": 2,
+      "fold": 1,
+      "marker_sha256": "2b95c308019e0b80a8f5db3c7d7233894246893623766e9ba948c02b97493593",
+      "outer": {
+        "confusion": [
+          [
+            92,
+            0,
+            8
+          ],
+          [
+            28,
+            72,
+            0
+          ],
+          [
+            41,
+            0,
+            59
+          ]
+        ],
+        "correct": 223,
+        "false_expense": 0,
+        "labels": [
+          "clarify",
+          "expense",
+          "purchase"
+        ],
+        "macro_f1": 0.749592323861588,
+        "mean_cost": 0.2833333333333333,
+        "n": 300,
+        "nonexpense": 200
+      },
+      "raw_outer": {
+        "confusion": [
+          [
+            91,
+            0,
+            9
+          ],
+          [
+            16,
+            84,
+            0
+          ],
+          [
+            35,
+            1,
+            64
+          ]
+        ],
+        "correct": 239,
+        "false_expense": 1,
+        "labels": [
+          "clarify",
+          "expense",
+          "purchase"
+        ],
+        "macro_f1": 0.8000195389580571,
+        "mean_cost": 0.2633333333333333,
+        "n": 300,
+        "nonexpense": 200
+      },
+      "source_files_checked": 0,
+      "stage": "V4_guard",
+      "system": "B1"
+    },
+    {
+      "background_bytes": 544794,
+      "files_checked": 5,
+      "fold": 1,
+      "grid_confusions_checked": 6,
+      "inner": {
+        "confusion": [
+          [
+            304,
+            51,
+            45
+          ],
+          [
+            18,
+            374,
+            8
+          ],
+          [
+            28,
+            13,
+            359
+          ]
+        ],
+        "correct": 1037,
+        "false_expense": 64,
+        "labels": [
+          "clarify",
+          "expense",
+          "purchase"
+        ],
+        "macro_f1": 0.8625015172831813,
+        "mean_cost": 0.6666666666666666,
+        "n": 1200,
+        "nonexpense": 800
+      },
+      "marker_sha256": "4dacc7de9e8993630f0af548904e8dc233943dc0257a7889f208c53dd968e5ac",
+      "model_bytes": 2294966,
+      "outer": {
+        "confusion": [
+          [
+            67,
+            13,
+            20
+          ],
+          [
+            6,
+            94,
+            0
+          ],
+          [
+            15,
+            1,
+            84
+          ]
+        ],
+        "correct": 245,
+        "false_expense": 14,
+        "labels": [
+          "clarify",
+          "expense",
+          "purchase"
+        ],
+        "macro_f1": 0.8133805076858893,
+        "mean_cost": 0.67,
+        "n": 300,
+        "nonexpense": 200
+      },
+      "reported_portable_max_logit_error": 1.5543122344752192e-15,
+      "selected_C": 0.5,
+      "source_files_checked": 4,
+      "stage": "raw_argmax",
+      "system": "B2"
+    },
+    {
+      "background_bytes": 584720,
+      "files_checked": 5,
+      "fold": 1,
+      "grid_confusions_checked": 6,
+      "inner": {
+        "confusion": [
+          [
+            355,
+            18,
+            27
+          ],
+          [
+            17,
+            376,
+            7
+          ],
+          [
+            40,
+            6,
+            354
+          ]
+        ],
+        "correct": 1085,
+        "false_expense": 24,
+        "labels": [
+          "clarify",
+          "expense",
+          "purchase"
+        ],
+        "macro_f1": 0.9042871312712027,
+        "mean_cost": 0.31,
+        "n": 1200,
+        "nonexpense": 800
+      },
+      "marker_sha256": "51ce0453e9272fa161fe5a957f3b9eb32a8ba8109c902dda857ff82923632344",
+      "model_bytes": 2516504,
+      "outer": {
+        "confusion": [
+          [
+            87,
+            2,
+            11
+          ],
+          [
+            6,
+            94,
+            0
+          ],
+          [
+            15,
+            2,
+            83
+          ]
+        ],
+        "correct": 264,
+        "false_expense": 4,
+        "labels": [
+          "clarify",
+          "expense",
+          "purchase"
+        ],
+        "macro_f1": 0.8805678380420648,
+        "mean_cost": 0.27666666666666667,
+        "n": 300,
+        "nonexpense": 200
+      },
+      "reported_portable_max_logit_error": 6.217248937900877e-15,
+      "selected_C": 2.0,
+      "source_files_checked": 4,
+      "stage": "raw_argmax",
+      "system": "L1"
+    },
+    {
+      "background_bytes": 40044,
+      "files_checked": 5,
+      "fold": 1,
+      "grid_confusions_checked": 6,
+      "inner": {
+        "confusion": [
+          [
+            351,
+            17,
+            32
+          ],
+          [
+            26,
+            368,
+            6
+          ],
+          [
+            51,
+            7,
+            342
+          ]
+        ],
+        "correct": 1061,
+        "false_expense": 24,
+        "labels": [
+          "clarify",
+          "expense",
+          "purchase"
+        ],
+        "macro_f1": 0.884680697724176,
+        "mean_cost": 0.3325,
+        "n": 1200,
+        "nonexpense": 800
+      },
+      "marker_sha256": "ac593732b5f0c7e7c8552409f39051719f339ff4949434c4ec805a9a495d7371",
+      "model_bytes": 186889,
+      "outer": {
+        "confusion": [
+          [
+            84,
+            3,
+            13
+          ],
+          [
+            7,
+            93,
+            0
+          ],
+          [
+            13,
+            4,
+            83
+          ]
+        ],
+        "correct": 260,
+        "false_expense": 7,
+        "labels": [
+          "clarify",
+          "expense",
+          "purchase"
+        ],
+        "macro_f1": 0.8668227290916367,
+        "mean_cost": 0.38666666666666666,
+        "n": 300,
+        "nonexpense": 200
+      },
+      "reported_portable_max_logit_error": 3.552713678800501e-15,
+      "selected_C": 0.5,
+      "source_files_checked": 4,
+      "stage": "raw_argmax",
+      "system": "L2"
+    }
+  ],
+  "outer_partitions": [
+    {
+      "eval": 300,
+      "eval_classes": {
+        "clarify": 100,
+        "expense": 100,
+        "purchase": 100
+      },
+      "eval_families": 60,
+      "fold": 1,
+      "inner": [
+        {
+          "eval": 405,
+          "eval_classes": {
+            "clarify": 135,
+            "expense": 135,
+            "purchase": 135
+          },
+          "eval_families": 81,
+          "fold": 1,
+          "train": 795,
+          "train_classes": {
+            "clarify": 265,
+            "expense": 265,
+            "purchase": 265
+          },
+          "train_families": 159
+        },
+        {
+          "eval": 400,
+          "eval_classes": {
+            "clarify": 135,
+            "expense": 135,
+            "purchase": 130
+          },
+          "eval_families": 80,
+          "fold": 2,
+          "train": 800,
+          "train_classes": {
+            "clarify": 265,
+            "expense": 265,
+            "purchase": 270
+          },
+          "train_families": 160
+        },
+        {
+          "eval": 395,
+          "eval_classes": {
+            "clarify": 130,
+            "expense": 130,
+            "purchase": 135
+          },
+          "eval_families": 79,
+          "fold": 3,
+          "train": 805,
+          "train_classes": {
+            "clarify": 270,
+            "expense": 270,
+            "purchase": 265
+          },
+          "train_families": 161
+        }
+      ],
+      "train": 1200,
+      "train_classes": {
+        "clarify": 400,
+        "expense": 400,
+        "purchase": 400
+      },
+      "train_families": 240
+    },
+    {
+      "eval": 300,
+      "eval_classes": {
+        "clarify": 100,
+        "expense": 100,
+        "purchase": 100
+      },
+      "eval_families": 60,
+      "fold": 2,
+      "inner": [
+        {
+          "eval": 405,
+          "eval_classes": {
+            "clarify": 135,
+            "expense": 135,
+            "purchase": 135
+          },
+          "eval_families": 81,
+          "fold": 1,
+          "train": 795,
+          "train_classes": {
+            "clarify": 265,
+            "expense": 265,
+            "purchase": 265
+          },
+          "train_families": 159
+        },
+        {
+          "eval": 400,
+          "eval_classes": {
+            "clarify": 135,
+            "expense": 135,
+            "purchase": 130
+          },
+          "eval_families": 80,
+          "fold": 2,
+          "train": 800,
+          "train_classes": {
+            "clarify": 265,
+            "expense": 265,
+            "purchase": 270
+          },
+          "train_families": 160
+        },
+        {
+          "eval": 395,
+          "eval_classes": {
+            "clarify": 130,
+            "expense": 130,
+            "purchase": 135
+          },
+          "eval_families": 79,
+          "fold": 3,
+          "train": 805,
+          "train_classes": {
+            "clarify": 270,
+            "expense": 270,
+            "purchase": 265
+          },
+          "train_families": 161
+        }
+      ],
+      "train": 1200,
+      "train_classes": {
+        "clarify": 400,
+        "expense": 400,
+        "purchase": 400
+      },
+      "train_families": 240
+    },
+    {
+      "eval": 300,
+      "eval_classes": {
+        "clarify": 100,
+        "expense": 100,
+        "purchase": 100
+      },
+      "eval_families": 60,
+      "fold": 3,
+      "inner": [
+        {
+          "eval": 405,
+          "eval_classes": {
+            "clarify": 135,
+            "expense": 135,
+            "purchase": 135
+          },
+          "eval_families": 81,
+          "fold": 1,
+          "train": 795,
+          "train_classes": {
+            "clarify": 265,
+            "expense": 265,
+            "purchase": 265
+          },
+          "train_families": 159
+        },
+        {
+          "eval": 400,
+          "eval_classes": {
+            "clarify": 135,
+            "expense": 135,
+            "purchase": 130
+          },
+          "eval_families": 80,
+          "fold": 2,
+          "train": 800,
+          "train_classes": {
+            "clarify": 265,
+            "expense": 265,
+            "purchase": 270
+          },
+          "train_families": 160
+        },
+        {
+          "eval": 395,
+          "eval_classes": {
+            "clarify": 130,
+            "expense": 130,
+            "purchase": 135
+          },
+          "eval_families": 79,
+          "fold": 3,
+          "train": 805,
+          "train_classes": {
+            "clarify": 270,
+            "expense": 270,
+            "purchase": 265
+          },
+          "train_families": 161
+        }
+      ],
+      "train": 1200,
+      "train_classes": {
+        "clarify": 400,
+        "expense": 400,
+        "purchase": 400
+      },
+      "train_families": 240
+    },
+    {
+      "eval": 300,
+      "eval_classes": {
+        "clarify": 100,
+        "expense": 100,
+        "purchase": 100
+      },
+      "eval_families": 60,
+      "fold": 4,
+      "inner": [
+        {
+          "eval": 405,
+          "eval_classes": {
+            "clarify": 135,
+            "expense": 135,
+            "purchase": 135
+          },
+          "eval_families": 81,
+          "fold": 1,
+          "train": 795,
+          "train_classes": {
+            "clarify": 265,
+            "expense": 265,
+            "purchase": 265
+          },
+          "train_families": 159
+        },
+        {
+          "eval": 400,
+          "eval_classes": {
+            "clarify": 135,
+            "expense": 135,
+            "purchase": 130
+          },
+          "eval_families": 80,
+          "fold": 2,
+          "train": 800,
+          "train_classes": {
+            "clarify": 265,
+            "expense": 265,
+            "purchase": 270
+          },
+          "train_families": 160
+        },
+        {
+          "eval": 395,
+          "eval_classes": {
+            "clarify": 130,
+            "expense": 130,
+            "purchase": 135
+          },
+          "eval_families": 79,
+          "fold": 3,
+          "train": 805,
+          "train_classes": {
+            "clarify": 270,
+            "expense": 270,
+            "purchase": 265
+          },
+          "train_families": 161
+        }
+      ],
+      "train": 1200,
+      "train_classes": {
+        "clarify": 400,
+        "expense": 400,
+        "purchase": 400
+      },
+      "train_families": 240
+    },
+    {
+      "eval": 300,
+      "eval_classes": {
+        "clarify": 100,
+        "expense": 100,
+        "purchase": 100
+      },
+      "eval_families": 60,
+      "fold": 5,
+      "inner": [
+        {
+          "eval": 405,
+          "eval_classes": {
+            "clarify": 135,
+            "expense": 135,
+            "purchase": 135
+          },
+          "eval_families": 81,
+          "fold": 1,
+          "train": 795,
+          "train_classes": {
+            "clarify": 265,
+            "expense": 265,
+            "purchase": 265
+          },
+          "train_families": 159
+        },
+        {
+          "eval": 400,
+          "eval_classes": {
+            "clarify": 135,
+            "expense": 135,
+            "purchase": 130
+          },
+          "eval_families": 80,
+          "fold": 2,
+          "train": 800,
+          "train_classes": {
+            "clarify": 265,
+            "expense": 265,
+            "purchase": 270
+          },
+          "train_families": 160
+        },
+        {
+          "eval": 395,
+          "eval_classes": {
+            "clarify": 130,
+            "expense": 130,
+            "purchase": 135
+          },
+          "eval_families": 79,
+          "fold": 3,
+          "train": 805,
+          "train_classes": {
+            "clarify": 270,
+            "expense": 270,
+            "purchase": 265
+          },
+          "train_families": 161
+        }
+      ],
+      "train": 1200,
+      "train_classes": {
+        "clarify": 400,
+        "expense": 400,
+        "purchase": 400
+      },
+      "train_families": 240
+    }
+  ],
+  "plan_sha256": "5357b97d6dbfa350b9b0181e335b1cbd24894126ebaa8c6aa5e78f36d958294f",
+  "protocol_sha256": "49bc19df663d31f14738c924ff1f8a68e33d4f8742e1a3c245e8d828409c9aa5"
+}

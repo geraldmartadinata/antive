@@ -1,0 +1,19 @@
+{
+  "system": "L2",
+  "fold": 1,
+  "report_sha256": "0544da4ee4d92e3a8e0b73648633a655da43758ee31ff873e0de0283b5523d4a",
+  "temperature_reported": 0.7601765709528561,
+  "temperature_derivative_bisection": 0.7601765790737464,
+  "thresholds": {
+    "purchase": 0.65,
+    "expense": 0.85
+  },
+  "metric_grid_rows_checked": 200,
+  "per_row_probabilities_checked": 300,
+  "family_bootstrap_ci_checked": 21,
+  "outer_hard": 0.8568221497412889,
+  "outer_false_expense": 0,
+  "outer_nll_before": 0.3684875191896609,
+  "outer_nll_after": 0.38452688450420147,
+  "status": "PASS"
+}
