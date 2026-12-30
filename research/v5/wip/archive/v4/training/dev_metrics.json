@@ -1,0 +1,464 @@
+{
+  "train_rows": 4089,
+  "fit_by_source": {
+    "repo": 500,
+    "v1add": 384,
+    "core": 1030,
+    "extra": 720,
+    "v3_food": 378,
+    "v3_drink": 75,
+    "v3_service": 60,
+    "v3_thing": 720,
+    "v3_general": 24,
+    "ID_student": 99,
+    "ID_worker": 99
+  },
+  "dev_rows": 466,
+  "legacy_v3": {
+    "all": {
+      "n": 466,
+      "macro_f1": 0.887232,
+      "accuracy": 0.886266,
+      "wrong_expense": 0,
+      "nonexpense": 311,
+      "fpr": 0.0,
+      "recall": 0.806452,
+      "confusion": [
+        [
+          141,
+          0,
+          15
+        ],
+        [
+          29,
+          125,
+          1
+        ],
+        [
+          8,
+          0,
+          147
+        ]
+      ]
+    },
+    "legacy_dev": {
+      "n": 406,
+      "macro_f1": 0.87801,
+      "accuracy": 0.876847,
+      "wrong_expense": 0,
+      "nonexpense": 271,
+      "fpr": 0.0,
+      "recall": 0.792593,
+      "confusion": [
+        [
+          122,
+          0,
+          14
+        ],
+        [
+          27,
+          107,
+          1
+        ],
+        [
+          8,
+          0,
+          127
+        ]
+      ]
+    },
+    "ID_student": {
+      "n": 30,
+      "macro_f1": 0.966583,
+      "accuracy": 0.966667,
+      "wrong_expense": 0,
+      "nonexpense": 20,
+      "fpr": 0.0,
+      "recall": 0.9,
+      "confusion": [
+        [
+          10,
+          0,
+          0
+        ],
+        [
+          1,
+          9,
+          0
+        ],
+        [
+          0,
+          0,
+          10
+        ]
+      ]
+    },
+    "ID_worker": {
+      "n": 30,
+      "macro_f1": 0.93325,
+      "accuracy": 0.933333,
+      "wrong_expense": 0,
+      "nonexpense": 20,
+      "fpr": 0.0,
+      "recall": 0.9,
+      "confusion": [
+        [
+          9,
+          0,
+          1
+        ],
+        [
+          1,
+          9,
+          0
+        ],
+        [
+          0,
+          0,
+          10
+        ]
+      ]
+    }
+  },
+  "legacy_v3_event_guard": {
+    "all": {
+      "n": 466,
+      "macro_f1": 0.875148,
+      "accuracy": 0.873391,
+      "wrong_expense": 0,
+      "nonexpense": 311,
+      "fpr": 0.0,
+      "recall": 0.787097,
+      "confusion": [
+        [
+          143,
+          0,
+          13
+        ],
+        [
+          32,
+          122,
+          1
+        ],
+        [
+          13,
+          0,
+          142
+        ]
+      ]
+    },
+    "legacy_dev": {
+      "n": 406,
+      "macro_f1": 0.861744,
+      "accuracy": 0.859606,
+      "wrong_expense": 0,
+      "nonexpense": 271,
+      "fpr": 0.0,
+      "recall": 0.77037,
+      "confusion": [
+        [
+          123,
+          0,
+          13
+        ],
+        [
+          30,
+          104,
+          1
+        ],
+        [
+          13,
+          0,
+          122
+        ]
+      ]
+    },
+    "ID_student": {
+      "n": 30,
+      "macro_f1": 0.966583,
+      "accuracy": 0.966667,
+      "wrong_expense": 0,
+      "nonexpense": 20,
+      "fpr": 0.0,
+      "recall": 0.9,
+      "confusion": [
+        [
+          10,
+          0,
+          0
+        ],
+        [
+          1,
+          9,
+          0
+        ],
+        [
+          0,
+          0,
+          10
+        ]
+      ]
+    },
+    "ID_worker": {
+      "n": 30,
+      "macro_f1": 0.966583,
+      "accuracy": 0.966667,
+      "wrong_expense": 0,
+      "nonexpense": 20,
+      "fpr": 0.0,
+      "recall": 0.9,
+      "confusion": [
+        [
+          10,
+          0,
+          0
+        ],
+        [
+          1,
+          9,
+          0
+        ],
+        [
+          0,
+          0,
+          10
+        ]
+      ]
+    }
+  },
+  "v4_before_guard": {
+    "all": {
+      "n": 466,
+      "macro_f1": 0.918794,
+      "accuracy": 0.918455,
+      "wrong_expense": 3,
+      "nonexpense": 311,
+      "fpr": 0.009646,
+      "recall": 0.941935,
+      "confusion": [
+        [
+          137,
+          3,
+          16
+        ],
+        [
+          8,
+          146,
+          1
+        ],
+        [
+          10,
+          0,
+          145
+        ]
+      ]
+    },
+    "legacy_dev": {
+      "n": 406,
+      "macro_f1": 0.906847,
+      "accuracy": 0.906404,
+      "wrong_expense": 3,
+      "nonexpense": 271,
+      "fpr": 0.01107,
+      "recall": 0.933333,
+      "confusion": [
+        [
+          117,
+          3,
+          16
+        ],
+        [
+          8,
+          126,
+          1
+        ],
+        [
+          10,
+          0,
+          125
+        ]
+      ]
+    },
+    "ID_student": {
+      "n": 30,
+      "macro_f1": 1.0,
+      "accuracy": 1.0,
+      "wrong_expense": 0,
+      "nonexpense": 20,
+      "fpr": 0.0,
+      "recall": 1.0,
+      "confusion": [
+        [
+          10,
+          0,
+          0
+        ],
+        [
+          0,
+          10,
+          0
+        ],
+        [
+          0,
+          0,
+          10
+        ]
+      ]
+    },
+    "ID_worker": {
+      "n": 30,
+      "macro_f1": 1.0,
+      "accuracy": 1.0,
+      "wrong_expense": 0,
+      "nonexpense": 20,
+      "fpr": 0.0,
+      "recall": 1.0,
+      "confusion": [
+        [
+          10,
+          0,
+          0
+        ],
+        [
+          0,
+          10,
+          0
+        ],
+        [
+          0,
+          0,
+          10
+        ]
+      ]
+    }
+  },
+  "v4": {
+    "all": {
+      "n": 466,
+      "macro_f1": 0.919329,
+      "accuracy": 0.918455,
+      "wrong_expense": 0,
+      "nonexpense": 311,
+      "fpr": 0.0,
+      "recall": 0.903226,
+      "confusion": [
+        [
+          143,
+          0,
+          13
+        ],
+        [
+          13,
+          140,
+          2
+        ],
+        [
+          10,
+          0,
+          145
+        ]
+      ]
+    },
+    "legacy_dev": {
+      "n": 406,
+      "macro_f1": 0.907536,
+      "accuracy": 0.906404,
+      "wrong_expense": 0,
+      "nonexpense": 271,
+      "fpr": 0.0,
+      "recall": 0.888889,
+      "confusion": [
+        [
+          123,
+          0,
+          13
+        ],
+        [
+          13,
+          120,
+          2
+        ],
+        [
+          10,
+          0,
+          125
+        ]
+      ]
+    },
+    "ID_student": {
+      "n": 30,
+      "macro_f1": 1.0,
+      "accuracy": 1.0,
+      "wrong_expense": 0,
+      "nonexpense": 20,
+      "fpr": 0.0,
+      "recall": 1.0,
+      "confusion": [
+        [
+          10,
+          0,
+          0
+        ],
+        [
+          0,
+          10,
+          0
+        ],
+        [
+          0,
+          0,
+          10
+        ]
+      ]
+    },
+    "ID_worker": {
+      "n": 30,
+      "macro_f1": 1.0,
+      "accuracy": 1.0,
+      "wrong_expense": 0,
+      "nonexpense": 20,
+      "fpr": 0.0,
+      "recall": 1.0,
+      "confusion": [
+        [
+          10,
+          0,
+          0
+        ],
+        [
+          0,
+          10,
+          0
+        ],
+        [
+          0,
+          0,
+          10
+        ]
+      ]
+    }
+  },
+  "config": {
+    "scales": [
+      0.7,
+      0.95,
+      1.3,
+      1.05,
+      1.15
+    ],
+    "C": 2.0,
+    "expense": 0.55,
+    "purchase": 0.7,
+    "eligible": true,
+    "objective": 0.953768,
+    "f1": 0.919329,
+    "fp": 0,
+    "recall": 0.903226
+  },
+  "model_sha256": "e8271d20c0f372944a4e50b33a3eea2444093e221257714a356b322007858032",
+  "grid_size": 120,
+  "numpy": "2.3.5",
+  "sklearn": "1.8.0",
+  "scipy": "1.17.0",
+  "python": "3.12.16"
+}
