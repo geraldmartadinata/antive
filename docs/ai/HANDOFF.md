@@ -1,6 +1,6 @@
-# A1 handoff — all model card technical evidence complete
+# A1 handoff — locked aggregate archive complete
 
-- Both proposed architectures (L1 and sole L2 fallback) REJECTED FOR RELEASE (actual HTTP FE regression). No further training/tuning, V4 active.
-- MODEL_CARD_V5_DRAFT.md (L1), MODEL_CARD_V5_L2_DRAFT.md (L2) include exact final model/refit/calibration/actual HTTP negative findings, local operational evidence including p95 and outliers, no production or locked claims.
-- L2 A5 operational pass: 660/660 SHAP, 252555 B, CPU predictor p95 24.875754ms, local ASGI p95 88.531485ms. Not Vercel. Research-only freeze solely coordinator.
-- A1 finished. Root integrates, retains HANDOFF coordination. No locked, main, deployment.
+- Exact owner-provided aggregate archived: `research/v5/results/locked/hasil-uji-terkunci-agregat.json` (69,661 bytes; SHA-256 `2c855d43bd6a7ee7a5dd86aa0e07482484c51ee1270e162d1122becb769e1bcb`). Verification metadata in `ARCHIVE_VERIFICATION.json` beside it.
+- Candidate `a8e31058d46e6037a48500130e80051fa8a37393`; production V4 `65cabdb553c9c162741453dcf3ae2f29c1e6fa25`; 64 aggregate artifact identities match frozen manifest and Git tree sizes. SHA-256 manifest/evaluator matched independently.
+- V4 HTTP macro-F1 .681833, V5 L2 .625542; false-expense 3/80 vs 2/80. Release rejected; retain V4. The 120-row locked input remains owner-held and has now been consumed. No raw locked rows were accessed or published. No further fit, thresholds, model edits, merge or deploy.
+- A1 done; coordinator merges only `research/v5/results/locked/*` into ml-v5 (keep centralized HANDOFF). Verify by fetching both aggregate archive and verification record at this branch HEAD.
