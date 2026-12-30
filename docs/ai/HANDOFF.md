@@ -30,3 +30,5 @@ Antrean `docs/ai/QUEUE.md` dibuat, gelombang pertama siap. Agent memakai brief d
 
 - M3.2 dan M4.1 merge A5 9a7a540d74c2ec6ec2a38bf35d70fb85982d151a; root clean worktree `python -m unittest discover -s tests -p 'test_v5_shap.py' -v` PASS 5/5; 144/144 panel tersedia cocok label, 6 FX bypass, 0 fabricated SHAP; rerun integrasi setelah A4. A5 suite 102 Python (101 pass, 1 skip) + Node22/22.
 - Root `node research/v5/regret/simulate.cjs /tmp/antive-regret-independent` dan gzip -n: 4/4 SHA256 byte-identik (results, summary, sensitivity, sessions.gz) pada 28,800 sesi, 5,346 jalur. Gate efisiensi negatif: current 5.34 vs fixed 5.3175 matched, shifted 5.3508 vs 5.33, uniform 5.3842 vs 5.3712, MAE 3.13/3.13/3.68; gunakan sebutan urutan pertanyaan berbasis perolehan informasi. Perubahan kategori 6.1541–12.8694% pada sensitivitas. Ini simulasi, bukan validasi perilaku.
+
+- Audit T1–T10 WIP tersimpan docs/ai/AUDIT_T1_T10.md, termasuk bukti dan batas; akhir G1 menunggu A1/A2/A3 serta review independen.
