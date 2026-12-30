@@ -1,0 +1,271 @@
+{
+  "candidate_id": "antive-v5-L2-C0.5-research-rejected-2026-12-30",
+  "release_status": "REJECTED_SAFETY_OPEN_REGRESSION; RESEARCH_EVALUATION_ONLY; KEEP_V4_PRODUCTION",
+  "model_path": "research/v5/results/final_fallback_L2/candidate/model_v5.json",
+  "background_path": "research/v5/results/final_fallback_L2/candidate/background_v5.json",
+  "model_bytes": [
+    "research/v5/results/final_fallback_L2/candidate/model_v5.json",
+    "research/v5/results/final_fallback_L2/candidate/background_v5.json"
+  ],
+  "artifacts": [
+    {
+      "path": "antive/__init__.py",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "path": "antive/ai/__init__.py",
+      "sha256": "6d051c7d94135ce059c007f081e12b38ea0cd4a7946cf861771da46446b74790"
+    },
+    {
+      "path": "antive/ai/currency_fx.py",
+      "sha256": "b4a7ddb8643a30868b668b557bb3aeed65d6487538531093b805a40048f0fd60"
+    },
+    {
+      "path": "antive/ai/drafts.py",
+      "sha256": "fa54d956eeae85cd559666e20d8e29d8d8ef247c08f5d4123d78da2861edd858"
+    },
+    {
+      "path": "antive/ai/english_drafts.py",
+      "sha256": "0a27b4ff106b69f3a019b137506203c960552814f8531f568e8e349d5b1a84ef"
+    },
+    {
+      "path": "antive/ai/explain/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "antive/ai/explain/antive_shap.py",
+      "sha256": "a5fba7ea0024edc351555bbed69777f01bbff261928ec107b57a7a99f78bfcbd"
+    },
+    {
+      "path": "antive/ai/explain/background.json",
+      "sha256": "91fe00408f3dde689926de62dda0a59745e3a97db6439a718af96130995ce9b3"
+    },
+    {
+      "path": "antive/ai/explain/background.sha256",
+      "sha256": "e18c3fa1934b6aada7c30c02543c3fdf4b75e09744f583d39d58d852660eef0a"
+    },
+    {
+      "path": "antive/ai/explain/contrast.py",
+      "sha256": "58406cdb8863a3b3565d58b7c7d9fc8c6f8de2a5e98d7a4ad7e6817f3e016f89"
+    },
+    {
+      "path": "antive/ai/extract.py",
+      "sha256": "89b237cd997e8a7f5f65b216f1f68e9ecbb75e2ca6920f1fc2fb032c1f56858e"
+    },
+    {
+      "path": "antive/ai/local.py",
+      "sha256": "8a9c1799b7fa27b580604f78f958ea61a0f93a38752cf1aa903ba8bd81f20f29"
+    },
+    {
+      "path": "antive/ai/ml/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "antive/ai/ml/amount_audit.py",
+      "sha256": "9db1c5b3386ae85da4f87c385f722de6a3bc5c0926e3a33049600709eea32110"
+    },
+    {
+      "path": "antive/ai/ml/antive_intent/__init__.py",
+      "sha256": "3ceb0af0afdd0439ea96b2b7774833eaae7b902179afec5c24c4df62559d19e0"
+    },
+    {
+      "path": "antive/ai/ml/antive_intent/model_v4.json",
+      "sha256": "e8271d20c0f372944a4e50b33a3eea2444093e221257714a356b322007858032"
+    },
+    {
+      "path": "antive/ai/ml/antive_intent/money.py",
+      "sha256": "e0a3b54b3e29d2ca93c3bb5a4aa5d662c0d7425d63971b0c049cbdc323a3298c"
+    },
+    {
+      "path": "antive/ai/ml/antive_intent/signals.py",
+      "sha256": "e4e9d204b9cf0637989207d18c4f9f3d80a8aaf56a5718e4bfbd4a0f455e6605"
+    },
+    {
+      "path": "antive/ai/ml/antive_intent/v3/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "antive/ai/ml/antive_intent/v3/amounts.py",
+      "sha256": "522d4fd20d9876270a3ed109d74ac948e1a7b8e162e61909b2d650779a6cc54a"
+    },
+    {
+      "path": "antive/ai/ml/antive_intent/v3/intent.py",
+      "sha256": "e4f2975741e14c0b119a31b3ea13fea262069f5e8babee71d191c57620e55a74"
+    },
+    {
+      "path": "antive/ai/ml/guarded.py",
+      "sha256": "87458a33beedfb96d1ff6c88acef831a31b185e05659398f93a774affcb0ef4b"
+    },
+    {
+      "path": "antive/ai/ml/u1_snapshot/__init__.py",
+      "sha256": "eaedc7324e0f0ad77d52ddaf0fd1115b9c6a954ee6b0c0409b642646d0e3805e"
+    },
+    {
+      "path": "antive/ai/ml/u1_snapshot/amount_audit.py",
+      "sha256": "2069f05de0883e929c0632e8a7bbe632238ddb4ca1502355a2243ffc3281dd6f"
+    },
+    {
+      "path": "antive/ai/ml/u1_snapshot/universal_intent.py",
+      "sha256": "94b6712bde6f90ca03d2862e94a50755c52df6ebe42c5c3dee61dc1096b0bc45"
+    },
+    {
+      "path": "antive/ai/ml/universal_intent.py",
+      "sha256": "98bb146e4e52a319da0e40530630a108937d54d7993815aa9707b72882d1b4f3"
+    },
+    {
+      "path": "antive/ai/paid_rules.py",
+      "sha256": "7a9925fc22630babd2cb9bf91d91a37811ce2a0228e9f3a777088db1dd6157b2"
+    },
+    {
+      "path": "antive/ai/rag/__init__.py",
+      "sha256": "94154daa89a2cbe67e851d7242a617679b8f8ffe9f9034ce8c39b946db322456"
+    },
+    {
+      "path": "antive/ai/rag/antive_guidance.py",
+      "sha256": "7fcf691cc21d0ca08d689759a9695757c347abf6096f82942ae0c7ac19042641"
+    },
+    {
+      "path": "antive/ai/rag/descriptors.json",
+      "sha256": "01c732b7561c37c71ea7e941141f732b6174a0855294a9afe07257adb1ab99c7"
+    },
+    {
+      "path": "antive/ai/rag/evidence.json",
+      "sha256": "7e8d16c359c8611a000bb5fa8926fac67722ee0e835932cb73c2d4786bc2d855"
+    },
+    {
+      "path": "antive/ai/rag/supplement.json",
+      "sha256": "7eefdeb423a4b6a831b18ab6081a91527f62b54ddd95cc023c62618763f7d096"
+    },
+    {
+      "path": "antive/ai/risk.py",
+      "sha256": "c84a92c0bddeb75000fc8903d35005932f930f2899c2c530b9a673f9c0c6f03f"
+    },
+    {
+      "path": "antive/ai/web.py",
+      "sha256": "b0b02b4659c1470874684d7b7379bab25aef6e8d8f259a07dda1d5772992feaa"
+    },
+    {
+      "path": "antive/budget.py",
+      "sha256": "c2d9b6ef51985b5f969b2c45b75f6b8ba6692c3a7b27982e5d8bc9a162700e13"
+    },
+    {
+      "path": "antive/guidance.py",
+      "sha256": "c11a19773a2548a9cc478c98df7fc0196cec9fd86d0e954ea60bee29a1137f28"
+    },
+    {
+      "path": "antive/impulse.py",
+      "sha256": "7b1604b91d1947fe56198b247581c62ccfe3ce464acd4dd28db7895b5a7cd1a3"
+    },
+    {
+      "path": "antive/intent.py",
+      "sha256": "f671cba20004f3b7f2a16e9607457761dd443a0d8f08fb9f5953fed9b508cf8d"
+    },
+    {
+      "path": "antive/ocr.py",
+      "sha256": "2fdf6de7926132f1877850054c7eee6bfebdcb6145b5a033ddae3ec5c20afd12"
+    },
+    {
+      "path": "antive/parser.py",
+      "sha256": "e7196c32fa873a27edffd580315909a21570b17e5f65666383028d114c5f17e2"
+    },
+    {
+      "path": "antive/profiles.py",
+      "sha256": "6dba347b76177ed3fbb37fd0752fd9502e8e957e18a8a020675fa545d4e4968a"
+    },
+    {
+      "path": "antive/rag.py",
+      "sha256": "a2556949715cf2f7772451b25fee2b902e36e3cb739ed3b92651e4cc17fb4432"
+    },
+    {
+      "path": "app.py",
+      "sha256": "cf557c00c3c74659b2e851469afb232215d23fbb799257dfaa3473f4982b093e"
+    },
+    {
+      "path": "backend/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "backend/app.py",
+      "sha256": "3a952bbdba861e07409bf231ee938fa79eeec8cdeb4161b88c7a84a38a339c5b"
+    },
+    {
+      "path": "backend/main.py",
+      "sha256": "86da5c12c9728fc3a8acd003dd610c7d2dfebac0adc69f23ec82185d70e56f40"
+    },
+    {
+      "path": "backend/receipts.py",
+      "sha256": "cb5568c3391ffd0bfbe34d1719a2666af18cba17d06897366a89a477f7f9d156"
+    },
+    {
+      "path": "backend/requirements-ocr.txt",
+      "sha256": "78e06bde83a056dc2acee7c8087cfd80b018eb4ff831cd553544027c0d8e53b6"
+    },
+    {
+      "path": "backend/requirements.txt",
+      "sha256": "40b89ce6b54f4f7d063f232bc64f1069a6271c0d6f2632527b3bf651e2dd72cf"
+    },
+    {
+      "path": "backend/store.py",
+      "sha256": "ee29a25c2fc6743d08a568c5f38a7db1c0d7cd0dc612726157f86e25f30624fc"
+    },
+    {
+      "path": "docs/ai/EVAL_PROTOCOL.md",
+      "sha256": "49bc19df663d31f14738c924ff1f8a68e33d4f8742e1a3c245e8d828409c9aa5"
+    },
+    {
+      "path": "research/v5/configs/final_selection_fallback_L2.json",
+      "sha256": "119deff9b2c4e1a4c321716a6d67933f308ba93ad052a1df363902ce758c251c"
+    },
+    {
+      "path": "research/v5/configs/requirements-ml.txt",
+      "sha256": "cfa889a8d30e9997012f953793fae40cb3bed01d74c29f5dea7b986387bdeea2"
+    },
+    {
+      "path": "research/v5/configs/training.json",
+      "sha256": "2e2a839d10566eb2cb5f84b60882471320a9568bc22980530d92e722e3ce5683"
+    },
+    {
+      "path": "research/v5/data/intent_corpus.csv",
+      "sha256": "dd23e638b6809d978b5cfb85a00129f8fd1bc29ce54024a8da05f806c894e878"
+    },
+    {
+      "path": "research/v5/evaluate_locked.py",
+      "sha256": "94ac43b12a8633cfa3ed0bbda52cff6a7b480c0d0cf37ddcbdfc2ce4480b36e5"
+    },
+    {
+      "path": "research/v5/results/final_fallback_L2/candidate/background_v5.json",
+      "sha256": "5bcc588239836c21e2e5177b1b2ce876f9d340e99e631b2490b1ae81b7735027"
+    },
+    {
+      "path": "research/v5/results/final_fallback_L2/candidate/calibration_export.json",
+      "sha256": "18591086b2e125de67340f7102bb1644f68df57e5dfb3e4a6eae061df9d7ce77"
+    },
+    {
+      "path": "research/v5/results/final_fallback_L2/candidate/model_v5.json",
+      "sha256": "3fb6da255762cf27a2aec010089b66fd429c5f06924263ee01fba7eb3a978c98"
+    },
+    {
+      "path": "research/v5/results/final_fallback_L2/final_export_report.json",
+      "sha256": "bfc91238f85402ec3858fc4904f614a62cd92c3f36bf464324a9715961b76dd2"
+    },
+    {
+      "path": "research/v5/results/final_fallback_L2/full_train_calibration.json",
+      "sha256": "48b783fd8ed7fbc4f3c23ac0382b920a59e0b3977e6ce7dac8627d2f9c931433"
+    },
+    {
+      "path": "research/v5/src/eval_metrics.py",
+      "sha256": "079d83874aecf095bb838e1e4681ecfff010384354ade4e18bb2d09009330a56"
+    },
+    {
+      "path": "research/v5/src/runtime.py",
+      "sha256": "b82014cdbafbb600d30128784d75f259df3cf049b04bce4a670535c5c7f15ab4"
+    },
+    {
+      "path": "vercel.json",
+      "sha256": "20cd8b1642efff94c866c7fddefd9ec74f486931da92906c8eb0c177db0a0f18"
+    }
+  ],
+  "gate1_commit": "710dc60a674f278e93ad538f01f9c7760bdea774",
+  "selection_commit": "33f70392b4e6d927b8332378149922916bda0f03",
+  "locked_set_accessed": false
+}

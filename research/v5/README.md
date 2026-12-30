@@ -1,6 +1,6 @@
-# Antive V5 research — reproducibility WIP
+# Antive V5 research — reproducibility and research-only rejected candidate
 
-**Do not run on a locked set.** G1 `710dc60a674f278e93ad538f01f9c7760bdea774` passed 30 Dec 2026. No new V5 release; active development.
+**Dot did not run any locked set. Only owner/Claude may run the frozen research-only artifact against their private locked file.** G1 `710dc60a674f278e93ad538f01f9c7760bdea774` passed 30 Dec 2026. No new V5 release; active development.
 
 - Corpus SHA256 `dd23e638b6809d978b5cfb85a00129f8fd1bc29ce54024a8da05f806c894e878`
 - Protocol SHA256 `49bc19df663d31f14738c924ff1f8a68e33d4f8742e1a3c245e8d828409c9aa5`
@@ -31,3 +31,12 @@ python -m research.v5.src.train --input research/v5/data/intent_corpus.csv \
   --output research/v5/results/oof --systems B2,L1 --outer-fold 1
 ```
 A3 calibration uses selected inner OOF, not outer. A5 full HTTP stage evaluator uses scoped development calibration artifacts only. Exact one-command end-to-end reproduction and final freeze instructions will be provided once measured systems/ablations finish. No final RESULTS report yet.
+
+## Verified archived replay and separate full refit
+```sh
+python -B -m research.v5.audit.reproduce --output /tmp/antive-evidence-replay
+```
+Strict fresh detached checkout on 2836820 verified 43 checks exit0, missing=[] (A6); includes 75 ablation/raw/cal/HTTP, both final candidates, both false-expense gate booleans=false, slot/OCR/Regret. This reconstructs metrics from preserved raw evidence, not a second full fit. See [FULL_REFIT_GUIDE](wip/FULL_REFIT_GUIDE.md) and `python -m research.v5.src.reproduce_training --self-test`, `--plan --output /tmp/antive-refit --baseline-root /tmp/antive-v4-baseline`. Actual `--refit --selection both` is documented, full rerun not executed, no claim bit parity.
+
+## Claude/owner-only locked evaluation
+Checkout exact frozen manifest commit provided by coordinator. Verify private locked file SHA256 locally; then `python -m research.v5.evaluate_locked --input <private-locked.csv> --systems v4,v5 --locked --set-name owner_locked --output <private-output.json>`. Never add input or row-level output to this public repo (aggregate only with explicit approval). V4 baseline exact65cabdb, candidate L2 rejected research-only. The evaluator gives experimental evidence; no deployment or automatic release decision. Existing open regression safety criterion already false; no re-tuning or third candidate after output.

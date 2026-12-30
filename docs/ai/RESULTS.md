@@ -1,6 +1,6 @@
-# Hasil Antive V5 — development WIP (belum Gate 2 / M5)
+# Hasil Antive V5 — research evidence, release rejected; locked evaluation pending
 
-Diperiksa independen A6 dari raw/archive/HTTP row predictions, **bukan uji terkunci**. Seluruh 1500 contoh OOF berasal dari fit split sintetis (300 keluarga; 5 fold grup, masing-masing 300 heldout, 150 dev terbuka tambahan tidak dipakai di sini). CI macro-F1 bootstrap per family 5000 seed1216; false expense CI Wilson dan denominator 1000 nonexpense. Jangan mencampur angka raw/thresh/guard/HTTP maupun kelompok data. Tidak ada keputusan release.
+Diperiksa independen A6 dari raw/archive/HTTP row predictions, **bukan uji terkunci**. Gate2 evidence complete pending frozen smoke; V5 release rejected (both trials). Seluruh 1500 contoh OOF berasal dari fit split sintetis (300 keluarga; 5 fold grup, masing-masing 300 heldout, 150 dev terbuka tambahan tidak dipakai di sini). CI macro-F1 bootstrap per family 5000 seed1216; false expense CI Wilson dan denominator 1000 nonexpense. Jangan mencampur angka raw/thresh/guard/HTTP maupun kelompok data. Tidak ada keputusan release.
 
 ## M0 dan M1
 Fit V4 asli 4089, dev466, training script/grid/runtime, U3 dan XGBoost archive pulih exact SHA. V4 historical dev predictions/grid/fit/dev file hasil retrain byte identik, model weight file berbeda pada FP last bits max 1.27343e-13 (coefficient), prediction probabilities max drift 1.17462e-13. Model produksi asli tetap. V4 historical dev macro-F1 .919329, 428/466, FE0/311 (tuning, bukan holdout). Original training metadata 6 model fits ×20 thresholds =120 pairs. Model/prompt dan chronology tidak diketahui. Old 72, V4b additional240/bobot/background, OCR40×5 lama belum ditemukan. Reconstructed historical 150: raw .919663, threshold .920699, guard .880020, original HTTP .841037; patch parser `dong` enam kasus → HTTP .880020, false-expense tetap0/100. [Audit](AUDIT_T1_T10.md), [provenance](MODEL_CARD_V4.md), [history](TRAINING_HISTORY.md). 
@@ -54,4 +54,22 @@ All 75 variant nested fold fits plus five L1 reference complete remote, independ
 - Impulsivity model no training, [prospective protocol](IMPULSIVITY_STUDY_PROTOCOL.md) only. No measured effect on actual spending.
 
 ## M5
-Final L1 C2 actual candidate complete; T .97661770035, purchase threshold .55, expense .85, 3,509,912 bytes; p95 predictor 7.239ms (250 warmed, CI [6.309,8.844]), actual local HTTP p95 21.73ms. SHAP operational 660/660 exact. **L1 FAILED open regression safety**: old150 FE0/100, recovered466 2/311 vs V4 0/311, U3 0/80, new dev150 2/100 vs V4 0/100. Old150 V4→L1 HTTP .8410→.7812, recovered .8817→.8313, U3 .9751→.9668, new dev .7464→.8243. No false-expense introduced by FX patch, four originate raw expense retained through guards. All artifacts kept; no frozen manifest or locked data. D06 predeclared next ranked fallback L2 C=.5 one attempt before freeze, no changing protocol thresholds/rules or training data, no further if safety fails. A3 fallback active. Model not swapped, no merge to main. Claude alone evaluates 120 locked cases after one candidate frozen. Final score/CI, safety, recall, runtime/size, SHA and decision TBD.
+Final L1 C2 actual candidate complete; T .97661770035, purchase threshold .55, expense .85, 3,509,912 bytes; p95 predictor 7.239ms (250 warmed, CI [6.309,8.844]), actual local HTTP p95 21.73ms. SHAP operational 660/660 exact. **L1 FAILED open regression safety**: old150 FE0/100, recovered466 2/311 vs V4 0/311, U3 0/80, new dev150 2/100 vs V4 0/100. Old150 V4→L1 HTTP .8410→.7812, recovered .8817→.8313, U3 .9751→.9668, new dev .7464→.8243. No false-expense introduced by FX patch, four originate raw expense retained through guards. All artifacts kept; no frozen manifest or locked data. D06 predeclared next ranked fallback L2 C=.5 executed once on the same G1 data/protocol without guard/threshold retuning. **Both candidates rejected for release**; no further training. See exact comparison below.
+
+### Final fallback actual open HTTP (same offline replay context; n886 per system)
+| Set | V4 macro-F1 | L1 | L2 | V4 FE | L1 FE | L2 FE |
+|---|---:|---:|---:|---:|---:|---:|
+| old 150 | .841037 | .7812 | .776544 | 0/100 | 0/100 | 0/100 |
+| recovered 466 dev | .881675 | .8313 | .821972 | 0/311 | 2/311 | 1/311 |
+| U3 regression 120 | .975102 | .9668 | .966768 | 0/80 | 0/80 | 0/80 |
+| new dev 150 | .746394 | .8243 | .805280 | 0/100 | 2/100 | 2/100 |
+
+Source `research/v5/shap/final_l1/open_regression_summary.json`, `final_l2/open_regression_summary.json`, paired per-set CI and all row traces in gzip archive; A6 independent 886 exact memberships, 20 paired CI, Wilson FE. These open data are not locked. **No V5 eligible** since independent release rule no more false-expense on regression fails already. Mechanisms incoming transfer and self-account balance movement, see [ERROR_ANALYSIS](ERROR_ANALYSIS.md). No third candidate or threshold/guard adjustment.
+
+| Actual final candidate | model+SHAP bytes | p95 predictor (95% bootstrap, ms) | p95 local HTTP | SHAP exact operational | status |
+|---|---:|---:|---:|---:|---|
+| L1 C2 | 3509912 | 7.239076 [6.309,8.844] | 21.730269 ms | 660/660 | safety FAIL |
+| L2 C.5 | 252555 | 24.875754 [20.762566,38.538471] | 88.531485 ms | 660/660 | safety FAIL |
+Benchmarks 250 warm predictor observations each, same shared AMD EPYC host but different moment load; smaller not proven faster, max L2 predictor302.35ms retained. Size/p95 below thresholds does not override safety. Operational perturbation L2 top deletion advantage45/50, mean delta2.935924 CI[2.481204,3.390643]; item/amount no final changes, negation/time50/50 each. All 886/886 regression SHAP match final HTTP for each candidate. 
+
+**Final decision (pre-locked): V4 remains production.** L2 is frozen as a rejected **research-only** artifact for requested independent Claude evaluation. It is not a release candidate. Locked macro-F1/CI, class recall and false-expense remain UNTESTED until owner/Claude returns aggregate evidence. Even if locked score high, failed regression criterion prohibits release. No merge main or deploy. Gate2 evidence strict clean replay verified 43 checks at 2836820 by A6; post-freeze synthetic smoke separately. Do not loosen or retune.

@@ -33,3 +33,6 @@ T1 ditemukan tepat: V4 fit, 466 dev, train.py, dependensi, model dan acuan SHAP,
 ### Penutup M0.1
 
 Fit, dev, skrip, model V4, runtime pendamping V3, hasil historis grid/dev, U3 120 dan hasil, 97 skenario XGB + kode/model/hasil: TERVERIFIKASI member asli dan dipasang sebagai arsip. 72 + slot, V4b 240/bobot/latar, OCR rotasi 40×5: TIDAK DITEMUKAN dalam Git/Library/riwayat/arsip yang dapat diakses (bukan set V5 terkunci). A3 secara independen mengonfirmasi hash 11 berkas dan konfigurasi 6×20, objective .953768. Tidak menyatakan percobaan telah dijalankan ulang. A6 dan koordinator verifikasi clone kemudian. Lanjut G1 hanya setelah syarat M0/M1 dipenuhi.
+
+## V5 30 Desember 2026 — setelah G1
+G1 pass 710dc60; nested five outer/three inner grouped 1500 training/300 families, 150 dev/30 distinct. All 30 primary raw, 20 calibrated,25 HTTP folds,75 ablation/curve folds; exact checkpoints. Selected L1 then next-ranked single L2 at D06 failure fallback; both final actual open regression FE > V4, rejected for release. L2 research-only manifest freezes exact model3fb6da25/background5bcc5882, not deployment. Claude locked pending. No post-open tuning or third candidate. See RESULTS and MODEL_CARD_V5.
