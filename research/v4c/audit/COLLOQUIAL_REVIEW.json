@@ -1,0 +1,168 @@
+{
+  "ai_by_label": {
+    "clarify": 215,
+    "expense": 216,
+    "purchase": 216
+  },
+  "ai_by_source": {
+    "ai_from_human_dev": 107,
+    "ai_scenario": 540
+  },
+  "checks": {
+    "all_ai": true,
+    "all_expected_source": true,
+    "contrast_no_dev_family": true,
+    "contrast_triplets": true,
+    "cross_family_near_zero": true,
+    "dev_hash_matches": true,
+    "history_no_overlap": true,
+    "ids_unique": true,
+    "min_families": true,
+    "min_label_counts": true,
+    "min_rows": true,
+    "normalized_unique": true,
+    "privacy_zero": true,
+    "sha_matches": true,
+    "v4_norm_unique": true,
+    "valid_lineage": true
+  },
+  "contrast_families": 180,
+  "cross_family": {
+    "max": 0.625,
+    "near": 0,
+    "pairs": 248876
+  },
+  "csv_sha256": "e317539405374e62242ff8e8cac0d028a43550bd7c67a74899b9d802234b8569",
+  "derived_families": 59,
+  "historical": {
+    "research/intent-examples.csv": {
+      "max_jaccard": 0.5555555555555556,
+      "n": 750,
+      "near_ge_0_8": 0,
+      "norm_overlap": 0,
+      "pairs": 485250,
+      "sha_match": true,
+      "v4_norm_overlap": 0
+    },
+    "research/v5/data/intent_corpus.csv": {
+      "max_jaccard": 0.5384615384615384,
+      "n": 1650,
+      "near_ge_0_8": 0,
+      "norm_overlap": 0,
+      "pairs": 1067550,
+      "sha_match": true,
+      "v4_norm_overlap": 0
+    },
+    "research/v5/slots/dev_slots.csv": {
+      "max_jaccard": 0.45454545454545453,
+      "n": 162,
+      "near_ge_0_8": 0,
+      "norm_overlap": 0,
+      "pairs": 104814,
+      "sha_match": true,
+      "v4_norm_overlap": 0
+    },
+    "research/v5/wip/archive/replay/experiments/u3/blind3/intent.jsonl": {
+      "max_jaccard": 0.4,
+      "n": 120,
+      "near_ge_0_8": 0,
+      "norm_overlap": 0,
+      "pairs": 77640,
+      "sha_match": true,
+      "v4_norm_overlap": 0
+    },
+    "research/v5/wip/archive/v4/tests/legacy_regression.csv": {
+      "max_jaccard": 0.38461538461538464,
+      "n": 156,
+      "near_ge_0_8": 0,
+      "norm_overlap": 0,
+      "pairs": 100932,
+      "sha_match": true,
+      "v4_norm_overlap": 0
+    },
+    "research/v5/wip/archive/v4/training/development.csv": {
+      "max_jaccard": 0.5,
+      "n": 466,
+      "near_ge_0_8": 0,
+      "norm_overlap": 0,
+      "pairs": 301502,
+      "sha_match": true,
+      "v4_norm_overlap": 0
+    },
+    "research/v5/wip/archive/v4/training/fit.csv": {
+      "max_jaccard": 0.5555555555555556,
+      "n": 4089,
+      "near_ge_0_8": 0,
+      "norm_overlap": 0,
+      "pairs": 2645583,
+      "sha_match": true,
+      "v4_norm_overlap": 0
+    },
+    "research/v5/wip/archive/v4/training/v3_dev.csv": {
+      "max_jaccard": 0.5,
+      "n": 406,
+      "near_ge_0_8": 0,
+      "norm_overlap": 0,
+      "pairs": 262682,
+      "sha_match": true,
+      "v4_norm_overlap": 0
+    },
+    "research/v5/wip/archive/v4/training/v3_train.csv": {
+      "max_jaccard": 0.5555555555555556,
+      "n": 3891,
+      "near_ge_0_8": 0,
+      "norm_overlap": 0,
+      "pairs": 2517477,
+      "sha_match": true,
+      "v4_norm_overlap": 0
+    }
+  },
+  "historical_pairs": 7563430,
+  "n_ai": 647,
+  "n_ai_families": 239,
+  "n_new": 707,
+  "n_new_families": 240,
+  "privacy_fields": {
+    "address": 0,
+    "card": 0,
+    "credential": 0,
+    "email": 0,
+    "labeled_identifier": 0,
+    "phone": 0,
+    "unlabeled_10digit": 0
+  },
+  "scope": "Read-only corpus/human_dev lineage and open-historical aggregate; no human_val access, no evaluation.",
+  "val_overlap": {
+    "source": "A2 aggregate, not independently recomputed by A6",
+    "near_ge_0_8": 0,
+    "exact": 0,
+    "max_masked_jaccard": 0.4166666666666667
+  },
+  "status": "PASS_CORPUS_ONLY; OOF_PLAN_PENDING",
+  "synthetic_published_artifacts": {
+    "commit": "fdb4c6bc36193972f70b6377ab5e9cb1334a7118",
+    "files": {
+      "colloquial_audit.json": {
+        "bytes": 3818,
+        "sha256": "7c99b9e4d4ad9a736b80babb66e2509eafa6710c4b8ee93bd4449c047ea1ee8b",
+        "match": true
+      },
+      "colloquial_derived.psv": {
+        "bytes": 7541,
+        "sha256": "598050fa46ba399e15964eea539cb203cf5bde884bdb28b1db2a421e128af839",
+        "match": true
+      },
+      "colloquial_scenarios.psv": {
+        "bytes": 32140,
+        "sha256": "334887aa56c228f7f68afe3cdcd1af9081383786c3c4e7291febd913035f4c98",
+        "match": true
+      },
+      "colloquial_train.csv": {
+        "bytes": 86790,
+        "sha256": "e317539405374e62242ff8e8cac0d028a43550bd7c67a74899b9d802234b8569",
+        "match": true
+      }
+    },
+    "all_match": true
+  }
+}
