@@ -1,5 +1,5 @@
-# A1 handoff — G1 approved, M2.1 starting
-- G1 approved by coordinator at 710dc60a674f278e93ad538f01f9c7760bdea774; corpus dd23e638b6809d978b5cfb85a00129f8fd1bc29ce54024a8da05f806c894e878; protocol 49bc19df663d31f14738c924ff1f8a68e33d4f8742e1a3c245e8d828409c9aa5.
-- Training script/inputs on integration 4f06a43ef7e38d163d46968b2921e19766dfac01, A1 worktree; production frozen baseline 65cabdb553c9c162741453dcf3ae2f29c1e6fa25. Main unchanged. No locked data.
-- B0/B1/B2/L1 pending (outer folds 1–5). One CPU thread. Command: python -m research.v5.src.train --input research/v5/data/intent_corpus.csv --corpus-sha256 dd23e638b6809d978b5cfb85a00129f8fd1bc29ce54024a8da05f806c894e878 --protocol-sha256 49bc19df663d31f14738c924ff1f8a68e33d4f8742e1a3c245e8d828409c9aa5 --gate1-commit 710dc60a674f278e93ad538f01f9c7760bdea774 --output research/v5/results/oof --baseline-root <clean 65cabdb worktree> --systems B0,B1,B2,L1 --outer-fold 1
-- Each fold: raw checkpoint + selected inner OOF + grid + model/background hashes. A3 calibrates selected inner OOF only; outer eval stays fixed. A2 L2/L3/ablations. Candidate selection later by coordinator.
+# A1 handoff — post-G1, fold 1 complete
+- G1 gate 710dc60a674f278e93ad538f01f9c7760bdea774; corpus dd23e638b6809d978b5cfb85a00129f8fd1bc29ce54024a8da05f806c894e878; protocol 49bc19df663d31f14738c924ff1f8a68e33d4f8742e1a3c245e8d828409c9aa5.
+- Done B0/B1/B2/L1 fold1 exit0; results `research/v5/results/oof/FOLD_STATUS.md`, archives+manifest in checkpoints. Raw stage, not HTTP/calibrated. A3 reads exact restored paths and calibrates inner OOF only; A5 HTTP; A2 L2/L3.
+- Restore all via shared helper `python -B -m research.v5.src.ablation_checkpoint --root research/v5/results/oof restore-all`; verify manifests and complete hashes. Continue fold2…5 with command in TRAINING_DESIGN adjusting --outer-fold and frozen --baseline-root at 65cabdb. Source integration 4f06a43 unchanged.
+- No locked data, no main writes, no final candidate selection yet.

@@ -1,0 +1,35 @@
+{
+  "archive": "L1-outer_1.zip",
+  "archive_bytes": 929410,
+  "archive_sha256": "18a5d152fb289c2c804f0436089c1c32f4a82b1b24ad0a9e28bb9125b2e03632",
+  "fold": 1,
+  "kind": "fold",
+  "members": {
+    "L1/outer_1/background_raw.json": {
+      "bytes": 584720,
+      "sha256": "66024ce930be0b6a76b2b03214e2388469ac8563bbdbaf030fe24b74be3f315f"
+    },
+    "L1/outer_1/complete.json": {
+      "bytes": 1425,
+      "sha256": "51ce0453e9272fa161fe5a957f3b9eb32a8ba8109c902dda857ff82923632344"
+    },
+    "L1/outer_1/grid.json": {
+      "bytes": 2921,
+      "sha256": "4232684562a51ab98a0be2d56c69bd99332dd895a7a71bcee9a04acef611e93f"
+    },
+    "L1/outer_1/inner_oof.jsonl": {
+      "bytes": 617054,
+      "sha256": "16935d4fd73ea69edfd7c9ff780068b230634ff3833996cd5bdacf27dd180828"
+    },
+    "L1/outer_1/model_raw.json": {
+      "bytes": 2516504,
+      "sha256": "1e944d45884b6ff5a4716d8e9307153e6275f4a88265e1d4c8e0932ea0841c00"
+    },
+    "L1/outer_1/outer_eval.jsonl": {
+      "bytes": 155436,
+      "sha256": "f39f6d4999f57ffee825d93221203a1dc0d3faee1a9caad4ae1f164d58d9dcf4"
+    }
+  },
+  "schema": 1,
+  "system": "L1"
+}
