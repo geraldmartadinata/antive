@@ -1,0 +1,7 @@
+system,condition,eligible,correct,empty,wrong,error_count
+baseline,original,95,44,46,5,14
+baseline,resolution_40,95,52,39,4,0
+baseline,blur,95,51,43,1,5
+baseline,tilt_plus5,95,45,45,5,12
+baseline,photo_sim,95,52,39,4,0
+baseline,combined,475,244,212,19,31

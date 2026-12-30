@@ -1,0 +1,86 @@
+{
+  "metadata": {
+    "dataset_sha256": "c5432f920138d77ccc9565b747128d0c35d7e13ed7a4bbb762f97d7cf6f3a9d6",
+    "source_sha256": "6944328eaecc120389183cc28c4b8a411d471672d7e9af352fdd51e4e9cf7e76",
+    "rapidocr": "3.10.1",
+    "onnxruntime": "1.32.0",
+    "pillow": "12.3.0",
+    "numpy": "2.6.0",
+    "threads": 2,
+    "model_files": {
+      "PP-OCRv6_det_small.onnx": "090f04abcd9d9a7498bc4ebf677e4cb9bdce1fe4197ddb7e529f1ef44e1ff94f",
+      "PP-OCRv6_rec_small.onnx": "6f327246b50388f3c176ae304bd95767ea6dc0c9ae92153ef8cbe210b3c14884",
+      "ch_ppocr_mobile_v2.0_cls_mobile.onnx": "e47acedf663230f8863ff1ab0e64dd2d82b838fceb5957146dab185a89d6215c"
+    }
+  },
+  "complete": true,
+  "n": 280,
+  "checks": {
+    "0": {
+      "n": 40,
+      "before_status": {
+        "correct": 40
+      },
+      "after_status": {
+        "correct": 40
+      }
+    },
+    "-2": {
+      "n": 40,
+      "before_status": {
+        "correct": 40
+      },
+      "after_status": {
+        "correct": 40
+      }
+    },
+    "2": {
+      "n": 40,
+      "before_status": {
+        "correct": 40
+      },
+      "after_status": {
+        "correct": 40
+      }
+    },
+    "-5": {
+      "n": 40,
+      "before_status": {
+        "empty": 40
+      },
+      "after_status": {
+        "correct": 40
+      }
+    },
+    "5": {
+      "n": 40,
+      "before_status": {
+        "empty": 40
+      },
+      "after_status": {
+        "correct": 40
+      }
+    },
+    "-10": {
+      "n": 40,
+      "before_status": {
+        "empty": 10,
+        "wrong": 30
+      },
+      "after_status": {
+        "correct": 40
+      }
+    },
+    "10": {
+      "n": 40,
+      "before_status": {
+        "empty": 40
+      },
+      "after_status": {
+        "correct": 40
+      }
+    }
+  },
+  "acceptance": true,
+  "note": "Each image recognized once using RapidOCR, both geometries parsed from identical OCR boxes; timings include detector+recognizer, not production wall time."
+}

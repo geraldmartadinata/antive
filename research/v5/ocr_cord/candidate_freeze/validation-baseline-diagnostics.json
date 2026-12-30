@@ -1,0 +1,122 @@
+{
+  "n_records": 500,
+  "scope": "validation only",
+  "conditions": {
+    "original": {
+      "correct": 52,
+      "upload_rejection": 14,
+      "label_total_unrecognized": 19,
+      "ocr_total_unreadable_or_not_detected": 6,
+      "row_association": 3,
+      "multiple_competing_amounts": 1,
+      "excluded": 2,
+      "other_gold_not_linked_to_total": 3
+    },
+    "resolution_40": {
+      "correct": 63,
+      "label_total_unrecognized": 19,
+      "row_association": 8,
+      "multiple_competing_amounts": 1,
+      "other_gold_not_linked_to_total": 4,
+      "excluded": 2,
+      "ocr_total_unreadable_or_not_detected": 3
+    },
+    "blur": {
+      "correct": 58,
+      "upload_rejection": 8,
+      "label_total_unrecognized": 18,
+      "ocr_total_unreadable_or_not_detected": 6,
+      "row_association": 4,
+      "multiple_competing_amounts": 1,
+      "excluded": 2,
+      "other_gold_not_linked_to_total": 3
+    },
+    "tilt_plus5": {
+      "correct": 53,
+      "upload_rejection": 13,
+      "other_gold_not_linked_to_total": 4,
+      "ocr_total_unreadable_or_not_detected": 5,
+      "label_total_unrecognized": 18,
+      "multiple_competing_amounts": 1,
+      "row_association": 4,
+      "excluded": 2
+    },
+    "photo_sim": {
+      "correct": 63,
+      "label_total_unrecognized": 20,
+      "row_association": 5,
+      "multiple_competing_amounts": 1,
+      "excluded": 2,
+      "ocr_total_unreadable_or_not_detected": 4,
+      "other_gold_not_linked_to_total": 5
+    }
+  },
+  "http_codes": {
+    "original": {
+      "200": 86,
+      "413": 14
+    },
+    "resolution_40": {
+      "200": 100
+    },
+    "blur": {
+      "200": 92,
+      "413": 8
+    },
+    "tilt_plus5": {
+      "200": 87,
+      "413": 13
+    },
+    "photo_sim": {
+      "200": 100
+    }
+  },
+  "error_secondary_tags": {
+    "upload_rejection": {},
+    "label_total_unrecognized": {
+      "exact_gold_in_grouped_rows": 94,
+      "payment_cash_change": 63,
+      "total_umum": 74,
+      "final_total": 25,
+      "subtotal": 43,
+      "total_items": 5,
+      "total_bayar": 5
+    },
+    "ocr_total_unreadable_or_not_detected": {
+      "pred_matches_payment_row": 1,
+      "recognized_total_cell_anywhere": 17,
+      "recognized_total_label_anywhere": 15
+    },
+    "row_association": {
+      "exact_gold_in_grouped_rows": 24,
+      "payment_cash_change": 22,
+      "recognized_total_cell_anywhere": 24,
+      "recognized_total_cell_same_row": 11,
+      "total_umum": 24,
+      "recognized_total_adjacent_row": 9,
+      "recognized_total_label_anywhere": 10,
+      "subtotal": 2,
+      "recognized_total_same_row": 1,
+      "same_row_extra_tokens": 1,
+      "total_items": 1
+    },
+    "multiple_competing_amounts": {
+      "exact_gold_in_grouped_rows": 5,
+      "recognized_total_adjacent_row": 5,
+      "recognized_total_cell_anywhere": 5,
+      "recognized_total_cell_same_row": 5,
+      "recognized_total_label_anywhere": 5,
+      "recognized_total_same_row": 5,
+      "total_umum": 5,
+      "valid_total_candidate": 5
+    },
+    "other_gold_not_linked_to_total": {
+      "exact_gold_in_grouped_rows": 19,
+      "payment_cash_change": 14,
+      "subtotal": 7,
+      "recognized_total_cell_anywhere": 2,
+      "recognized_total_label_anywhere": 1,
+      "total_umum": 2
+    }
+  }
+}

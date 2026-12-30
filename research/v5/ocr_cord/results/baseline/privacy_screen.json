@@ -1,0 +1,8 @@
+{
+  "scope": "Numeric-only private result; conservative proposed public-value redaction, not evidence of PII. Preserve actual numbers privately and aggregate status unchanged. Apply same policy to both baseline/candidate after freeze.",
+  "rule": "Flag >=9 digits, 8+ digits starting 8, or wrong prediction >=7 digits; never print flagged values.",
+  "reviewed_rows": 500,
+  "flagged_gold_count": 0,
+  "flagged_pred_count": 0,
+  "raw_ocr_or_images_present": false
+}
