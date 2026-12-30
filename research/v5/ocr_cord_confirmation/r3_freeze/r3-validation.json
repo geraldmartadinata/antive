@@ -1,0 +1,140 @@
+{
+  "scope": "validation only; rules-only replay; no held-out access",
+  "complete": true,
+  "cache_sha256": "c9f37d35f32ee8b74dfa63d4e60192b0e9fe1b78260bdef8fb7ad47e600d1c8a",
+  "candidate_source_sha256": "2065c051ddf4134bb27720f594f5b9fdb9dff106b4a2c4105b8cd72a48007680",
+  "conditions": {
+    "original": {
+      "baseline": {
+        "correct": 52,
+        "http_or_upload": 14,
+        "empty": 28,
+        "wrong": 4,
+        "excluded": 2
+      },
+      "candidate": {
+        "correct": 64,
+        "http_or_upload": 14,
+        "wrong": 4,
+        "empty": 16,
+        "excluded": 2
+      },
+      "transitions": {
+        "correct->correct": 52,
+        "http_or_upload->http_or_upload": 14,
+        "empty->correct": 12,
+        "wrong->wrong": 4,
+        "empty->empty": 16,
+        "excluded->excluded": 2
+      },
+      "http_codes": {
+        "200": 86,
+        "413": 14
+      }
+    },
+    "resolution_40": {
+      "baseline": {
+        "correct": 63,
+        "empty": 34,
+        "wrong": 1,
+        "excluded": 2
+      },
+      "candidate": {
+        "correct": 76,
+        "empty": 21,
+        "wrong": 1,
+        "excluded": 2
+      },
+      "transitions": {
+        "correct->correct": 63,
+        "empty->correct": 13,
+        "empty->empty": 21,
+        "wrong->wrong": 1,
+        "excluded->excluded": 2
+      },
+      "http_codes": {
+        "200": 100
+      }
+    },
+    "blur": {
+      "baseline": {
+        "correct": 58,
+        "http_or_upload": 8,
+        "empty": 30,
+        "wrong": 2,
+        "excluded": 2
+      },
+      "candidate": {
+        "correct": 68,
+        "http_or_upload": 8,
+        "empty": 20,
+        "wrong": 2,
+        "excluded": 2
+      },
+      "transitions": {
+        "correct->correct": 58,
+        "http_or_upload->http_or_upload": 8,
+        "empty->correct": 10,
+        "empty->empty": 20,
+        "wrong->wrong": 2,
+        "excluded->excluded": 2
+      },
+      "http_codes": {
+        "200": 92,
+        "413": 8
+      }
+    },
+    "tilt_plus5": {
+      "baseline": {
+        "correct": 53,
+        "http_or_upload": 13,
+        "empty": 29,
+        "wrong": 3,
+        "excluded": 2
+      },
+      "candidate": {
+        "correct": 63,
+        "http_or_upload": 13,
+        "empty": 19,
+        "wrong": 3,
+        "excluded": 2
+      },
+      "transitions": {
+        "correct->correct": 53,
+        "http_or_upload->http_or_upload": 13,
+        "empty->empty": 19,
+        "wrong->wrong": 3,
+        "empty->correct": 10,
+        "excluded->excluded": 2
+      },
+      "http_codes": {
+        "200": 87,
+        "413": 13
+      }
+    },
+    "photo_sim": {
+      "baseline": {
+        "correct": 63,
+        "empty": 31,
+        "wrong": 4,
+        "excluded": 2
+      },
+      "candidate": {
+        "correct": 76,
+        "empty": 18,
+        "wrong": 4,
+        "excluded": 2
+      },
+      "transitions": {
+        "correct->correct": 63,
+        "empty->correct": 13,
+        "empty->empty": 18,
+        "wrong->wrong": 4,
+        "excluded->excluded": 2
+      },
+      "http_codes": {
+        "200": 100
+      }
+    }
+  }
+}

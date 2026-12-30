@@ -1,0 +1,99 @@
+{
+  "scope": "Frozen R3 source patches and validation-only aggregate/test evidence, plus preregistered confirmation input dedup aggregate (no OCR scores). No private bundle, receipt rows/IDs/image hashes/individual gold or predictions, images/OCR text, confirmation results or code applied.",
+  "local_candidate_commit": "a08c1d38a08af5d84e6036bf6669ba4a3ecb5a2f",
+  "tree": "3f309c6f75e1d4ece91ff2dcc58ab249695a0012",
+  "parent_r2": "978f2cbc599b053361ec5c80630e062f08170e72",
+  "exact_main": "176eb5332d204e23765d06d79ebf6f3573d43a84",
+  "candidate_ocr_sha256": "2065c051ddf4134bb27720f594f5b9fdb9dff106b4a2c4105b8cd72a48007680",
+  "candidate_fictional_tests_sha256": "9cffdb3e4fbeefeb7d2eecaf189c1b88942441c5212698b5c02f1b3d16058227",
+  "confirmation_protocol_commit": "00a2e98921ef2b795f5f7880d01fc1397b321494",
+  "confirmation_protocol_sha256": "52c297c72f9e648edd4b649e2b1923dcc9b4c69792b8cce6b0d6e15367b648df",
+  "engineering": {
+    "a6_fictional_probes": "36/36",
+    "a6_focused": "7/7",
+    "validation_only": {
+      "eligible": 490,
+      "baseline_correct": 289,
+      "r2_correct": 347,
+      "r3_correct": 347,
+      "wrong_each": 14,
+      "upload_rejection_each": 35,
+      "empty_to_correct": 58,
+      "same_cache_and_conditions": true
+    },
+    "synthetic_fictional_after_correct": 280,
+    "python": {
+      "run": 117,
+      "pass": 116,
+      "legacy_skip": 1
+    },
+    "node": {
+      "run": 22,
+      "pass": 22
+    },
+    "confirmation_selection_only": {
+      "drawn": 300,
+      "cross_split": 0,
+      "within_sample": 0,
+      "retained": 300
+    }
+  },
+  "publication_audit": {
+    "both_patches_reconstructed_identical_ocr_and_fictional_tests": true,
+    "source_compiles_without_execution": true,
+    "private_bundle_read_or_published": false,
+    "dataset_or_confirmation_private_results_accessed": false,
+    "privacy": "Scanned text source and aggregate files for recognized PII/credential/image/private path patterns and row-like JSON keys; one warning-only path redacted, no other modified content."
+  },
+  "files": {
+    "research/v5/ocr_cord_confirmation/r3_freeze/R3_REPORT.md": {
+      "sha256": "9151b269a0d3e9517266a8ea034553d8b0583a58c243451b3ff5fedc42f831e9",
+      "bytes": 4705,
+      "original_sha256": "9151b269a0d3e9517266a8ea034553d8b0583a58c243451b3ff5fedc42f831e9",
+      "original_bytes": 4705
+    },
+    "research/v5/ocr_cord_confirmation/r3_freeze/r3-from-main.patch": {
+      "sha256": "2ce553e956116db7a7b8c2007047eeeb82295dae83dad7775873fa46d2ece587",
+      "bytes": 10908,
+      "original_sha256": "2ce553e956116db7a7b8c2007047eeeb82295dae83dad7775873fa46d2ece587",
+      "original_bytes": 10908
+    },
+    "research/v5/ocr_cord_confirmation/r3_freeze/r3-from-r2.patch": {
+      "sha256": "0af40e81f88d8d25d8c10ac0ed5a02695d383dbbeab4e36a64e1bb3020069263",
+      "bytes": 5367,
+      "original_sha256": "0af40e81f88d8d25d8c10ac0ed5a02695d383dbbeab4e36a64e1bb3020069263",
+      "original_bytes": 5367
+    },
+    "research/v5/ocr_cord_confirmation/r3_freeze/r3-node-suite.log": {
+      "sha256": "9534deec9bca6d48db0aefa3f0faa6a0a5f49608c98e5ae3f41d204c0879baa0",
+      "bytes": 1930,
+      "original_sha256": "9534deec9bca6d48db0aefa3f0faa6a0a5f49608c98e5ae3f41d204c0879baa0",
+      "original_bytes": 1930
+    },
+    "research/v5/ocr_cord_confirmation/r3_freeze/r3-python-suite.log": {
+      "sha256": "938512dcc4f12e24c1c31f355288fe451da125d32a8b3b07894fd9c8a67632f4",
+      "bytes": 15324,
+      "original_sha256": "43a6ae43a66b23a59a76e48f94c69eef7b5fa7fb313ff3fc47659c1bbc4a5f52",
+      "original_bytes": 15343,
+      "redaction": "Only absolute environment path prefix in first FastAPI warning line replaced with portable placeholder; all other bytes including test/status/outcomes and warning text unchanged."
+    },
+    "research/v5/ocr_cord_confirmation/r3_freeze/r3-synthetic-summary.json": {
+      "sha256": "f58bab2da8eac83e78abcbfc0d8be152c6f996d334e721763bc4943303548288",
+      "bytes": 1923,
+      "original_sha256": "f58bab2da8eac83e78abcbfc0d8be152c6f996d334e721763bc4943303548288",
+      "original_bytes": 1923
+    },
+    "research/v5/ocr_cord_confirmation/r3_freeze/r3-validation.json": {
+      "sha256": "b3fa3817ee344a93d8c6fae683377087000670c2025d116d9ca9aa45d0c36ea2",
+      "bytes": 3099,
+      "original_sha256": "b3fa3817ee344a93d8c6fae683377087000670c2025d116d9ca9aa45d0c36ea2",
+      "original_bytes": 3099
+    },
+    "research/v5/ocr_cord_confirmation/r3_freeze/dedup-aggregate.json": {
+      "sha256": "9c30fdd463e643cca7cc40630f6e2009b2f9149ba8091f53b7502b496174a190",
+      "bytes": 235,
+      "original_sha256": "9c30fdd463e643cca7cc40630f6e2009b2f9149ba8091f53b7502b496174a190",
+      "original_bytes": 235
+    }
+  }
+}

@@ -1,0 +1,30 @@
+✔ new reflections score urge and pressure independently of planning (1.671931ms)
+✔ saved checks keep the index they were shown with (0.586074ms)
+✔ the same strong urge scores differently depending on the other answers (1.027539ms)
+✔ no single answer decides the band on any path (328.4699ms)
+✔ a more impulsive answer never lowers the index (857.917828ms)
+✔ payment and funding answers stay out of the index (1.216012ms)
+✔ shoes that broke today are an urgent need, not a high impulse signal (2.660251ms)
+✔ an urgent need stays low on every path and every item is asked once (77.630535ms)
+✔ accepts both printed rupiah conventions and rejects mixed grouping (6.937943ms)
+✔ uses a verified checkout total rather than financing or subtotal (29.730466ms)
+✔ offers conflicting invoice amounts without filling a draft (2.528581ms)
+✔ shows the order total alone when the reader also sees unpaired adjustments and prices (13.952028ms)
+✔ prefers the server's labeled total even if the same amount initially looked like an item price (9.161705ms)
+✔ suggests an explicit rupiah total if OCR missed one grouping dot (0.417219ms)
+✔ asks for basket confirmation when an invoice lists several items (16.980367ms)
+✔ classifies displayed promotion prices without using discounts or monthly payments (1.891351ms)
+✔ retains the scale in compact promotion prices (0.660353ms)
+✔ preserves ringgit cents and asks for confirmation on a Malaysian invoice (1.158563ms)
+✔ uses the ringgit marker when a second OCR pass reads the currency header (0.38561ms)
+✔ keeps currencies mixed on the same invoice out of implicit MYR conversion (0.276206ms)
+✔ does not interpret a number with unknown currency as rupiah (0.272318ms)
+✔ uses a readable edition prefix beside a detached OCR icon (7.99107ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2608.199675

@@ -1,0 +1,92 @@
+diff --git a/antive/ocr.py b/antive/ocr.py
+index 7d7b010..efaa1bb 100644
+--- a/antive/ocr.py
++++ b/antive/ocr.py
+@@ -151,10 +151,14 @@ def _rupiah(text: str) -> int | None:
+ 
+ 
+ _PAYMENT_FIELD = re.compile(r"\b(?:cash|tunai|change|kembalian)\b", re.I)
+-_NON_PAYABLE_PREFIX = re.compile(
+-    r"\b(?:sub(?:\s*total)?|item|qty|kuantitas|jumlah barang|barang|produk)\s*[:|.]?\s*$",
+-    re.I,
+-)
++# Recover a total in a merged row only after an isolated, plausible
++# quantity cell. Unknown words or monetary fields are not neutral evidence.
++_NEUTRAL_TOTAL_PREFIX = re.compile(r"[1-9]\d{0,2}")
++
++
++def _neutral_total_prefix(cells: list[Line]) -> bool:
++    return (len(cells) == 1
++            and _NEUTRAL_TOTAL_PREFIX.fullmatch(_text(cells)) is not None)
+ 
+ 
+ def _total_candidate(row: str, following: str, foreign: bool) -> tuple[int, int | None] | None:
+@@ -165,6 +169,7 @@ def _total_candidate(row: str, following: str, foreign: bool) -> tuple[int, int
+         tail = row[label.end():].strip(" :|")
+         # A standalone trailing label dot is a delimiter, not a decimal
+         # amount. A dot immediately followed by digits stays ambiguous.
++        dotted_label = re.match(r"^\.+(?=\s|$)", tail) is not None
+         tail = re.sub(r"^\.+(?=\s|$)", "", tail).strip(" :|")
+         if (not tail or tail.lower() in {"rp", "rp.", "idr"}) and _MONEY.fullmatch(following):
+             tail = f"{tail} {following}".strip()
+@@ -177,6 +182,11 @@ def _total_candidate(row: str, following: str, foreign: bool) -> tuple[int, int
+             if _MONEY.fullmatch(before):
+                 tail = before
+         amount = None
++        # After a dotted label, a short bare number could be punctuation,
++        # a count, or a broken decimal. Require explicit currency or an
++        # unambiguous amount form in this context, not a global price floor.
++        if dotted_label and re.fullmatch(r"\d{1,3}", tail):
++            return priority, None
+         if _MONEY.fullmatch(tail) and (not foreign or _IDR.search(tail)):
+             amount = _rupiah(tail)
+         return priority, amount
+@@ -198,8 +208,7 @@ def _total(rows: list[str], groups: list[list[Line]] | None = None) -> tuple[int
+             labels = [column for column, cell in enumerate(group)
+                       if any(pattern.match(_text([cell])) for _, pattern in _TOTAL)]
+             if len(labels) > 1:
+-                prefix = _text(group[:labels[0]])
+-                if _NON_PAYABLE_PREFIX.search(prefix) or _PAYMENT_FIELD.search(prefix):
++                if labels[0] and not _neutral_total_prefix(group[:labels[0]]):
+                     return None, "ambiguous_total"
+                 fields = [_total_candidate(_text(group[start:end]), "", foreign)
+                           for start, end in zip(labels, labels[1:] + [len(group)])]
+@@ -221,8 +230,7 @@ def _total(rows: list[str], groups: list[list[Line]] | None = None) -> tuple[int
+             cell = _text([group[column]])
+             if not any(pattern.match(cell) for _, pattern in _TOTAL):
+                 continue
+-            prefix = _text(group[:column])
+-            if _NON_PAYABLE_PREFIX.search(prefix) or _PAYMENT_FIELD.search(prefix):
++            if not _neutral_total_prefix(group[:column]):
+                 continue
+             anchored = _total_candidate(_text(group[column:]), "", foreign)
+             if anchored is not None and anchored[1] is not None:
+diff --git a/tests/test_ocr_cord_rules.py b/tests/test_ocr_cord_rules.py
+index d060e97..9e8a8e7 100644
+--- a/tests/test_ocr_cord_rules.py
++++ b/tests/test_ocr_cord_rules.py
+@@ -17,6 +17,24 @@ class TotalRuleTests(unittest.TestCase):
+         self.assertIsNone(payable(line("Sub",2),line("Total",80),line("Rp42.000",160)))
+         self.assertIsNone(payable(line("Item",2),line("Total",80),line("2",160)))
+         self.assertIsNone(payable(line("bonus point total 2")))
++    def test_middle_row_requires_positive_neutral_quantity(self):
++        for prefix in ("Diskon", "Pajak", "Hemat", "Service", "Discount", "Tax",
++                       "Saving", "Savings", "Service charge", "Other", "Rp2", "2.000"):
++            with self.subTest(prefix=prefix):
++                cells = (line(prefix,2),line("Total",80),line("5.000",160))
++                self.assertIsNone(payable(*cells))
++                self.assertEqual(payable(*cells,line("TOTAL 42.000",y=35)),42000)
++        self.assertEqual(payable(line("2",2),line("Total",80),line("42.000",160)),42000)
++        self.assertIsNone(payable(line("2",2),line("3",40),line("Total",80),line("42.000",160)))
++    def test_dotted_label_short_bare_value_requires_evidence(self):
++        for text in ("TOTAL. 3", "TOTAL . 99", "TOTAL. 999", "TOTAL. 3 CASH Rp50.000"):
++            with self.subTest(text=text):
++                self.assertIsNone(payable(line(text)))
++        self.assertIsNone(payable(line("TOTAL."),line("3",160)))
++        self.assertEqual(payable(line("TOTAL. Rp3")),3)
++        self.assertEqual(payable(line("TOTAL: 3")),3)
++        self.assertEqual(payable(line("TOTAL 3")),3)
++        self.assertEqual(payable(line("TOTAL. 3.000")),3000)
+     def test_payment_columns_not_payable_total(self):
+         self.assertEqual(payable(line("TOTAL"),line("Rp42.000",100),line("Cash",200),line("Rp50.000",260)),42000)
+         self.assertIsNone(payable(line("TOTAL CASH"),line("Rp50.000",160)))
