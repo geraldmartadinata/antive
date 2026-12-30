@@ -12,6 +12,7 @@ from itertools import combinations
 from datetime import date
 from hashlib import sha256
 from importlib.metadata import version
+from importlib.util import spec_from_file_location,module_from_spec
 import json
 from io import StringIO
 from math import isfinite
@@ -30,8 +31,8 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from research.v5.src.eval_metrics import LABELS, REPLICATES, paired_delta, summarize, wilson
-from research.v5.shap.audit_regression import SETS as LEGACY_SETS, load_cases as load_legacy
-from research.v4c.runtime import MODEL_LABELS
+from research.v5.shap.audit_regression import SETS as LEGACY_SETS, load_cases as load_legacy, FX as FIXED_FX
+MODEL_LABELS = ("clarify","expense","purchase")
 
 V4_SHA = "65cabdb553c9c162741453dcf3ae2f29c1e6fa25"
 DAY = date(2026, 12, 30)
@@ -289,16 +290,16 @@ def timings(values):
     return {"n": len(values), "p50_ms": median(values) if values else None, "p95_ms": p95(values)}
 
 
-def worker(root, system, manifest=MANIFEST, day=DAY, mode="native", want_probs=False):
+def worker(root, system, manifest=MANIFEST, day=DAY, mode="native", want_probs=False, thresholds=None):
     """Prevent ordinary Python socket egress during imports and ASGI inference."""
     def denied(*args, **kwargs):
         raise OSError("Network is disabled in offline evaluator")
     with patch("socket.socket.connect", denied), patch("socket.socket.connect_ex", denied), \
          patch("socket.create_connection", denied), patch("socket.getaddrinfo", denied):
-        return run_worker(root, system, manifest, day, mode, want_probs)
+        return run_worker(root, system, manifest, day, mode, want_probs, thresholds)
 
 
-def run_worker(root, system, manifest, day, mode, want_probs):
+def run_worker(root, system, manifest, day, mode, want_probs, thresholds):
     # Import actual code from the designated checkout, not from the evaluator repository.
     sys.path.insert(0, str(root))
     from fastapi.testclient import TestClient
@@ -312,10 +313,15 @@ def run_worker(root, system, manifest, day, mode, want_probs):
             raise ValueError("Counterfactual only allowed for candidate fold")
     else:
         artifacts = checked_manifest(root,manifest)
-        from research.v4c.runtime import evaluation_context
-        context = evaluation_context(artifacts["model_path"],artifacts["background_path"],mode=mode)
+        spec=spec_from_file_location("_v4c_exact_candidate_runtime",root/"research/v4c/runtime.py")
+        runtime=module_from_spec(spec)
+        spec.loader.exec_module(runtime)
+        context=runtime.evaluation_context(artifacts["model_path"],artifacts["background_path"],
+                                           mode=mode,thresholds=thresholds)
     fx_day = day
     reference = date.fromisoformat(currency_fx.AS_OF)
+    if any(getattr(currency_fx,k)!=v for k,v in FIXED_FX.items()):
+        raise ValueError("Frozen FX source differs from protocol")
     if reference > fx_day:
         raise ValueError("FX reference would use future data")
     cases = json.load(sys.stdin)
@@ -385,11 +391,13 @@ def run_worker(root, system, manifest, day, mode, want_probs):
             "rows":rows}
 
 
-def run_system(root, system, cases, evaluator_source=None, *, manifest=MANIFEST, day=DAY, mode="native", want_probs=False):
+def run_system(root, system, cases, evaluator_source=None, *, manifest=MANIFEST, day=DAY, mode="native", want_probs=False, thresholds=None):
     script = evaluator_source or Path(__file__).resolve()
     command = [sys.executable, "-I", "-B", str(script), "--_worker", system, "--_root", str(root), "--_manifest",manifest,"--_day",day.isoformat(),"--_mode",mode]
     if want_probs:
         command.append("--_probabilities")
+    if thresholds is not None:
+        command.extend(("--_thresholds",json.dumps(thresholds)))
     child = subprocess.run(command, cwd=root, input=json.dumps(cases, ensure_ascii=False), text=True,
                            stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     if child.returncode:
@@ -398,9 +406,18 @@ def run_system(root, system, cases, evaluator_source=None, *, manifest=MANIFEST,
     return json.loads(child.stdout)
 
 
+def prop_intervals(summary):
+    for i,label in enumerate(LABELS):
+        tp=summary["confusion"][i][i]
+        cls=summary["per_class"][label]
+        cls["recall"]["ci95_wilson"]=wilson(tp,cls["n_gold"])
+        cls["precision"]["ci95_wilson"]=wilson(tp,cls["n_predicted"])
+    return summary
+
+
 def system_report(result, replicates=REPLICATES):
     rows = result["rows"]
-    stages = {s:summarize(rows,s,replicates) for s in STAGES}
+    stages = {s:prop_intervals(summarize(rows,s,replicates)) for s in STAGES}
     transitions = {}
     for before, after in zip(STAGES, STAGES[1:]):
         paired = [r for r in rows if r["stages"][before] is not None and r["stages"][after] is not None]
@@ -411,8 +428,8 @@ def system_report(result, replicates=REPLICATES):
     # Non-FX metrics must exclude both recognized reference amounts and FX holds.
     nonfx = [r for r in rows if r["fx_status"] == "none"]
     scored = [r for r in rows if r["model_scored"]]
-    return {**{key:value for key,value in result.items() if key!="rows"}, "metrics":stages, "non_fx_http":summarize(nonfx,"http",replicates),
-            "model_scored_http":summarize(scored,"http",replicates),
+    return {**{key:value for key,value in result.items() if key!="rows"}, "metrics":stages, "non_fx_http":prop_intervals(summarize(nonfx,"http",replicates)),
+            "model_scored_http":prop_intervals(summarize(scored,"http",replicates)),
             "transitions":transitions,"errors_by_stage":dict(Counter(r["error_stage"] for r in rows if r["error_stage"])),
             "slots":{slot:slot_totals(rows,slot) for slot in SLOT_NAMES},
             "shap":{"n_model_scored":len(scored),"present":sum(r["shap_present"] for r in scored),
@@ -544,13 +561,15 @@ def main(argv=None):
     parser.add_argument("--_root",type=Path,help=argparse.SUPPRESS)
     parser.add_argument("--_manifest",default=MANIFEST,help=argparse.SUPPRESS)
     parser.add_argument("--_day",default=DAY.isoformat(),help=argparse.SUPPRESS)
-    parser.add_argument("--_mode",choices=("native","accept","clarify"),default="native",help=argparse.SUPPRESS)
+    parser.add_argument("--_mode",choices=("native","accept","clarify","threshold"),default="native",help=argparse.SUPPRESS)
     parser.add_argument("--_probabilities",action="store_true",help=argparse.SUPPRESS)
+    parser.add_argument("--_thresholds",help=argparse.SUPPRESS)
     args=parser.parse_args(argv)
     if args._worker:
         try:
             print(json.dumps(worker(args._root.resolve(),args._worker,args._manifest,
-                 date.fromisoformat(args._day),args._mode,args._probabilities),ensure_ascii=False,allow_nan=False))
+                 date.fromisoformat(args._day),args._mode,args._probabilities,
+                 json.loads(args._thresholds) if args._thresholds else None),ensure_ascii=False,allow_nan=False))
         except Exception as exc:
             print(f"Worker error: {type(exc).__name__}",file=sys.stderr)
             return 1
@@ -583,6 +602,11 @@ def main(argv=None):
                 raise ValueError("Locked evaluation requires new 60 rows, 20 per class and no development membership")
             if any(c["split"] in ("human_val","human_dev","colloquial_train") for c in cases):
                 raise ValueError("Development data requires isolated development evaluator")
+            if args.locked:
+                family_ids=[c["family_id"] for c in cases if c["family_id"]]
+                if family_ids and len(set(family_ids))!=len(cases):
+                    raise ValueError("Locked scenarios must be distinct")
+                cases=[{**c,"family_id":None} for c in cases] # gold-stratified row bootstrap
             reports,paired=run_cases(roots,cases,manifest=args.manifest,evaluator=evaluator)
             result={"schema":1,"endpoint":ENDPOINT,"set_name":args.set_name,
                     "evaluation_day":DAY.isoformat(),"input_sha256":input_hash,"evaluator_sha256":digest(evaluator),

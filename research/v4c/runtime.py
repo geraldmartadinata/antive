@@ -41,20 +41,27 @@ def checked_model(model, background, model_hash):
 
 
 @contextmanager
-def evaluation_context(model_path, background_path, *, mode="native"):
+def evaluation_context(model_path, background_path, *, mode="native", thresholds=None):
     """Patch only portable model/SHAP data access; native V4 pipeline unchanged.
 
     OOF-only counterfactual accept/clarify forks are explicit and never select
     labels from validation. Native mode uses the original decide and thresholds.
     """
-    if mode not in {"native","accept","clarify"}:
+    if mode not in {"native","accept","clarify","threshold"}:
         raise ValueError("Unrecognized evaluation mode")
     model_raw = (ROOT/model_path).read_bytes()
     background_raw = (ROOT/background_path).read_bytes()
     model_sha = sha256(model_raw).hexdigest()
     model,background = checked_model(json.loads(model_raw),json.loads(background_raw),model_sha)
-    if mode != "native":
+    if mode=="threshold":
+        if (not isinstance(thresholds,dict) or set(thresholds)!={"expense","purchase"}
+                or any(type(x) not in (float,int) or not math.isfinite(x) or not 0<=x<=1 for x in thresholds.values())):
+            raise ValueError("Invalid OOF-only direct thresholds")
+        model={**model,"thresholds":thresholds}
+    elif mode!="native":
         model = {**model, "thresholds":dict.fromkeys(("expense","purchase"),0.0 if mode=="accept" else 1.0)}
+    elif thresholds is not None:
+        raise ValueError("Threshold override not allowed in native mode")
     from antive.ai import drafts, web
     from antive.ai.explain import antive_shap as shap
     from antive.ai.ml import antive_intent as core
