@@ -77,3 +77,5 @@ A1 B0/B1/B2/L1, A2 L2/L3 + 10 ablations and learning curves, A3 fold-local calib
 - D06 candidate selection recorded before pooled results; use HTTP full-fold risks/cost and macro-F1, final C from inner grid aggregation; release gate immutable. No selection yet.
 
 - Work redistribution after first systems: A2 L2/L3 and LC10/25/50 (LC100 reuse L1), A1 once primary folds complete only_* five blocks ×5, A4 after slice tooling drop_* five blocks ×5. A2 owns pooled ablation/curve summary and CI. A3 calibrated fold exports, A5 full HTTP, A6 independent evidence. No grid reduction, archive path disjoint; checkpoints pushed each fold.
+
+- A6 clean restore B0/B1/B2/L1 fold2 exact hashes, metrics checked; 300 each. Raw/threshold distinct. Source 433d58a9f53835961a975f34f183cc3c1632c619.
