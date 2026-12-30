@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "date": "2026-12-30",
+  "archive_file": "research/v5/results/locked/hasil-uji-terkunci-agregat.json",
+  "archive_sha256": "2c855d43bd6a7ee7a5dd86aa0e07482484c51ee1270e162d1122becb769e1bcb",
+  "archive_bytes": 69661,
+  "source": "Owner-provided aggregate result; Claude evaluated the owner-held locked set once according to the companion report.",
+  "privacy_screen": {
+    "parsed_json": true,
+    "keys_inspected": 1630,
+    "string_leaves_inspected": 146,
+    "max_array_length": 3,
+    "findings": "Only aggregate statistics, stage transitions, 3-class labels, public artifact identifiers and environment metadata. No raw sentences, row identifiers/results, credentials or personal contact data observed.",
+    "not_accessed": "Locked input, local full report, original authored rows."
+  },
+  "immutable_identity": {
+    "reported_v4_commit": "65cabdb553c9c162741453dcf3ae2f29c1e6fa25",
+    "reported_v5_commit": "a8e31058d46e6037a48500130e80051fa8a37393",
+    "manifest_sha256": "3a6e79dc509e69aa064e80521e93a944cc32b80d1e63fba0745c4f0e810360e7",
+    "evaluator_sha256": "94ac43b12a8633cfa3ed0bbda52cff6a7b480c0d0cf37ddcbdfc2ce4480b36e5",
+    "independent_checks": "SHA-256 of frozen manifest and evaluator content fetched at exact candidate SHA; all 64 claimed artifact digests match manifest entries and all reported sizes equal Git tree blob sizes. V4 model/background blob SHAs equal between production and candidate commits. This cross-check does not rerun locked evaluation or independently hash owner-held data."
+  },
+  "owner_attested_input_sha256": "e98de26214a1817079e6f065422c08365cf5f0fd8843505600493b136381e461",
+  "owner_attested_prespecified_plan_sha256": "ca5222d699af89d3de7ad62274555174366d7efd722376f9d15c5acd0acbe034",
+  "held_out_set_consumed": true,
+  "release_decision": "REJECT V5 L2; retain V4 production. No further tuning, model selection or re-evaluation against the consumed locked set."
+}
