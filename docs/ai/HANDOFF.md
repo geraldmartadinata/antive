@@ -50,3 +50,5 @@ A4 verified drop_context-outer_1 ZIP f8d7ed7b91f676ddb061a3e1fdb4a1c23b01ec73b97
 A4 verified drop_event-outer_1 ZIP 7f5006e3fed821578b4d020915ff714a949af1072da299549e22808b955ca5dd size 909310; six members hash-checked. Resume with A2 pack/restore and work next missing fold. No locked data; source f65166f, G1 frozen.
 
 A4 verified drop_character-outer_2 ZIP 0d99b798d3271e64be61503afa4f26f92bb53b18e0e999f3f56b526b367d35d1 size 330739; six members hash-checked. Resume next missing fold.
+
+A4 verified drop_word-outer_2 ZIP d2b6832121435b9d1d0e6703f0d1402f1f22665efc7615cc299fc3022d89cb8c size 730859; six members hash-checked. Resume with A2 pack/restore and work next missing fold. No locked data; source f65166f, G1 frozen.
