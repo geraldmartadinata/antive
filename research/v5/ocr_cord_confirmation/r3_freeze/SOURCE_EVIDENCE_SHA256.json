@@ -94,6 +94,27 @@
       "bytes": 235,
       "original_sha256": "9c30fdd463e643cca7cc40630f6e2009b2f9149ba8091f53b7502b496174a190",
       "original_bytes": 235
+    },
+    "research/v5/ocr_cord_confirmation/r3_freeze/round3.patch": {
+      "sha256": "2ce553e956116db7a7b8c2007047eeeb82295dae83dad7775873fa46d2ece587",
+      "bytes": 10908,
+      "original_sha256": "2ce553e956116db7a7b8c2007047eeeb82295dae83dad7775873fa46d2ece587",
+      "original_bytes": 10908,
+      "alias_of": "research/v5/ocr_cord_confirmation/r3_freeze/r3-from-main.patch",
+      "same_git_blob": "4c0dc356704261aa29b2dcca58ee1f5bb485c846"
+    },
+    "research/v5/ocr_cord_confirmation/r3_freeze/RUN_AUTHORIZATION_PROVENANCE.json": {
+      "sha256": "b60a05f62f50f37686806157a443b65f02a85c0e699e40c90db20e6f2aa5d6f0",
+      "bytes": 2352,
+      "scope": "public authorization provenance only; private receipt not included"
     }
+  },
+  "pre_result_authorization_receipt": {
+    "path": "research/v5/ocr_cord_confirmation/r3_freeze/RUN_AUTHORIZATION_PROVENANCE.json",
+    "sha256": "b60a05f62f50f37686806157a443b65f02a85c0e699e40c90db20e6f2aa5d6f0",
+    "receipt_sha256": "4de83cdbdf5af393af0dc2e4ede9d90fc4f8af6456e6f0a0b8e7151e74e8517a",
+    "candidate_ocr_sha256": "2065c051ddf4134bb27720f594f5b9fdb9dff106b4a2c4105b8cd72a48007680",
+    "candidate_ocr_hash_equal": true,
+    "preceding_public_evidence_commit": "889c8fbd8e7268ae9f9acf95702b75084ed34b97"
   }
 }

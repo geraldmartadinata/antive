@@ -1,0 +1,51 @@
+{
+  "scope": "Pre-result source/authorization identity receipt only. No raw authorization, private paths, data, predictions, journals or scores.",
+  "decision": "OWNER_APPROVED_R3_ONE_SHOT",
+  "authorization_receipt_filename": "owner-authorization.json",
+  "authorization_receipt_sha256": "4de83cdbdf5af393af0dc2e4ede9d90fc4f8af6456e6f0a0b8e7151e74e8517a",
+  "candidate_commit": "a08c1d38a08af5d84e6036bf6669ba4a3ecb5a2f",
+  "exact_main": "176eb5332d204e23765d06d79ebf6f3573d43a84",
+  "protocol_commit": "00a2e98921ef2b795f5f7880d01fc1397b321494",
+  "protocol_sha256": "52c297c72f9e648edd4b649e2b1923dcc9b4c69792b8cce6b0d6e15367b648df",
+  "candidate_ocr_sha256": "2065c051ddf4134bb27720f594f5b9fdb9dff106b4a2c4105b8cd72a48007680",
+  "independently_measured_ocr_source_sha256": "2065c051ddf4134bb27720f594f5b9fdb9dff106b4a2c4105b8cd72a48007680",
+  "candidate_ocr_hash_equal": true,
+  "runtime_identity_checked_before_launch": true,
+  "verification_basis": "A5 verified exact receipt hash, decision, candidate_ocr_sha256 and runtime identity before launch. A3 independently reconstructed frozen source from both patches in prior source-only audit; A3 did not read private authorization or run data.",
+  "patch": {
+    "path": "round3.patch",
+    "alias_of": "r3-from-main.patch",
+    "sha256": "2ce553e956116db7a7b8c2007047eeeb82295dae83dad7775873fa46d2ece587",
+    "includes_fictional_tests": true,
+    "applied_to_ml_v5": false
+  },
+  "previous_public_evidence_commit": "889c8fbd8e7268ae9f9acf95702b75084ed34b97",
+  "previous_evidence": [
+    {
+      "path": "R3_REPORT.md",
+      "sha256": "9151b269a0d3e9517266a8ea034553d8b0583a58c243451b3ff5fedc42f831e9",
+      "bytes": 4705
+    },
+    {
+      "path": "r3-validation.json",
+      "sha256": "b3fa3817ee344a93d8c6fae683377087000670c2025d116d9ca9aa45d0c36ea2",
+      "bytes": 3099
+    },
+    {
+      "path": "r3-synthetic-summary.json",
+      "sha256": "f58bab2da8eac83e78abcbfc0d8be152c6f996d334e721763bc4943303548288",
+      "bytes": 1923
+    },
+    {
+      "path": "r3-python-suite.log",
+      "sha256": "938512dcc4f12e24c1c31f355288fe451da125d32a8b3b07894fd9c8a67632f4",
+      "bytes": 15324
+    },
+    {
+      "path": "r3-node-suite.log",
+      "sha256": "9534deec9bca6d48db0aefa3f0faa6a0a5f49608c98e5ae3f41d204c0879baa0",
+      "bytes": 1930
+    }
+  ],
+  "confirmation_scores_included": false
+}
