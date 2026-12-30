@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "system": "L2",
+  "C": 0.5,
+  "gate1_commit": "710dc60a674f278e93ad538f01f9c7760bdea774",
+  "corpus_sha256": "dd23e638b6809d978b5cfb85a00129f8fd1bc29ce54024a8da05f806c894e878",
+  "protocol_sha256": "49bc19df663d31f14738c924ff1f8a68e33d4f8742e1a3c245e8d828409c9aa5",
+  "original_selection_commit": "9de9da3b695857c37e92727f00bbddf97556d178",
+  "failed_L1_artifact_commit": "39fa9862867a6682c03c0a5b2c8b537e1b6c7931",
+  "failed_L1_regression_commit": "c6bd02daed7ad3bf60005261f2ff4b3c9d07d792",
+  "reason": "D06 predeclared next-ranked safety-first fallback before candidate freeze; L1 regression old dev false expense 2/311 vs V4 0; new dev false expense 2/100 vs V4 0. Failed evidence retained; no change to frozen corpus, protocol, guard, thresholds or stored L1 artifacts.",
+  "max_fallback_attempts": 1,
+  "http_n": 1500,
+  "nonexpense_n": 1000,
+  "mean_cost": 0.22066666666666668,
+  "macro_f1": 0.8021408854997466,
+  "false_expense": 0,
+  "inner_grid_mean_cost": 0.355,
+  "inner_grid_n_repeated": 6000,
+  "status": "selected-for-one-development-fallback-not-frozen-not-deployed"
+}
