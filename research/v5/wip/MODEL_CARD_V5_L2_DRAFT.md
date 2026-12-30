@@ -1,7 +1,19 @@
 # MODEL_CARD_V5_L2 — sole D06 fallback, technical draft
 
-**Status: calibrated development fallback built; NOT frozen/locked-evaluated/released/deployed. Actual HTTP historical and operational regression must pass separately; if fails, keep V4 and no more fallback.** L1 rejected in MODEL_CARD_V5_DRAFT.md. D06 fallback authorization 33f70392b4e6d927b8332378149922916bda0f03, exact selection JSON SHA256 119deff9b2c4e1a4c321716a6d67933f308ba93ad052a1df363902ce758c251c. A3 wrapper audit in FALLBACK_WRAPPER_AUDIT_A1.md. No calibration or guard tuning against L1 failed examples, no locked inputs.
+**Status: REJECTED FOR RELEASE.** Final actual HTTP regression fails V4 false-expense no-increase criterion. D06 sole fallback exhausted; retain V4, no more tuning or fitting. Research-only freeze for independent Claude assessment only if approved by coordinator; not released or deployed. L1 rejected in MODEL_CARD_V5_DRAFT.md. D06 fallback authorization 33f70392b4e6d927b8332378149922916bda0f03, exact selection JSON SHA256 119deff9b2c4e1a4c321716a6d67933f308ba93ad052a1df363902ce758c251c. A3 wrapper audit in FALLBACK_WRAPPER_AUDIT_A1.md. No calibration or guard tuning against L1 failed examples, no locked inputs.
 
+## Actual open HTTP regression: FAIL, no further fallback
+A5 local exact L2 model test (source commit 46939e73000df05c683a8a5f2a1ff1263526d5b2, temporary manifest SHA 40691dcdf74c4f5655f983ebec57fbccec0e8b2779aa6c4ac6f3fc8a43e823d7), same baseline V4 65cabdb and matched FX/time replay as L1. Open regression report SHA256 6e470afac64cbfbca65a867c283a093c2050462321aa340866e5191e61b9dd45. No locked access.
+
+| Set | V4 F1 | L2 F1 | V4 false expense | L2 false expense |
+|---|---:|---:|---:|---:|
+| old150 | .841037 | .776544 | 0/100 | 0/100 |
+| recovered466 | .881675 | .821972 | 0/311 | 1/311 |
+| U3 120 | .975102 | .966768 | 0/80 | 0/80 |
+| new dev150 | .746394 | .805280 | 0/100 | 2/100 |
+
+New FE IDs dev-012-clarify, C071-1, C071-4. Regression SHAP parity exact 886/886. Actual open HTTP safety failure remains decisive even with positive calibration and SHAP size/faithfulness. A5 operational benchmark pending source. Do not substitute outer-development FE0 evidence for actual final candidate behavior.
+ 
 ## Use and design
 Intent triage purchase / expense / clarify, never a measure of regret or impulsivity; user confirmation before any action. Multinomial L2-regularized logistic regression C=.5, LBFGS max_iter1000 tol1e-5; same V4 sequence (ordered cues), context, event feature extractor + fold-local sublinear L2 TF-IDF (min df2). Portable five-block order character,word,sequence,context,event with first two vocabularies empty; remaining scales 1.3,1.05,1.15 absorbed into coefficients. Runtime labels clarify,expense,purchase, exact ties clarify>purchase>expense. Margin intercept + weighted normalized feature terms, then softmax and class thresholds; downstream guard confirms routing. Independent explanatory background mean from 1,500 train rows, bound exact to model hash; SHAP additive to contrast margin, not causal. Less lexical memorization is design intent, not an established generalization benefit.
 
@@ -16,7 +28,7 @@ Frozen synthetic data 1,500 train (300 homogeneous semantic families of five, 50
 - block dimensions 0 / 0 / 1,421 / 155 / 484 = 2,060 features. Raw portable checked logit max parity error 2.6645352591003757e-15.
 
 ## Final calibrated fallback (verified locally)
-T=.8096070778971628, purchase .60 and expense .85 thresholds. NLL .3016287073 to .2933361335 on full train OOF calibration (training-only); selected cost mean .18666667, F1 .8677931, coverage .5766667, 5/1000 FE at calibrated preguard threshold. Do not report this as external performance. Descriptive dev150 preguard raw F1 .880000, threshold F1 .8485074, both FE2/100; actual HTTP can differ, A5 regression pending. Model/reference output paths research/v5/results/final_fallback_L2/candidate:
+T=.8096070778971628, purchase .60 and expense .85 thresholds. NLL .3016287073 to .2933361335 on full train OOF calibration (training-only); selected cost mean .18666667, F1 .8677931, coverage .5766667, 5/1000 FE at calibrated preguard threshold. Do not report this as external performance. Descriptive dev150 preguard raw F1 .880000, threshold F1 .8485074, both FE2/100; actual final HTTP in regression table above (still unsafe). Model/reference output paths research/v5/results/final_fallback_L2/candidate:
 - model_v5.json 207,678 bytes SHA 3fb6da255762cf27a2aec010089b66fd429c5f06924263ee01fba7eb3a978c98.
 - background_v5.json 44,877 bytes SHA 5bcc588239836c21e2e5177b1b2ce876f9d340e99e631b2490b1ae81b7735027. Total model/reference 252,555 bytes (<10 MB size criterion).
 - calibration_export.json SHA 18591086b2e125de67340f7102bb1644f68df57e5dfb3e4a6eae061df9d7ce77.
@@ -46,4 +58,4 @@ python -B -m research.v5.src.calibration_final \
 Preserve checkpoint hashes; use exact commit/artifacts to avoid retraining. Verified wrapper commit c7a314afe03e102abbf91d9da313de7c2b63bc30.
 
 ## Limits and remaining gates
-Synthetic families and author correlation, no real-population representativeness, external fairness or true confidence established. Grouping prevents direct family leakage only. Outer development selected architecture, inner grids repeated; final train OOF calibrated thresholds materially higher expense cutoff, still false positives. Open descriptive data cannot establish locked or production readiness. Required identical historical and new-dev actual HTTP no-increase FE regression, SHAP faithfulness/latency parity, old slot/OCR tests and untouched owner locked gate. If failed, retain V4 and report negative; no further fallback/guard patch/tuning. Neither fit nor export is authorization for production.
+Synthetic families and author correlation, no real-population representativeness, external fairness or true confidence established. Grouping prevents direct family leakage only. Outer development selected architecture, inner grids repeated; final train OOF calibrated thresholds materially higher expense cutoff, still false positives. Open descriptive data cannot establish locked or production readiness. Identical historical and new-dev actual HTTP no-increase FE regression failed, so release is rejected, V4 remains; no further fallback/guard patch/tuning. Operational benchmark and independent owner-locked research (if coordinator explicitly freezes for assessment) may document scientific evidence only; they cannot reverse this failed gate. Neither fit nor export is authorization for production.
