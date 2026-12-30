@@ -135,6 +135,22 @@ def _dates(s,d):
 
 
 def _terms(s,d):
+    one_year=r"(?:setahun|satu\s+tahun)"
+    finance_term=rf"(?:{_INST}|termin|tenornya|angsurnya)"
+    for m in re.finditer(rf"\b{finance_term}\s*(?:selama\s+)?[:=]?\s*({one_year})\b",s):
+        d.add("term_months",12)
+        d.spans.append(m.span(1))
+    if re.search(rf"\b(?:{one_year}\s*(?:atau|ato|sampai|[-–])\s*\d+\s*{_TERM}|\d+\s*{_TERM}\s*(?:atau|ato|sampai|[-–])\s*{one_year})\b",s):
+        d.block("term_months","rentang_tenor")
+    # Two distinct amounts and explicitly marked repeated payments, not an
+    # unlabeled quantity x unit price. The count itself is not a price.
+    repeat=rf"\bbayar(?:nya)?\s+(?:rp\.?\s*|idr\s*)?{_DEC}\s*(?:{_UNIT})?\s*(?:[x×]\s*(?P<a>\d{{1,3}})|(?P<b>\d{{1,3}})\s*[x×])\b"
+    for m in re.finditer(repeat,s):
+        if not any((n["cur"] or n["unit"]) for n in _MONEY.finditer(s[:m.start()])):
+            continue
+        key="a" if m["a"] is not None else "b"
+        d.add("term_months",int(m[key]) or None)
+        d.spans.append(m.span(key))
     for m in re.finditer(rf"(?<![\w.,])([0-9]{{1,3}})\s*({_TERM})(?![a-z])",s):
         unit=m.group(2)
         if unit.startswith("x") or unit in ("×","kali"):
@@ -286,6 +302,9 @@ def _prices(s,d):
                 label="recurring_idr"
         elif label!="dp_idr":
             if re.search(r"(?:\b\d+\s*(?:x|×|kali)\s*(?:@|sebesar|senilai|masing-masing|masing masing)?\s*|\b(?:angsuran|cicilan)\s*(?:per bulan|bulanan)?\s*[:=]?\s*)$",pre) or re.match(r"\s*[x×]\s*\d{1,3}\b",post):
+                label="installment_idr"
+            elif (re.search(r"\bbayar(?:nya)?\s*$",pre) and re.match(r"\s*\d{1,3}\s*[x×]\b",post)
+                  and d.val("term_months") is not None):
                 label="installment_idr"
             elif re.match(rf"\s*{_PERMO}\b",post):
                 if re.search(rf"\b{_RECUR}\b[^,;]{{0,16}}$",pre):
