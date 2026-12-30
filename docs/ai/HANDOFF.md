@@ -21,3 +21,5 @@ Tanggal: 2026-12-30. Branch penelitian: `ml-v5`. **V4 tetap production**. Jangan
 **Tindak lanjut disetujui pemilik (20:24 WIB):** PR `v4-fixes` dari main (tanpa merge), V4c E0–E3 dengan protokol pra-pelatihan. A2 data/protokol, A4 PR, A5 evaluator; A1 runner, A3 threshold, A6 independent QA. Jangan gunakan hasil resmi V5 sebagai holdout kembali. Lihat QUEUE dan D08; tunggu protokol dipin sebelum train.
 
 Instruksi bahasa laporan: gunakan istilah “120 kalimat uji yang ditulis manusia”; asal-usul metode sekali di DATA_CARD dan metode, pengujian dengan penulis di luar tim dicatat di LIMITATIONS. Jangan klaim banyak pengguna atau kelompok usia. Queue V4c tercatat; PR checkpoint 76a2bdb, regresi sedang berjalan.
+
+A6 checkpoint 162d270: audit script + pretrain checklist; self-test PASS. A2 draft/data still pending; no training allowed.
