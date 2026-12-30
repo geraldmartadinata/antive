@@ -1,0 +1,35 @@
+{
+  "archive": "drop_character-outer_3.zip",
+  "archive_bytes": 328695,
+  "archive_sha256": "96aa5f6bcfbe8f12c25cbef2bc0d37e1e9e3cb0df54a604f4a8bcc7be708316e",
+  "fold": 3,
+  "kind": "fold",
+  "members": {
+    "drop_character/outer_3/background_raw.json": {
+      "bytes": 183093,
+      "sha256": "76e8ce61694c295b2acb6b8fbe5e413c5459ea9affb745eda54d1a96ecc4d7de"
+    },
+    "drop_character/outer_3/complete.json": {
+      "bytes": 1627,
+      "sha256": "c3843b6610db79f818bf65365124e2901e12250e5a2f60e9d060dd8de38af470"
+    },
+    "drop_character/outer_3/grid.json": {
+      "bytes": 3092,
+      "sha256": "57f619aade9e47db8b389bf6ab42d9bcef416fd81806af21dcbcce4027b0d161"
+    },
+    "drop_character/outer_3/inner_oof.jsonl": {
+      "bytes": 646076,
+      "sha256": "3f1804a70558b5ee1970c4db488f95522f71c98d84cf80b78f6837fdbf0a91b9"
+    },
+    "drop_character/outer_3/model_raw.json": {
+      "bytes": 840304,
+      "sha256": "02fd7b07758ffa10c2b6b205a57456552d26a2b9762ba5d3e997136ce2630137"
+    },
+    "drop_character/outer_3/outer_eval.jsonl": {
+      "bytes": 162697,
+      "sha256": "02002bebb41f2291370077f2c6485bd32229cf54be30afc23fc6e87377e34daa"
+    }
+  },
+  "schema": 1,
+  "system": "drop_character"
+}
