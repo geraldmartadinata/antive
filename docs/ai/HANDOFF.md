@@ -18,3 +18,6 @@ Antrean `docs/ai/QUEUE.md` dibuat, gelombang pertama siap. Agent memakai brief d
 
 ## A3 checkpoint pra-training
 EVAL_PROTOCOL.md dibuat (metrik, split, kalibrasi, cost, frozen runtime, FX dan aturan rilis); evaluator mulai dikerjakan. Belum training atau akses locked. Perintah setelah evaluator selesai: python -m research.v5.evaluate_locked --input <development.csv> --systems v4 --output <hasil.json>.
+
+## A3 evaluator source checkpoint
+Evaluator HTTP locked dan metrics/paired bootstrap ada. Jalankan `python -B -m unittest discover -s tests -p test_v5_eval.py -v`; 8/8 lulus (5.207 detik) dalam checkout terpisah dengan fixture sintetis 6 row termasuk FX/English, epoch 30 Des, V4 production detached. `python -B -m research.v5.evaluate_locked --input <file> --systems v4,v5 --output <result>` fail closed sebelum input bila V5 belum beku. Belum ada training, candidate, set terkunci, atau klaim hasil Locked. Hasil smoke bukan evaluasi model; A6/koordinator harus melakukan tes independen dari fresh clone. Langkah selanjutnya: kandidat mengimplementasi kontrak runtime dan manifest; setelah Gerbang 1 jalankan calibration/threshold dari development OOF saja.
