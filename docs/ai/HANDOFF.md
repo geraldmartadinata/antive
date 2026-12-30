@@ -68,3 +68,5 @@ Actual nested fold completed. Raw exact checkpoint archived as `research/v5/resu
 A2 L2 outer fold 2: COMPLETE, inner-selected C=0.5, raw macro-F1=0.916914, false-expense=3/200. Archive `L2-outer_2.zip` SHA256 `d103f5c8b6a7b509a4b420db34a235bf29077ded6085f05a8a487355097cf334` (122375 B); exact raw members/marker verified. Resume next uncompleted fold using PREFIT command, restore-all first on a clean checkout.
 
 A2 L2 outer fold 3: COMPLETE, inner-selected C=0.5, raw macro-F1=0.893140, false-expense=9/200. Archive `L2-outer_3.zip` SHA256 `1804203ec4227b251690b5b0c3d52594d697aa5ad6853773b2a13b3ba00b058f` (119996 B); exact raw members/marker verified. Resume next uncompleted fold using PREFIT command, restore-all first on a clean checkout.
+
+A2 L2 outer fold 4: COMPLETE, inner-selected C=0.1, raw macro-F1=0.867317, false-expense=8/200. Archive `L2-outer_4.zip` SHA256 `a0ae26aafb7fbf8e76f2568957ce11ebf48118bba3356411e737a2026c421aa8` (121643 B); exact raw members/marker verified. Resume next uncompleted fold using PREFIT command, restore-all first on a clean checkout.
