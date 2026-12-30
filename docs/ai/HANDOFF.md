@@ -18,3 +18,5 @@ Antrean `docs/ai/QUEUE.md` dibuat, gelombang pertama siap. Agent memakai brief d
 
 ## A2 data checkpoint
 Label guide M1 dan data card WIP tersimpan. Riset grouped CV sudah dilakukan. Langkah berikut: susun keluarga dan corpus, pemisahan grup, audit exact/near duplicate, kemudian review independen A6. Tidak ada fit atau set terkunci.
+
+A2 family source WIP: 371 total proposed authored family rows (3 phrasing variants each), will select balanced >100 families/class and construct typo/style variants, audit Jaccard and exact duplicates. Files synthetic; no V4 original material or locked data. Do not train.

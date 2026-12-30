@@ -1,0 +1,123 @@
+promo/FOMO	sepatu lari	Lagi ramai iklan {item}, orang lain kok banyak yang kepincut ya	Setiap video bahas {item} diskon, itu viral gara-gara apa?	{item} lagi flash sale, cuma baca berita promo	tanya_informasi
+promo/FOMO	tas selempang	Katanya {item} sold out di flash sale tadi, benar?	Temenku bilang dia suka {item} karena viral	Berita tren {item} di kampus hari ini	tanya_informasi
+promo/FOMO	serum wajah	Influencer itu merekomendasikan {item}, apa kandungannya?	{item} lagi hype, aku cuma cari info bahan	Kenapa video review {item} banyak muncul belakangan?	tanya_informasi
+promo/FOMO	headset nirkabel	Voucher {item} 50rb sampai tadi malam	Kupon {item} katanya khusus pelanggan baru, siapa aja boleh?	{item} lagi diskon di beberapa toko, berapa lama biasanya program itu?	tanya_informasi
+promo/FOMO	kacamata hitam	Teman pakai {item} model baru, aku cuma penasaran trennya	{item} muncul di banyak foto seleb, jenis model apa itu?	Jenis {item} yang viral akhir bulan katanya retro	tanya_informasi
+promo/FOMO	baju olahraga	Bazar kampus punya {item} promo stok terbatas	{item} diskon besar, tugas marketingku menganalisis iklannya	Aku melihat poster {item} edisi terbatas di halte	di_luar_topik
+promo/FOMO	botol minum	{item} merek baru lagi ramai di medsos, algoritmanya kenapa?	Banyak konten soal koleksi {item}, cuma mau tahu sejarahnya	Diskusi tren {item} di ruang kelas tadi	tanya_informasi
+promo/FOMO	jaket denim	Live sale {item} sedang berlangsung, pembawa acaranya siapa?	Temanku kepincut promo {item}, cerita panjang banget	Ada livestream jual {item}, jadwal acaranya kapan?	tanya_informasi
+promo/FOMO	sepatu kanvas	Katanya {item} warna langka jadi rebutan kolektor	Harga {item} edisi terbatas ramai dibahas di forum	Apa beda {item} edisi langka dengan versi reguler?	tanya_informasi
+promo/FOMO	lampu meja	Mengapa penjual {item} suka bundling bonus kecil?	Promosi {item} dengan aksesoris itu strategi pemasaran apa?	Studi contoh bundling {item} untuk tugas bisnis	tanya_informasi
+paylater/cicilan	motor bekas	Sudah tanda tangan kredit {item}, angsuran belum dibayar	{item} sudah diambil lewat pembiayaan, uang tunai belum keluar	Kontrak {item} sudah jalan tapi sampai sekarang belum bayar cicilan	ambigu
+paylater/cicilan	laptop belajar	Checkout paylater {item} sudah sukses, belum ada uang keluar	{item} sudah dipesan dengan paylater dan belum bayar angsuran	Aku sudah terima {item}, tagihan paylater belum dilunasi	ambigu
+paylater/cicilan	kulkas kecil	Tagihan cicilan {item} Rp300rb jatuh tempo, belum bayar	{item} sudah dikredit, pembayaran pertama belum dilakukan	Ada tagihan {item} yang menunggu pembayaran	ambigu
+paylater/cicilan	telepon genggam	Kurir antar {item} COD, belum kubayar	{item} dipesan COD dan sedang diantar	Sudah klik checkout {item} metode COD, belum keluar uang	ambigu
+paylater/cicilan	kamera digital	DP {item} 400rb tertulis di invoice, masih belum dibayar	Cicilan {item} pertama muncul di aplikasi, saldo belum berubah	{item} sudah diterima tapi pembayaran lewat kredit belum ada	ambigu
+paylater/cicilan	mesin cuci	{item} kontrak angsuran tiga kali sudah aktif, belum menunaikan angsuran	Program kredit {item} disetujui, uangku belum terpotong	Pesanan {item} dengan kredit telah dikonfirmasi, belum bayar	ambigu
+paylater/cicilan	meja kantor	Aku sudah checkout {item} lewat paylater, hanya tagihan nanti	{item} sudah datang dari toko, pembayaran belum jatuh tempo	Pembelian {item} sudah diproses kredit, saldo masih utuh	ambigu
+paylater/cicilan	kursi ergonomis	Angsuran {item} 4x, rekening belum terdebit karena jadwal pembayaran belum tiba	{item} sudah dipesan via kredit, belum membayar apapun	Tagihan {item} tercatat tapi belum ada setoran	ambigu
+paylater/cicilan	televisi	{item} COD sudah dikirim, duit baru dibayar pas kurir datang	Sudah konfirmasi COD untuk {item}, dompet belum keluar uang	{item} baru tiba dan belum dibayar karena kurir menunggu	ambigu
+paylater/cicilan	sepeda listrik	Bagaimana cara hitung total bunga {item} tenor satu tahun?	Apa bedanya pokok dan bunga untuk contoh kredit {item}?	Apakah uang muka {item} mengurangi pokok pinjaman secara matematis?	tanya_informasi
+negasi	panci stainless	Tidak mau beli {item} dan tidak bayar	Aku batal kepengin {item}, uang belum keluar	{item} tidak aku incar lagi	ambigu
+negasi	dompet kulit	Aku nggak jadi order {item}; belum ada uang yang keluar	Tidak ingin punya {item} sekarang dan bukan transaksi	{item} bukan pembelian, cuma contoh cerita	ambigu
+negasi	sandal rumah	Tidak pernah bayar {item}, yang beli orang lain	Aku tidak beli {item} tadi, bukan uangku yang keluar	{item} dibayari tetangga, aku nggak ikut membayar	ambigu
+negasi	setrika	{item} tidak dibayar karena ditolak sistem	Aku tidak pernah selesai transaksi {item} di kasir	Pembayaran {item} nggak berhasil, saldo tetap utuh	ambigu
+negasi	set sarung bantal	{item} belum dibayar tapi aku juga sudah gak minat	Aku tidak sedang berniat beli {item}, cuma lihat barang lewat	Tidak ada rencana atau pembayaran untuk {item}	ambigu
+negasi	alat potong kuku	Bukan aku yang mengeluarkan uang untuk {item}	Aku nggak pernah membeli {item}; itu kepunyaan teman	{item} gratis hadiah, bukan pengeluaran dariku	ambigu
+negasi	papan tulis	Aku tidak beli {item}, cuma mau bandingkan data harga untuk tugas	{item} bukan barang yang aku pertimbangkan, ini contoh	Bukan rencana belanja; grafik harga {item} buat makalah	di_luar_topik
+negasi	pemanggang roti	Tidak tahu apakah {item} sudah dibayar, struknya belum ketemu	Aku belum bisa pastikan status pembayaran {item}	{item} katanya belum lunas, uang siapa yang keluar juga tidak jelas	ambigu
+negasi	ember lipat	{item} tidak jadi dipesan dan tidak ada potongan uang	Aku batal checkout {item}, sudah tidak mau	Belum pernah bayar {item}, niatnya juga batal	ambigu
+negasi	jam dinding	Aku nggak mau beli {item} dari siapa pun	{item} cuma lihat-lihat karena bosan, bukan rencana	Tidak ada transaksi {item}, tidak sedang ingin beli	ambigu
+slang/typo	tws	{item} 180k doang? harga brp sih sebenernya	Info {item} yg paling murah di kota apa ya buat tugas	{item} yg bassnya dalem tuh maksudnya gmn?	tanya_informasi
+slang/typo	celana kargo	{item} 90k katanya, blm jelas siapa yg beli	Geng gw ngomong {item}, cm info harga	{item} harga 90k, itu list punya temen	ambigu
+slang/typo	baterai kamera	{item} td kok pembayaran pending mulu?	Gw udh pencet bayar {item} tp status msh diproses	Status {item} blm sukses, duit kepotong atau nggak ga tau	ambigu
+slang/typo	tas ransel	{item} tadi kyknya dibayarin temen, bukan gw	Gue cm nerima {item} hadiah dr sepupu	{item} kata kakak punya dia sendiri yg bayar	ambigu
+slang/typo	gitar akustik	Dapat {item} gratis brsan, gak kluar uang	Dikasih {item} sm om gw, gratisan	{item} punya hadiah undian nih	di_luar_topik
+slang/typo	piring keramik	{item} 40rb wkwk, info harga aja	{item} warna apa yg dipajang kemarin?	Cmn liat {item} di etalase, gak mo beli	tanya_informasi
+slang/typo	pemutar musik	Tadi {item} failed pay, saldo balik	{item} order cancel barusan, duit ga kluar	Beli {item} td gagal, status refund	ambigu
+slang/typo	rak sepatu	{item} 100k, udah bayar belom ya? gw lupa	{item} lupa status, catetan bayar blm ada	Duit buat {item} pergi ga sih? gw blm cek	ambigu
+slang/typo	kipas angin	{item} gue nyatet harga contoh buat tugas	Minta jelasin watt {item} dong, buat belajar	{item} 45 watt itu satuannya apaa ya	tanya_informasi
+slang/typo	kaus kaki	{item} td ada temen yg beli buat gw, duitnya punya dia	Gratis {item} dari giveaway, gw ga bayar	Gue dipinjemin {item}, bukan beli	ambigu
+tanpa_kata_kerja	senter isi ulang	{item} Rp85rb	Harga {item} di rak 85rb	{item}, 85000, warna hitam	ambigu
+tanpa_kata_kerja	kursus ilustrasi	{item} paket pemula Rp150rb	Tarif biasa {item} 150 ribu	{item}, sesi 10 pertemuan	ambigu
+tanpa_kata_kerja	buku resep	{item} 75rb edisi baru	{item} di katalog 75 ribu	Harga label {item} Rp75000	ambigu
+tanpa_kata_kerja	sikat listrik	{item} 250rb satu set	{item}, harga 250.000	Label harga {item} dua ratus lima puluh ribu	ambigu
+tanpa_kata_kerja	earphone kabel	{item}, 75rb, kabel putih	Label katalog {item} Rp75 ribu	{item} harga etalase 75000	ambigu
+tanpa_kata_kerja	printer	{item} Rp650rb	{item} harga satu unit 650 ribu	Katalog {item}, 650000	ambigu
+tanpa_kata_kerja	kertas foto	{item} harga 30rb paket	{item}, dua puluh lembar Rp30000	Harga {item} 30 ribu di toko	ambigu
+tanpa_kata_kerja	jaket hujan	{item} 150rb ukuran L	{item} harga tag Rp150 ribu	{item}, warna hitam, 150000	ambigu
+tanpa_kata_kerja	tiket museum	{item} tarif 45rb	Harga biasa {item} 45000	{item} Rp45 ribu per orang	ambigu
+tanpa_kata_kerja	kotak bekal	{item}, 40rb, kapasitas 1 liter	{item} harga Rp40 ribu	{item} ukuran besar 40000	ambigu
+pihak_ketiga	karpet	Ibu tadi beli {item} pakai uang beliau, bukan aku	{item} dihadiahi ibu, aku tidak bayar	Kakak bayar {item}, uangku tidak keluar	ambigu
+pihak_ketiga	pot tanaman	Bapakku baru beli {item} untuk dirinya sendiri	{item} tadi ditraktir tante, aku tidak mengeluarkan biaya	Tetangga membayar {item} dan tidak meminta uang dariku	ambigu
+pihak_ketiga	paket data	Adikku isi {item} dari uang sakunya sendiri	Temen beliin {item}, aku ditraktir	{item} gratis dikasih kakak, tidak kubayar	ambigu
+pihak_ketiga	komik	Sepupu yang lunasi {item} tadi, bukan aku	Aku dikasih {item} tanpa bayar, tadi dia yang beli	{item} dibeli orang rumah dengan uang mereka sendiri	ambigu
+pihak_ketiga	set alat gambar	Kelompok patungan {item}, belum tahu berapa bagianku	Patungan hadiah {item}, aku belum kirim bagian	{item} pembelian kolektif, jumlahku belum ditentukan	transaksi_campuran
+pihak_ketiga	cokelat	Teman mentraktir {item}, aku cuma menerima	Kolega menghadiahkan {item} tanpa minta ganti uang	Uang orang lain dipakai untuk beliin aku {item}	ambigu
+pihak_ketiga	kaus polos	{item} gratis ditanggung panitia, tidak ada uang pribadiku keluar	Adik bayar {item} untukku langsung ke toko	{item} disponsori komunitas, bukan pembelian pribadi	ambigu
+pihak_ketiga	tiket bioskop	Patungan {item} 180rb, siapa yang bayar bagian aku belum jelas	Aku belum bayar jatahku untuk {item} bareng geng	{item} ditraktir pasangan, tidak pakai uangku	transaksi_campuran
+pihak_ketiga	set teh	Tetangga sudah beli {item} lalu cerita harganya	{item} dikasih tuan rumah sebagai hadiah gratis	Aku cuma mengantar teman ketika dia membayar {item}	ambigu
+pihak_ketiga	powerbank	Aku pinjam {item} punya teman, tidak ada pembayaran	{item} dibayarkan perusahaan, bukan saldo pribadi	Kakak menghadiahkan {item} setelah dia membayar sendiri	ambigu
+pembayaran_gagal	timbangan dapur	Pembayaran {item} ditolak, uang tidak terpotong	{item} gagal bayar karena gangguan sistem, saldo tetap	Aku mencoba bayar {item} tapi transaksinya gagal	ambigu
+pembayaran_gagal	rice cooker	Pesanan {item} dibatalkan dan uang sudah kembali	Aku tidak jadi transaksi {item}, status refund	{item} dibatalkan toko sebelum dana keluar	ambigu
+pembayaran_gagal	lampu tidur	Transaksi {item} masih pending, belum tahu status uang	{item} pembayaran diproses sejak tadi, belum ada konfirmasi	Aku klik bayar {item}, tetapi aplikasi masih memuat	ambigu
+pembayaran_gagal	sapu lantai	{item} transaksi gagal, uang tidak keluar	Kasir menolak pembayaran {item}, saldoku tetap sama	Aku coba scan dan status {item} unsuccessful	ambigu
+pembayaran_gagal	tenda	{item} dibatalkan setelah checkout, tidak ada pembelian final	Aku mendapat refund penuh untuk {item} yang gagal	Status {item} dikembalikan dan bukan transaksi selesai	ambigu
+pembayaran_gagal	karung tidur	{item} masih menunggu verifikasi pembayaran	Transaksi {item} belum ada hasil, draf struk masih pending	Aplikasi menunjukkan {item} pembayaran dalam proses	ambigu
+pembayaran_gagal	solder	Pembayaran {item} expired, order otomatis hangus	{item} gagal diselesaikan karena kode bayar sudah kadaluarsa	Aku tidak melihat status berhasil untuk {item}, sudah dibatalkan	ambigu
+pembayaran_gagal	mikrofon	Aku ajukan refund {item}; uang pembelian dikembalikan utuh	{item} order tidak jadi, dana kembali ke saldo	Pembatalan {item} telah direfund penuh	ambigu
+pembayaran_gagal	alat jahit	Mesin pembayaran {item} error, tidak ada potongan	Aku gagal scan pembayaran {item} di kasir	{item} tidak terbayar karena jaringan putus	ambigu
+pembayaran_gagal	papan catur	{item} dibatalkan sebelum bayar karena tokonya tutup	Order {item} batal, pembayaran tidak pernah dilakukan	Aku sudah membatalkan pesanan {item}, saldo tetap	ambigu
+di_luar_topik	saldo e-wallet	Barusan isi {item} dari rekening sendiri, saldonya pindah	Memindahkan uangku sendiri ke {item}, bukan bayar barang	Isi {item} buat nanti digunakan, transfer antar dompet sendiri	di_luar_topik
+di_luar_topik	tabungan	Aku pindah saldo dari rekening gaji ke {item}	Dana dari {item} sendiri digeser ke rekening lain milikku	Setoran ke {item} milik sendiri, tidak beli barang	di_luar_topik
+di_luar_topik	gaji	{item} bulan ini masuk hari Jumat	Aku menerima {item} di rekening	{item} cair tadi dan saldo bertambah	di_luar_topik
+di_luar_topik	uang saku	{item} masuk dari orang tua hari ini	Dapat tambahan {item} minggu ini	{item} diterima tadi, bukan pembelian	di_luar_topik
+di_luar_topik	bonus kerja	Aku diberi {item} oleh kantor hari ini	{item} cair ke rekening jam pagi	Saldo bertambah dari {item} proyek lalu	di_luar_topik
+di_luar_topik	jurnal harian	Tolong rapihin kalimat di {item}	Gimana bikin template {item} untuk kelas bahasa?	{item} tulisan kemarin hilang di folder	di_luar_topik
+di_luar_topik	jadwal kuliah	Besok {item} berubah jam berapa?	Aku lagi lihat {item} semester ini	Coba jelaskan format {item} yang diunggah dosen	di_luar_topik
+di_luar_topik	prakiraan cuaca	Berapa persen kemungkinan hujan menurut {item}?	Aku mau lihat {item} untuk sore ini	{item} besok apakah berawan?	di_luar_topik
+di_luar_topik	olahraga pagi	Bantu susun jadwal {item} seminggu	Apa manfaat {item} untuk kebiasaan sehari-hari?	{item} mulai jam enam besok	di_luar_topik
+di_luar_topik	tugas matematika	Aku belum selesai mengerjakan {item}	{item} kapan dikumpulkan?	Tolong jelasin langkah {item} nomor dua	di_luar_topik
+di_luar_topik	dokumen kuliah	{item} nggak bisa dibuka di komputer	Bagaimana cara gabung file {item}?	Minta cek ejaan di {item}	di_luar_topik
+di_luar_topik	resep masak	Aku mau belajar {item} sederhana buat sarapan	{item} berapa sendok tepung?	Bagaimana cara menulis {item} yang ringkas?	di_luar_topik
+di_luar_topik	pemeliharaan alat	Cara merawat {item} agar tahan lama?	Bantu buat daftar tugas {item} rutin	{item} apa yang harus dikerjakan setiap bulan?	di_luar_topik
+di_luar_topik	rak buku	Aku lagi susun ulang {item} yang sudah ada di rumah	{item} sebaiknya ditaruh sebelah mana?	{item} harus dibersihkan hari ini	di_luar_topik
+di_luar_topik	timer	Pasang {item} latihan selama lima menit	{item} di aplikasi berhenti bekerja	Kenapa {item} tidak berbunyi tadi?	di_luar_topik
+tanya_informasi	pajak	Apa definisi {item} pertambahan nilai?	Bagaimana hitung {item} soal ekonomi?	Contoh penggunaan rumus {item} buat latihan	tanya_informasi
+tanya_informasi	suku bunga	{item} per bulan dan tahun bedanya apa?	Apa yang memengaruhi {item} bank?	Bantu memahami {item} efektif dalam pelajaran ekonomi	tanya_informasi
+tanya_informasi	garansi	Apa arti {item} terbatas dalam info produk?	{item} distributor itu beda apa dari resmi?	Bagaimana memahami ketentuan {item} untuk tugas?	tanya_informasi
+tanya_informasi	tanda terima	Apa saja informasi dalam {item} pembayaran?	{item} kosong itu contoh dokumen seperti apa?	Cara membaca {item} untuk materi administrasi	tanya_informasi
+tanya_informasi	paylater	Apa hubungan {item} dan tenor dalam materi keuangan?	{item} bagaimana mekanismenya secara umum?	Bisakah jelaskan cara kerja {item} tanpa transaksi pribadi?	tanya_informasi
+transaksi_campuran	alat kebun	Aku baru lihat harga {item}, tadi juga ada biaya lain tapi gak tahu itu buat apa	Catatan {item} campur transaksi orang rumah dan pribadiku, belum dipisah	Ada nominal {item} dan tagihan lain di catatan, status masing-masing tidak diketahui	transaksi_campuran
+transaksi_campuran	set cangkir	{item} total bersama 150rb, uang siapa yang membayar belum diketahui	Catatan beli {item} dan hadiah teman bercampur, belum tahu bagian sendiri	Tagihan {item} bersama, pembayaran yang mana belum jelas	transaksi_campuran
+transaksi_campuran	layar proyektor	Ada {item} dibayar panitia dan barang pribadiku di nota yang sama	{item} patungan, tidak jelas sudah bayar berapa untuk masing-masing orang	Garis {item} tercampur di nota kelompok, aku belum tahu bagianku	transaksi_campuran
+transaksi_campuran	selimut	Uang {item} dicampur sama uang hadiah dan transfer tabungan, belum dipisah	Ada tagihan {item} dan cicilan keluarga, mana yang dari saldo sendiri tidak tahu	Catatan {item} gabungan beberapa pembelian, bagian masing-masing belum jelas	transaksi_campuran
+transaksi_campuran	set mangkuk	Patungan {item} dengan orang rumah, siapa sudah setor berapa belum dicatat	{item} gabung ongkos kirim dan pembayaran anggota lain, aku tidak tahu total pribadi	{item} satu nota beberapa orang, bagian sendiri masih tidak pasti	transaksi_campuran
+transaksi_campuran	koper	Catatan {item} campur dengan transfer teman yang belum diketahui status	{item} biaya kelompok dan rencana baru, bagian aku belum jelas	Aku punya catatan {item} untuk dua orang tapi tidak tahu yang sudah dibayar	transaksi_campuran
+transaksi_campuran	tiket kereta	{item} untuk tiga orang satu nota, uang pribadi belum dibagi	Aku belum tahu bagian {item} saya karena teman memegang struk	Tagihan {item} dan perubahan jadwal bercampur, jumlah pribadi belum jelas	transaksi_campuran
+transaksi_campuran	penginapan	{item} ditanggung beberapa orang, belum jelas siapa sudah bayar	Biaya {item} dan refundable deposit dicampur, porsi uangku belum tahu	Aku punya rincian {item} grup tapi tidak tahu biaya sendiri	transaksi_campuran
+transaksi_campuran	tiket konser	{item} patungan dua orang, belum ada konfirmasi bagian sendiri	Buku catatan {item} bercampur dengan pembayaran sponsor	Nota {item} berisi alokasi beberapa orang, belum bisa tentukan pengeluaran pribadi	transaksi_campuran
+transaksi_campuran	pengiriman paket	{item} gabungan dua pembeli, belum diketahui bagian pembayaran masing-masing	Ada biaya {item} pribadi dan perusahaan, belum dipisah	Tagihan {item} dan refund sebagian bercampur, status pribadi tak jelas	transaksi_campuran
+ambigu	buku komedi	Tadi {item} 45rb itu udah dibayar apa belum? lupa	{item} ada di riwayat tetapi status bayar belum jelas	Aku nggak tahu apakah transaksi {item} berhasil tadi	ambigu
+ambigu	karpet yoga	{item} diproses agen, aku belum tahu statusnya	{item} tertulis "pesanan diterima", belum tahu sudah dibayar	Perlu cek apakah {item} dibayar dari uang sendiri atau kupon penuh	ambigu
+ambigu	tali sepatu	{item} muncul di daftar barang tapi bukan jelas pembelian	Ada tulisan {item} 15rb, tidak jelas dari nota atau katalog	{item} status tidak kelihatan, cuma ada harga	ambigu
+ambigu	batu permata	Aku dapat foto {item} dari grup, tidak tahu itu punya siapa atau sudah dibeli	{item} rupanya milik seseorang, pembayaran tidak bisa dipastikan	Catatan asal {item} dari unggahan orang, status belanja tidak diketahui	ambigu
+ambigu	rental kamera	{item} ada di dokumen, tapi aku belum tahu apakah sewa itu sudah dibayar	Bukti {item} masih berupa tagihan kosong tanpa status lunas	Ada reservasi {item} tanpa informasi pembayaran, perlu diperiksa	ambigu
+ambigu	sprei	Aku nemu uang muka tercatat untuk {item}, tidak jelas sudah ditransfer	Angka DP {item} di estimasi, belum diketahui jadi transaksi apa tidak	DP {item} muncul pada tabel, tidak ada bukti pembayaran	ambigu
+ambigu	tiket kapal	Tertulis {item} pada pesan lama, belum jelas siapa yang memesan atau membayar	Aku tidak ingat apakah {item} pernah lunas atau cuma penawaran	{item} ada di catatan agenda, bukti pembayaran belum ditemukan	ambigu
+ambigu	layanan cuci sepatu	Nota {item} tidak ada stempel lunas, aku belum tahu uangnya keluar	{item} dicatat dengan angka biaya tapi status kas belum diketahui	Ada informasi biaya {item}, apakah pembayaran sudah selesai masih belum jelas	ambigu
+di_luar_topik	peta perjalanan	Tolong cari simpul transit di {item} yang tersedia	{item} garis merah artinya rute apa?	Bantu baca legenda {item} untuk latihan geografi	di_luar_topik
+di_luar_topik	catatan praktikum	Format {item} kelompok kemarin sudah benar belum?	Aku mau satukan hasil ukur ke {item}	{item} perlu diagram atau tabel saja menurut instruksi?	di_luar_topik
+di_luar_topik	lemari	Aku ingin menata ulang {item} yang ada tanpa belanja apapun	{item} sudah penuh, bagaimana cara sortir isinya?	Bantu susun kategori isi {item} lama di kamar	di_luar_topik
+di_luar_topik	aplikasi pengingat	{item} malah mengeluarkan notifikasi saat rapat	Aku ingin mengubah jadwal alarm pada {item}	Bagaimana mematikan bunyi {item} sementara?	di_luar_topik
+di_luar_topik	catatan kesehatan	Bantu membuat format {item} untuk kebiasaan tidur	{item} harian ini perlu kolom jam tidur atau durasi?	Aku mau menyusun ulang kategori {item}, tanpa pembelian	di_luar_topik
+tanya_informasi	voucher perjalanan	Kenapa masa berlaku {item} berbeda antara penyedia?	Apa artinya jika {item} tidak dapat diuangkan?	Jelaskan konsep diskon {item} dalam contoh pemasaran	tanya_informasi
+tanya_informasi	saldo minimum	Apa arti {item} dalam rekening bank untuk tugas?	Jelaskan beda biaya administrasi dan {item}	Bagaimana contoh {item} ditulis di kebijakan rekening?	tanya_informasi
+tanya_informasi	kode transaksi	Apa guna {item} pada bukti pembayaran?	{item} terlihat di contoh struk, formatnya ada aturan?	Bagaimana cara membedakan {item} dan nomor referensi?	tanya_informasi
+tanya_informasi	periode cicilan	{item} 12 bulan itu berarti apa dalam soal latihan?	Bedanya {item} dengan tanggal jatuh tempo ada di mana?	Tolong jelaskan konsep {item} secara teoritis	tanya_informasi
+transaksi_campuran	makanan bazar	Nota {item} untuk teman termasuk beberapa ongkir, aku tak tahu bagianku	Aku memegang total {item} satu kelompok, status patungan belum lengkap	Daftar {item} mencampur yang masih rencana dan yang dibayar peserta lain	transaksi_campuran
+transaksi_campuran	perlengkapan acara	{item} ada ongkos milik panitia dan peserta, porsi pribadi belum dihitung	Anggaran {item} punya beberapa pembayaran dari rekening berbeda	Aku belum tahu total pribadi {item} karena catatan kolektif	transaksi_campuran
+pembayaran_gagal	pemesanan katering	{item} di aplikasi ditolak bank, tidak ada pembayaran final	Permintaan {item} void karena kartu ditolak	Status {item} gagal, dana belum terdebit	ambigu
+pembayaran_gagal	kursus bahasa	{item} masih menunggu tanda terima, sistem belum memvalidasi pembayaran	Pembayaran {item} mengalami timeout, belum tahu saldo akhir	Aku tidak punya konfirmasi berhasil untuk {item}	ambigu
+tanpa_kata_kerja	voucher makan	{item}, harga seratus ribu, valid tiga bulan	Nominal {item} seratus ribu, syarat pemakaian	Katalog {item} untuk dua orang, harga 100rb	ambigu
+tanpa_kata_kerja	jas kursus	{item} ukuran L, harga promo, keterangan toko	{item}, harga akhir 220 ribu setelah diskon	Foto label harga {item} 220rb tanpa nota pembelian	ambigu
