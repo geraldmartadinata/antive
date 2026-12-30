@@ -97,3 +97,5 @@ A1 B0/B1/B2/L1, A2 L2/L3 + 10 ablations and learning curves, A3 fold-local calib
 - Complete 25 HTTP folds + pooled paired group bootstrap from ed923702e43930c2aba64e41be9bedfad7d87d8f; all 25 digest verified by clean A5 checkout, A6 independent D06 same 1500 IDs/family/metrics. Root checked exact pooled JSON: paired L1-B1 HTTP F1 +.04220494 CI95 [.02455596,.06107345], cost -.0473333 CI [-.074,-.022], false-expense1/1000→0/1000 Wilson and paired interval (not proof zero risk). L3 F1 greater but two false-expense; D06 L1. These are development, not locked. A6 remote CI review continues; candidate L1 final crossfit now active.
 
 - A6 all 30 primary raw archive restores exact; A2 L3 five folds complete. Raw L3 F1 .909466, false-expense26/1000, not HTTP. Source 8497cd014de8b652f4a7c3b01bda41a883e657e9.
+
+- A6 verified remote exact all 20 calibrated archives, four pooled 21 paired 5000-family CI checks. L1 raw .908911→threshold .878883 FE27→3/1000, pooled NLL .258618→.262222 CI delta includes0; ECE .018257→.012729 also inconclusive. Preserve negatives and do not conflate stage with HTTP. Source 00f5183e7a448d937e7165c3773d384bf04cf47e.

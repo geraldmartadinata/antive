@@ -1,0 +1,303 @@
+{
+  "schema": 1,
+  "system": "L3",
+  "fold_plan_sha256": "5357b97d6dbfa350b9b0181e335b1cbd24894126ebaa8c6aa5e78f36d958294f",
+  "rule": "D06 mean inner cost, highest mean fold macro-F1, smallest C",
+  "grid": [
+    {
+      "C": 0.1,
+      "n_repeated_inner_rows": 6000,
+      "cost_total": 2111,
+      "mean_cost": 0.35183333333333333,
+      "mean_fold_macro_f1": 0.8989793532984937,
+      "folds": [
+        {
+          "fold": 1,
+          "n": 1200,
+          "cost_total": 402,
+          "mean_cost": 0.335,
+          "macro_f1": 0.9040612679524757
+        },
+        {
+          "fold": 2,
+          "n": 1200,
+          "cost_total": 481,
+          "mean_cost": 0.4008333333333333,
+          "macro_f1": 0.8874223833201776
+        },
+        {
+          "fold": 3,
+          "n": 1200,
+          "cost_total": 347,
+          "mean_cost": 0.2891666666666667,
+          "macro_f1": 0.9060397495009789
+        },
+        {
+          "fold": 4,
+          "n": 1200,
+          "cost_total": 430,
+          "mean_cost": 0.35833333333333334,
+          "macro_f1": 0.8989802505921144
+        },
+        {
+          "fold": 5,
+          "n": 1200,
+          "cost_total": 451,
+          "mean_cost": 0.37583333333333335,
+          "macro_f1": 0.8983931151267223
+        }
+      ]
+    },
+    {
+      "C": 0.5,
+      "n_repeated_inner_rows": 6000,
+      "cost_total": 2099,
+      "mean_cost": 0.34983333333333333,
+      "mean_fold_macro_f1": 0.9017314105790175,
+      "folds": [
+        {
+          "fold": 1,
+          "n": 1200,
+          "cost_total": 417,
+          "mean_cost": 0.3475,
+          "macro_f1": 0.9098408850205008
+        },
+        {
+          "fold": 2,
+          "n": 1200,
+          "cost_total": 479,
+          "mean_cost": 0.39916666666666667,
+          "macro_f1": 0.8913743393275557
+        },
+        {
+          "fold": 3,
+          "n": 1200,
+          "cost_total": 309,
+          "mean_cost": 0.2575,
+          "macro_f1": 0.9111675022696119
+        },
+        {
+          "fold": 4,
+          "n": 1200,
+          "cost_total": 446,
+          "mean_cost": 0.37166666666666665,
+          "macro_f1": 0.8970301082259277
+        },
+        {
+          "fold": 5,
+          "n": 1200,
+          "cost_total": 448,
+          "mean_cost": 0.37333333333333335,
+          "macro_f1": 0.899244218051492
+        }
+      ]
+    },
+    {
+      "C": 1.0,
+      "n_repeated_inner_rows": 6000,
+      "cost_total": 2183,
+      "mean_cost": 0.36383333333333334,
+      "mean_fold_macro_f1": 0.9014766699650034,
+      "folds": [
+        {
+          "fold": 1,
+          "n": 1200,
+          "cost_total": 424,
+          "mean_cost": 0.35333333333333333,
+          "macro_f1": 0.9106155042707985
+        },
+        {
+          "fold": 2,
+          "n": 1200,
+          "cost_total": 502,
+          "mean_cost": 0.41833333333333333,
+          "macro_f1": 0.8929331241647566
+        },
+        {
+          "fold": 3,
+          "n": 1200,
+          "cost_total": 342,
+          "mean_cost": 0.285,
+          "macro_f1": 0.9085662968438917
+        },
+        {
+          "fold": 4,
+          "n": 1200,
+          "cost_total": 458,
+          "mean_cost": 0.38166666666666665,
+          "macro_f1": 0.8952734484886249
+        },
+        {
+          "fold": 5,
+          "n": 1200,
+          "cost_total": 457,
+          "mean_cost": 0.38083333333333336,
+          "macro_f1": 0.899994976056945
+        }
+      ]
+    },
+    {
+      "C": 2.0,
+      "n_repeated_inner_rows": 6000,
+      "cost_total": 2209,
+      "mean_cost": 0.36816666666666664,
+      "mean_fold_macro_f1": 0.9009165717428396,
+      "folds": [
+        {
+          "fold": 1,
+          "n": 1200,
+          "cost_total": 413,
+          "mean_cost": 0.3441666666666667,
+          "macro_f1": 0.9122955053686482
+        },
+        {
+          "fold": 2,
+          "n": 1200,
+          "cost_total": 494,
+          "mean_cost": 0.4116666666666667,
+          "macro_f1": 0.8929073862212573
+        },
+        {
+          "fold": 3,
+          "n": 1200,
+          "cost_total": 352,
+          "mean_cost": 0.29333333333333333,
+          "macro_f1": 0.9077146288861796
+        },
+        {
+          "fold": 4,
+          "n": 1200,
+          "cost_total": 472,
+          "mean_cost": 0.3933333333333333,
+          "macro_f1": 0.893421827556328
+        },
+        {
+          "fold": 5,
+          "n": 1200,
+          "cost_total": 478,
+          "mean_cost": 0.3983333333333333,
+          "macro_f1": 0.8982435106817844
+        }
+      ]
+    },
+    {
+      "C": 5.0,
+      "n_repeated_inner_rows": 6000,
+      "cost_total": 2240,
+      "mean_cost": 0.37333333333333335,
+      "mean_fold_macro_f1": 0.9013720509450952,
+      "folds": [
+        {
+          "fold": 1,
+          "n": 1200,
+          "cost_total": 412,
+          "mean_cost": 0.3433333333333333,
+          "macro_f1": 0.9138987277845706
+        },
+        {
+          "fold": 2,
+          "n": 1200,
+          "cost_total": 504,
+          "mean_cost": 0.42,
+          "macro_f1": 0.8920393901882452
+        },
+        {
+          "fold": 3,
+          "n": 1200,
+          "cost_total": 361,
+          "mean_cost": 0.30083333333333334,
+          "macro_f1": 0.9076819842600328
+        },
+        {
+          "fold": 4,
+          "n": 1200,
+          "cost_total": 477,
+          "mean_cost": 0.3975,
+          "macro_f1": 0.8958220751769139
+        },
+        {
+          "fold": 5,
+          "n": 1200,
+          "cost_total": 486,
+          "mean_cost": 0.405,
+          "macro_f1": 0.897418077315713
+        }
+      ]
+    },
+    {
+      "C": 10.0,
+      "n_repeated_inner_rows": 6000,
+      "cost_total": 2270,
+      "mean_cost": 0.37833333333333335,
+      "mean_fold_macro_f1": 0.9011769123409602,
+      "folds": [
+        {
+          "fold": 1,
+          "n": 1200,
+          "cost_total": 411,
+          "mean_cost": 0.3425,
+          "macro_f1": 0.9147101656283095
+        },
+        {
+          "fold": 2,
+          "n": 1200,
+          "cost_total": 502,
+          "mean_cost": 0.41833333333333333,
+          "macro_f1": 0.8936557733928954
+        },
+        {
+          "fold": 3,
+          "n": 1200,
+          "cost_total": 380,
+          "mean_cost": 0.31666666666666665,
+          "macro_f1": 0.9067816197505149
+        },
+        {
+          "fold": 4,
+          "n": 1200,
+          "cost_total": 478,
+          "mean_cost": 0.3983333333333333,
+          "macro_f1": 0.8950011648129084
+        },
+        {
+          "fold": 5,
+          "n": 1200,
+          "cost_total": 499,
+          "mean_cost": 0.41583333333333333,
+          "macro_f1": 0.8957358381201725
+        }
+      ]
+    }
+  ],
+  "recommended_refit_C": 0.5,
+  "source_hashes": [
+    {
+      "fold": 1,
+      "grid_sha256": "b1bf302e30a57b7b4d65c789ee6e447530d63ea120597979d7ca228d71b1455c",
+      "complete_sha256": "9305d6f97b122d8ad4138c004d5198638d1b7e90274a32c5b7b2a0b9116a1740"
+    },
+    {
+      "fold": 2,
+      "grid_sha256": "47e38782ea6f40ad9e86855710f581f43e209832f89c5b19a52811820db5ffbc",
+      "complete_sha256": "ab71fd693a90540e9757acd458c7003b9d7649bb8116bac334bed8c871990608"
+    },
+    {
+      "fold": 3,
+      "grid_sha256": "a3242ad3b9bd1f745712145bee59f34142cdf1300156c0d890a0d7d1f6ccd604",
+      "complete_sha256": "068c1af4c14c8db4de14790b1b8aa0400eea1f5f28723ad5d294e8f46d647d52"
+    },
+    {
+      "fold": 4,
+      "grid_sha256": "54c5c0fb8dcd88ccf6026c4e54bfb3694c26452876ccb961fe07e514111cd7f4",
+      "complete_sha256": "5b7c6d8a3c6c476a81404716f391503cdd9d113c52adc4e56cfce40559e0cd08"
+    },
+    {
+      "fold": 5,
+      "grid_sha256": "d0d43273db647c6107d3586985da3957b8fc2e587eb9be521a7bf94a52c4995e",
+      "complete_sha256": "00bef5ac283387c1f2c4393a4d6a1fdf2e633816cfb6fceffe305dfc8a05664f"
+    }
+  ],
+  "script_sha256": "a8a424ec83169ab7424de4d6840189c89524633538f41ed5e743e0568a5e2ca6",
+  "note": "Only inner OOF grids; repeated train partitions overlap. Per-architecture C recommendation, not architecture selection or held-out performance.",
+  "csv_sha256": "b9a77ba06664b4658f57c280fecdf34194224a330b45963a3c0eccbbd66dd87a"
+}
