@@ -82,3 +82,11 @@ final HTTP SHAP. B2 HTTP F1 .732959 (false-expense 0/200), L1 .805388
 3/0; preserve stage losses. Full per-case ID-only JSON + SHA marker under
 `research/v5/shap/folds/{system}/outer_1.json`. Next B1/L2 and remaining
 folds; same completion digest allows resume only exact input/code.
+
+M2 outer_1 B1/L2 complete: frozen production B1 HTTP F1 .746753,
+false-expense 0/200, 295/300 SHAP labels match (5 historical T9 mismatches,
+300/300 additive). L2 HTTP F1 .791814, 0/200, 300/300 OOF/raw/threshold
+parity and SHAP additivity/final-label parity. First-fold differences
+versus B1 are descriptive only. All rows/digests under folds/.
+Next additional completed calibrations B2/L1 outer_2, B1 outer_2/3,
+L2 outer_2..5. Remaining folds follow completion markers.
