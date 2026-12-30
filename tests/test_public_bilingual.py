@@ -5,6 +5,7 @@ from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 from app import app
+from research.fx_replay_reference import frozen_v4_fx
 
 
 class PublicBilingualTests(TestCase):
@@ -52,7 +53,7 @@ class PublicBilingualTests(TestCase):
             self.assertEqual(self.client.get(f"/profiles/{profile}").json(), before)
 
     def test_foreign_amount_requires_known_currency_fresh_reference_and_single_price(self):
-        with patch("antive.ai.currency_fx.reference_day", return_value=date(2026, 12, 20)):
+        with frozen_v4_fx(date(2026, 12, 20)):
             d = self.parse("I just bought a phone for 1000 usd")
             self.assertEqual((d["item"], d["price"], d["intent"], d["fx_status"]), ("Phone", 18420553, "expense", "ok"))
             self.assertEqual(d["fx_quote"]["as_of"], "2026-12-18")
@@ -64,9 +65,23 @@ class PublicBilingualTests(TestCase):
                     self.assertEqual((d["fx_status"], d["price"], d["fx_quote"]), ("clarify", None, None))
         # Both future-dated and expired quotes must fail closed (the demo profile clock is irrelevant).
         for day in (date(2026, 12, 17), date(2026, 12, 26)):
-            with patch("antive.ai.currency_fx.reference_day", return_value=day):
+            with frozen_v4_fx(day):
                 d = self.parse("I just bought a phone for 1000 USD")
                 self.assertEqual((d["fx_reason"], d["price"], d["fx_quote"]), ("reference_out_of_date", None, None))
+
+    def test_usd_50_uses_reference_until_the_eighth_utc_day(self):
+        with frozen_v4_fx(date(2026, 12, 25)):
+            draft = self.parse("USD 50", profile="mahasiswa")
+        self.assertEqual((draft["fx_status"], draft["price"]), ("ok", 921_028))
+        quote = draft["fx_quote"]
+        self.assertEqual((quote["currency"], quote["amount"], quote["idr"]), ("USD", "50", 921_028))
+        self.assertTrue(quote["reference_only"])
+
+        with frozen_v4_fx(date(2026, 12, 26)):
+            draft = self.parse("USD 50", profile="mahasiswa")
+        self.assertEqual((draft["fx_status"], draft["fx_reason"]), ("clarify", "reference_out_of_date"))
+        self.assertIsNone(draft["price"])
+        self.assertIsNone(draft["fx_quote"])
 
     def test_installments_require_future_first_date_and_do_not_assume_missing_fees(self):
         text = "I want to buy a phone for Rp4m, pay over 6 months, Rp700k per month, first payment "

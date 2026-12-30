@@ -1,14 +1,21 @@
 from datetime import date
 from decimal import Decimal, ROUND_HALF_UP
 import unittest
-from antive.ai.currency_fx import inspect_fx, AS_OF, SOURCE_URL
+from antive.ai.currency_fx import inspect_fx
+from research.fx_replay_reference import V4_FX_REFERENCE, frozen_v4_fx
 
 class FXTest(unittest.TestCase):
+    def setUp(self):
+        self.enterContext(frozen_v4_fx(date(2026, 12, 20)))
+
     def _ok(self,s,code,amount,foreign):
         r=inspect_fx(s,today=date(2026,12,20)); self.assertEqual(r['status'],'ok',s)
         q=r['quote']; self.assertEqual(q['currency'],code); self.assertEqual(Decimal(q['amount']),Decimal(amount))
         self.assertEqual(q['idr'],int((Decimal('19717.36')*Decimal(amount)/Decimal(foreign)).quantize(1,rounding=ROUND_HALF_UP)))
-        self.assertTrue(q['reference_only']); self.assertFalse(q['stale']); self.assertEqual(q['source_url'],SOURCE_URL); self.assertEqual(q['as_of'],AS_OF); self.assertTrue(s[r['start']:r['end']])
+        self.assertTrue(q['reference_only']); self.assertFalse(q['stale'])
+        self.assertEqual(q['source_url'], V4_FX_REFERENCE['SOURCE_URL'])
+        self.assertEqual(q['as_of'], V4_FX_REFERENCE['AS_OF'])
+        self.assertTrue(s[r['start']:r['end']])
     def test_examples(self):
         for s,code,a,b in [
             ('i just bought a phone for 1000 usd','USD','1000','1.0704'),('mau beli HP 1,000 USD','USD','1000','1.0704'),
