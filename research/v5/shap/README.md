@@ -45,3 +45,25 @@ No changes to FX rules or extraction logic.
 
 Machine-readable open-set evidence: run `python -m research.v5.shap.audit_open --output /tmp/open150.json`.
 The old U2 proxy is evaluated from the now-complete trace; prepatch HTTP assertion failures were observed separately.
+
+## Frozen V4 faithfulness/stability: new fictional development pairs
+
+Protocol recorded before experiment at commit `d13a1c64`. Run
+`python -m research.v5.shap.perturbation_v4 --output-dir /tmp/v4-shap`.
+No fit, threshold tuning, or locked data. Full 50 deletion rows and 200
+pairs stored as CSV with original/altered fictional sentences and margins.
+JSON contains descriptive mean CIs/Wilson intervals and frozen model hashes.
+
+- Deleting highest-linked-original-SHAP token dropped fixed raw margin
+  6,5201 logit units vs 1,3684 for uniform other-token deletion mean;
+  paired difference 5,1518 [4,3810, 5,9225] (n=50; all 50 higher).
+- Item-only: mean absolute margin change 0,0848; raw/draft label changes
+  0/50 each. Amount-only with same unit: 0,0000; raw/draft 0/50 each.
+- Negation: absolute change 10,5564; raw label changes 35/50, draft 50/50.
+  Time: 9,5911; raw and draft change 45/50, 5 did not change.
+- These matched synthetic templates and token deletions test operational
+  faithfulness and stability; do not prove causality or real-world quality.
+  Same-unit numeric normalization explains the zero amount margin change.
+  Cross-unit or mixed-currency amounts are not covered by this specific test.
+
+Separate candidate V5 run pending G1 and freeze. Results above are V4 only.
