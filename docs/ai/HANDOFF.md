@@ -15,3 +15,6 @@ Tanggal: 2026-12-30. Branch integrasi: `ml-v5`. Jangan merge/push main, force pu
 4. Push setiap tugas dan checkpoint maksimal 15 menit. Semua angka harus punya bukti; jangan mengaku hasil eksperimen yang belum dijalankan.
 
 Antrean `docs/ai/QUEUE.md` dibuat, gelombang pertama siap. Agent memakai brief dokumen tugas, tidak memakai set terkunci dan tidak melakukan training sebelum G1.
+
+## A3 checkpoint pra-training
+EVAL_PROTOCOL.md dibuat (metrik, split, kalibrasi, cost, frozen runtime, FX dan aturan rilis); evaluator mulai dikerjakan. Belum training atau akses locked. Perintah setelah evaluator selesai: python -m research.v5.evaluate_locked --input <development.csv> --systems v4 --output <hasil.json>.
