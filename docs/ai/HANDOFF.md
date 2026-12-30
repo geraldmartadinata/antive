@@ -38,3 +38,11 @@ A5 next: frozen V4 perturbation audit, preregistered
 `research/v5/shap/PERTURBATION_PROTOCOL.md`. Fifty fictional pairs each
 item / amount / negation / time, 50 faithfulness deletion comparisons.
 No fit or locked-test access. Separate candidate V5 audit after G1/M2.
+
+A5 V4-only SHAP perturbation complete: 50 new synthetic deletion pairs and
+50 each item/amount/negation/time. Top linked φ deletion drop 6.5201 vs
+random-other 1.3684, paired 5.1518 [4.3810,5.9225], 50/50. Item/amount
+labels unchanged 50/50; negation 35/50 raw vs 50/50 draft changed,
+time 45/50 changed; no model fit. Reproduce:
+`python -m research.v5.shap.perturbation_v4 --output-dir /tmp/v4-shap`.
+Candidate V5 perturbation still WAITING on G1/M2.
