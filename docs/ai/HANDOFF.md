@@ -51,3 +51,5 @@ Final L1 C2 crossfit fold2/5 complete n300 SHA 631e32ee21298ff4ee2364616781a9cc3
 Final L1 C2 crossfit fold3/5 complete n300 SHA 4a59856da0c88a7fbc0cafc52ca69642579cb4121387bd12cc07ce1be8927edf, source4a45cf0, Gate1/selection final_plan unchanged. Checkpoint marker includes exact configuration; next --fold 4 using same command above. No locked set or final manifest.
 
 Final L1 C2 crossfit fold4/5 complete n300 SHA 5a458d9a34f146dd66fbe40e8f123f987013b26976fb2e93129354892c189e25, source4a45cf0, Gate1/selection final_plan unchanged. Checkpoint marker includes exact configuration; next --fold 5 using same command above. No locked set or final manifest.
+
+Final L1 C2 crossfit fold5/5 complete n300 SHA cbf614f8f4ad6965acf7faf009d1d21e2a3802f45cc8b3d37ec9707cfb6460d6, source4a45cf0, Gate1/selection final_plan unchanged. Checkpoint marker includes exact configuration; next --assemble using same command above. No locked set or final manifest.
