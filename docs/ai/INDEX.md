@@ -78,3 +78,5 @@
 - [Replacement group candidate03](../../research/v5/ocr_cord_confirmation/replacement/groups/candidate/group-03.jsonl) — 15/24 complete, 125 units, SHA256 `091583f72dc981b2116f9bf681b0e7f0796874ad2634b4e6e94943353741502e`; paired identity mechanics only, no scores.
 
 - [Replacement group candidate04](../../research/v5/ocr_cord_confirmation/replacement/groups/candidate/group-04.jsonl) — 16/24 complete, 125 units, SHA256 `88369b8c32cb86a42402664e0ad4639ebc7b1249b3653a04e2dddf3c535e9363`; paired identity mechanics only, no scores.
+
+- [Replacement group candidate05](../../research/v5/ocr_cord_confirmation/replacement/groups/candidate/group-05.jsonl) — 17/24 complete, 125 units, SHA256 `4672370c039891ef61f471bb25e255ad3cd1955434e812ae9edea258be69e349`; paired identity mechanics only, no scores.
