@@ -111,7 +111,7 @@ def analyze(text: str, today: date, *, parse_fn=None, explain_fn=None) -> dict:
     reason = parsed["intent_reason"]
     uncertain = reason in {"transaksi_perlu_konfirmasi", "lebih_dari_satu_kejadian",
                            "pascabeli_perlu_konfirmasi", "waktu_atau_status"}
-    item = slots.get("item") or draft["item"]
+    item = slots.get("item") or ("" if extract.item_prefix_has_no_fallback(text) else draft["item"])
     price = slots.get("price_idr") or None
     terms = draft["installment"]
     if uncertain:
