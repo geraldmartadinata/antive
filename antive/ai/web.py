@@ -108,13 +108,15 @@ def search(request: SearchRequest):
 
 @router.post("/intent-shap")
 def intent_shap(request: SearchRequest):
-    parsed = _parse(request.text)
-    if not parsed or parsed["intent_reason"] == "model_tidak_tersedia":
-        raise HTTPException(503, "Model belum tersedia.")
-    report = _explanation(request.text)
-    if report is None:
+    # Use the same full draft adapter as /api/parse, including FX and
+    # language routing. Do not explain a model that the app bypassed.
+    draft = analyze(request.text, date.today())
+    if draft["model"] != "V4" or draft["shap"] is None:
         raise HTTPException(503, "Penjelasan untuk teks ini belum tersedia.")
-    return {"model": "V4", "intent": parsed["intent"], "reason": parsed["intent_reason"], "shap": report}
+    report = draft["shap"]
+    if report["decision"]["final_intent"] != draft["intent"]:
+        raise HTTPException(503, "Jejak penjelasan belum sesuai dengan draf.")
+    return {"model": draft["model"], "intent": draft["intent"], "reason": draft["reason"], "shap": report}
 
 
 @router.post("/scenario")
