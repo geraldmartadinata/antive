@@ -5,7 +5,7 @@ from unicodedata import normalize
 
 from ..parser import preview
 from . import extract
-from .currency_fx import inspect_fx
+from .currency_fx import inspect_fx, foreign_amount_start
 from .english_drafts import analyze_english, is_english
 from .explain.antive_shap import model, background
 from .explain.contrast import explain_contrast
@@ -76,7 +76,8 @@ def analyze(text: str, today: date, *, parse_fn=None, explain_fn=None) -> dict:
     if fx["status"] == "clarify":
         if en:
             return {**analyze_english(original, today, unsafe_fx=True), **metadata}
-        return {"intent": "clarify", "item": "", "price": None, "payment_method": None, "on": today,
+        item = extract.item_before_foreign_amount(original, foreign_amount_start(original))
+        return {"intent": "clarify", "item": (item[:1].upper()+item[1:])[:100], "price": None, "payment_method": None, "on": today,
                 "bucket": "flexible", "urgent": False, "pressure": False, "installment": None,
                 "costs": {"down_payment_idr": None, "one_off_fees_idr": None, "recurring_idr": None},
                 "question": "Konfirmasi satu nominal pembelian dalam rupiah sebelum melanjutkan.",
@@ -110,7 +111,7 @@ def analyze(text: str, today: date, *, parse_fn=None, explain_fn=None) -> dict:
     reason = parsed["intent_reason"]
     uncertain = reason in {"transaksi_perlu_konfirmasi", "lebih_dari_satu_kejadian",
                            "pascabeli_perlu_konfirmasi", "waktu_atau_status"}
-    item = slots.get("item") or draft["item"]
+    item = slots.get("item") or ("" if extract.item_prefix_has_no_fallback(text) else draft["item"])
     price = slots.get("price_idr") or None
     terms = draft["installment"]
     if uncertain:

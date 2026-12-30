@@ -3,6 +3,8 @@
 from dataclasses import dataclass
 from functools import lru_cache
 from io import BytesIO
+from math import atan2, cos, degrees, hypot, isfinite, sin
+from statistics import median
 import re
 from threading import Lock
 from unicodedata import normalize
@@ -63,6 +65,59 @@ class Line:
     confidence: float
     width: float = 0
 
+
+def _deskew_angle(boxes, scores) -> float:
+    """Estimate common text-line slope in radians; abstain for inconsistent geometry.
+
+    RapidOCR quadrilaterals are top-left, top-right, bottom-right, bottom-left.
+    A median of the top/bottom long-edge angles resists short or vertical boxes.
+    The image is not rotated and OCR is not rerun: only parser coordinates change.
+    """
+    estimates = []
+    for box, score in zip(boxes, scores, strict=True):
+        if not isfinite(score) or score < 0.6 or len(box) != 4:
+            continue
+        a, b, c, d = box
+        if not all(isfinite(float(v)) for point in box for v in point):
+            continue
+        top = b[0]-a[0], b[1]-a[1]
+        bottom = c[0]-d[0], c[1]-d[1]
+        width = (hypot(*top)+hypot(*bottom))/2
+        height = (hypot(d[0]-a[0],d[1]-a[1])+hypot(c[0]-b[0],c[1]-b[1]))/2
+        if height <= 0 or width < 1.5*height or min(top[0],bottom[0]) <= 0:
+            continue
+        angles = (atan2(top[1],top[0]),atan2(bottom[1],bottom[0]))
+        if abs(degrees(angles[0]-angles[1])) > 4:
+            continue
+        angle = (angles[0]+angles[1])/2
+        if abs(degrees(angle)) <= 20:
+            estimates.append(angle)
+    if len(estimates) < 3:
+        return 0.0
+    center = median(estimates)
+    inliers = [x for x in estimates if abs(degrees(x-center)) <= 2.5]
+    if len(inliers) < 3 or len(inliers)*3 < len(estimates)*2:
+        return 0.0
+    answer = median(inliers)
+    return answer if abs(degrees(answer)) >= 0.4 else 0.0
+
+
+def _receipt_lines(result, *, deskew=True) -> list[Line]:
+    """Produce ordinary axis-aligned display boxes or corrected parsing boxes."""
+    if result.boxes is None:
+        return []
+    angle = _deskew_angle(result.boxes,result.scores) if deskew else 0.0
+    co, si = cos(angle), sin(angle)
+    lines = []
+    for box, text, score in zip(result.boxes,result.txts,result.scores,strict=True):
+        if angle:
+            coords=[(float(x)*co+float(y)*si,-float(x)*si+float(y)*co) for x,y in box]
+            xs,ys=zip(*coords)
+        else:
+            xs,ys=box[:,0],box[:,1]
+        lines.append(Line(text,float(min(xs)),float((min(ys)+max(ys))/2),
+                          float(max(ys)-min(ys)),float(score),float(max(xs)-min(xs))))
+    return lines
 
 def _rows(lines: list[Line]) -> list[list[Line]]:
     groups: list[list[Line]] = []
@@ -247,13 +302,8 @@ def read_receipt(data: bytes) -> dict:
         raise UnreadableImage("Gambar tidak bisa dibuka. Gunakan JPG, PNG, atau WebP.") from exc
     with _lock:
         result = _reader()(np.ascontiguousarray(np.asarray(image)[:, :, ::-1]))
-    lines = []
-    if result.boxes is not None:
-        for box, text, score in zip(result.boxes, result.txts, result.scores, strict=True):
-            xs, ys = box[:, 0], box[:, 1]
-            lines.append(Line(text, float(min(xs)), float((min(ys) + max(ys)) / 2),
-                              float(max(ys) - min(ys)), float(score), float(max(xs) - min(xs))))
-    report = parse_receipt(lines)
+    lines = _receipt_lines(result, deskew=False)
+    report = parse_receipt(_receipt_lines(result))
     # The browser uses geometry for highlighting and for its existing currency review.
     report["lines"] = [
         {"text": line.text, "confidence": line.confidence * 100,

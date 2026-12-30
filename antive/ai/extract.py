@@ -347,11 +347,26 @@ def _method(s,d):
         d.block("method","pilih_satu_metode")
 
 
+def _item_lead_prefix(s):
+    # Explicit interjection/social framing or financing-first wording. Don't
+    # expose the framing itself as the product when the noun is absent.
+    return re.match(
+        rf"^(?:(?:bgt|banget)\s+|racun\s+tiktok\s+nih\s*[,;:]\s*|"
+        rf"(?:pake|pakai|menggunakan)\s+{_INST}\s+\d{{1,3}}\s*{_TERM}\s+(?:buat|untuk)\s+)",
+        s,re.I)
+
+
+def item_prefix_has_no_fallback(text):
+    return bool(_item_lead_prefix(text))
+
+
 def _item(raw,s,d):
     # Label only a short noun phrase; don't put the rest of the utterance in a title.
     lead=re.search(r"\b(?:mau beli|mau membeli|mau bayar|membeli|beli(?:in)?|mau ambil|pesan(?:in)?|checkout|check out|mau kredit|mau nyicil|mau cicil|mau ganti|ambil|beliin|nyicil|cicil|kredit|co|tebus|upgrade|ganti|naksir|ngincer)\s+",s)
     if not lead:
         lead=re.search(r"\b(?:pengen|ingin|mau)\s+",s)
+    if not lead and d.val("price_idr") is not None:
+        lead=_item_lead_prefix(s)
     start=lead.end() if lead else 0
     end=min([a for a,b in d.spans if a>=start]+[len(s)])
     stop=re.search(rf"\b(?:{_CASH}|{_INST}|{_DP}|{_FEE}|{_RECUR}|harga(?:nya)?|seharga|sebesar|senilai|dengan|sama|buat|untuk|bayar(?:nya)?|tadi|kemarin|kemaren|nanti|besok|karena|sekarang|bunga|hari ini|di toko|yang|lewat|pakai|pake|di marketplace|saat|dan|agan|paket|waktu|lagi|cashback|ongkir|kira[ -]kira|promo|sebaiknya|kalau|kalo|sekitar|tinggal|total|jadi|pas|eh|tp|tapi|sebelum)\b|[;,:?!/+]",s[start:end])
@@ -365,6 +380,19 @@ def _item(raw,s,d):
         return
     if len(item)<=52 and re.search(r"[a-zA-Z]",item):
         d.add("item",item)
+
+
+def item_before_foreign_amount(text, end):
+    """Only an explicit personal-purchase noun phrase, not a financial value."""
+    if end is None:
+        return ""
+    pre=text[:end].lower()
+    if not re.match(r"^(?:(?:aku|saya|gue|gw|gua)\s+)?(?:mau|ingin|pengen|pengin|berencana|rencana)\s+(?:beli|membeli|pesan|ambil)\s+",pre):
+        return ""
+    d=_Draft()
+    d.spans.append((end,len(text)))
+    _item(text,text.lower(),d)
+    return d.val("item") or ""
 
 
 def _route(raw,s,d):
