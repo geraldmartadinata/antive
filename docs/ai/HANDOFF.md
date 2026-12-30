@@ -1,6 +1,4 @@
-# A1 handoff — M2.1 raw done; single-block ablations starting
-- G1 commit 710dc60a; dataset dd23e638...; protocol 49bc19df...; all 20 primary system/fold checkpoint packages pushed.
-- New `research/v5/results/oof/primary_summary.json` pools 1500 exact OOF rows, 300 families, per-class and paired 5000 family-bootstrap CI; raw B0 rules/B1 raw, threshold, V4 guard/B2 and L1 raw distinct. Reproduce after restoring via `python -B -m research.v5.src.summarize_primary --output research/v5/results/oof/primary_summary.json`; source hashes included. Full HTTP/calibration pending A3/A5.
-- Parent assigned only_character/word/sequence/context/event ×5, A2 runner source integration b486a450571a9b32ef7f68af47404b319bafb733. Plan SHA 5357b97d6dbfa350b9b0181e335b1cbd24894126ebaa8c6aa5e78f36d958294f matches primary. No model architecture/C selected yet. 
-- Run after G1: `python -B -m research.v5.src.ablation --execute --systems only_character,only_word,only_sequence,only_context,only_event --outer-fold 1 --gate1-commit 710dc60a674f278e93ad538f01f9c7760bdea774 --corpus-sha256 dd23e638b6809d978b5cfb85a00129f8fd1bc29ce54024a8da05f806c894e878 --protocol-sha256 49bc19df663d31f14738c924ff1f8a68e33d4f8742e1a3c245e8d828409c9aa5`, repeat folds2–5, pack checkpoint each via shared A2 helper.
-- No set terkunci, no main changes, no final refit until coordinator D06 decision.
+# A1 handoff — primary pooled complete; only_* folds 1–1 complete
+- G1 710dc60a, corpus dd23e638..., protocol 49bc19df..., primary raw checkpoints + pooled summary all complete under research/v5/results/oof.
+- Done five single-block variants through outer fold 1; exact deterministic archives/manifests under research/v5/results/ablation/checkpoints/only_*. Raw F1 rows in ONLY_BLOCK_STATUS.md, A2 combines L1 comparison and bootstrap. Same base plan SHA5357b97d..., ablation runner integration b486a45.
+- Restore shared helper --root research/v5/results/ablation restore-all. Continue outer fold 2…5 after checkpoint; ablation command in previous handoff from 5b6495f. No set terkunci, main unchanged, no final refit before coordinator D06 decision.

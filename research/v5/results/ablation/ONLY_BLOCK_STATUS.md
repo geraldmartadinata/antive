@@ -1,0 +1,11 @@
+# M2.2 only-one-block raw development (A1)
+Same fixed 5 grouped outer folds, 6 C grid and inner selection as L1; five systems retain exactly one of five blocks. A2 aggregates pairwise family bootstrap with L1 after restored archives. Plan SHA5357b97d6dbfa350b9b0181e335b1cbd24894126ebaa8c6aa5e78f36d958294f. G1 710dc60a, source b486a450571a9b32ef7f68af47404b319bafb733. Raw uncalibrated argmax, not HTTP or locked.
+| Fold | System | C | Macro-F1 | False expense / nonexpense | Correct / n |
+|---|---|---:|---:|---:|---:|
+| 1 | only_character | 1 | 0.7923926 | 12/200 | 238/300 |
+| 1 | only_context | 2 | 0.7873357 | 18/200 | 237/300 |
+| 1 | only_event | 0.5 | 0.7745475 | 16/200 | 234/300 |
+| 1 | only_sequence | 0.1 | 0.8735468 | 5/200 | 262/300 |
+| 1 | only_word | 0.5 | 0.8238144 | 14/200 | 248/300 |
+
+Restore exact members with shared helper: `python -B -m research.v5.src.ablation_checkpoint --root research/v5/results/ablation restore-all`. A2 owns base/curve plan archives. No locked data or candidate promotion.
