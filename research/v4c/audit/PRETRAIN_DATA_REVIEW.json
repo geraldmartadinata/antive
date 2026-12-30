@@ -1,0 +1,232 @@
+{
+  "schema": 1,
+  "source_commit": "4997931d5fa6484b54e2c85c8e6db68e9aecb316",
+  "status": "PASS_INITIAL_PROTOCOL_AND_DATA; FIT_GATE_STILL_PENDING",
+  "paths": [
+    "docs/ai/V4C_PROTOCOL.md",
+    "research/v4c/data/kalimat-manusia-120.csv",
+    "research/v4c/data/human_dev.csv",
+    "research/v4c/data/human_val.csv"
+  ],
+  "source_and_split": {
+    "changed_labels": 7,
+    "cross_family_overlap": 0,
+    "cross_max": 0.5555555555555556,
+    "cross_n": 3600,
+    "cross_near": 0,
+    "hashes": [
+      {
+        "bytes": 12820,
+        "sha256": "db263dc01022b4bb58821bd204998c101c4f9280171b2247d1fa85183b185631"
+      },
+      {
+        "bytes": 13293,
+        "sha256": "c7b9eff2f8dfc284d8c2ee7cee70e979fb3af6efc45385bfd9597310dcbb5b0c"
+      },
+      {
+        "bytes": 6668,
+        "sha256": "5edac08e83d4fb96f165e3d20c5139ee61d1f73d35b35bae09e8f13379af04ee"
+      },
+      {
+        "bytes": 6594,
+        "sha256": "74a2305b4c113720d4ce7ca0148b7f226257735baaf7fa6aeff47ee2808fe045"
+      }
+    ],
+    "label_counts": {
+      "human_dev": {
+        "clarify": 23,
+        "expense": 18,
+        "purchase": 19
+      },
+      "human_val": {
+        "clarify": 23,
+        "expense": 18,
+        "purchase": 19
+      }
+    },
+    "notes_match_changed": true,
+    "old_labels": {
+      "clarify": 39,
+      "expense": 41,
+      "purchase": 40
+    },
+    "privacy_fields": {
+      "address": 0,
+      "card": 0,
+      "credential": 0,
+      "email": 0,
+      "labeled_identifier": 0,
+      "phone": 0,
+      "unlabeled_10digit": 0
+    },
+    "row_split_exact": true,
+    "source_n": 120,
+    "split_counts": {
+      "human_dev": 60,
+      "human_val": 60
+    },
+    "unique_family": 120,
+    "unique_id": 120,
+    "unique_normalized": 120
+  },
+  "historical_overlap": {
+    "research/intent-examples.csv": {
+      "n": 750,
+      "sha256": "8cd2f7a48d880f0eb24d8d30a6eb1c1765887804965e5a86430037c845837a03",
+      "exact_normalized_rows": 0,
+      "near_masked_pairs_ge_0_8": 0,
+      "max_masked_jaccard": 0.6,
+      "pairs": 90000
+    },
+    "research/v5/data/intent_corpus.csv": {
+      "n": 1650,
+      "sha256": "dd23e638b6809d978b5cfb85a00129f8fd1bc29ce54024a8da05f806c894e878",
+      "exact_normalized_rows": 0,
+      "near_masked_pairs_ge_0_8": 0,
+      "max_masked_jaccard": 0.42857142857142855,
+      "pairs": 198000
+    },
+    "research/v5/slots/dev_slots.csv": {
+      "n": 162,
+      "sha256": "473132dafdca23daf9e2c92057f7b8347882199a4e6d41cfdba1858f81a5a78d",
+      "exact_normalized_rows": 0,
+      "near_masked_pairs_ge_0_8": 0,
+      "max_masked_jaccard": 0.5555555555555556,
+      "pairs": 19440
+    },
+    "research/v5/wip/archive/replay/experiments/u3/blind3/intent.jsonl": {
+      "n": 120,
+      "sha256": "c3e6992d8e32898cd258166bff6d8ff4d37f3145a2b699fb970475a6b841f4c5",
+      "exact_normalized_rows": 0,
+      "near_masked_pairs_ge_0_8": 0,
+      "max_masked_jaccard": 0.6,
+      "pairs": 14400
+    },
+    "research/v5/wip/archive/v4/tests/legacy_regression.csv": {
+      "n": 156,
+      "sha256": "1f39354c606a6c1a13075a4d6d91ac357d14200544939c73243a57ec6ecddc81",
+      "exact_normalized_rows": 0,
+      "near_masked_pairs_ge_0_8": 0,
+      "max_masked_jaccard": 0.35714285714285715,
+      "pairs": 18720
+    },
+    "research/v5/wip/archive/v4/training/development.csv": {
+      "n": 466,
+      "sha256": "3878e07b8118ebab69ded214bf361f8afa9bcc9cd333e11af8d44975a2b2e0d7",
+      "exact_normalized_rows": 0,
+      "near_masked_pairs_ge_0_8": 0,
+      "max_masked_jaccard": 0.5714285714285714,
+      "pairs": 55920
+    },
+    "research/v5/wip/archive/v4/training/fit.csv": {
+      "n": 4089,
+      "sha256": "4bb6b006edffe3438d9aa69301d69fdc8af752b368c9987caaab48d0e580823b",
+      "exact_normalized_rows": 0,
+      "near_masked_pairs_ge_0_8": 0,
+      "max_masked_jaccard": 0.6,
+      "pairs": 490680
+    },
+    "research/v5/wip/archive/v4/training/v3_dev.csv": {
+      "n": 406,
+      "sha256": "d11c70d94483d20631c1f6e8b353bcb314cb49412bd890ac0e0edad724c00398",
+      "exact_normalized_rows": 0,
+      "near_masked_pairs_ge_0_8": 0,
+      "max_masked_jaccard": 0.5714285714285714,
+      "pairs": 48720
+    },
+    "research/v5/wip/archive/v4/training/v3_train.csv": {
+      "n": 3891,
+      "sha256": "28e00a827fff91c0f4be85485848beb654d13e3bc491883817ce1329b2340472",
+      "exact_normalized_rows": 0,
+      "near_masked_pairs_ge_0_8": 0,
+      "max_masked_jaccard": 0.6,
+      "pairs": 466920
+    }
+  },
+  "historical_total_pairs": 1402800,
+  "read_only_script_run": {
+    "checks": {
+      "corrections_7": true,
+      "family_disjoint_and_nonblank": true,
+      "labels_valid": true,
+      "no_cross_split_exact_or_normalized_duplicate": true,
+      "nonblank_text": true,
+      "notes_match_corrected": true,
+      "sha_expected": true,
+      "shape_120_split_60_each": true,
+      "unique_nonblank_id": true
+    },
+    "columns": [
+      "id",
+      "text",
+      "label",
+      "label_original",
+      "label_note",
+      "slice",
+      "split",
+      "family_id",
+      "price",
+      "payment_method",
+      "months"
+    ],
+    "corrected_by_split": {
+      "human_dev": 3,
+      "human_val": 4
+    },
+    "cross_split_pairs": {
+      "exact": 0,
+      "masked_jaccard_ge_0_8": 0,
+      "near_cross_family": 0,
+      "normalized": 0,
+      "pairs": 3600
+    },
+    "human_sha256": "c7b9eff2f8dfc284d8c2ee7cee70e979fb3af6efc45385bfd9597310dcbb5b0c",
+    "label_counts": {
+      "human_dev": {
+        "clarify": 23,
+        "expense": 18,
+        "purchase": 19
+      },
+      "human_val": {
+        "clarify": 23,
+        "expense": 18,
+        "purchase": 19
+      }
+    },
+    "privacy_candidate_row_counts": {
+      "human_dev": {
+        "address": 0,
+        "card": 0,
+        "credential": 0,
+        "email": 0,
+        "labeled_identifier": 0,
+        "nik_candidate": 0,
+        "nim_candidate": 0,
+        "phone": 0
+      },
+      "human_val": {
+        "address": 0,
+        "card": 0,
+        "credential": 0,
+        "email": 0,
+        "labeled_identifier": 0,
+        "nik_candidate": 0,
+        "nim_candidate": 0,
+        "phone": 0
+      }
+    },
+    "rows": 120,
+    "split_counts": {
+      "human_dev": 60,
+      "human_val": 60
+    }
+  },
+  "original_v4_train_script_sha256": "bb92263cf1b99a60ec828461bb6284e8eea85d04c08d334f81372a6b953f9dbf",
+  "limitations": [
+    "No raw human_val response displayed; programmatic audit only",
+    "No fit, model eval, or threshold tuning",
+    "Privacy pattern counts do not prove lack of any arbitrary private content",
+    "Audit verifies byte/code/data contract, not exposure history or semantic similarity",
+    "E0 requires exact v4-fixes PR pin; E1 requires corpus/provenance/OOF group pin and acceptance before fit"
+  ]
+}

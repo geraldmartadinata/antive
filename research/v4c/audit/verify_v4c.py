@@ -24,6 +24,9 @@ PII = {
     "credential": re.compile(r"(?i)\b(?:sk-[a-z0-9_-]{16,}|ghp_[A-Za-z0-9]{20,}|AKIA[A-Z0-9]{16}|(?:password|api[_ -]?key|secret|token)\s*[:=]\s*[^\s,]{8,})"),
     "nim_candidate": re.compile(r"(?<!\d)\d{10}(?!\d)"),
     "nik_candidate": re.compile(r"(?<!\d)\d{16}(?!\d)"),
+    "labeled_identifier": re.compile(r"(?i)\b(?:nim|nik|npwp|no(?:mor)?[ .]*(?:rekening|hp|telepon|telp)|ktp|paspor)\s*[:#= -]*\d{5,}"),
+    "address": re.compile(r"(?i)\b(?:jalan|jl\.?|gang|komplek|perumahan)\s+[\w .-]{2,50}\s+(?:no\.?|nomor|blok|rt\b|rw\b)\s*\d+"),
+    "card": re.compile(r"(?<!\d)(?:\d[ -]?){15,18}(?!\d)"),
 }
 
 def sha(raw):
@@ -45,7 +48,7 @@ def normalized(text):
     return " ".join(re.findall(r"\w+",unicodedata.normalize("NFKC", text).casefold()))
 
 def masked_tokens(text):
-    return set(re.findall(r"\w+",re.sub(r"\d+"," NUMBER ", normalized(text))))
+    return set(normalized(re.sub(r"\d+(?:[.,]\d+)*"," N ",text)).split())
 
 def pair_counts(left, right, text_col, family_col):
     exact=normalized_n=near=near_cross_family=0
@@ -82,10 +85,10 @@ def check_data(args):
     source_checks={
         "sha_expected":sha(raw)==args.expected_sha,
         "shape_120_split_60_each":len(rows)==120 and len(dev)==len(val)==60,
-        "labels_valid":all(r[args.label_col] in LABELS for r in rows),
+        "labels_valid":all(r[args.label_col] in LABELS and r["label_original"] in LABELS for r in rows),
         "nonblank_text":all(normalized(r[args.text_col]) for r in rows),
         "corrections_7":sum(r["label_original"]!=r[args.label_col] for r in rows)==7,
-        "corrected_have_note":all(r["label_note"].strip() for r in rows if r["label_original"]!=r[args.label_col]),
+        "notes_match_corrected":all(bool(r["label_note"].strip())==(r["label_original"]!=r[args.label_col]) for r in rows),
     }
     if args.id_col:
         ids=[r[args.id_col] for r in rows]
@@ -142,10 +145,10 @@ def wilson(k,n):
 
 def gate(e0,candidate):
     """Metrics expected from matrix_points for five named sets; not an evaluator."""
-    sets={"human_val","legacy150","legacy466","u3_120","v5dev150"}
+    sets={"human_val","old150","recovered466","u3_120","new_dev150"}
     if set(e0)!=sets or set(candidate)!=sets:
         raise ValueError("Missing required set")
-    for s,n in {"human_val":60,"legacy150":150,"legacy466":466,"u3_120":120,"v5dev150":150}.items():
+    for s,n in {"human_val":60,"old150":150,"recovered466":466,"u3_120":120,"new_dev150":150}.items():
         if e0[s]["n"]!=n or candidate[s]["n"]!=n:
             raise ValueError("Wrong sample count")
     a,b=e0["human_val"],candidate["human_val"]

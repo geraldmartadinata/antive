@@ -29,3 +29,5 @@ A3 checkpoint d09cbe1: E3 thresholds source, 14/14 synthetic tests, primary refe
 A5 checkpoint b6b6f41: locked evaluator and runtime; 6 synthetic HTTP cases, 4/4 SHAP per system. No human_val accessed, dev suite/OOF replay pending.
 
 A1 checkpoint da883bb: original legacy fit fixed each fold; new family folds isolated. Four static tests PASS, no fitting until G-C0.
+
+A6 independent audit d03f989: exact source/split hashes, 9/9 historical comparisons, 0 matches/PII patterns; no raw val output. E1 requires corpus/family/fold QA; final protocol amendment exact PR pinned pending merge. CSV integration is blocked by disclosure confirmation; owner picker sent. No fit.
