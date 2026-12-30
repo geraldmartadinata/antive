@@ -19,3 +19,7 @@ Tanggal: 2026-12-30. Branch penelitian: `ml-v5`. **V4 tetap production**. Jangan
 5. Commit/push per tugas, maksimal 15 menit selama aktif; checkpoint per fold panjang. Catat bukti, SHA, kekurangan, dan perintah resume di HANDOFF; pindahkan histori ke WORKLOG. Tidak memublikasikan data pribadi, raw locked, struk asli, maupun kredensial.
 
 **Tindak lanjut disetujui pemilik (20:24 WIB):** PR `v4-fixes` dari main (tanpa merge), V4c E0–E3 dengan protokol pra-pelatihan. A2 data/protokol, A4 PR, A5 evaluator; A1 runner, A3 threshold, A6 independent QA. Jangan gunakan hasil resmi V5 sebagai holdout kembali. Lihat QUEUE dan D08; tunggu protokol dipin sebelum train.
+
+
+### A5 checkpoint — V4c evaluator
+Implemented isolated V4 portable candidate runtime and aggregate-only evaluator, exact pinned V4/v4fix/candidate commits, locked 60/20-class shape and annotation-only slot metrics. Synthetic six-case HTTP smoke V4 and v4fix both 5/6; SHAP 4/4 scored rows each, item accuracy 3/4→4/4. No human_val read/evaluation. Next: one-shot dev suite and grouped OOF threshold replay; execute test suite from clean checkout. Resume `python -B -m research.v4c.evaluate_locked --help`.
