@@ -151,3 +151,7 @@ A1 B0/B1/B2/L1, A2 L2/L3 + 10 ablations and learning curves, A3 fold-local calib
 - `python -B research/v4c/data/import_human.py research/v4c/data/kalimat-manusia-120.csv /tmp/v4c-import-replay --repo .` verifies byte/hash/labels, privacy and dedup metadata, without printing val. Next A2: build 600+ AI informal corpus using human_dev only. Only A5 may evaluate human_val.
 
 - Pre-fit protocol final revision: PR #8 exact head c359c31559994da42b400b2b0e9afc6de024addc; hypo wording corrected to human-authored development data. No method/gate change. Final SHA 42975a1329a0190bcad4f7f071547e06fcd2c6e0af8b93b80f6cae15a5005b12. Corpus pending, no model fit.
+
+## A2 corpus complete (20:42 WIB)
+- 647 AI, P216/E216/C215, 239 families, 107 human_dev-derived cases (59 linked families), 540 from 180 contrast families. Combined 707 new rows / 240 family. CSV SHA e317539405374e62242ff8e8cac0d028a43550bd7c67a74899b9d802234b8569. No raw human CSV republished; synthetic accepted sources only. Human dev/val overlap all 0, no PII patterns. One exact normalized source family quarantine, replay from accepted sources cmp exit0.
+- Next: A6 independent corpus audit and A1 grouped OOF fold plan; no fit until coordinator approval and exact data/protocol/corpus pinned. See `research/v4c/data/COLLOQUIAL_PROVENANCE.md` commands.
