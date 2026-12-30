@@ -155,3 +155,8 @@ A1 B0/B1/B2/L1, A2 L2/L3 + 10 ablations and learning curves, A3 fold-local calib
 ## A2 corpus complete (20:42 WIB)
 - 647 AI, P216/E216/C215, 239 families, 107 human_dev-derived cases (59 linked families), 540 from 180 contrast families. Combined 707 new rows / 240 family. CSV SHA e317539405374e62242ff8e8cac0d028a43550bd7c67a74899b9d802234b8569. No raw human CSV republished; synthetic accepted sources only. Human dev/val overlap all 0, no PII patterns. One exact normalized source family quarantine, replay from accepted sources cmp exit0.
 - Next: A6 independent corpus audit and A1 grouped OOF fold plan; no fit until coordinator approval and exact data/protocol/corpus pinned. See `research/v4c/data/COLLOQUIAL_PROVENANCE.md` commands.
+
+
+## A2 documentation completed
+- Updated DATA_CARD_V4C.md and new REPORT_DATA_SUMMARY.md only: exact data/label/method counts, hashes, A6 corpus audit scope, V5 consumed test, V4c 4,796 full fit and reporting limits. Existing main unaffected; raw CSV unchanged. Training/evaluation handled other agents.
+- Coordinator append short V4c section to docs/ai/DATA_CARD.md with links (avoid repeating authorship method already described there).
