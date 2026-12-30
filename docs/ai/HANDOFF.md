@@ -98,3 +98,9 @@ F1 .791814/.818200/.810725/.815427/.772508, each false0/200, pooled
 and no comparable OOF drift. B1 historical mismatches preserved.
 A4 slice analysis and A6 independent verification have local paths.
 Next B2/L1 fold3, B1 fold4, L3 fold1 and remaining marker-ready folds.
+
+M2 next HTTP checkpoints: B1 fold4 F1 .789269 FE0/200 (297/300 old SHAP
+labels match); B2 fold3 .772624 FE2/200; L1 fold3 .810915 FE0; L3 fold1
+.805388 FE0. Candidate OOF and SHAP parity 300/300 each. Preserve B2
+false-expense regression; no retuning here. B1/B2/L1 remaining folds and
+L3 fold2 running. All L2 five already pushed.
