@@ -1,0 +1,19 @@
+{
+  "seed": 1216,
+  "outer_folds": 5,
+  "inner_folds": 3,
+  "c_grid": [0.1, 0.5, 1, 2, 5, 10],
+  "labels": ["clarify", "expense", "purchase"],
+  "blocks_v4_order": ["character", "word", "sequence", "context", "event"],
+  "scales": [0.7, 0.95, 1.3, 1.05, 1.15],
+  "min_document_frequency": 2,
+  "selection": "inner OOF raw argmax mean cost, macro-F1, smallest C; temperature and thresholds separately on selected inner OOF",
+  "cost_matrix_label_order": [[0, 10, 2], [1, 0, 3], [1, 10, 0]],
+  "tie_priority": ["clarify", "purchase", "expense"],
+  "systems": {
+    "B2": ["lr", [0, 1]],
+    "L1": ["lr", [0, 1, 2, 3, 4]],
+    "L2": ["lr", [2, 3, 4]],
+    "L3": ["svm", [0, 1, 2, 3, 4]]
+  }
+}
