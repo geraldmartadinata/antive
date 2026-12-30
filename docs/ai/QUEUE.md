@@ -28,7 +28,7 @@ Status: WAITING/READY/RUNNING/REVIEW/DONE/BLOCKED. Setiap tugas satu pemilik, se
 | ID | Tugas | Bergantung pada | Status | Agent | Mulai WIB | Percobaan | File milik | Syarat selesai | Bukti |
 |---|---|---|---|---|---|---|---|---|---|
 | V4F | Perbaikan V4 dan PR tanpa merge | M5.2 | DONE | A4 | 20.25 | 1 | branch v4-fixes | Bobot/ambang sama, FE tidak naik di 4 set, tes lengkap, PR | PR #8 c359c315; regression PASS; not merged |
-| C0 | Data manusia split dan protokol | M5.2 | BLOCKED | A2 | 20.25 | 1 | research/v4c/data; docs/ai/V4C_PROTOCOL.md | SHA, privasi, 60/60, sumber primer, pretrain protocol | Data integration pending explicit public CSV approval; protocol/aggregate safe |
+| C0 | Data manusia split dan protokol | M5.2 | DONE | A2 | 20.25 | 1 | research/v4c/data; docs/ai/V4C_PROTOCOL.md | SHA, privasi, 60/60, sumber primer, pretrain protocol | 3496efd; final protocol 42975a13, explicit owner public CSV approval 20.46 |
 | C1 | Korpus informal 600+ / 200+ keluarga | C0 | DONE | A2 | 20.25 | 1 | research/v4c/data | >=200/kelas, pola kontras, provenance, no leakage | fdb4c6b synthetic corpus 647, 239 families and independent audit |
 | C2 | Runner E0/E1 dan OOF | C0 | DONE | A1 | 20.25 | 1 | research/v4c/src | Source/tests only until G-C0; no human_val | 2c6a539 baseline and runner PASS |
 | C3 | Selektor E3 OOF | C0 | RUNNING | A3 | 20.25 | 1 | research/v4c/src | HTTP FE<=E0; recall lalu F1; tie deterministic | d09cbe1 (14 tests pass, actual OOF pending) |
@@ -41,3 +41,4 @@ Status: WAITING/READY/RUNNING/REVIEW/DONE/BLOCKED. Setiap tugas satu pemilik, se
 | E3 | Ambang OOF kandidat terbaik | E1,E2,C3 | WAITING | A3/A5 | — | 0 | research/v4c/results | pilih berdasarkan OOF; satu human_val eval | pending |
 | G-C1 | Freeze atau hentikan | E0,E1,E2,E3,C5 | WAITING | Koordinator | — | 0 | docs/ai/MODEL_CARD_V4C.md; RESULTS; CLAIMS | Gates persis prompt; <=3 Jan 2027; no fifth experiment | pending |
 | G-C2 | Ujian baru Claude (60) | G-C1 | WAITING | Pemilik/Claude | — | 0 | agregat saja | hanya jika kandidat lulus; no main without owner | pending |
+| C6 | Tes regresi parser saldo, waktu, kata ganti | D08, owner 20.46 | RUNNING | A4 | 20.46 | 1 | research/v4c/parser_fixes | Post-experiment patch, no protocol runtime changes, no PR #8 change | pending |

@@ -38,3 +38,6 @@ Pemilik menyetujui A–D dan mengganti proposal V6 dengan V4c, maksimum E0–E3,
 
 ### D09 — Protokol V4c sebelum fit
 V4C_PROTOCOL.md final hash 42975a1329a0190bcad4f7f071547e06fcd2c6e0af8b93b80f6cae15a5005b12; E0 v4-fixes PR #8 c359c315. Riset primer Wei & Zou (2019) EDA doi:10.18653/v1/D19-1670, Elkan (2001) cost-sensitive learning, Geifman & El-Yaniv (2017) selective classification. Gunakan augmentasi yang menjaga label dan biaya false-expense; tidak mengklaim transfer tanpa evaluasi. E3 OOF saja, FE<=E0, maksimal recall expense kemudian F1. A6 independent audit PASS sumber/split/protokol, corpus+fold audit sebelum fit; data mentah menunggu konfirmasi publik eksplisit. Tidak fit sebelum G-C0 dan corpus pin.
+
+### D10 — Persetujuan publikasi dan batas perbaikan parser
+Pemilik secara eksplisit menyetujui ketiga CSV source/human_dev/human_val untuk repo publik pada 20:46 WIB. Izin ini tidak mencakup data manusia lain; setiap publikasi data baru memerlukan persetujuan sebelum push ke branch mana pun. PR #8 akan ditangani pemilik; tim tidak merge. Dua regresi parser saldo bukan harga, dan entitas waktu/kata ganti yang keliru menjadi nama barang, ditangani terpisah dalam V4c tanpa mengubah runtime eksperimen E0–E3 yang telah dipin. Hasil model tidak disesuaikan terhadap human_val. Gabungkan commit kecil, push maksimum 15 menit.
