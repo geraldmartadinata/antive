@@ -1,6 +1,5 @@
-# A1 handoff — independent ablation aggregation verified
+# A1 handoff — independent ablation verified, V5 technical model card draft
 
-- G1 710dc60a; A1 primary all 20 folds and only-block all 25 folds saved; original V4 archive recovery complete where verifiable.
-- Independent audit 95 exact archives; 17 ablation and 7 baseline-layer rows, 1,152 scalar metric cells exact match, plus confusion matrices. See research/v5/wip/ABLATION_AUDIT_A1.md.
-- Next: technical V5 model card draft after final A3 calibration artifact verified. No fit or locked test by A1. Coordinator owns merge into ml-v5, never main.
-- Restore: python -B -m research.v5.src.ablation_checkpoint --root research/v5/results/oof restore-all ; likewise with research/v5/results/ablation. A2 report paths are under research/v5/results/ablation. Model final_fit.py uses selection commit 9de9da3b and per-fold checkpoints (A3 executes).
+- All raw A1 and M0 archive checkpoints saved. Independent ablation audit at research/v5/wip/ABLATION_AUDIT_A1.md (exact 1152 scalar matches plus confusion cells).
+- Draft research/v5/wip/MODEL_CARD_V5_DRAFT.md includes D06 L1 C2, exact raw final refit SHA/size, architecture, data, training command, limitations. Final A3 calibration fields explicitly pending. A3 owns final fit+calibration; A5 owns candidate runtime, before release only coordinator merges candidate.
+- Next: update card with final A3 artifact hashes and thresholds when published. No locked data, main, or deployment. 
