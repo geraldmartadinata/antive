@@ -76,3 +76,5 @@ A2 L2 outer fold 5: COMPLETE, inner-selected C=0.5, raw macro-F1=0.891437, false
 A2 L3 outer fold 1: COMPLETE, inner-selected C=0.1, raw macro-F1=0.866755, false-expense=6/200. Archive L3-outer_1.zip SHA256 254a81996a987620201cf3e0158e62327a5acaf1f3c5ef5e96515cd90a2fa4b8 (839345 B); exact raw members/marker verified. Resume next uncompleted fold using PREFIT command, restore-all first on a clean checkout.
 
 A2 L3 outer fold 2: COMPLETE, inner-selected C=0.5, raw macro-F1=0.959736, false-expense=3/200. Archive L3-outer_2.zip SHA256 663c16189a8fefa4ab0a4e5038d2f0e8dc1b3d8fcd44a62d3e53c61b70f4232e (811794 B); exact raw members/marker verified. Resume next uncompleted fold using PREFIT command, restore-all first on a clean checkout.
+
+A2 L3 outer fold 3: COMPLETE, inner-selected C=0.5, raw macro-F1=0.906496, false-expense=7/200. Archive L3-outer_3.zip SHA256 813be29e9bdefd3b41e20bcbc984db9d0d4bb66e843006e3d8cbd8a6ceac7ab8 (805709 B); exact raw members/marker verified. Resume next uncompleted fold using PREFIT command, restore-all first on a clean checkout.
