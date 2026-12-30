@@ -127,3 +127,9 @@ A6 independently verifying all systems; explicit user confirmation needed
 before final full-train OOF/fitting, no candidate freeze or locked input
 until coordinator authorizes. All development reports kept including
 negative B2/L3 false-expense and historical V4 SHAP label mismatch.
+
+- A5 regression harness checkpoint: four pin-checked open sources old150,
+  recovered466, U3 120 and new dev150 only. Same historical offline FX
+  replay and actual HTTP V4 vs V5, per-set FE no increase and SHAP gate,
+  detailed stage traces and paired CI, no locked input or fit. See
+  research/v5/shap/REGRESSION_PROTOCOL.md; awaits A3 final export.
