@@ -15,3 +15,8 @@ Tanggal: 2026-12-30. Branch integrasi: `ml-v5`. Jangan merge/push main, force pu
 4. Push setiap tugas dan checkpoint maksimal 15 menit. Semua angka harus punya bukti; jangan mengaku hasil eksperimen yang belum dijalankan.
 
 Antrean `docs/ai/QUEUE.md` dibuat, gelombang pertama siap. Agent memakai brief dokumen tugas, tidak memakai set terkunci dan tidak melakukan training sebelum G1.
+
+## A4 M3.1 checkpoint — baseline before changes
+- 162 new synthetic development slot cases at research/v5/slots/dev_slots.csv (not locked data). Frozen FX day 2026-12-20. Baseline actual HTTP: price 132/143, tenor 56/74; wrong price 2/162, wrong tenor 1/162. Field-only interest 62/62; no HTTP interest DTO.
+- Reproduce: python -m research.v5.slots.generate; python -m research.v5.slots.evaluate --output /tmp/slots.json (from root). No training, model weights unchanged.
+- Next: narrow FX dong correction, ambiguous foreign-price item recovery, explicit year/multiplier tenor and interjection regression.
