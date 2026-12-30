@@ -33,3 +33,7 @@ A1 checkpoint da883bb: original legacy fit fixed each fold; new family folds iso
 A6 independent audit d03f989: exact source/split hashes, 9/9 historical comparisons, 0 matches/PII patterns; no raw val output. E1 requires corpus/family/fold QA; final protocol amendment exact PR pinned pending merge. CSV integration is blocked by disclosure confirmation; owner picker sent. No fit.
 
 A2 final V4C_PROTOCOL.md revision 3496efd, hash 42975a1329a0190bcad4f7f071547e06fcd2c6e0af8b93b80f6cae15a5005b12, exact v4-fixes PR c359c315. This checkpoint includes protocol and aggregate metadata only, not raw CSV blobs or agent parent. Await owner explicit public CSV confirmation before raw integration. No fit or val eval yet.
+
+
+### A5 checkpoint — V4c evaluator ready
+Six synthetic unit tests passed; three-system actual offline HTTP smoke (six rows each) 5/6 across V4, exact c359c315 PR, local synthetic same-weight V4c injection; all scored SHAP 4/4; annotation-only item 3/4 vs 4/4. OOF cached native/accept/clarify and direct threshold .45/.80 parity 6/6. Dev evaluator receipt locks per E0–E3 and private E0 cache; no human_val used to date. Next: E0 one-shot using pinned protocol 42975a... and private exact val split, four open regressions, aggregate only. Runbook research/v4c/EVALUATION.md.
