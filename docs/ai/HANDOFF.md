@@ -149,3 +149,5 @@ A1 B0/B1/B2/L1, A2 L2/L3 + 10 ablations and learning curves, A3 fold-local calib
 - L2 technical card draft + wrapper independent review merged A1 ba04cbcea2127a093cf3eacc4a508498084b1bba; 2060 IDFs unchanged, 6180 coeff+3 intercept exactly raw/T, means alignment exact, 252555 B. Train OOF pre-guard threshold F1 .867793 FE5/1000; dev pre-guard .88→.848507, FE2/100. Actual fallback regression and operational QA pending A5. No deployment claim.
 
 - A6 independent remote calibrated artifact verify_final exit0, exact scaled model/background bytes 252555 total; T .8096070778971628, threshold .60/.85. Actual A5 open regression preliminary FAIL: recovered4661/311 and new dev2/100 vs V4 zero. No further candidate, no production. Source b605c543364a2a741c3586fe01f60f190568b3bb.
+
+- A2 plan/self-test PASS 87 steps and 23 source pins, 12 CLI flag sets. Full expensive refit not rerun; read-only A6 replay independent. No auto freeze, no locked, no deploy. Source 26aeea02cd193976ac96dcc7287817df1b1cc370.
