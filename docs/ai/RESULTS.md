@@ -144,3 +144,56 @@ Claude melaporkan pola kelemahan tanpa kutipan: kata kerja informal transaksi la
 Arsip agregat (tidak mengandung kalimat/hasil per baris): [hasil-uji-terkunci-agregat.json](../../research/v5/results/locked/hasil-uji-terkunci-agregat.json). Identitas dilaporkan: input SHA256 `e98de26214a1817079e6f065422c08365cf5f0fd8843505600493b136381e461`; manifest `3a6e79dc509e69aa064e80521e93a944cc32b80d1e63fba0745c4f0e810360e7`; evaluator `94ac43b12a8633cfa3ed0bbda52cff6a7b480c0d0cf37ddcbdfc2ce4480b36e5`; rencana analisis dilaporkan terkunci sebelum uji `ca5222d699af89d3de7ad62274555174366d7efd722376f9d15c5acd0acbe034` (tidak dibagikan berkas rencananya). Tidak ada rerun oleh tim.
 
 **Set owner_locked sudah terpakai dan tidak boleh menjadi holdout atau dasar pemilihan ulang V5.** Pemilik kemudian menyetujui pemakaian untuk pengembangan V4c saja dengan pemisahan human_dev/human_val, bukan perhitungan ulang hasil resmi V5. L1/L3 tidak diuji pada set ini. V4 masih mempunyai FE dan recall pengeluaran yang rendah; “tetap produksi” tidak berarti tanpa kesalahan. Pengujian selanjutnya memakai protokol dan ambang yang ditetapkan sebelum uji. M5.2 selesai sebagai evaluasi, keputusan rilis V5 tetap ditolak; tidak ada perubahan pada produksi.
+
+## V4c — hasil E0 sampai E3 (30 Desember 2026)
+
+**Semua kandidat E1–E3 ditolak; hentikan eksperimen.** Protokol [V4C_PROTOCOL.md](V4C_PROTOCOL.md) SHA256 `42975a1329a0190bcad4f7f071547e06fcd2c6e0af8b93b80f6cae15a5005b12` dipin sebelum fit. 120 kalimat uji yang ditulis manusia telah digunakan untuk evaluasi V5 dan sekarang berstatus pengembangan: 60 human_dev dan 60 human_val. Hasil resmi V5 tetap pada label saat uji; tujuh label disesuaikan untuk penggunaan V4c. E1/E2 fit 4.796 baris (4.089 legacy V4, 60 human_dev, 647 AI/239 keluarga); evaluasi human_val hanya A5, satu kali per eksperimen. V4c bukan uji baru dari banyak pengguna atau ukuran impulsivitas. 
+
+### RQ10 — Apakah augmentasi, cue informal dan ambang memperbaiki hasil pada kelima set?
+
+Setiap sel: jumlah benar / Macro-F1 / false-expense. Seluruh angka memakai keluaran HTTP penuh dan label asli set masing-masing, bukan raw model. FE adalah salah menjadi pengeluaran, bukan transaksi benar-benar tersimpan.
+
+| Set (n) | E0 benar/F1/FE | E1 | E2 | E3 |
+|---|---|---|---|---|
+| old150 (150) | 132/150 · 0.880020 · 0/100 | 132/150 · 0.880020 · 0/100 | 131/150 · 0.873440 · 0/100 | 131/150 · 0.872977 · 0/100 |
+| recovered466 (466) | 416/466 · 0.893865 · 0/311 | 416/466 · 0.893955 · 0/311 | 415/466 · 0.891841 · 0/311 | 412/466 · 0.885358 · 0/311 |
+| u3_120 (120) | 118/120 · 0.983332 · 0/80 | 118/120 · 0.983332 · 0/80 | 118/120 · 0.983332 · 0/80 | 117/120 · 0.974992 · 0/80 |
+| new_dev150 (150) | 111/150 · 0.746394 · 0/100 | 113/150 · 0.758833 · 1/100 | 117/150 · 0.786138 · 0/100 | 116/150 · 0.779716 · 1/100 |
+| human_val (60) | 44/60 · 0.723563 · 2/42 | 44/60 · 0.724691 · 3/42 | 44/60 · 0.724691 · 3/42 | 46/60 · 0.754656 · 3/42 |
+
+E1 memperbaiki sebagian kasus set sintetis tetapi FE naik. E2 menghilangkan kenaikan FE pada new_dev150, namun FE human_val tetap bertambah. E3 memperbaiki dua jawaban bersih pada human_val dibanding E0 (3 membaik, 1 memburuk), tetapi FE tetap lebih tinggi. Semua F1 set lama dalam batas turun ≤2 poin. [Agregat lengkap](../../research/v4c/results/evaluation_summary.json) memuat CI95 per set, paired deltas/recall dan transisi. 
+
+### RQ11 — Apakah OOF cukup untuk memilih ambang?
+
+| Eksperimen | OOF held-new n=707 / 240 keluarga, benar | Macro-F1 | Recall expense | FE /473 |
+|---|---:|---:|---:|---:|
+| E0 | 574 | .817259 | 174/234 | 6 |
+| E1 | 591 | .840215 | 175/234 | 6 |
+| E2 | 591 | .840006 | 174/234 | 6 |
+| E3 | 598 | .849017 | 175/234 | 6 |
+
+E1 dipilih sebagai parent E3 dari OOF saja (FE sama, expense recall lebih tinggi daripada E2). Grid 441 pasangan seluruhnya memenuhi cap FE E0=6; aturan deterministik memilih expense .60/purchase .50, tanpa fit baru. Direct full HTTP parity 707/707. OOF F1 E3−E0 +.031757 [+.018503,+.046246], tetapi kenaikan recall expense hanya 1/234. Kinerja OOF tidak cukup untuk memastikan manfaat pada human_val. [Seleksi](../../research/v4c/results/E3/selection_summary.json), [audit akhir](../../research/v4c/audit/E3_FINAL_REVIEW.md).
+
+### RQ12 — Apakah kandidat memenuhi gerbang validasi dan operasional?
+
+| Eksperimen | Macro-F1 [CI95] | Δ vs E0 [CI95] | Recall purchase/expense/clarify | FE | p95 maks lima set | Putusan |
+|---|---|---|---|---|---|---|
+| E0 | 0.723563 [0.602437, 0.828404] | — | 73.68% / 50.00% / 91.30% | 2/42 | 56.12 ms | Patokan |
+| E1 | 0.724691 [0.606042, 0.834046] | 0.001128 [-0.042151, 0.047516] | 78.95% / 50.00% / 86.96% | 3/42 | 14.64 ms | Gagal |
+| E2 | 0.724691 [0.606042, 0.834046] | 0.001128 [-0.042151, 0.047516] | 78.95% / 50.00% / 86.96% | 3/42 | 10.04 ms | Gagal |
+| E3 | 0.754656 [0.640403, 0.861156] | 0.031093 [-0.016686, 0.093978] | 89.47% / 50.00% / 86.96% | 3/42 | 16.90 ms | Gagal |
+
+Recall expense semua 9/18=50%; target minimal 11/18. FE E1/E2/E3 3/42 > E0 2/42. E1 dan E3 juga gagal batas FE new_dev150 1/100 >0. E3 F1 human_val lebih tinggi 3,11 poin tetapi CI silang nol; **hasilnya lebih tinggi, tetapi belum pasti**. Kandidat E1/E2/E3 ukuran model+background masing-masing 4.597.197 / 4.644.412 / 4.597.196 B, p95 <50ms di semua set, SHAP 946/946 aditif dan label akhir cocok tiap kandidat. P95 baseline 56,12ms pada host bersama bukan syarat kandidat. E2 timing mungkin sebentar tumpang tindih proses selector ~3 detik; tidak ada rerun. Audit independen konsistensi agregat, hash, privacy scan dan replay matematis portable lulus; CI berpasangan tidak dihitung ulang dari private row cache. 
+
+### RQ13 — Perjalanan model dan keputusan
+
+| Model | Set & n | F1 HTTP | Putusan |
+|---|---|---:|---|
+| V4 produksi | 120 kalimat uji yang ditulis manusia; hasil resmi V5 | .681833 | Patokan V5 |
+| V5 L2 | set yang sama, n120 | .625542 | Ditolak |
+| V4 + parser fix (E0) | human_val n60, label pengembangan | .723563 | Patokan V4c; PR #8 terpisah |
+| V4c E1 | human_val n60 | .724691 | Ditolak |
+| V4c E2 | human_val n60 | .724691 | Ditolak |
+| V4c E3 | human_val n60 | .754656 | Ditolak |
+
+Set n120 V5 dan subset n60 V4c berbeda label dan komposisi; **jangan bandingkan sebagai satu uji head-to-head**. Tidak ada versi V4c yang memenuhi seluruh acceptance. Tidak ada kandidat rilis dibekukan, tidak ada eksperimen kelima, dan 60 kalimat uji baru untuk Claude tidak diminta atau dievaluasi. V4 tetap model produksi; PR #8 pemilik yang akan merge. [Patch parser tambahan](../../research/v4c/parser_fixes/README.md) berdiri terpisah dari PR dan eksperimen: 886 HTTP paired, nol perubahan label/harga, tujuh nama item diperbaiki, 115 Python lulus satu skip opsional, 22 Node. Ketiga contoh saldo/waktu/kata ganti diuji; kasus saldo tidak menghasilkan harga draf. Tidak mengubah protokol atau hasil eksperimen.

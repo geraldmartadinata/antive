@@ -33,12 +33,12 @@ Status: WAITING/READY/RUNNING/REVIEW/DONE/BLOCKED. Setiap tugas satu pemilik, se
 | C2 | Runner E0/E1 dan OOF | C0 | DONE | A1 | 20.25 | 1 | research/v4c/src | Source/tests only until G-C0; no human_val | 2c6a539 baseline and runner PASS |
 | C3 | Selektor E3 OOF | C0 | RUNNING | A3 | 20.25 | 1 | research/v4c/src | HTTP FE<=E0; recall lalu F1; tie deterministic | d09cbe1 (14 tests pass, actual OOF pending) |
 | C4 | Evaluator, slot annotation & SHAP | C0 | DONE | A5 | 20.25 | 1 | research/v4c/evaluate_locked.py; eval source/tests | 60/20 locked, aggregate only, sole human_val scorer | f40791d synthetic unit and HTTP parity PASS |
-| C5 | Audit independen | C0 | REVIEW | A6 | 20.25 | 1 | research/v4c/audit | Audit protokol, SHA, split dan nanti clean clone | 17e6630 prefit plan 19/19 PASS; final audit pending |
+| C5 | Audit independen | C0 | DONE | A6 | 20.25 | 1 | research/v4c/audit | Audit protokol, SHA, split dan nanti clean clone | 49d41309 final audit; integrated restore-only verification pending |
 | G-C0 | Bekukan protokol dan laporkan A–C + V4F | C0,C5,V4F | DONE | Koordinator | — | 0 | DECISIONS; HANDOFF | Commit hash protokol sebelum fit; PR & tabel terkirim | 2dddd0c protocol pinned, PR #8 and report delivered; raw integration separate |
 | E0 | V4 asli + parser fix | G-C0,C4 | DONE | A1/A5 | 20.36 | 1 | research/v4c/results | Benchmark semua set, satu human_val eval | A1 no-fit, A5 aggregate/OOF, A6 audit323/323 |
 | E1 | E0 + human_dev + korpus | E0,C1,C2 | DONE | A1/A5 | 20.43 | 1 | research/v4c/results | grouped OOF/refit; satu human_val eval | 9139adc + 75316ad, FE/recall gates FAIL |
-| E2 | E1 + fitur informal | E1,V4F | DONE | A4/A5 | 20.54 | 1 | research/v4c/results | fitur umum, kontra dan test; satu human_val eval | d6794e5 model archive; A6 c62f34c; A5 eval failed |
-| E3 | Ambang OOF kandidat terbaik | E1,E2,C3 | REVIEW | A3/A5 | 21.00 | 1 | research/v4c/results | pilih berdasarkan OOF; satu human_val eval | da9e8953 threshold-only selection/export; final one-shot failed; final audit/archive pending |
-| G-C1 | Freeze atau hentikan | E0,E1,E2,E3,C5 | WAITING | Koordinator | — | 0 | docs/ai/MODEL_CARD_V4C.md; RESULTS; CLAIMS | Gates persis prompt; <=3 Jan 2027; no fifth experiment | pending |
-| G-C2 | Ujian baru Claude (60) | G-C1 | WAITING | Pemilik/Claude | — | 0 | agregat saja | hanya jika kandidat lulus; no main without owner | pending |
+| E2 | E1 + fitur informal | E1,V4F | DONE | A4/A5 | 20.54 | 1 | research/v4c/results | fitur umum, kontra dan test; satu human_val eval | d6794e5 + A5 final evidence; FE/recall FAIL |
+| E3 | Ambang OOF kandidat terbaik | E1,E2,C3 | DONE | A3/A5 | 21.00 | 1 | research/v4c/results | pilih berdasarkan OOF; satu human_val eval | f697e172 + A5 aggregate e6f2b54f; no fit, FAIL |
+| G-C1 | Freeze atau hentikan | E0,E1,E2,E3,C5 | DONE | Koordinator | — | 0 | docs/ai/MODEL_CARD_V4C.md; RESULTS; CLAIMS | Gates persis prompt; <=3 Jan 2027; no fifth experiment | all E1–E3 rejected; stop as preregistered |
+| G-C2 | Ujian baru Claude (60) | G-C1 | DONE | Pemilik/Claude | — | 0 | agregat saja | hanya jika kandidat lulus; no main without owner | not applicable/no candidate; no locked test |
 | C6 | Tes regresi parser saldo, waktu, kata ganti | D08, owner 20.46 | DONE | A4 | 20.46 | 1 | research/v4c/parser_fixes | Post-experiment patch, no protocol runtime changes, no PR #8 change | 6b5d167 patch and 886 paired regression PASS; separate |

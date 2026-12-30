@@ -1,0 +1,677 @@
+{
+  "schema": 1,
+  "status": "PASS_AUDIT; ALL_V4C_EXPERIMENTS_REJECTED; STOP",
+  "grid": {
+    "checks": {
+      "grid_complete": true,
+      "n_expected": true,
+      "baseline_fe": true,
+      "all_cells_exact": true,
+      "feasible_count": true,
+      "selected_rank_exact": true,
+      "original_threshold_present": true
+    },
+    "grid_n": 441,
+    "feasible_n": 441,
+    "baseline_fe": 6,
+    "selection": {
+      "thresholds": {
+        "expense": 0.6,
+        "purchase": 0.5
+      },
+      "false_expense": 6,
+      "macro_f1": 0.8490167263744209,
+      "expense_recall": 0.7478632478632479
+    },
+    "passed": true,
+    "input_sha256": "075ec56be7764d37e41396c0281e31ad35c2576108f75d414edead5212388aaa",
+    "stored_sha256": "ba50512947b043170268ff7d235c108a221e5d35278243adacbf6149de9f29fd"
+  },
+  "parent_rank": {
+    "checks": {
+      "E1_matrix_exact": true,
+      "E1_counts": true,
+      "E1_f1": true,
+      "E1_pins": true,
+      "E1_baseline_identity": true,
+      "E2_matrix_exact": true,
+      "E2_counts": true,
+      "E2_f1": true,
+      "E2_pins": true,
+      "E2_baseline_identity": true,
+      "parent_rank": true,
+      "summary_hash": true,
+      "summary_selected": true,
+      "aggregate_only_no_row_fields": true
+    },
+    "parent": "E1",
+    "record_count": 707,
+    "family_count": 240,
+    "selected": {
+      "thresholds": {
+        "expense": 0.6,
+        "purchase": 0.5
+      },
+      "feasible": true,
+      "n": 707,
+      "correct": 598,
+      "accuracy": 0.8458274398868458,
+      "recall": {
+        "clarify": 0.9327731092436975,
+        "expense": 0.7478632478632479,
+        "purchase": 0.8553191489361702
+      },
+      "expense_correct": 175,
+      "gold_expense": 234,
+      "macro_f1": 0.8490167263744209,
+      "false_expense": 6,
+      "gold_non_expense": 473,
+      "false_expense_rate": 0.012684989429175475,
+      "coverage": 0.5558698727015559,
+      "selective_risk": 0.043256997455470736,
+      "confusion": [
+        222,
+        6,
+        10,
+        58,
+        175,
+        1,
+        34,
+        0,
+        201
+      ],
+      "accuracy_ci95_wilson": [
+        0.8173464183361493,
+        0.8705706888219852
+      ],
+      "false_expense_ci95_wilson": [
+        0.005826260752830378,
+        0.02739538666824876
+      ]
+    },
+    "all_pass": true
+  },
+  "strict_threshold_only_export": {
+    "checks": {
+      "thresholds_exact": true,
+      "model_structural_equal_except_thresholds": true,
+      "background_structural_equal_except_model_sha": true,
+      "model_byte_forward_and_inverse": true,
+      "bg_byte_forward_and_inverse": true,
+      "parent_fit_and_provenance": true,
+      "parent_manifest_link": true,
+      "grid_binding": true,
+      "artifact_sha_and_size": true,
+      "model_no_new_strings": true,
+      "privacy_patterns_zero": true,
+      "zip_exact_members_and_no_symlink": true,
+      "zip_exact_member_bytes_crc": true,
+      "zip_hash_exact": true
+    },
+    "all_pass": true,
+    "model_sha256": "b3e330a76f92680829e4d4a6c521317eda5285f1cc848bbdca843cf87bf9ef69",
+    "bg_sha256": "7c258b7375b72a917870d08e47b480d5bf8b908d9922c4a39c1062b5c63881d3",
+    "manifest_sha256": "7ac3484fa293af6aa3a03a885370e61818fb801faae3961003044d32a7db10f9",
+    "model_bg_bytes": 4597196,
+    "archive_sha256": "a90fe78acbb0747c20b3058903c66f2c87d96ebe8ee7dfd80b3b4201fad4bdef",
+    "archive_bytes": 1400785,
+    "vocab_keys": 36870,
+    "privacy_matches": {
+      "email": 0,
+      "phone": 0,
+      "credential": 0,
+      "address": 0,
+      "card": 0,
+      "identifier": 0,
+      "unlabeled_10digit": 0,
+      "auth_url": 0
+    },
+    "changed_fields_only": [
+      "thresholds.expense",
+      "thresholds.purchase",
+      "background.model_sha256"
+    ],
+    "fit_reused": true
+  },
+  "direct_oof_receipt": {
+    "checks": {
+      "fold_1_receipt_exact": true,
+      "fold_1_shape": true,
+      "fold_1_thresholds": true,
+      "fold_1_runtime": true,
+      "fold_1_pins": true,
+      "fold_2_receipt_exact": true,
+      "fold_2_shape": true,
+      "fold_2_thresholds": true,
+      "fold_2_runtime": true,
+      "fold_2_pins": true,
+      "fold_3_receipt_exact": true,
+      "fold_3_shape": true,
+      "fold_3_thresholds": true,
+      "fold_3_runtime": true,
+      "fold_3_pins": true,
+      "fold_4_receipt_exact": true,
+      "fold_4_shape": true,
+      "fold_4_thresholds": true,
+      "fold_4_runtime": true,
+      "fold_4_pins": true,
+      "fold_5_receipt_exact": true,
+      "fold_5_shape": true,
+      "fold_5_thresholds": true,
+      "fold_5_runtime": true,
+      "fold_5_pins": true,
+      "total": true,
+      "parent": true
+    },
+    "sha256": "1c092a5363686631d94677c7d3d18d43499938c8a11d1c3b3829c4175ccd3654",
+    "n": 707,
+    "matching": 707,
+    "thresholds": {
+      "expense": 0.6,
+      "purchase": 0.5
+    },
+    "all_pass": true,
+    "scope": "direct A5 receipt aggregate only; no per-row re-eval"
+  },
+  "development": {
+    "aggregate_sha256": "e6f2b54f5672d67abb3cbeebac8cecedcf6f470f6d189ec42d6ac653121f5bb2",
+    "all_numeric_gates_pass": false,
+    "candidate_commit": "5b1a848cae23a3a848c3a1496ab486c8d4a91e2c",
+    "candidate_manifest_sha256": "8b814713239879eb440d6da492022c2cd6175d303b002b25f9a0be29e7920272",
+    "checks": 604,
+    "failures": [],
+    "gates": {
+      "human_val": {
+        "expense_recall_up_10pp": false,
+        "false_expense_no_increase": false,
+        "macro_f1_higher": true,
+        "model_bytes_under_10MB": true,
+        "no_recall_drop_over_5pp": true,
+        "shap_additivity_and_final_label": true,
+        "warm_predictor_p95_under_50ms": true
+      },
+      "new_dev150": {
+        "false_expense_no_increase": false,
+        "macro_f1_drop_at_most_2pp": true,
+        "model_bytes_under_10MB": true,
+        "shap_additivity_and_final_label": true,
+        "warm_predictor_p95_under_50ms": true
+      },
+      "old150": {
+        "false_expense_no_increase": true,
+        "macro_f1_drop_at_most_2pp": true,
+        "model_bytes_under_10MB": true,
+        "shap_additivity_and_final_label": true,
+        "warm_predictor_p95_under_50ms": true
+      },
+      "recovered466": {
+        "false_expense_no_increase": true,
+        "macro_f1_drop_at_most_2pp": true,
+        "model_bytes_under_10MB": true,
+        "shap_additivity_and_final_label": true,
+        "warm_predictor_p95_under_50ms": true
+      },
+      "u3_120": {
+        "false_expense_no_increase": true,
+        "macro_f1_drop_at_most_2pp": true,
+        "model_bytes_under_10MB": true,
+        "shap_additivity_and_final_label": true,
+        "warm_predictor_p95_under_50ms": true
+      }
+    },
+    "point": {
+      "human_val": {
+        "E0": {
+          "accuracy": 0.7333333333333333,
+          "correct": 44,
+          "false_expense": 2,
+          "macro_f1": 0.7235632183908046,
+          "model_bytes": 3493065,
+          "n": 60,
+          "nonexpense": 42,
+          "p95": 56.117465,
+          "recall": {
+            "clarify": 0.9130434782608695,
+            "expense": 0.5,
+            "purchase": 0.7368421052631579
+          },
+          "shap": {
+            "additivity_ok": 60,
+            "final_label_matches": 60,
+            "n_model_scored": 60,
+            "present": 60
+          }
+        },
+        "candidate": {
+          "accuracy": 0.7666666666666667,
+          "correct": 46,
+          "false_expense": 3,
+          "macro_f1": 0.7546558704453442,
+          "model_bytes": 4597196,
+          "n": 60,
+          "nonexpense": 42,
+          "p95": 9.654758,
+          "recall": {
+            "clarify": 0.8695652173913043,
+            "expense": 0.5,
+            "purchase": 0.8947368421052632
+          },
+          "shap": {
+            "additivity_ok": 60,
+            "final_label_matches": 60,
+            "n_model_scored": 60,
+            "present": 60
+          }
+        },
+        "paired": {
+          "accuracy": {
+            "ci95": [
+              -0.01666666666666672,
+              0.09999999999999998
+            ],
+            "delta": 0.03333333333333344
+          },
+          "bootstrap": {
+            "replicates": 5000,
+            "seed": 1216,
+            "unit": "gold-stratified row"
+          },
+          "clarify_recall": {
+            "ci95": [
+              -0.13043478260869568,
+              0
+            ],
+            "delta": -0.04347826086956519
+          },
+          "expense_recall": {
+            "ci95": [
+              0,
+              0
+            ],
+            "delta": 0
+          },
+          "improved": 3,
+          "label_changed": 4,
+          "macro_f1": {
+            "ci95": [
+              -0.016686284706233775,
+              0.09397806602696543
+            ],
+            "delta": 0.031092652054539593
+          },
+          "n": 60,
+          "purchase_recall": {
+            "ci95": [
+              0,
+              0.31578947368421056
+            ],
+            "delta": 0.1578947368421053
+          },
+          "worsened": 1
+        }
+      },
+      "new_dev150": {
+        "E0": {
+          "accuracy": 0.74,
+          "correct": 111,
+          "false_expense": 0,
+          "macro_f1": 0.7463940976940343,
+          "model_bytes": 3493065,
+          "n": 150,
+          "nonexpense": 100,
+          "p95": 15.278964,
+          "recall": {
+            "clarify": 0.94,
+            "expense": 0.68,
+            "purchase": 0.6
+          },
+          "shap": {
+            "additivity_ok": 150,
+            "final_label_matches": 150,
+            "n_model_scored": 150,
+            "present": 150
+          }
+        },
+        "candidate": {
+          "accuracy": 0.7733333333333333,
+          "correct": 116,
+          "false_expense": 1,
+          "macro_f1": 0.7797158314012247,
+          "model_bytes": 4597196,
+          "n": 150,
+          "nonexpense": 100,
+          "p95": 16.896087,
+          "recall": {
+            "clarify": 0.92,
+            "expense": 0.68,
+            "purchase": 0.72
+          },
+          "shap": {
+            "additivity_ok": 150,
+            "final_label_matches": 150,
+            "n_model_scored": 150,
+            "present": 150
+          }
+        },
+        "paired": {
+          "accuracy": {
+            "ci95": [
+              -0.013333333333333308,
+              0.09333333333333338
+            ],
+            "delta": 0.033333333333333326
+          },
+          "bootstrap": {
+            "replicates": 5000,
+            "seed": 1216,
+            "unit": "family_id"
+          },
+          "clarify_recall": {
+            "ci95": [
+              -0.08893939393939394,
+              0.050000000000000044
+            ],
+            "delta": -0.019999999999999907
+          },
+          "expense_recall": {
+            "ci95": [
+              0,
+              0
+            ],
+            "delta": 0
+          },
+          "improved": 7,
+          "label_changed": 9,
+          "macro_f1": {
+            "ci95": [
+              -0.012580646677395068,
+              0.0927285921195454
+            ],
+            "delta": 0.03332173370719038
+          },
+          "n": 150,
+          "purchase_recall": {
+            "ci95": [
+              0,
+              0.26666666666666666
+            ],
+            "delta": 0.12
+          },
+          "worsened": 2
+        }
+      },
+      "old150": {
+        "E0": {
+          "accuracy": 0.88,
+          "correct": 132,
+          "false_expense": 0,
+          "macro_f1": 0.8800197346106011,
+          "model_bytes": 3493065,
+          "n": 150,
+          "nonexpense": 100,
+          "p95": 8.89528,
+          "recall": {
+            "clarify": 1,
+            "expense": 0.7,
+            "purchase": 0.94
+          },
+          "shap": {
+            "additivity_ok": 150,
+            "final_label_matches": 150,
+            "n_model_scored": 150,
+            "present": 150
+          }
+        },
+        "candidate": {
+          "accuracy": 0.8733333333333333,
+          "correct": 131,
+          "false_expense": 0,
+          "macro_f1": 0.8729773696420149,
+          "model_bytes": 4597196,
+          "n": 150,
+          "nonexpense": 100,
+          "p95": 7.864194,
+          "recall": {
+            "clarify": 1,
+            "expense": 0.68,
+            "purchase": 0.94
+          },
+          "shap": {
+            "additivity_ok": 150,
+            "final_label_matches": 150,
+            "n_model_scored": 150,
+            "present": 150
+          }
+        },
+        "paired": {
+          "accuracy": {
+            "ci95": [
+              -0.020689655172413723,
+              0
+            ],
+            "delta": -0.00666666666666671
+          },
+          "bootstrap": {
+            "replicates": 5000,
+            "seed": 1216,
+            "unit": "family_id"
+          },
+          "clarify_recall": {
+            "ci95": [
+              0,
+              0
+            ],
+            "delta": 0
+          },
+          "expense_recall": {
+            "ci95": [
+              -0.06818181818181812,
+              0
+            ],
+            "delta": -0.019999999999999907
+          },
+          "improved": 0,
+          "label_changed": 1,
+          "macro_f1": {
+            "ci95": [
+              -0.02394713453437294,
+              0
+            ],
+            "delta": -0.007042364968586234
+          },
+          "n": 150,
+          "purchase_recall": {
+            "ci95": [
+              0,
+              0
+            ],
+            "delta": 0
+          },
+          "worsened": 1
+        }
+      },
+      "recovered466": {
+        "E0": {
+          "accuracy": 0.8927038626609443,
+          "correct": 416,
+          "false_expense": 0,
+          "macro_f1": 0.8938650924566417,
+          "model_bytes": 3493065,
+          "n": 466,
+          "nonexpense": 311,
+          "p95": 13.342154,
+          "recall": {
+            "clarify": 0.9166666666666666,
+            "expense": 0.832258064516129,
+            "purchase": 0.9290322580645162
+          },
+          "shap": {
+            "additivity_ok": 466,
+            "final_label_matches": 466,
+            "n_model_scored": 466,
+            "present": 466
+          }
+        },
+        "candidate": {
+          "accuracy": 0.8841201716738197,
+          "correct": 412,
+          "false_expense": 0,
+          "macro_f1": 0.8853578056209105,
+          "model_bytes": 4597196,
+          "n": 466,
+          "nonexpense": 311,
+          "p95": 8.130899,
+          "recall": {
+            "clarify": 0.9038461538461539,
+            "expense": 0.8193548387096774,
+            "purchase": 0.9290322580645162
+          },
+          "shap": {
+            "additivity_ok": 466,
+            "final_label_matches": 466,
+            "n_model_scored": 466,
+            "present": 466
+          }
+        },
+        "paired": {
+          "accuracy": {
+            "ci95": [
+              -0.017937219730941645,
+              -0.0019762845849802257
+            ],
+            "delta": -0.008583690987124526
+          },
+          "bootstrap": {
+            "replicates": 5000,
+            "seed": 1216,
+            "unit": "family_id"
+          },
+          "clarify_recall": {
+            "ci95": [
+              -0.03424657534246567,
+              0
+            ],
+            "delta": -0.012820512820512775
+          },
+          "expense_recall": {
+            "ci95": [
+              -0.03355704697986572,
+              0
+            ],
+            "delta": -0.012903225806451646
+          },
+          "improved": 0,
+          "label_changed": 4,
+          "macro_f1": {
+            "ci95": [
+              -0.017946808758017355,
+              -0.0019475115409266584
+            ],
+            "delta": -0.00850728683573121
+          },
+          "n": 466,
+          "purchase_recall": {
+            "ci95": [
+              0,
+              0
+            ],
+            "delta": 0
+          },
+          "worsened": 4
+        }
+      },
+      "u3_120": {
+        "E0": {
+          "accuracy": 0.9833333333333333,
+          "correct": 118,
+          "false_expense": 0,
+          "macro_f1": 0.9833320310465177,
+          "model_bytes": 3493065,
+          "n": 120,
+          "nonexpense": 80,
+          "p95": 6.535805,
+          "recall": {
+            "clarify": 0.975,
+            "expense": 0.975,
+            "purchase": 1
+          },
+          "shap": {
+            "additivity_ok": 120,
+            "final_label_matches": 120,
+            "n_model_scored": 120,
+            "present": 120
+          }
+        },
+        "candidate": {
+          "accuracy": 0.975,
+          "correct": 117,
+          "false_expense": 0,
+          "macro_f1": 0.9749922815683854,
+          "model_bytes": 4597196,
+          "n": 120,
+          "nonexpense": 80,
+          "p95": 8.969885,
+          "recall": {
+            "clarify": 0.95,
+            "expense": 0.975,
+            "purchase": 1
+          },
+          "shap": {
+            "additivity_ok": 120,
+            "final_label_matches": 120,
+            "n_model_scored": 120,
+            "present": 120
+          }
+        },
+        "paired": {
+          "accuracy": {
+            "ci95": [
+              -0.0267857142857143,
+              0
+            ],
+            "delta": -0.008333333333333304
+          },
+          "bootstrap": {
+            "replicates": 5000,
+            "seed": 1216,
+            "unit": "family_id"
+          },
+          "clarify_recall": {
+            "ci95": [
+              -0.08510638297872342,
+              0
+            ],
+            "delta": -0.025000000000000022
+          },
+          "expense_recall": {
+            "ci95": [
+              0,
+              0
+            ],
+            "delta": 0
+          },
+          "improved": 0,
+          "label_changed": 1,
+          "macro_f1": {
+            "ci95": [
+              -0.027709356671880996,
+              0
+            ],
+            "delta": -0.008339749478132319
+          },
+          "n": 120,
+          "purchase_recall": {
+            "ci95": [
+              0,
+              0
+            ],
+            "delta": 0
+          },
+          "worsened": 1
+        }
+      }
+    },
+    "scope": "Aggregate only; no val or private row cache read; no rerun."
+  },
+  "final_decision": "E1/E2/E3 failed section-5 numeric gates; no candidate frozen for release; do not ask Claude for new locked evaluation; retain V4 and user-approved PR v4-fixes workflow; no fifth experiment."
+}

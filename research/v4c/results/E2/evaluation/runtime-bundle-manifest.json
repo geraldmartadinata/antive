@@ -1,0 +1,419 @@
+{
+  "schema": 1,
+  "scope": "Exact E2 evaluation Git bundle, new objects only against known public feature-only E2 parent",
+  "base": "54e859d00b50c17bf3c1fb4080e44d210374e05e",
+  "sha256": "be859854fc9cb08b21748da3209569f63b55f7e10f83c2741f484caf6073c4be",
+  "bytes": 8335915,
+  "refs": [
+    {
+      "ref": "refs/a5-private/E2-fold1",
+      "commit": "f5de825b4744011a47ca6cb43d31574bbb9d50b0",
+      "parent": "54e859d00b50c17bf3c1fb4080e44d210374e05e",
+      "tree": "0c8d17d1a2e98213b1a8df0767383847b32b8643",
+      "changed_files": {
+        "docs/ai/V4C_PROTOCOL.md": {
+          "sha256": "42975a1329a0190bcad4f7f071547e06fcd2c6e0af8b93b80f6cae15a5005b12",
+          "bytes": 12901
+        },
+        "research/v4c/evaluate_development.py": {
+          "sha256": "3cf239a179f0e0c7b6152f336ca947a93985fa99a87bf3ae307f58ce17f4a88e",
+          "bytes": 10655
+        },
+        "research/v4c/evaluate_locked.py": {
+          "sha256": "5a5a124aef9a40200dda001fca96f83007d7331f12d8c4f56ad19aa9eb722afe",
+          "bytes": 33835
+        },
+        "research/v4c/make_manifest.py": {
+          "sha256": "b663d453e0ee5f011206296053b67c468a5609dd177102a33f7d6122b9f62109",
+          "bytes": 1642
+        },
+        "research/v4c/oof_http.py": {
+          "sha256": "ed04d6f9cb20b4541409e5ca7bf8e413565c9245673867c3335e2c039d77343d",
+          "bytes": 14236
+        },
+        "research/v4c/private-model/background_v4c.json": {
+          "sha256": "8f872baca0e2f59f637436872c7536cd2e5491cce6a09c270b01d80746522ddf",
+          "bytes": 1046877
+        },
+        "research/v4c/private-model/eval_manifest.json": {
+          "sha256": "c4495a99fcc5f9c4e87c6d7b9e6009cd21bda49dbb9f135a2fe0f864772dce8d",
+          "bytes": 2198
+        },
+        "research/v4c/private-model/model_v4c.json": {
+          "sha256": "47e9d4d843e201dd0832c43825c5c2549d8d214e85a0f353728f5a491226742a",
+          "bytes": 3427293
+        },
+        "research/v4c/private-model/training_manifest.json": {
+          "sha256": "941f7cafa5e6f7673b5a5f07d8ec73d58c45c17e423bf23477c848c03b7df840",
+          "bytes": 1983
+        },
+        "research/v4c/private_oof.py": {
+          "sha256": "cad05f5481ce88cad614912c51df17e129eac90bcc15d362b00c57c53443afe9",
+          "bytes": 11467
+        },
+        "research/v4c/runtime.py": {
+          "sha256": "87c5d6d2ee3e4c95574904764c22e82f1daf1fcbd7e5fd51c02dfa121f6823f9",
+          "bytes": 5315
+        },
+        "research/v5/shap/audit_regression.py": {
+          "sha256": "2589b52862c6885da06b17dc46b3b14ec0d01465b3a50e7f87816109c23e56bc",
+          "bytes": 11612
+        },
+        "research/v5/src/eval_metrics.py": {
+          "sha256": "079d83874aecf095bb838e1e4681ecfff010384354ade4e18bb2d09009330a56",
+          "bytes": 6927
+        }
+      },
+      "candidate_id": "E2-fold1",
+      "source_commit": "75316adbf3b181ecef23097b653ef5e811943712",
+      "author_date": "1798638964 +0700",
+      "committer_date": "1798638964 +0700",
+      "message": "Private evaluation snapshot E2-fold1 (never push)",
+      "canonical_manifest_alias": false
+    },
+    {
+      "ref": "refs/a5-private/E2-fold2",
+      "commit": "322422ac28b54f53abf70f61c3bbfec667d642ef",
+      "parent": "54e859d00b50c17bf3c1fb4080e44d210374e05e",
+      "tree": "45c4050193dae4b48be22f745b54f31b0a5ad850",
+      "changed_files": {
+        "docs/ai/V4C_PROTOCOL.md": {
+          "sha256": "42975a1329a0190bcad4f7f071547e06fcd2c6e0af8b93b80f6cae15a5005b12",
+          "bytes": 12901
+        },
+        "research/v4c/evaluate_development.py": {
+          "sha256": "3cf239a179f0e0c7b6152f336ca947a93985fa99a87bf3ae307f58ce17f4a88e",
+          "bytes": 10655
+        },
+        "research/v4c/evaluate_locked.py": {
+          "sha256": "5a5a124aef9a40200dda001fca96f83007d7331f12d8c4f56ad19aa9eb722afe",
+          "bytes": 33835
+        },
+        "research/v4c/make_manifest.py": {
+          "sha256": "b663d453e0ee5f011206296053b67c468a5609dd177102a33f7d6122b9f62109",
+          "bytes": 1642
+        },
+        "research/v4c/oof_http.py": {
+          "sha256": "ed04d6f9cb20b4541409e5ca7bf8e413565c9245673867c3335e2c039d77343d",
+          "bytes": 14236
+        },
+        "research/v4c/private-model/background_v4c.json": {
+          "sha256": "eed0bc5118e07fe1463613af8120a44dc69c1fba24a909b581967a67b19ed3fe",
+          "bytes": 1046869
+        },
+        "research/v4c/private-model/eval_manifest.json": {
+          "sha256": "375253adfa4bacb5ef1d7d46ffbcfe05f2c41220f47e2bbad7b1a18c9b1258f8",
+          "bytes": 2198
+        },
+        "research/v4c/private-model/model_v4c.json": {
+          "sha256": "c37c754bde65ab22898aeeaef82bf0f3c1243c5b1d53968322e8fa1569ee9a7d",
+          "bytes": 3424287
+        },
+        "research/v4c/private-model/training_manifest.json": {
+          "sha256": "1bb8afa99997fc38cbf0a34c0e66c34cc9a2cbf99b7890b97b5b1ab208804f9d",
+          "bytes": 1983
+        },
+        "research/v4c/private_oof.py": {
+          "sha256": "cad05f5481ce88cad614912c51df17e129eac90bcc15d362b00c57c53443afe9",
+          "bytes": 11467
+        },
+        "research/v4c/runtime.py": {
+          "sha256": "87c5d6d2ee3e4c95574904764c22e82f1daf1fcbd7e5fd51c02dfa121f6823f9",
+          "bytes": 5315
+        },
+        "research/v5/shap/audit_regression.py": {
+          "sha256": "2589b52862c6885da06b17dc46b3b14ec0d01465b3a50e7f87816109c23e56bc",
+          "bytes": 11612
+        },
+        "research/v5/src/eval_metrics.py": {
+          "sha256": "079d83874aecf095bb838e1e4681ecfff010384354ade4e18bb2d09009330a56",
+          "bytes": 6927
+        }
+      },
+      "candidate_id": "E2-fold2",
+      "source_commit": "75316adbf3b181ecef23097b653ef5e811943712",
+      "author_date": "1798638999 +0700",
+      "committer_date": "1798638999 +0700",
+      "message": "Private evaluation snapshot E2-fold2 (never push)",
+      "canonical_manifest_alias": false
+    },
+    {
+      "ref": "refs/a5-private/E2-fold3",
+      "commit": "8f979fd73a5a697821ef2a95e880ba2739894a54",
+      "parent": "54e859d00b50c17bf3c1fb4080e44d210374e05e",
+      "tree": "2f5277a1feb78885f4070edbe8e7d1df6ba70307",
+      "changed_files": {
+        "docs/ai/V4C_PROTOCOL.md": {
+          "sha256": "42975a1329a0190bcad4f7f071547e06fcd2c6e0af8b93b80f6cae15a5005b12",
+          "bytes": 12901
+        },
+        "research/v4c/evaluate_development.py": {
+          "sha256": "3cf239a179f0e0c7b6152f336ca947a93985fa99a87bf3ae307f58ce17f4a88e",
+          "bytes": 10655
+        },
+        "research/v4c/evaluate_locked.py": {
+          "sha256": "5a5a124aef9a40200dda001fca96f83007d7331f12d8c4f56ad19aa9eb722afe",
+          "bytes": 33835
+        },
+        "research/v4c/make_manifest.py": {
+          "sha256": "b663d453e0ee5f011206296053b67c468a5609dd177102a33f7d6122b9f62109",
+          "bytes": 1642
+        },
+        "research/v4c/oof_http.py": {
+          "sha256": "ed04d6f9cb20b4541409e5ca7bf8e413565c9245673867c3335e2c039d77343d",
+          "bytes": 14236
+        },
+        "research/v4c/private-model/background_v4c.json": {
+          "sha256": "eb4244209c6e08d54e0d71a562ee16031237f13667824d16da4b62dad330e241",
+          "bytes": 1042334
+        },
+        "research/v4c/private-model/eval_manifest.json": {
+          "sha256": "7b2e2ebba04d54fbe776c519475ddf870a8e4fb5c1c6fc79dd6744ab25ce3c1c",
+          "bytes": 2198
+        },
+        "research/v4c/private-model/model_v4c.json": {
+          "sha256": "7557e2fd7b720c30e408c12701537c74c302ae3c9d55fd883ef496917ca686e3",
+          "bytes": 3416362
+        },
+        "research/v4c/private-model/training_manifest.json": {
+          "sha256": "84558189618ae88e1a40d655fa5cc972b37d617d9cb4c34b43292a6f63705c7f",
+          "bytes": 1984
+        },
+        "research/v4c/private_oof.py": {
+          "sha256": "cad05f5481ce88cad614912c51df17e129eac90bcc15d362b00c57c53443afe9",
+          "bytes": 11467
+        },
+        "research/v4c/runtime.py": {
+          "sha256": "87c5d6d2ee3e4c95574904764c22e82f1daf1fcbd7e5fd51c02dfa121f6823f9",
+          "bytes": 5315
+        },
+        "research/v5/shap/audit_regression.py": {
+          "sha256": "2589b52862c6885da06b17dc46b3b14ec0d01465b3a50e7f87816109c23e56bc",
+          "bytes": 11612
+        },
+        "research/v5/src/eval_metrics.py": {
+          "sha256": "079d83874aecf095bb838e1e4681ecfff010384354ade4e18bb2d09009330a56",
+          "bytes": 6927
+        }
+      },
+      "candidate_id": "E2-fold3",
+      "source_commit": "75316adbf3b181ecef23097b653ef5e811943712",
+      "author_date": "1798639006 +0700",
+      "committer_date": "1798639006 +0700",
+      "message": "Private evaluation snapshot E2-fold3 (never push)",
+      "canonical_manifest_alias": false
+    },
+    {
+      "ref": "refs/a5-private/E2-fold4",
+      "commit": "8f7af20c36c86a6155d125b7908695672cac91a4",
+      "parent": "54e859d00b50c17bf3c1fb4080e44d210374e05e",
+      "tree": "4b530d069e75df1b86fd67f298bbb33d42a1051e",
+      "changed_files": {
+        "docs/ai/V4C_PROTOCOL.md": {
+          "sha256": "42975a1329a0190bcad4f7f071547e06fcd2c6e0af8b93b80f6cae15a5005b12",
+          "bytes": 12901
+        },
+        "research/v4c/evaluate_development.py": {
+          "sha256": "3cf239a179f0e0c7b6152f336ca947a93985fa99a87bf3ae307f58ce17f4a88e",
+          "bytes": 10655
+        },
+        "research/v4c/evaluate_locked.py": {
+          "sha256": "5a5a124aef9a40200dda001fca96f83007d7331f12d8c4f56ad19aa9eb722afe",
+          "bytes": 33835
+        },
+        "research/v4c/make_manifest.py": {
+          "sha256": "b663d453e0ee5f011206296053b67c468a5609dd177102a33f7d6122b9f62109",
+          "bytes": 1642
+        },
+        "research/v4c/oof_http.py": {
+          "sha256": "ed04d6f9cb20b4541409e5ca7bf8e413565c9245673867c3335e2c039d77343d",
+          "bytes": 14236
+        },
+        "research/v4c/private-model/background_v4c.json": {
+          "sha256": "e1ed370b1ed6b4950a9eafb1330be2796d5d062ede57ef7197b3aac3169f1679",
+          "bytes": 1045119
+        },
+        "research/v4c/private-model/eval_manifest.json": {
+          "sha256": "df73019418b85cd98df29f32654ea12b6834209c6734ff62675cb176da82412b",
+          "bytes": 2198
+        },
+        "research/v4c/private-model/model_v4c.json": {
+          "sha256": "6e08b05a0ebcced07a56e8763ce21ce2ad72813fb69d7fefa6e3d2275eb06b81",
+          "bytes": 3424043
+        },
+        "research/v4c/private-model/training_manifest.json": {
+          "sha256": "dc830470d8eefe53e26d931fbc46d675bd532ca3117d51dab6c3a36282db8d1a",
+          "bytes": 1983
+        },
+        "research/v4c/private_oof.py": {
+          "sha256": "cad05f5481ce88cad614912c51df17e129eac90bcc15d362b00c57c53443afe9",
+          "bytes": 11467
+        },
+        "research/v4c/runtime.py": {
+          "sha256": "87c5d6d2ee3e4c95574904764c22e82f1daf1fcbd7e5fd51c02dfa121f6823f9",
+          "bytes": 5315
+        },
+        "research/v5/shap/audit_regression.py": {
+          "sha256": "2589b52862c6885da06b17dc46b3b14ec0d01465b3a50e7f87816109c23e56bc",
+          "bytes": 11612
+        },
+        "research/v5/src/eval_metrics.py": {
+          "sha256": "079d83874aecf095bb838e1e4681ecfff010384354ade4e18bb2d09009330a56",
+          "bytes": 6927
+        }
+      },
+      "candidate_id": "E2-fold4",
+      "source_commit": "75316adbf3b181ecef23097b653ef5e811943712",
+      "author_date": "1798639046 +0700",
+      "committer_date": "1798639046 +0700",
+      "message": "Private evaluation snapshot E2-fold4 (never push)",
+      "canonical_manifest_alias": false
+    },
+    {
+      "ref": "refs/a5-private/E2-fold5",
+      "commit": "c5dfea749e3b4ae7b27c6c38b49ac7b8f69f0506",
+      "parent": "54e859d00b50c17bf3c1fb4080e44d210374e05e",
+      "tree": "0e628d215f2d0cc574296ccc8731df41249bac8a",
+      "changed_files": {
+        "docs/ai/V4C_PROTOCOL.md": {
+          "sha256": "42975a1329a0190bcad4f7f071547e06fcd2c6e0af8b93b80f6cae15a5005b12",
+          "bytes": 12901
+        },
+        "research/v4c/evaluate_development.py": {
+          "sha256": "3cf239a179f0e0c7b6152f336ca947a93985fa99a87bf3ae307f58ce17f4a88e",
+          "bytes": 10655
+        },
+        "research/v4c/evaluate_locked.py": {
+          "sha256": "5a5a124aef9a40200dda001fca96f83007d7331f12d8c4f56ad19aa9eb722afe",
+          "bytes": 33835
+        },
+        "research/v4c/make_manifest.py": {
+          "sha256": "b663d453e0ee5f011206296053b67c468a5609dd177102a33f7d6122b9f62109",
+          "bytes": 1642
+        },
+        "research/v4c/oof_http.py": {
+          "sha256": "ed04d6f9cb20b4541409e5ca7bf8e413565c9245673867c3335e2c039d77343d",
+          "bytes": 14236
+        },
+        "research/v4c/private-model/background_v4c.json": {
+          "sha256": "bb7b174198c20b1ea3be9adeabd8e8b1bd3ac725446d33d1ac71107c8de3cd77",
+          "bytes": 1047181
+        },
+        "research/v4c/private-model/eval_manifest.json": {
+          "sha256": "4db4e63c8e59d28e1d82f621ce46773f2da8785d0a06e0437cf0a88656c108c3",
+          "bytes": 2198
+        },
+        "research/v4c/private-model/model_v4c.json": {
+          "sha256": "cc77a7c19a1372a4eb4b3e5592eee6c51c78fcf543d98f100622938473a2436d",
+          "bytes": 3430077
+        },
+        "research/v4c/private-model/training_manifest.json": {
+          "sha256": "c7a4c68bca14d2c5c36bc218e45a0a170ef07e47b6f266087fa626f24498e1ca",
+          "bytes": 1983
+        },
+        "research/v4c/private_oof.py": {
+          "sha256": "cad05f5481ce88cad614912c51df17e129eac90bcc15d362b00c57c53443afe9",
+          "bytes": 11467
+        },
+        "research/v4c/runtime.py": {
+          "sha256": "87c5d6d2ee3e4c95574904764c22e82f1daf1fcbd7e5fd51c02dfa121f6823f9",
+          "bytes": 5315
+        },
+        "research/v5/shap/audit_regression.py": {
+          "sha256": "2589b52862c6885da06b17dc46b3b14ec0d01465b3a50e7f87816109c23e56bc",
+          "bytes": 11612
+        },
+        "research/v5/src/eval_metrics.py": {
+          "sha256": "079d83874aecf095bb838e1e4681ecfff010384354ade4e18bb2d09009330a56",
+          "bytes": 6927
+        }
+      },
+      "candidate_id": "E2-fold5",
+      "source_commit": "75316adbf3b181ecef23097b653ef5e811943712",
+      "author_date": "1798639073 +0700",
+      "committer_date": "1798639073 +0700",
+      "message": "Private evaluation snapshot E2-fold5 (never push)",
+      "canonical_manifest_alias": false
+    },
+    {
+      "ref": "refs/a5-private/E2-full",
+      "commit": "2d9e8dc9e19cfb2a79b30021f99e29d086fbeacc",
+      "parent": "54e859d00b50c17bf3c1fb4080e44d210374e05e",
+      "tree": "b9110d8629462178ddbaa17b9fb7d2291e3e5e38",
+      "changed_files": {
+        "docs/ai/V4C_PROTOCOL.md": {
+          "sha256": "42975a1329a0190bcad4f7f071547e06fcd2c6e0af8b93b80f6cae15a5005b12",
+          "bytes": 12901
+        },
+        "research/v4c/configs/frozen_candidate.json": {
+          "sha256": "e561e587a442b2a742c087b85fb7d82de4e3d74511ba5cf1dc0bc9741c5ac202",
+          "bytes": 2197
+        },
+        "research/v4c/evaluate_development.py": {
+          "sha256": "3cf239a179f0e0c7b6152f336ca947a93985fa99a87bf3ae307f58ce17f4a88e",
+          "bytes": 10655
+        },
+        "research/v4c/evaluate_locked.py": {
+          "sha256": "5a5a124aef9a40200dda001fca96f83007d7331f12d8c4f56ad19aa9eb722afe",
+          "bytes": 33835
+        },
+        "research/v4c/make_manifest.py": {
+          "sha256": "b663d453e0ee5f011206296053b67c468a5609dd177102a33f7d6122b9f62109",
+          "bytes": 1642
+        },
+        "research/v4c/oof_http.py": {
+          "sha256": "ed04d6f9cb20b4541409e5ca7bf8e413565c9245673867c3335e2c039d77343d",
+          "bytes": 14236
+        },
+        "research/v4c/private-model/background_v4c.json": {
+          "sha256": "79c39daed03e8db41c8182c835f1b7f32db4ed33506b5eab8c03d01ac9ca2372",
+          "bytes": 1087389
+        },
+        "research/v4c/private-model/eval_manifest.json": {
+          "sha256": "e561e587a442b2a742c087b85fb7d82de4e3d74511ba5cf1dc0bc9741c5ac202",
+          "bytes": 2197
+        },
+        "research/v4c/private-model/model_v4c.json": {
+          "sha256": "d4dd2c283990d0c1565dbf6c10e52401287b18b497bc358e5819bc02ef217a59",
+          "bytes": 3557023
+        },
+        "research/v4c/private-model/training_manifest.json": {
+          "sha256": "e22df9feb2e2e633f75b15df20a040cb4c273dd2e4039e7fb00ec9d9f309c9cc",
+          "bytes": 1780
+        },
+        "research/v4c/private_oof.py": {
+          "sha256": "cad05f5481ce88cad614912c51df17e129eac90bcc15d362b00c57c53443afe9",
+          "bytes": 11467
+        },
+        "research/v4c/runtime.py": {
+          "sha256": "87c5d6d2ee3e4c95574904764c22e82f1daf1fcbd7e5fd51c02dfa121f6823f9",
+          "bytes": 5315
+        },
+        "research/v5/shap/audit_regression.py": {
+          "sha256": "2589b52862c6885da06b17dc46b3b14ec0d01465b3a50e7f87816109c23e56bc",
+          "bytes": 11612
+        },
+        "research/v5/src/eval_metrics.py": {
+          "sha256": "079d83874aecf095bb838e1e4681ecfff010384354ade4e18bb2d09009330a56",
+          "bytes": 6927
+        }
+      },
+      "candidate_id": "E2-full",
+      "source_commit": "75316adbf3b181ecef23097b653ef5e811943712",
+      "author_date": "1798639119 +0700",
+      "committer_date": "1798639119 +0700",
+      "message": "Private evaluation snapshot E2-full (never push)",
+      "canonical_manifest_alias": true
+    }
+  ],
+  "bundle_verify_exit": 0,
+  "changed_path_allowlist_pass": true,
+  "human_data_or_cache_included": false,
+  "privacy_note": "Only app/model/evaluator additions. Model content scan A6 separately.",
+  "reconstruction_full": {
+    "verified_exact_commit": "2d9e8dc9e19cfb2a79b30021f99e29d086fbeacc",
+    "verified_exact_tree": "b9110d8629462178ddbaa17b9fb7d2291e3e5e38",
+    "exit": 0,
+    "source_only_recipe": "research/v4c/reconstruct_runtime.py"
+  }
+}

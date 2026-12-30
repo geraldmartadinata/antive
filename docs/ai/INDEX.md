@@ -10,3 +10,8 @@
 - Production tetap V4; tidak ada data uji terkunci baru di repo. Bekas set V5 telah dikonsumsi dan hanya boleh menjadi data pengembangan V4c sesuai protokol. Angka laporan bukan semua bukti independen.
 
 - Freeze research-only immutable SHA [`a8e31058`](https://github.com/geraldmartadinata/antive/commit/a8e31058d46e6037a48500130e80051fa8a37393), [strict replay](../../research/v5/audit/REPRODUCTION_FINAL.json), [synthetic frozen smoke](../../research/v5/audit/FROZEN_SYNTHETIC_SMOKE.json), [frozen suite](../../research/v5/audit/FROZEN_SUITE_REVIEW.json). V5 ditutup sebagai penelitian negatif; hasil resmi dari 120 kalimat uji yang ditulis manusia sudah tercatat. V4c menunggu protocol freeze sebelum eksperimen.
+
+## V4c (E0–E3 selesai, semua kandidat ditolak)
+- [Protokol](V4C_PROTOCOL.md) · [Model card V4c](MODEL_CARD_V4C.md) · [Data](../../research/v4c/data/DATA_CARD_V4C.md) · [Agregat semua eksperimen](../../research/v4c/results/evaluation_summary.json) · [Audit akhir](../../research/v4c/audit/E3_FINAL_REVIEW.md)
+- [Rekonstruksi runtime](../../research/v4c/EVALUATION.md), [arsip E1](../../research/v4c/results/E1/safe_artifacts/README.md), [arsip E2](../../research/v4c/results/E2/safe_artifacts/README.md), [E3 selection/artefak](../../research/v4c/results/E3/README.md).
+- [PR #8 V4-fixes](https://github.com/geraldmartadinata/antive/pull/8) owner merge only. [Patch parser terpisah](../../research/v4c/parser_fixes/README.md) bukan bagian eksperimen.

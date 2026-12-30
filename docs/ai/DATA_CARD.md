@@ -82,3 +82,6 @@ Sumber primer: [scikit-learn StratifiedGroupKFold](https://scikit-learn.org/stab
 | tanpa_kata_kerja | 15 | 100 |
 | tanya_informasi | 5 | 40 |
 | transaksi_campuran | 5 | 55 |
+
+## V4c — data pengembangan
+120 kalimat uji yang ditulis manusia kini 60 human_dev dan 60 human_val (19 purchase, 18 expense, 23 clarify masing-masing); tujuh label diselaraskan tanpa menghitung ulang V5. Fit penuh E1/E2 4.796 baris: 4.089 V4 +60 human_dev +647 AI (239 keluarga; 107 variasi dari 59 keluarga human_dev). Lihat [kartu data V4c](../../research/v4c/data/DATA_CARD_V4C.md) dan [ringkasan data](../../research/v4c/data/REPORT_DATA_SUMMARY.md). Human_val tidak dilatih, hanya validasi pengembangan. OOF baru 707 baris/240 keluarga, lima fold tetap, legacy fixed. 60 kalimat uji baru V4c belum digunakan karena tidak ada kandidat yang lulus.

@@ -41,3 +41,9 @@ V4C_PROTOCOL.md final hash 42975a1329a0190bcad4f7f071547e06fcd2c6e0af8b93b80f6ca
 
 ### D10 — Persetujuan publikasi dan batas perbaikan parser
 Pemilik secara eksplisit menyetujui ketiga CSV source/human_dev/human_val untuk repo publik pada 20:46 WIB. Izin ini tidak mencakup data manusia lain; setiap publikasi data baru memerlukan persetujuan sebelum push ke branch mana pun. PR #8 akan ditangani pemilik; tim tidak merge. Dua regresi parser saldo bukan harga, dan entitas waktu/kata ganti yang keliru menjadi nama barang, ditangani terpisah dalam V4c tanpa mengubah runtime eksperimen E0–E3 yang telah dipin. Hasil model tidak disesuaikan terhadap human_val. Gabungkan commit kecil, push maksimum 15 menit.
+
+### D11 — Izin checkpoint rutin (30 Desember 2026)
+Pemilik menyetujui push rutin ke ml-v5, ml-v5-a1…a6, dan branch eksperimen V4c untuk kode, tes, dokumentasi, log, konfigurasi, data sintetis, hasil agregat, checkpoint dan artefak model yang dipindai, serta tiga CSV yang telah disetujui. Main/production, data manusia baru, force push/penghapusan, layanan berbayar memerlukan izin. Tidak boleh push kredensial, PII, struk asli, laporan NIM/telepon, atau hasil human_val per baris. Batch kecil, maksimal 15 menit selama perubahan.
+
+### D12 — V4c selesai sebagai hasil penelitian negatif
+E0–E3 selesai persis protokol, tanpa fit E3: parent E1 dipilih melalui OOF, expense .60 purchase .50, FE6/473, direct parity707/707. Ketiga kandidat gagal human_val FE3/42 vs E0 2/42 dan recall expense 9/18 tanpa kenaikan, E1/E3 juga new_dev150 FE1 vs0. E3 F1 .754656 vs .723563, CI delta [-.016686,+.093978], hasil lebih tinggi belum pasti. Semua kandidat ditolak; tidak freeze untuk rilis, tidak meminta 60 kalimat uji baru atau menjalankan Claude final test, tidak ada eksperimen kelima. Arsip identitas runtime E3 5b1a848cae23a3a848c3a1496ab486c8d4a91e2c sebagai hasil penelitian, bukan commit release. PR #8 pemilik yang akan merge; patch parser tambahan terpisah.

@@ -1,61 +1,12 @@
-# Handoff AI Antive — M5 selesai, V5 tidak dirilis
+# Antive AI — handoff final 30 Desember 2026
 
-Tanggal: 2026-12-30. Branch penelitian: `ml-v5`. **V4 tetap production**. Jangan merge/push main, force push, deploy, mengubah model/threshold/guard frozen, atau mengulang evaluasi locked.
+## Status
+- V5 M0–M5.2 selesai; L1/L2 ditolak, V4 tetap model produksi. Freeze penelitian V5 a8e31058 tidak berubah; hasil resmi 120 kalimat uji yang ditulis manusia disimpan agregat.
+- V4c E0–E3 selesai sesuai protokol `42975a1329a0190bcad4f7f071547e06fcd2c6e0af8b93b80f6cae15a5005b12`; E1/E2/E3 gagal acceptance. E3 46/60, F1 .754656 vs E0 .723563, FE3/42 vs2/42, expense recall 9/18 tetap. Tidak ada kandidat rilis, eksperimen kelima, atau ujian akhir Claude. Runtime E3 5b1a848cae23a3a848c3a1496ab486c8d4a91e2c hanya hasil penelitian.
+- PR #8 V4-fixes `c359c315` pemilik yang akan merge; patch parser tambahan terpisah, 886 HTTP pair tidak ada regresi label/harga. Tidak menyentuh main/production.
+- Semua artefak aman, model/bg/manifests dan agregat ada di repo; 3 CSV secara eksplisit disetujui. Human_val hasil individu privat (tidak dipush). Jangan baca atau evaluasi ulang human_val. 
 
-## Status terakhir
-
-- M0–M4, M5.1 selesai. Gerbang 1: `710dc60a674f278e93ad538f01f9c7760bdea774`. Korpus 1.650 sintetis (1.500 train/150 dev; family-grouped), semua fold/checkpoint dan bukti audit ada di `research/v5/`. Audit 43/43 replay; 156 Python lulus, 1 skip bawaan; Node 22/22; synthetic OCR 280/280. Refit lengkap tidak diulang; replay arsip lengkap.
-- M5.2 diterima sebagai **hasil penelitian negatif** (bukan kelayakan release). Claude/pemilik melaporkan 120 kalimat uji yang ditulis manusia, 40 per label, dan input SHA-256 `e98de26214a1817079e6f065422c08365cf5f0fd8843505600493b136381e461`. Audit agregat 425/425 aritmetika cocok, tetapi input privat/CI bootstrap individu tidak diakses. V4 F1 .681833 (82/120), V5 L2 .625542 (77/120); FE V4 3/80, V5 2/80; recall expense 45%→30%; selisih F1 -.056291 CI95 [-.123667,.007103] dilaporkan Claude. Empat syarat locked gagal. L1/L2 sudah gagal open regression sebelum locked.
-- Freeze penelitian **`a8e31058d46e6037a48500130e80051fa8a37393`**, manifest SHA256 `3a6e79dc509e69aa064e80521e93a944cc32b80d1e63fba0745c4f0e810360e7`. Model L2 252.555 byte, p95 predictor locked 4.303688ms pada CPU evaluator Claude, SHAP 120/120. Ini bukan bukti perbaikan akurasi atau latensi produksi. Seluruh 64 pin tetap identik.
-- Main baseline `65cabdb553c9c162741453dcf3ae2f29c1e6fa25`. Tidak ada promosi model V5; **set terkunci sudah dikonsumsi dan tidak boleh menjadi holdout lagi**.
-- Histori lengkap dipindahkan ke [WORKLOG.md](WORKLOG.md) tanpa membuang log. Ringkasan dan tautan: [INDEX.md](INDEX.md), [RESULTS.md](RESULTS.md), [QUEUE.md](QUEUE.md), [MODEL_CARD_V5.md](MODEL_CARD_V5.md), [LOCKED_AGGREGATE_REVIEW.md](../../research/v5/audit/LOCKED_AGGREGATE_REVIEW.md). Agregat pemilik/Claude di `research/v5/results/locked/hasil-uji-terkunci-agregat.json`.
-
-## Cara melanjutkan
-
-1. Verifikasi bukti arsip (tanpa fit/holdout): `python -B -m research.v5.audit.reproduce --output /tmp/antive-evidence-replay`.
-2. Tes aplikasi: `python -m unittest discover -s tests -v` dan `node --test tests/test_impulse_reflection.cjs tests/test_receipt_ocr.cjs`.
-3. V4-fixes (pemilik sudah menyetujui): branch terpisah dari main dengan perubahan aplikasi yang diseleksi, model/ambang V4 identik, uji empat set regresi terbuka, PR tanpa merge. Hasil tambahan 85/120 dari laporan Claude hanya eksploratif; jangan gunakan ulang locked set.
-4. V6 (jika pemilik menyetujui): proposal saja, tidak melatih. Butuh data bahasa manusia dan holdout baru yang dibuat orang lain. Keputusan desain/training selanjutnya melewati persetujuan terpisah.
-5. Commit/push per tugas, maksimal 15 menit selama aktif; checkpoint per fold panjang. Catat bukti, SHA, kekurangan, dan perintah resume di HANDOFF; pindahkan histori ke WORKLOG. Tidak memublikasikan data pribadi, raw locked, struk asli, maupun kredensial.
-
-**Tindak lanjut disetujui pemilik (20:24 WIB):** PR `v4-fixes` dari main (tanpa merge), V4c E0–E3 dengan protokol pra-pelatihan. A2 data/protokol, A4 PR, A5 evaluator; A1 runner, A3 threshold, A6 independent QA. Jangan gunakan hasil resmi V5 sebagai holdout kembali. Lihat QUEUE dan D08; tunggu protokol dipin sebelum train.
-
-Instruksi bahasa laporan: gunakan istilah “120 kalimat uji yang ditulis manusia”; asal-usul metode sekali di DATA_CARD dan metode, pengujian dengan penulis di luar tim dicatat di LIMITATIONS. Jangan klaim banyak pengguna atau kelompok usia. Queue V4c tercatat; PR checkpoint 76a2bdb, regresi sedang berjalan.
-
-A6 checkpoint 162d270: audit script + pretrain checklist; self-test PASS. A2 draft/data still pending; no training allowed.
-
-A3 checkpoint d09cbe1: E3 thresholds source, 14/14 synthetic tests, primary references; no data or model fitting. Actual threshold selection awaits verified new-family OOF and protocol.
-
-A5 checkpoint b6b6f41: locked evaluator and runtime; 6 synthetic HTTP cases, 4/4 SHAP per system. No human_val accessed, dev suite/OOF replay pending.
-
-A1 checkpoint da883bb: original legacy fit fixed each fold; new family folds isolated. Four static tests PASS, no fitting until G-C0.
-
-A6 independent audit d03f989: exact source/split hashes, 9/9 historical comparisons, 0 matches/PII patterns; no raw val output. E1 requires corpus/family/fold QA; final protocol amendment exact PR pinned pending merge. CSV integration is blocked by disclosure confirmation; owner picker sent. No fit.
-
-A2 final V4C_PROTOCOL.md revision 3496efd, hash 42975a1329a0190bcad4f7f071547e06fcd2c6e0af8b93b80f6cae15a5005b12, exact v4-fixes PR c359c315. This checkpoint includes protocol and aggregate metadata only, not raw CSV blobs or agent parent. Await owner explicit public CSV confirmation before raw integration. No fit or val eval yet.
-
-A5 f40791d: final evaluator, six unit tests, three-system synthetic smoke and OOF parity pass. A1/A5 E0 privately running after user requested A–C report delivered. Exact protocol 42975a13 and PR c359c315. No raw publication until explicit owner confirmation.
-
-A4 E2 feature checkpoint 510076e; exact source-only runtime 54e859d, 14 contextual cues only fifth feature block, legacy event/gate byte-identical, 28 synthetic contrast examples no human_dev verbatim. No fit or human_val, branch auto-deploy disabled. Candidate loader must validate new signals pin; no loosened production model guard.
-
-A1 E0 no-fit reproduction pass (2c6a539), clean exact protocol and PR, 4/4 tests, manifest exact model/background and thresholds. A5 human_val eval pending, no fit or raw publication.
-
-A5 E0 one-shot done 1a1fff4: human_val n60, 44 correct, F1 .723563, expense recall 9/18=.50, FE2/42, SHAP60/60 exact, p95 predictor 56.12ms shared-host. Four open sets FE0, 886/886 SHAP. No raw/per-row in repo; one-run receipt preserved. E1 still corpus and QA/permission pending; do not rerun E0 val.
-
-A2 synthetic-only corpus fdb4c6b, 647 AI rows/239 families, 216P216E215C, sha e3175394; zero verbatim human sentences or original substring>=12, zero PII pattern hits; A6 independent count/legacy/lineage audit PASS. No source or split CSV nor A2 branch parent merged. A1 prefit plan pending; no fit until A6 verifies exact fold isolation.
-
-A6 d4035e3: final protocol 2 exact edits; PR c359c315 clean suite 109 pass+1 skip, Node22, independent 1,772 paired HTTP requests exact aggregates; corpus16/16 independent mechanical checks, 7.56M historical comparisons, val exclusion A2 aggregate. A1 private plan 4764a69 (707 new, 240 families) awaits fold audit. No raw CSVs. E1 private fit only after QA.
-
-A1 prefit aggregate cf0e263: 4,796 fit rows; legacy 4,089 fixed, 707 new/240 families across holds 140/141/143/140/143; plan SHA 4764a69, selection SHA e6d4bbb. A6 independent fold QA underway. No fit, no row IDs or human CSV.
-
-A6 17e6630 OOF prefit 19/19 PASS: independent reconstruction exact plan/pins, all 240 new families single fold, legacy fixed, no human_val in training checkout. Coordinator approved E1 private fit at 20:43 WIB. Per-fold aggregate/hash public; model/row-level data encrypted owner-private until disclosure clearance. A5 E0 OOF on same 707 new held rows; no re-run of validation.
-
-A1 E1 fold1 4d422ce: fit4656/held140, 36 iterations, 11.269s, portable parity140/140 (max 5.55e-16), model/background 4,428,132 bytes; private encrypted recovery, public SHA only. Fold2 underway.
-
-20:46 WIB: Pemilik secara eksplisit mengizinkan ketiga CSV sumber/split dipublikasikan pada repo publik geraldmartadinata/antive. A6/A2 audit SHA dan pola PII sebelumnya lulus. Hanya tiga CSV ini yang diintegrasikan; semua branch publik memerlukan izin sebelum data manusia baru dipush. human_val tetap evaluasi A5 saja; tidak dibaca untuk fitur. PR #8 pemilik yang akan merge, jangan ubah. Parser regression follow-up dilaksanakan terpisah dari runtime E0–E3 untuk menjaga protokol. Gabungkan checkpoint kecil, push paling lambat 15 menit.
-
-Owner direct 20:49:52 WIB supersedes previous ask-before-push: routine safe experiment branch code/tests/docs/log/config/synthetic/aggregate/checkpoint/scanned models and 3 CSV authorized. No main/deploy/force/delete/new human data/paid without approval. Human_val rows private. A6 E0 audit323/323 PASS cda57b8; E0 selection F1 .817259, FE6/473, recall expense174/234. E1 folds2/3 public aggregate, folds4/5/final encrypted privately complete; A1 publication audit126/126 PASS, A5 all 707 OOF .840215 FE6, human_val in progress once; parser patch separate. Batch checkpoint within 15min.
-
-E1 final: 4796 rows, model 330ec584, background 9bdaf0f7, 4,597,197B, 49 iters, parity max1.67e-15. A6 scan126/126 and 214,175 vocab keys no recognized PII/secrets, six exact safe archives + restore. A5 E1 OOF F1 .840215 FE6/473, human_val 44/60 F1 .724691 FE3/42 (fails), expense9/18 no gain, new_dev FE1 vs0 (fails), SHAP946/946 p95max14.64ms. No rerun. E2 same plan hashes verified A1, source54e859d and A6 source audit PASS, private fitting now. A4 separate parser patch 6b5d167: three requested examples correct draft extraction, 886 pair regression no label/price changes, 7 item fixes, 115 Python pass1 skip Node22; not applied to PR#8/E0–E3.
-
-E2 safe artifacts d6794e5: 6 ZIPs/restore exact, E2 full4,644,412 bytes, model d4dd2c28/bg79c39dae, A6 c62f34c 126/126 privacy and lineage 6/6; OOF F1 .840006 FE6/473 expense174/234, human_val44/60 F1 .724691 FE3/42 expense9/18 unchanged (fails gates). E3 OOF E1 parent, grid441 feasible, selected expense .60/purchase .50, F1 .849017 FE6, A5 direct707/707. E3 one-shot 46/60 F1 .754656, Δ+.031093 CI[-.016686,.093978], expense recall9/18 unchanged, FE3/42 and new_dev FE1/100 fail. All E1–E3 rejected; no further fit or val; final audit/aggregate/archive docs pending. A2 data report 9c89ca3.
+## Reproduksi dan langkah berikutnya
+1. [INDEX](INDEX.md), [RESULTS](RESULTS.md), [MODEL_CARD_V4C](MODEL_CARD_V4C.md), [QUEUE](QUEUE.md), [WORKLOG](WORKLOG.md), [audit akhir](../../research/v4c/audit/E3_FINAL_REVIEW.md). Untuk restore dan exact runtime lihat [EVALUATION](../../research/v4c/EVALUATION.md) dan README safe_artifacts masing-masing. Jangan jalankan ulang val; A6 restore/checks hanya artefak dan agregat.
+2. Final restore-only independent audit sedang diverifikasi. Setelah selesai, aktivitas V4c berakhir. Pemilik memutuskan merge PR #8 sendiri. Tidak ada model lanjutan tanpa instruksi baru. Pengujian dengan penulis di luar tim adalah langkah berikutnya.
+3. Izin owner 20:49:52: push aman hanya branch eksperimen, tidak ada main/deploy/force/delete/paid/new human data tanpa izin; tidak pernah PII/kredensial/struk asli/hasil per baris human_val. Batch ≤15 menit ketika ada perubahan.
