@@ -75,3 +75,5 @@ A1 B0/B1/B2/L1, A2 L2/L3 + 10 ablations and learning curves, A3 fold-local calib
 - A6 clean remote ZIP restore all four systems exact; independent raw metric recount: B0 rules .340933, B1 V4 gate .749592, B2 raw .813381, L1 raw .880568, n300 each. Raw/guard metrics distinct; no locked data. Source 76c71c7111fad95fd1b4114ca8bdafc2365bf9f8; other folds still running. Restore helper research/v5/src/ablation_checkpoint.py verifies manifest, no overwrite differing files.
 
 - D06 candidate selection recorded before pooled results; use HTTP full-fold risks/cost and macro-F1, final C from inner grid aggregation; release gate immutable. No selection yet.
+
+- Work redistribution after first systems: A2 L2/L3 and LC10/25/50 (LC100 reuse L1), A1 once primary folds complete only_* five blocks ×5, A4 after slice tooling drop_* five blocks ×5. A2 owns pooled ablation/curve summary and CI. A3 calibrated fold exports, A5 full HTTP, A6 independent evidence. No grid reduction, archive path disjoint; checkpoints pushed each fold.
