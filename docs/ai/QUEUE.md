@@ -13,8 +13,8 @@ Status: WAITING/READY/RUNNING/REVIEW/DONE/BLOCKED. Setiap tugas satu pemilik, se
 | M1.3 | Review 100 baris, family overlap, near dup, hash, clean clone evaluator | M1.1,M1.2 | DONE | A6 | 17.42 | 1 | research/v5/audit/ | 98/100 blind→100/100 same sample after correction, exact all-pairs, 12/12 evaluator | 2730902 |
 | M0.3 | Finalisasi DATA_CARD asal V4, status klaim lama, keputusan | M0.1,M0.2 | DONE | Koordinator | 17.43 | 1 | docs/ai/CLAIMS.csv, DECISIONS.md, INDEX.md | AUDIT_T1_T10, DATA_CARD, MODEL_CARD, history, claims | 90c3222+caac0de |
 | G1 | Gerbang 1 | M0.1,M0.2,M0.3,M1.1,M1.2,M1.3 | DONE | Koordinator | 17.47 | 1 | docs/ai/HANDOFF.md | PASS, corpus/protocol locked; review evidence included | GATE1_QA.md |
-| M2.1 | B0/B1/B2/L1, nested family folds dan checkpoints | G1 | READY | A1 | - | 1 | research/v5/src/train*, configs/, results/baselines/ | Satu command, fold artefak, interval | - |
-| M2.2 | L2/L3, ablasi dua arah, kurva belajar | G1,M2.1 | WAITING | A2 | - | 1 | research/v5/src/ablation*, results/ablation/, figures/ | Retraining, paired family bootstrap | - |
+| M2.1 | B0/B1/B2/L1, nested family folds dan checkpoints | G1 | RUNNING | A1 | 17.48 | 1 | research/v5/src/train*, configs/, results/baselines/ | Satu command, fold artefak, interval | - |
+| M2.2 | L2/L3, ablasi dua arah, kurva belajar | G1,core M2.1 | RUNNING | A2 | 17.48 | 1 | research/v5/src/ablation*, results/ablation/, figures/ | Retraining, paired family bootstrap | - |
 | M2.3 | Kalibrasi OOF, threshold biaya, risiko/cakupan | G1,M2.1 | WAITING | A3 | - | 1 | research/v5/src/calibration*, results/calibration/ | Log loss/Brier/ECE dan reliability | - |
 | M3.3 | Analisis slice, SHAP kesetiaan/kestabilan | M3.1,M3.2,G1,M2.1 | WAITING | A4/A5 | - | 1 | research/v5/slots/, shap/ | 50 pairs/jenis, max salah isi 3%, harga/tenor target | - |
 | M4.1 | Regret Lab empat strategi dan sensitivitas | M3.2 | DONE | A5 | 17.26 | 1 | research/v5/regret/ | Root replay 4 hashes identik; klaim efisiensi gagal, dicatat | 9a7a540 |

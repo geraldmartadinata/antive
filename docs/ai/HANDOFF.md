@@ -58,3 +58,6 @@ Antrean `docs/ai/QUEUE.md` dibuat, gelombang pertama siap. Agent memakai brief d
 - A3 prefit pure math tests12/12; no corpus fit. Preserve exact locked EVAL_PROTOCOL; tie already recorded. Source 980efdb3733d4366867d037645edb2c2c9ba87cc. G1 locked commit 710dc60a674f278e93ad538f01f9c7760bdea774, EVAL_PROTOCOL SHA49bc19df663d31f14738c924ff1f8a68e33d4f8742e1a3c245e8d828409c9aa5.
 
 - A5 structural 10/10 + V4 SHAP5/5; A4 adversarial independent tests 4/4. No trained model/manifest. V4 remains default. Source 25e75e10b31f820df1ec8f1df55eb532ce1afe71. G1 locked commit 710dc60a674f278e93ad538f01f9c7760bdea774, EVAL_PROTOCOL SHA49bc19df663d31f14738c924ff1f8a68e33d4f8742e1a3c245e8d828409c9aa5.
+
+## M2 now active
+A1 B0/B1/B2/L1, A2 L2/L3 + 10 ablations and learning curves, A3 fold-local calibration, A4 historical V4/T3/T4 replication, A5 release harness, A6 OCR and independent checks. G1 explicit authorization conveyed, candidate training only after exact corpus/protocol checks. Start from integrated 111f62d5567497e1aad776a5088d022d7c7ec265, checkpoint each fold. No final candidate, locked data, or production changes yet.
