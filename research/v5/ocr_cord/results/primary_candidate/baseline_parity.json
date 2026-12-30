@@ -1,0 +1,19 @@
+{
+  "old_completed": 13,
+  "old_started": 14,
+  "fresh_completed": 500,
+  "fresh_started": 500,
+  "fields": [
+    "image_sha256",
+    "pred",
+    "status",
+    "error_kind"
+  ],
+  "exact_matches": 13,
+  "missing_keys": 0,
+  "mismatches": 0,
+  "unknown_old_excluded": 1,
+  "pass": true,
+  "old_rows_sha256": "bedb91c1a7942d450424f67c1ae7541f78a2dcb5a7e0a1eec0e9f05c8498fac7",
+  "fresh_rows_sha256": "16d9e7359caa842ccff67ca32afe1bb231e9da100796cb19f7419efa2dbfde08"
+}

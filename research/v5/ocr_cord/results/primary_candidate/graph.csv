@@ -1,0 +1,13 @@
+system,condition,eligible,correct,empty,wrong,error_count
+baseline,original,95,44,46,5,14
+baseline,resolution_40,95,52,39,4,0
+baseline,blur,95,51,43,1,5
+baseline,tilt_plus5,95,45,45,5,12
+baseline,photo_sim,95,52,39,4,0
+baseline,combined,475,244,212,19,31
+candidate,original,95,53,37,5,14
+candidate,resolution_40,95,64,27,4,0
+candidate,blur,95,62,32,1,5
+candidate,tilt_plus5,95,53,36,6,12
+candidate,photo_sim,95,66,25,4,0
+candidate,combined,475,298,157,20,31

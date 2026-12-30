@@ -1,0 +1,13 @@
+{
+  "baseline": {
+    "reviewed_rows": 500,
+    "flagged_gold_count": 0,
+    "flagged_pred_count": 0
+  },
+  "candidate": {
+    "reviewed_rows": 500,
+    "flagged_gold_count": 0,
+    "flagged_pred_count": 0
+  },
+  "publication": "aggregate-only; all receipt-level values, IDs, source/image hashes, and journals remain private regardless of screening. No images or raw OCR text."
+}

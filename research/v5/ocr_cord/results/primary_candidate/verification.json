@@ -1,0 +1,31 @@
+{
+  "official_baseline_main": "176eb5332d204e23765d06d79ebf6f3573d43a84",
+  "candidate_commit": "978f2cbc599b053361ec5c80630e062f08170e72",
+  "candidate_tree": "09dad2529acfd26ea6fa92a3d957f23f27f4b68c",
+  "candidate_ocr_sha256": "6944328eaecc120389183cc28c4b8a411d471672d7e9af352fdd51e4e9cf7e76",
+  "protocol_commit": "9f11a6b73c076a5101cb62a4d546292526d36e82",
+  "amendment1_commit": "25a60ebf8061430ea05f934f3bec12bf640a215b",
+  "offline_launcher_sha256": "00419611aef68d196d6a2484c643aded4ea4177cdd7837a89a709c28f06837f2",
+  "dataset_bytes": 234202795,
+  "dataset_sha256": "51c65f1788faff392abe2a0b55b023eb23e9be551c509138eaa3a832514224e7",
+  "candidate_once_only": true,
+  "candidate_exit_code": 0,
+  "baseline_completed": 500,
+  "candidate_completed": 500,
+  "paired_identity_match": 500,
+  "paired_fields": [
+    "source_sha256",
+    "image_sha256",
+    "gold",
+    "exclusion_reason"
+  ],
+  "eligible_receipts": 95,
+  "eligible_units": 475,
+  "exclusions_receipts": 5,
+  "exclusions_units": 25,
+  "baseline_error_count": 31,
+  "candidate_error_count": 31,
+  "error_kind": "upload_limit",
+  "baseline_recovery_no_ocr_rerun": true,
+  "frozen_release_gate": "FAIL; tilt wrong 5 to 6, retain baseline. No retuning, no deployment."
+}
