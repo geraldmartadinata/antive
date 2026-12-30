@@ -36,9 +36,9 @@ Status: WAITING/READY/RUNNING/REVIEW/DONE/BLOCKED. Setiap tugas satu pemilik, se
 | C5 | Audit independen | C0 | REVIEW | A6 | 20.25 | 1 | research/v4c/audit | Audit protokol, SHA, split dan nanti clean clone | 17e6630 prefit plan 19/19 PASS; final audit pending |
 | G-C0 | Bekukan protokol dan laporkan A–C + V4F | C0,C5,V4F | DONE | Koordinator | — | 0 | DECISIONS; HANDOFF | Commit hash protokol sebelum fit; PR & tabel terkirim | 2dddd0c protocol pinned, PR #8 and report delivered; raw integration separate |
 | E0 | V4 asli + parser fix | G-C0,C4 | DONE | A1/A5 | 20.36 | 1 | research/v4c/results | Benchmark semua set, satu human_val eval | A1 no-fit, A5 aggregate/OOF, A6 audit323/323 |
-| E1 | E0 + human_dev + korpus | E0,C1,C2 | RUNNING | A1/A5 | 20.43 | 1 | research/v4c/results | grouped OOF/refit; satu human_val eval | 5 folds/final fit complete; artifact publication & val underway |
-| E2 | E1 + fitur informal | E1,V4F | WAITING | A4/A5 | — | 0 | research/v4c/results | fitur umum, kontra dan test; satu human_val eval | source-only runtime 54e859d; 4 tests PASS; E1/fit pending |
+| E1 | E0 + human_dev + korpus | E0,C1,C2 | DONE | A1/A5 | 20.43 | 1 | research/v4c/results | grouped OOF/refit; satu human_val eval | 9139adc + 75316ad, FE/recall gates FAIL |
+| E2 | E1 + fitur informal | E1,V4F | RUNNING | A4/A5 | 20.54 | 1 | research/v4c/results | fitur umum, kontra dan test; satu human_val eval | 54e859d, plan/selection exact E1, fit underway |
 | E3 | Ambang OOF kandidat terbaik | E1,E2,C3 | WAITING | A3/A5 | — | 0 | research/v4c/results | pilih berdasarkan OOF; satu human_val eval | pending |
 | G-C1 | Freeze atau hentikan | E0,E1,E2,E3,C5 | WAITING | Koordinator | — | 0 | docs/ai/MODEL_CARD_V4C.md; RESULTS; CLAIMS | Gates persis prompt; <=3 Jan 2027; no fifth experiment | pending |
 | G-C2 | Ujian baru Claude (60) | G-C1 | WAITING | Pemilik/Claude | — | 0 | agregat saja | hanya jika kandidat lulus; no main without owner | pending |
-| C6 | Tes regresi parser saldo, waktu, kata ganti | D08, owner 20.46 | RUNNING | A4 | 20.46 | 1 | research/v4c/parser_fixes | Post-experiment patch, no protocol runtime changes, no PR #8 change | pending |
+| C6 | Tes regresi parser saldo, waktu, kata ganti | D08, owner 20.46 | DONE | A4 | 20.46 | 1 | research/v4c/parser_fixes | Post-experiment patch, no protocol runtime changes, no PR #8 change | 6b5d167 patch and 886 paired regression PASS; separate |
