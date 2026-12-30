@@ -31,3 +31,5 @@ A5 checkpoint b6b6f41: locked evaluator and runtime; 6 synthetic HTTP cases, 4/4
 A1 checkpoint da883bb: original legacy fit fixed each fold; new family folds isolated. Four static tests PASS, no fitting until G-C0.
 
 A6 independent audit d03f989: exact source/split hashes, 9/9 historical comparisons, 0 matches/PII patterns; no raw val output. E1 requires corpus/family/fold QA; final protocol amendment exact PR pinned pending merge. CSV integration is blocked by disclosure confirmation; owner picker sent. No fit.
+
+A2 final V4C_PROTOCOL.md revision 3496efd, hash 42975a1329a0190bcad4f7f071547e06fcd2c6e0af8b93b80f6cae15a5005b12, exact v4-fixes PR c359c315. This checkpoint includes protocol and aggregate metadata only, not raw CSV blobs or agent parent. Await owner explicit public CSV confirmation before raw integration. No fit or val eval yet.
