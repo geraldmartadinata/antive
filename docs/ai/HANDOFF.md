@@ -165,3 +165,10 @@ negative B2/L3 false-expense and historical V4 SHAP label mismatch.
   mean Δ2.935924, 200 perturbation pairs. Full exact files at
   research/v5/shap/final_l2/. L2 remains release-rejected; no more fit,
   thresholds/guards unchanged, no locked access.
+
+- A5 educational example actual L2 rejected research candidate:
+  fictional sepatu flash sale Rp275 ribu, model score purchase .9605158,
+  all threshold/guards/draft HTTP purchase, 72 active features, SHAP
+  margin 3.5882275 additive error0, exact model/bg hashes; confirmation
+  required, no transaction write. See final_l2/educational_example.json
+  and .md; not performance evidence, no locked data or post-gate tuning.

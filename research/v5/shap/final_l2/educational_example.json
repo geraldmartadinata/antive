@@ -1,0 +1,255 @@
+{
+  "background_sha256": "5bcc588239836c21e2e5177b1b2ce876f9d340e99e631b2490b1ae81b7735027",
+  "blocks": [
+    {
+      "active_count": 0,
+      "illustrative_active_keys": [],
+      "name": "character",
+      "vocabulary_count": 0
+    },
+    {
+      "active_count": 0,
+      "illustrative_active_keys": [],
+      "name": "word",
+      "vocabulary_count": 0
+    },
+    {
+      "active_count": 7,
+      "illustrative_active_keys": [
+        "t:plan",
+        "t:buy",
+        "t:pay",
+        "t:plan|buy",
+        "t:buy|pay"
+      ],
+      "name": "ordered_cue",
+      "vocabulary_count": 1421
+    },
+    {
+      "active_count": 10,
+      "illustrative_active_keys": [
+        "flag:money",
+        "flag:plan",
+        "flag:action",
+        "flag:paid",
+        "and:action+money"
+      ],
+      "name": "context",
+      "vocabulary_count": 155
+    },
+    {
+      "active_count": 55,
+      "illustrative_active_keys": [
+        "event:action",
+        "event:actualpay",
+        "event:intended",
+        "event:money",
+        "event:out"
+      ],
+      "name": "event",
+      "vocabulary_count": 484
+    }
+  ],
+  "calibration": {
+    "exact_tie_order": [
+      "clarify",
+      "purchase",
+      "expense"
+    ],
+    "original_logits_scaled": true,
+    "temperature": 0.8096070778971628
+  },
+  "classes": {
+    "clarify": {
+      "additive_error": 2.220446049250313e-16,
+      "by_block": {
+        "character": 0.0,
+        "context": -0.43138210753372486,
+        "event": -0.37042747279580474,
+        "ordered_cue": -1.0789864243692637,
+        "word": 0.0
+      },
+      "expected_logit": 0.20484768508558837,
+      "logit": -1.6759483196132048,
+      "reconstructed_logit": -1.675948319613205,
+      "softmax": 0.012928500686488324
+    },
+    "expense": {
+      "additive_error": 0.0,
+      "by_block": {
+        "character": 0.0,
+        "context": -0.16187340907733627,
+        "event": -0.3040876608393013,
+        "ordered_cue": -0.2295550266666973,
+        "word": 0.0
+      },
+      "expected_logit": -0.2606235060010803,
+      "logit": -0.9561396025844151,
+      "reconstructed_logit": -0.9561396025844151,
+      "softmax": 0.026555661042551398
+    },
+    "purchase": {
+      "additive_error": 0.0,
+      "by_block": {
+        "character": 0.0,
+        "context": 0.5932555166110618,
+        "event": 0.6745151336351063,
+        "ordered_cue": 1.3085414510359616,
+        "word": 0.0
+      },
+      "expected_logit": 0.0557758209156404,
+      "logit": 2.63208792219777,
+      "reconstructed_logit": 2.63208792219777,
+      "softmax": 0.9605158382709602
+    }
+  },
+  "execution": {
+    "draft_fields": {
+      "field_source": "rules",
+      "intent_source": "V5+guards",
+      "item": "Sepatu flash sale",
+      "payment_method": "cash",
+      "pressure": true,
+      "price_idr": 275000,
+      "reason": "rencana_eksplisit"
+    },
+    "draft_intent": "purchase",
+    "draft_model": "V5",
+    "extract_intent": "purchase",
+    "extractor_calls": 1,
+    "fx_status": "none",
+    "http_intent": "purchase",
+    "predictor_calls": 1,
+    "requires_confirmation": true,
+    "stages": {
+      "intent": "purchase",
+      "prior_intent": "purchase",
+      "raw_intent": "purchase",
+      "reason": "model",
+      "threshold_intent": "purchase",
+      "u1_intent": "purchase",
+      "u1_policy": "pass",
+      "u2_intent": "purchase",
+      "u2_policy": "pass",
+      "u3_policy": "pass",
+      "v4_gate": "pass"
+    },
+    "transaction_written": false
+  },
+  "fixture": {
+    "text": "Mau beli sepatu flash sale Rp275 ribu, bayar tunai",
+    "today": "2026-12-30"
+  },
+  "manifest_sha256": "40691dcdf74c4f5655f983ebec57fbccec0e8b2779aa6c4ac6f3fc8a43e823d7",
+  "model_sha256": "3fb6da255762cf27a2aec010089b66fd429c5f06924263ee01fba7eb3a978c98",
+  "runtime_sha256": "b82014cdbafbb600d30128784d75f259df3cf049b04bce4a670535c5c7f15ab4",
+  "scope": "Fictional educational trace only, not accuracy evidence. Candidate rejected for release.",
+  "shap_panel": {
+    "background_rows": 1500,
+    "contrast": {
+      "additive_error": 0.0,
+      "expected_margin": 0.3163993269167207,
+      "foil": "expense",
+      "margin": 3.588227524782185,
+      "omitted_groups": 0,
+      "pair_selection": "top_two",
+      "reconstructed_margin": 3.588227524782185,
+      "remainder": 0.0,
+      "target": "purchase",
+      "top_groups": [
+        {
+          "group": "situation",
+          "phi": 1.7337317201628055
+        },
+        {
+          "group": "sequence",
+          "phi": 1.538096477702659
+        },
+        {
+          "group": "lexical",
+          "phi": 0.0
+        }
+      ]
+    },
+    "decision": {
+      "after_threshold": "purchase",
+      "final_differs": false,
+      "final_intent": "purchase",
+      "model_reason": "model",
+      "policy": "pass",
+      "raw_argmax": "purchase",
+      "raw_softmax": 0.9605158382709602,
+      "reason": "rencana_eksplisit",
+      "requires_confirmation": true,
+      "steps": [
+        {
+          "after": "purchase",
+          "before": "purchase",
+          "changed": false,
+          "note": "Skor kelas teratas mencapai ambang.",
+          "rule": "at_or_above_threshold",
+          "stage": "threshold"
+        },
+        {
+          "after": "purchase",
+          "before": "purchase",
+          "changed": false,
+          "note": "Tidak ada perubahan kelas.",
+          "rule": "pass",
+          "stage": "v4"
+        },
+        {
+          "after": "purchase",
+          "before": "purchase",
+          "changed": false,
+          "note": "Tidak ada perubahan kelas.",
+          "rule": "pass",
+          "stage": "u1"
+        },
+        {
+          "after": "purchase",
+          "before": "purchase",
+          "changed": false,
+          "note": "Tidak ada perubahan kelas.",
+          "rule": "pass",
+          "stage": "u2"
+        },
+        {
+          "after": "purchase",
+          "before": "purchase",
+          "changed": false,
+          "note": "Tidak ada perubahan kelas.",
+          "rule": "pass",
+          "stage": "u3"
+        },
+        {
+          "after": "purchase",
+          "before": "purchase",
+          "changed": false,
+          "note": "Ada rencana pembelian yang dinyatakan.",
+          "rule": "rencana_eksplisit",
+          "stage": "draft"
+        }
+      ],
+      "threshold": 0.6,
+      "transaction_written": false,
+      "u1_intent": "purchase",
+      "u2_intent": "purchase",
+      "u3_intent": "purchase",
+      "v4_intent": "purchase"
+    },
+    "groups": {
+      "lexical": "Ejaan, kata, dan frasa",
+      "sequence": "Urutan isyarat bahasa",
+      "situation": "Konteks dan peristiwa"
+    },
+    "method": "summed_interventional_linear_shap",
+    "model_sha256": "3fb6da255762cf27a2aec010089b66fd429c5f06924263ee01fba7eb3a978c98",
+    "units": "pre_softmax_logit"
+  },
+  "source_commit": "46939e73000df05c683a8a5f2a1ff1263526d5b2",
+  "thresholds": {
+    "expense": 0.85,
+    "purchase": 0.6
+  }
+}
