@@ -6,6 +6,7 @@ from research.v5.audit.verify_http_pooled import stats
 from research.v5.audit.verify_http import audit_stage,bootstrap_weights,read,sha,assert_eq,LABELS
 
 def main():
+    if not __debug__:raise RuntimeError("Evidence checks require Python assertions enabled; do not run with -O")
     p=argparse.ArgumentParser(description=__doc__)
     for k in ('raw-a1','raw-a2','calib','report','plan'):p.add_argument('--'+k,type=Path,required=True)
     a=p.parse_args();ref=json.loads(a.report.read_bytes());plan=json.loads(a.plan.read_bytes());assert sha(a.plan)==ref['fold_plan_sha256']

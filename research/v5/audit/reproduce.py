@@ -3,7 +3,7 @@
 Run from repository root; writes only to a new directory outside the checkout.
 No locked file, network, model training, fresh inference or Vercel call.
 """
-import argparse,gzip,hashlib,json,os,subprocess,sys,tempfile
+import argparse,gzip,hashlib,json,os,subprocess,sys
 from collections import Counter
 from pathlib import Path
 
@@ -15,11 +15,12 @@ PLAN='5357b97d6dbfa350b9b0181e335b1cbd24894126ebaa8c6aa5e78f36d958294f'
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def read(p):return json.loads(p.read_bytes())
 def main():
+    if not __debug__:raise RuntimeError("Evidence checks require Python assertions enabled; do not run with -O")
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',type=Path,required=True);p.add_argument('--available',action='store_true',help='Explicit partial replay while development is in progress; not final acceptance');a=p.parse_args()
     out=a.output.resolve()
     if out.is_relative_to(ROOT) or out.exists():p.error('output must be a new path outside the checkout')
     out.mkdir(parents=True)
-    env={**os.environ,'PYTHONDONTWRITEBYTECODE':'1','OPENBLAS_NUM_THREADS':'1','OMP_NUM_THREADS':'1','MKL_NUM_THREADS':'1'}
+    env={**os.environ,'PYTHONDONTWRITEBYTECODE':'1','PYTHONOPTIMIZE':'0','OPENBLAS_NUM_THREADS':'1','OMP_NUM_THREADS':'1','MKL_NUM_THREADS':'1'}
     checks={};missing=[]
     def run(name,module,*args):
         cmd=[sys.executable,'-B','-m',module,*map(str,args)]

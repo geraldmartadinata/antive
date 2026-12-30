@@ -23,6 +23,7 @@ def timing(xs):
     rng=random.Random(1216); rep=[rank(rng.choices(xs,k=len(xs)),.95) for _ in range(1000)]
     return {'n':len(xs),'p50_ms':rank(xs,.5),'p95_ms':rank(xs,.95),'max_ms':max(xs),'p95_bootstrap_ci95_ms':[rank(rep,.025),rank(rep,.975)],'bootstrap_resamples':1000,'bootstrap_seed':1216}
 def main():
+    if not __debug__:raise RuntimeError("Evidence checks require Python assertions enabled; do not run with -O")
     p=argparse.ArgumentParser(description=__doc__)
     for k in ('root','report-dir','candidate'):p.add_argument('--'+k,type=Path,required=True)
     a=p.parse_args();d=a.report_dir;summary=json.loads((d/'open_regression_summary.json').read_bytes());full=gzip.decompress((d/'open_regression.json.gz').read_bytes());meta=summary['full_report'];assert sha(d/'open_regression.json.gz')==meta['sha256'] and len(full)==meta['uncompressed_bytes'] and hashlib.sha256(full).hexdigest()==meta['uncompressed_sha256'];reg=json.loads(full)

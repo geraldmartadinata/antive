@@ -13,6 +13,7 @@ def metrics(m):
     return {'macro_f1':f1.mean(axis=-1),'accuracy':div(tp.sum(axis=-1),n),'false_expense_count':fe,'false_expense_rate':div(fe,n-gold[...,1]),'coverage':div(pred[...,1]+pred[...,2],n),**{'recall_'+label:r[...,i] for i,label in enumerate(LABELS)}}
 
 def main():
+    if not __debug__:raise RuntimeError("Evidence checks require Python assertions enabled; do not run with -O")
     p=argparse.ArgumentParser(description=__doc__)
     for key in ('repo','raw-root','ablation-root','report'):p.add_argument('--'+key,type=Path,required=True)
     a=p.parse_args();ref=json.loads(a.report.read_bytes());assert ref['status']=='COMPLETE' and not ref['missing_checkpoints'];corpus=a.repo/'research/v5/data/intent_corpus.csv';protocol=a.repo/'docs/ai/EVAL_PROTOCOL.md';gold={r['id']:r for r in csv.DictReader(corpus.open(encoding='utf8'))}

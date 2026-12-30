@@ -6,6 +6,7 @@ from random import Random
 import numpy as np
 from research.v5.audit.verify_calibration import sha,read,assert_eq,logits,probabilities,predict,matrix,hard,optimal_t,grid,sufficient,summary,TIES
 from research.v5.audit.verify_fold import group_hash
+from research.v5.audit.verify_http import audit_stage,LABELS
 
 def restore_assembled(source,destination):
     manifest=json.loads((source/'assembled_raw.manifest.json').read_bytes());archive=source/'assembled_raw.zip'
@@ -79,10 +80,22 @@ def check_final(raw,report_root,candidate,corpus,system,c):
     for label,prob,pred in [('raw',probabilities(dz,1)[0],None),('threshold',probabilities(dz,t)[0],(p,e))]:
         h=hard(matrix(dy,predict(prob,*pred) if pred else predict(prob)));ref=dh['hard_pre_guard'][label]
         for key in ('n','correct','false_expense','confusion','macro_f1','mean_cost','coverage'):assert_eq(h[key],ref[key])
+        pred_values=predict(prob,*pred) if pred else predict(prob)
+        scored=[{**row,'stages':{label:LABELS[int(v)]}} for row,v in zip(drows,pred_values,strict=True)]
+        audit_stage(scored,label,ref)
+
     for rows,z,y,v0,v1,r0,r1 in ((combined,z,y,sufficient(z,y,1),sufficient(z,y,t,p,e),cal['final_oof_probability_training_only']['before'],cal['final_oof_probability_training_only']['after']),(drows,dz,dy,sufficient(dz,dy,1),sufficient(dz,dy,t,p,e),dh['probability_before'],dh['probability_after'])):
         for vect,ref in ((v0,r0),(v1,r1)):
             result=summary(vect.sum(axis=0,keepdims=True))
             for key in ('nll','brier','ece'):assert_eq(float(result[key][0]),ref[key])
+            total=vect.sum(axis=0)
+            for i,bin_ in enumerate(ref['reliability']):
+                count=int(total[3+3*i]);assert_eq(count,bin_['n'])
+                assert_eq(float(total[4+3*i]/count) if count else None,bin_['mean_confidence'])
+                assert_eq(float(total[5+3*i]/count) if count else None,bin_['empirical_accuracy'])
+    for key in ('reliability','risk_coverage'):
+        assert cal['csv_sha256'][key]==sha(path.with_name(path.stem+f'.{key}.csv'))
+
     groups=sorted({r['family_id'] for r in drows});lookup={g:i for i,g in enumerate(groups)};a=np.zeros((30,42));b=np.zeros_like(a)
     for r,x,w in zip(drows,sufficient(dz,dy,1),sufficient(dz,dy,t,p,e),strict=True):a[lookup[r['family_id']]]+=x;b[lookup[r['family_id']]]+=w
     rng=Random(1216);weights=np.zeros((5000,30))
@@ -94,6 +107,7 @@ def check_final(raw,report_root,candidate,corpus,system,c):
         for k,v in [('before_ci95',aa[key]),('after_ci95',bb[key]),('paired_delta_ci95',bb[key]-aa[key])]:assert_eq(np.quantile(v[np.isfinite(v)],[.025,.975]).tolist(),ref[k])
     return {'status':'PASS','raw_complete_sha256':sha(raw/'complete.json'),'calibration_sha256':sha(path),'n_train_oof':1500,'families':300,'dev_n':150,'dev_families':30,'grid_cells':200,'dev_paired_ci_checks':21,'temperature':t,'thresholds':report['thresholds'],'scaled_model_sha256':mh,'scaled_background_sha256':bh,'candidate_bytes':len(modeled)+len(background),'dev_raw':dh['hard_pre_guard']['raw']['macro_f1'],'dev_threshold':dh['hard_pre_guard']['threshold']['macro_f1']}
 def main():
+    if not __debug__:raise RuntimeError("Evidence checks require Python assertions enabled; do not run with -O")
     p=argparse.ArgumentParser(description=__doc__)
     for k in ('archive','destination','reports','candidate','corpus'):p.add_argument('--'+k,type=Path,required=True)
     p.add_argument('--system',choices=('L1','L2'),default='L1');p.add_argument('--c',type=float,default=2.)
