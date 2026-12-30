@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "sha256": "5834bd2497b5c1fa432657d74d1bfa13b71b0829ce28c278731aec95b986a2d1",
+  "paired_interval_checks": 50,
+  "n": 1500,
+  "families": 300
+}

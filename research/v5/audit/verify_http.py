@@ -3,19 +3,25 @@ import argparse,csv,json,math,subprocess
 from pathlib import Path
 from collections import Counter
 from random import Random
+from functools import lru_cache
 import numpy as np
 from research.v5.audit.verify_calibration import LABELS,COST,sha,read,logits,probabilities,predict,matrix,hard,assert_eq
 
 STAGES=('raw','threshold','v4_guard','u1','u2','u3','extract','draft','http')
+
+@lru_cache(maxsize=8)
+def bootstrap_weights(n):
+    rng=Random(1216);weights=np.zeros((5000,n))
+    for i in range(len(weights)):
+        for _ in range(n):weights[i,rng.randrange(n)]+=1
+    return weights
 
 def bootstrap(rows,stage):
     by_family={}
     for r in rows:
         m=by_family.setdefault(r['family_id'],np.zeros(9));v=r['stages'][stage]
         if v is not None:m[3*LABELS.index(r['gold'])+LABELS.index(v)]+=1
-    groups=list(by_family.values());rng=Random(1216);weights=np.zeros((5000,len(groups)))
-    for i in range(len(weights)):
-        for _ in groups:weights[i,rng.randrange(len(groups))]+=1
+    groups=list(by_family.values());weights=bootstrap_weights(len(groups))
     samples=(weights@np.array(groups)).reshape((-1,3,3));n=samples.sum(axis=(1,2)); tp=np.diagonal(samples,axis1=1,axis2=2);true=samples.sum(axis=2);pred=samples.sum(axis=1);den=true+pred
     div=lambda a,b:np.divide(a,b,out=np.full_like(a,np.nan,dtype=float),where=b!=0)
     f1=div(2*tp,den);covered=pred[:,:2].sum(axis=1)
