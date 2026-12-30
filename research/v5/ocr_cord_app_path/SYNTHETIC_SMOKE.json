@@ -1,0 +1,10 @@
+{
+  "status": "pass",
+  "synthetic_expected": 12345,
+  "http_status": 200,
+  "upload_count": 1,
+  "upload_bytes": 23852,
+  "upload_sha256": "00f2cc5af4857bed44c21ad1997b689f06da49d5e7dcc1be20e38753477456ff",
+  "oversize_pre_request_rejected": true,
+  "oversize_post_count": 0
+}

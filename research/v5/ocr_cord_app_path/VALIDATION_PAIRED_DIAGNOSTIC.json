@@ -1,0 +1,506 @@
+{
+  "scope": "POST-HOC fixed-validation diagnostic: browser preprocessing to exact API vs raw input to same API, not test/release gate",
+  "source": "CORD-v2 official validation only",
+  "validation_input_sha256": "0d0f6dac11fdcc549de2746aa9f53136a3bc22a2a1aff2b0b847f7622ad60c15",
+  "app_provenance": {
+    "secondary": "posthoc_browser_preprocess_api_only",
+    "primary_protocol_commit": "9f11a6b73c076a5101cb62a4d546292526d36e82",
+    "primary_protocol_sha256": "6fc56d563382f5b1cd43c526c18b64d2b32428daba933ef439d11ade8389df5d",
+    "amendment_commit": "fa7e99653a1344dbec1d771c38570fe87d19f59a",
+    "amendment_sha256": "1446e9da43fbf1689f183cbe303bf22c60a7bd45a7ce7c1fd67dc3651d6df51c",
+    "runtime": {
+      "commit": "176eb5332d204e23765d06d79ebf6f3573d43a84",
+      "baseline_main": "176eb5332d204e23765d06d79ebf6f3573d43a84",
+      "ocr_sha256": "2fdf6de7926132f1877850054c7eee6bfebdcb6145b5a033ddae3ec5c20afd12",
+      "wrapper_sha256": "cb5568c3391ffd0bfbe34d1719a2666af18cba17d06897366a89a477f7f9d156"
+    },
+    "environment": {
+      "python": "3.12.16",
+      "packages": {
+        "rapidocr": "3.10.1",
+        "onnxruntime": "1.32.0",
+        "numpy": "2.6.0",
+        "pillow": "12.3.0",
+        "pyarrow": "25.0.1",
+        "httpx": "0.29.0",
+        "fastapi": "0.170.6",
+        "opencv-python-headless": "5.1.0.95",
+        "pyclipper": "1.4.0",
+        "shapely": "2.2.0",
+        "omegaconf": "2.4.0"
+      },
+      "onnx_sha256": {
+        "PP-OCRv6_det_small.onnx": "090f04abcd9d9a7498bc4ebf677e4cb9bdce1fe4197ddb7e529f1ef44e1ff94f",
+        "PP-OCRv6_rec_small.onnx": "6f327246b50388f3c176ae304bd95767ea6dc0c9ae92153ef8cbe210b3c14884",
+        "ch_ppocr_mobile_v2.0_cls_mobile.onnx": "e47acedf663230f8863ff1ab0e64dd2d82b838fceb5957146dab185a89d6215c"
+      },
+      "processor": "",
+      "cpu_affinity_count": 9
+    },
+    "browser": {
+      "playwright": "1.62.0",
+      "chromium_version_expected": "151.0.7922.34",
+      "chromium_executable_sha256": "e11fc9ce65c96313476f7ee9844b6fb6a9220fb048693cfe9eee00acf4170a9f",
+      "chromium_observed": "151.0.7922.34"
+    },
+    "privacy": {
+      "ort_telemetry_disabled": true,
+      "only_loopback": true,
+      "ipv4_routes": 0,
+      "ipv6_nonloopback_routes": 0,
+      "inherited_socket_fds": 0
+    },
+    "frontend_js_sha256": "a212a8664926c826f49192ef7aad9221fcceafdaac158f0eb23ea0950c949280",
+    "harness_commit": "31ac133c88442e72afe3455cd71df22c64d1dd1f",
+    "harness_sha256": "a276b048fe070f3f6549f2149d955740469cbce9b4dd588a15496627be272a07",
+    "summary_sha256": "9ffe3cca50040df5a8e6963e729fcb3a725a7d0ec23a7f25cdf26191a28c23b2",
+    "browser_install_receipt_sha256": "7ea44c4fa169f000a5ad5a7c6ffe6896108dc50498ef65928e4afb62384a34c3",
+    "dataset": "naver-clova-ix/cord-v2",
+    "dataset_revision": "7f0115a4b758a71d6473b8d085751692da2fef98",
+    "dataset_sha256": "0d0f6dac11fdcc549de2746aa9f53136a3bc22a2a1aff2b0b847f7622ad60c15",
+    "split": "validation",
+    "role": "baseline",
+    "n_requested": 20,
+    "conditions": [
+      "original",
+      "resolution_40",
+      "blur",
+      "tilt_plus5",
+      "photo_sim"
+    ],
+    "frozen_candidate_commit": null
+  },
+  "raw_provenance": {
+    "baseline_commit": "176eb5332d204e23765d06d79ebf6f3573d43a84",
+    "protocol_commit": "9f11a6b73c076a5101cb62a4d546292526d36e82",
+    "dataset_sha256": "0d0f6dac11fdcc549de2746aa9f53136a3bc22a2a1aff2b0b847f7622ad60c15",
+    "dataset_revision": "7f0115a4b758a71d6473b8d085751692da2fef98",
+    "common_sha256": "6f9fe97468d743fcf91e3a43865184429d45fb7984c4e9ecd2f50715c35f023d",
+    "conditions": [
+      "original",
+      "resolution_40",
+      "blur",
+      "tilt_plus5",
+      "photo_sim"
+    ],
+    "environment": {
+      "python": "3.12.16",
+      "packages": {
+        "rapidocr": "3.10.1",
+        "onnxruntime": "1.32.0",
+        "pillow": "12.3.0",
+        "numpy": "2.6.0",
+        "pyarrow": "25.0.1",
+        "fastapi": "0.170.6",
+        "httpx": "0.29.0",
+        "opencv-python-headless": "5.1.0.95",
+        "pyclipper": "1.4.0",
+        "shapely": "2.2.0",
+        "omegaconf": "2.4.0"
+      },
+      "onnx_sha256": {
+        "PP-OCRv6_det_small.onnx": "090f04abcd9d9a7498bc4ebf677e4cb9bdce1fe4197ddb7e529f1ef44e1ff94f",
+        "PP-OCRv6_rec_small.onnx": "6f327246b50388f3c176ae304bd95767ea6dc0c9ae92153ef8cbe210b3c14884",
+        "ch_ppocr_mobile_v2.0_cls_mobile.onnx": "e47acedf663230f8863ff1ab0e64dd2d82b838fceb5957146dab185a89d6215c"
+      }
+    },
+    "transform_seed": 20261230,
+    "source_sha256": "2fdf6de7926132f1877850054c7eee6bfebdcb6145b5a033ddae3ec5c20afd12",
+    "n_units": 100
+  },
+  "raw_projection_sha256": "43ebb14f5904b378b2f7475cbe3f612758f5c4df098be5c517bfad789589c40f",
+  "bootstrap": {
+    "replicates": 5000,
+    "seed": 20261230,
+    "unit": "whole receipt/5 conditions"
+  },
+  "transform_sha_matches": 100,
+  "eligible_receipts": 20,
+  "conditions": {
+    "original": {
+      "attempted_each": 20,
+      "eligible_each": 20,
+      "excluded_each": 0,
+      "raw_api_counts": {
+        "correct": 13,
+        "empty": 6,
+        "wrong": 1
+      },
+      "app_api_counts": {
+        "correct": 11,
+        "empty": 8,
+        "wrong": 1
+      },
+      "raw_api_wilson95": {
+        "correct": [
+          0.43285427668523624,
+          0.818808175898918
+        ],
+        "empty": [
+          0.1454772448676043,
+          0.5189728183535235
+        ],
+        "wrong": [
+          0.008881448800795402,
+          0.23613119344674205
+        ]
+      },
+      "app_api_wilson95": {
+        "correct": [
+          0.34208534245034233,
+          0.7418021417443759
+        ],
+        "empty": [
+          0.21880653237281705,
+          0.6134184992377469
+        ],
+        "wrong": [
+          0.008881448800795402,
+          0.23613119344674205
+        ]
+      },
+      "app_minus_raw_rate": {
+        "correct": -0.1,
+        "empty": 0.1,
+        "wrong": 0.0
+      },
+      "paired_receipt_bootstrap95": {
+        "correct": [
+          -0.25,
+          0.0
+        ],
+        "empty": [
+          0.0,
+          0.25
+        ],
+        "wrong": [
+          0.0,
+          0.0
+        ]
+      },
+      "raw_only_correct": 2,
+      "app_only_correct": 0,
+      "raw_status_categories": {
+        "correct": 13,
+        "wrong": 1,
+        "empty": 6
+      }
+    },
+    "resolution_40": {
+      "attempted_each": 20,
+      "eligible_each": 20,
+      "excluded_each": 0,
+      "raw_api_counts": {
+        "correct": 12,
+        "empty": 7,
+        "wrong": 1
+      },
+      "app_api_counts": {
+        "correct": 12,
+        "empty": 8,
+        "wrong": 0
+      },
+      "raw_api_wilson95": {
+        "correct": [
+          0.3865815007622531,
+          0.781193467627183
+        ],
+        "empty": [
+          0.18119182410108206,
+          0.5671457233147638
+        ],
+        "wrong": [
+          0.008881448800795402,
+          0.23613119344674205
+        ]
+      },
+      "app_api_wilson95": {
+        "correct": [
+          0.3865815007622531,
+          0.781193467627183
+        ],
+        "empty": [
+          0.21880653237281705,
+          0.6134184992377469
+        ],
+        "wrong": [
+          0.0,
+          0.16112515805281938
+        ]
+      },
+      "app_minus_raw_rate": {
+        "correct": 0.0,
+        "empty": 0.05,
+        "wrong": -0.05
+      },
+      "paired_receipt_bootstrap95": {
+        "correct": [
+          -0.15,
+          0.15
+        ],
+        "empty": [
+          -0.1,
+          0.2
+        ],
+        "wrong": [
+          -0.15,
+          0.0
+        ]
+      },
+      "raw_only_correct": 1,
+      "app_only_correct": 1,
+      "raw_status_categories": {
+        "correct": 12,
+        "wrong": 1,
+        "empty": 7
+      }
+    },
+    "blur": {
+      "attempted_each": 20,
+      "eligible_each": 20,
+      "excluded_each": 0,
+      "raw_api_counts": {
+        "correct": 14,
+        "empty": 5,
+        "wrong": 1
+      },
+      "app_api_counts": {
+        "correct": 13,
+        "empty": 6,
+        "wrong": 1
+      },
+      "raw_api_wilson95": {
+        "correct": [
+          0.4810271816464765,
+          0.8545227551323956
+        ],
+        "empty": [
+          0.11186170140766569,
+          0.468700877618744
+        ],
+        "wrong": [
+          0.008881448800795402,
+          0.23613119344674205
+        ]
+      },
+      "app_api_wilson95": {
+        "correct": [
+          0.43285427668523624,
+          0.818808175898918
+        ],
+        "empty": [
+          0.1454772448676043,
+          0.5189728183535235
+        ],
+        "wrong": [
+          0.008881448800795402,
+          0.23613119344674205
+        ]
+      },
+      "app_minus_raw_rate": {
+        "correct": -0.05,
+        "empty": 0.05,
+        "wrong": 0.0
+      },
+      "paired_receipt_bootstrap95": {
+        "correct": [
+          -0.15,
+          0.0
+        ],
+        "empty": [
+          0.0,
+          0.15
+        ],
+        "wrong": [
+          0.0,
+          0.0
+        ]
+      },
+      "raw_only_correct": 1,
+      "app_only_correct": 0,
+      "raw_status_categories": {
+        "correct": 14,
+        "wrong": 1,
+        "empty": 5
+      }
+    },
+    "tilt_plus5": {
+      "attempted_each": 20,
+      "eligible_each": 20,
+      "excluded_each": 0,
+      "raw_api_counts": {
+        "correct": 12,
+        "empty": 6,
+        "wrong": 2
+      },
+      "app_api_counts": {
+        "correct": 12,
+        "empty": 6,
+        "wrong": 2
+      },
+      "raw_api_wilson95": {
+        "correct": [
+          0.3865815007622531,
+          0.781193467627183
+        ],
+        "empty": [
+          0.1454772448676043,
+          0.5189728183535235
+        ],
+        "wrong": [
+          0.027866481213768224,
+          0.3010336452284873
+        ]
+      },
+      "app_api_wilson95": {
+        "correct": [
+          0.3865815007622531,
+          0.781193467627183
+        ],
+        "empty": [
+          0.1454772448676043,
+          0.5189728183535235
+        ],
+        "wrong": [
+          0.027866481213768224,
+          0.3010336452284873
+        ]
+      },
+      "app_minus_raw_rate": {
+        "correct": 0.0,
+        "empty": 0.0,
+        "wrong": 0.0
+      },
+      "paired_receipt_bootstrap95": {
+        "correct": [
+          -0.15,
+          0.15
+        ],
+        "empty": [
+          -0.15,
+          0.15
+        ],
+        "wrong": [
+          0.0,
+          0.0
+        ]
+      },
+      "raw_only_correct": 1,
+      "app_only_correct": 1,
+      "raw_status_categories": {
+        "correct": 12,
+        "wrong": 2,
+        "empty": 6
+      }
+    },
+    "photo_sim": {
+      "attempted_each": 20,
+      "eligible_each": 20,
+      "excluded_each": 0,
+      "raw_api_counts": {
+        "correct": 14,
+        "empty": 5,
+        "wrong": 1
+      },
+      "app_api_counts": {
+        "correct": 14,
+        "empty": 5,
+        "wrong": 1
+      },
+      "raw_api_wilson95": {
+        "correct": [
+          0.4810271816464765,
+          0.8545227551323956
+        ],
+        "empty": [
+          0.11186170140766569,
+          0.468700877618744
+        ],
+        "wrong": [
+          0.008881448800795402,
+          0.23613119344674205
+        ]
+      },
+      "app_api_wilson95": {
+        "correct": [
+          0.4810271816464765,
+          0.8545227551323956
+        ],
+        "empty": [
+          0.11186170140766569,
+          0.468700877618744
+        ],
+        "wrong": [
+          0.008881448800795402,
+          0.23613119344674205
+        ]
+      },
+      "app_minus_raw_rate": {
+        "correct": 0.0,
+        "empty": 0.0,
+        "wrong": 0.0
+      },
+      "paired_receipt_bootstrap95": {
+        "correct": [
+          0.0,
+          0.0
+        ],
+        "empty": [
+          0.0,
+          0.0
+        ],
+        "wrong": [
+          0.0,
+          0.0
+        ]
+      },
+      "raw_only_correct": 0,
+      "app_only_correct": 0,
+      "raw_status_categories": {
+        "correct": 14,
+        "wrong": 1,
+        "empty": 5
+      }
+    },
+    "combined": {
+      "attempted_each": 100,
+      "eligible_each": 100,
+      "excluded_each": 0,
+      "raw_api_counts": {
+        "correct": 65,
+        "empty": 29,
+        "wrong": 6
+      },
+      "app_api_counts": {
+        "correct": 62,
+        "empty": 33,
+        "wrong": 5
+      },
+      "raw_status_categories": {
+        "correct": 65,
+        "wrong": 6,
+        "empty": 29
+      },
+      "app_minus_raw_rate": {
+        "correct": -0.03,
+        "empty": 0.04,
+        "wrong": -0.01
+      },
+      "paired_receipt_cluster_bootstrap95": {
+        "correct": [
+          -0.13,
+          0.04
+        ],
+        "empty": [
+          -0.03,
+          0.14
+        ],
+        "wrong": [
+          -0.03,
+          0.0
+        ]
+      }
+    }
+  },
+  "status_mapping": "Raw upload_rejection/http_error/transform_error for eligible receipt counted empty (same primary API metric); categories separately retained."
+}

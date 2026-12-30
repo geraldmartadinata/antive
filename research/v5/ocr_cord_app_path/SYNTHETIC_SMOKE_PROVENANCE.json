@@ -1,0 +1,54 @@
+{
+  "secondary": "posthoc_browser_preprocess_api_only",
+  "primary_protocol_commit": "9f11a6b73c076a5101cb62a4d546292526d36e82",
+  "primary_protocol_sha256": "6fc56d563382f5b1cd43c526c18b64d2b32428daba933ef439d11ade8389df5d",
+  "amendment_commit": "fa7e99653a1344dbec1d771c38570fe87d19f59a",
+  "amendment_sha256": "1446e9da43fbf1689f183cbe303bf22c60a7bd45a7ce7c1fd67dc3651d6df51c",
+  "runtime": {
+    "commit": "176eb5332d204e23765d06d79ebf6f3573d43a84",
+    "baseline_main": "176eb5332d204e23765d06d79ebf6f3573d43a84",
+    "ocr_sha256": "2fdf6de7926132f1877850054c7eee6bfebdcb6145b5a033ddae3ec5c20afd12",
+    "wrapper_sha256": "cb5568c3391ffd0bfbe34d1719a2666af18cba17d06897366a89a477f7f9d156"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "packages": {
+      "rapidocr": "3.10.1",
+      "onnxruntime": "1.32.0",
+      "numpy": "2.6.0",
+      "pillow": "12.3.0",
+      "pyarrow": "25.0.1",
+      "httpx": "0.29.0",
+      "fastapi": "0.170.6",
+      "opencv-python-headless": "5.1.0.95",
+      "pyclipper": "1.4.0",
+      "shapely": "2.2.0",
+      "omegaconf": "2.4.0"
+    },
+    "onnx_sha256": {
+      "PP-OCRv6_det_small.onnx": "090f04abcd9d9a7498bc4ebf677e4cb9bdce1fe4197ddb7e529f1ef44e1ff94f",
+      "PP-OCRv6_rec_small.onnx": "6f327246b50388f3c176ae304bd95767ea6dc0c9ae92153ef8cbe210b3c14884",
+      "ch_ppocr_mobile_v2.0_cls_mobile.onnx": "e47acedf663230f8863ff1ab0e64dd2d82b838fceb5957146dab185a89d6215c"
+    },
+    "processor": "",
+    "cpu_affinity_count": 9
+  },
+  "browser": {
+    "playwright": "1.62.0",
+    "chromium_version_expected": "151.0.7922.34",
+    "chromium_executable_sha256": "e11fc9ce65c96313476f7ee9844b6fb6a9220fb048693cfe9eee00acf4170a9f",
+    "chromium_observed": "151.0.7922.34"
+  },
+  "privacy": {
+    "ort_telemetry_disabled": true,
+    "only_loopback": true,
+    "ipv4_routes": 0,
+    "ipv6_nonloopback_routes": 0,
+    "inherited_socket_fds": 0
+  },
+  "frontend_js_sha256": "a212a8664926c826f49192ef7aad9221fcceafdaac158f0eb23ea0950c949280",
+  "harness_commit": "31ac133c88442e72afe3455cd71df22c64d1dd1f",
+  "harness_sha256": "a276b048fe070f3f6549f2149d955740469cbce9b4dd588a15496627be272a07",
+  "summary_sha256": "9ffe3cca50040df5a8e6963e729fcb3a725a7d0ec23a7f25cdf26191a28c23b2",
+  "browser_install_receipt_sha256": "7ea44c4fa169f000a5ad5a7c6ffe6896108dc50498ef65928e4afb62384a34c3"
+}

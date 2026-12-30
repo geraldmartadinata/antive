@@ -1,0 +1,43 @@
+{
+  "scope": "validation-only fixed20 paired status projection; actual HTTP raw API baseline, no OCR text, numeric gold/pred, geometry or data paths",
+  "baseline_commit": "176eb5332d204e23765d06d79ebf6f3573d43a84",
+  "runtime_commit": "176eb5332d204e23765d06d79ebf6f3573d43a84",
+  "source_sha256": "2fdf6de7926132f1877850054c7eee6bfebdcb6145b5a033ddae3ec5c20afd12",
+  "dataset_sha256": "0d0f6dac11fdcc549de2746aa9f53136a3bc22a2a1aff2b0b847f7622ad60c15",
+  "dataset_revision": "7f0115a4b758a71d6473b8d085751692da2fef98",
+  "primary_protocol_commit": "9f11a6b73c076a5101cb62a4d546292526d36e82",
+  "integrated_protocol_commit": "f9ffbc39af0debf23cb5e55773f89d10fb9382c5",
+  "privacy_amendment_commit": "48508b4fd6b9fb8cec8e2355841735285692db59",
+  "common_sha256": "6f9fe97468d743fcf91e3a43865184429d45fb7984c4e9ecd2f50715c35f023d",
+  "transform_seed": 20261230,
+  "conditions": [
+    "original",
+    "resolution_40",
+    "blur",
+    "tilt_plus5",
+    "photo_sim"
+  ],
+  "python": "3.12.16",
+  "packages": {
+    "rapidocr": "3.10.1",
+    "onnxruntime": "1.32.0",
+    "pillow": "12.3.0",
+    "numpy": "2.6.0",
+    "pyarrow": "25.0.1",
+    "fastapi": "0.170.6",
+    "httpx": "0.29.0",
+    "opencv-python-headless": "5.1.0.95",
+    "pyclipper": "1.4.0",
+    "shapely": "2.2.0",
+    "omegaconf": "2.4.0"
+  },
+  "model_sha256": {
+    "PP-OCRv6_det_small.onnx": "090f04abcd9d9a7498bc4ebf677e4cb9bdce1fe4197ddb7e529f1ef44e1ff94f",
+    "PP-OCRv6_rec_small.onnx": "6f327246b50388f3c176ae304bd95767ea6dc0c9ae92153ef8cbe210b3c14884",
+    "ch_ppocr_mobile_v2.0_cls_mobile.onnx": "e47acedf663230f8863ff1ab0e64dd2d82b838fceb5957146dab185a89d6215c"
+  },
+  "statuses_sha256": "43ebb14f5904b378b2f7475cbe3f612758f5c4df098be5c517bfad789589c40f",
+  "n_units": 100,
+  "original_raw_provenance_sha256": "73e163497a90f51eb924cb1049694a521efc738dbc508fac78b79f16a6eb72fe",
+  "supplemental_package_evidence": "A4 observed exact frozen CPython3.12.16 environment via importlib.metadata after validation; reported four missing package pins; no inference or changes to raw status projection."
+}

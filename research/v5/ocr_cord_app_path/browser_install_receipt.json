@@ -1,0 +1,10 @@
+{
+  "archive_bytes": 120231126,
+  "archive_sha256": "3cfc2bd00d1bafcf8a68dc74c9c92bb7150ddc8d26ade948a776316e1cec4f14",
+  "chrome_for_testing_revision": "1654411",
+  "executable_sha256": "e11fc9ce65c96313476f7ee9844b6fb6a9220fb048693cfe9eee00acf4170a9f",
+  "metadata_sha256": "45cb1f7b50b36984385ad66ab16212ce2de05f89f35ea03dc9a41d4b1f303e75",
+  "source_metadata_url": "https://googlechromelabs.github.io/chrome-for-testing/known-good-versions-with-downloads.json",
+  "source_url": "https://storage.googleapis.com/chrome-for-testing-public/151.0.7922.34/linux64/chrome-headless-shell-linux64.zip",
+  "version": "151.0.7922.34"
+}
