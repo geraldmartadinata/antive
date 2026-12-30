@@ -104,3 +104,26 @@ labels match); B2 fold3 .772624 FE2/200; L1 fold3 .810915 FE0; L3 fold1
 .805388 FE0. Candidate OOF and SHAP parity 300/300 each. Preserve B2
 false-expense regression; no retuning here. B1/B2/L1 remaining folds and
 L3 fold2 running. All L2 five already pushed.
+
+All 25 actual HTTP development folds completed locally. Pooled N=1500
+each: B1 F1 .772923 FE1/1000 cost .250000, B2 .782657 FE2 cost .242000,
+L1 .815127 FE0 cost .202667, L2 .802141 FE0 cost .220667,
+L3 .823661 FE2 cost .204667. Candidate 1500/1500 per system SHAP additive
+and final label parity, zero comparable OOF drift. B1 1473/1500 old panels
+match. Safety-first D06 ordering L1, L2, L3, B2, communicated to
+coordinator (development only; not release). Pooled paired family-cluster
+bootstrap vs B1 `aggregate_folds.py` running on 25 verified checkpoints;
+next persist pooled report/digest and audit frozen candidate after G2.
+
+Paired pooled HTTP development report complete (`folds/pooled_http.json` +
+SHA marker; all 25 input report SHA hashes included). 5000 family-cluster
+bootstrap draws, seed1216, 1500 rows/300 families:
+B2-B1 F1 +.009734 CI[-.012766,.032556],
+L1-B1 +.042205 CI[.024556,.061073],
+L2-B1 +.029218 CI[.011082,.048127],
+L3-B1 +.050739 CI[.032143,.070313].
+Lower false-expense then cost then F1 selects L1 as proposed D06 winner.
+A6 independently verifying all systems; explicit user confirmation needed
+before final full-train OOF/fitting, no candidate freeze or locked input
+until coordinator authorizes. All development reports kept including
+negative B2/L3 false-expense and historical V4 SHAP label mismatch.
