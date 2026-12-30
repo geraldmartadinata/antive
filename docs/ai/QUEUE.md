@@ -29,14 +29,14 @@ Status: WAITING/READY/RUNNING/REVIEW/DONE/BLOCKED. Setiap tugas satu pemilik, se
 |---|---|---|---|---|---|---|---|---|---|
 | V4F | Perbaikan V4 dan PR tanpa merge | M5.2 | DONE | A4 | 20.25 | 1 | branch v4-fixes | Bobot/ambang sama, FE tidak naik di 4 set, tes lengkap, PR | PR #8 c359c315; regression PASS; not merged |
 | C0 | Data manusia split dan protokol | M5.2 | BLOCKED | A2 | 20.25 | 1 | research/v4c/data; docs/ai/V4C_PROTOCOL.md | SHA, privasi, 60/60, sumber primer, pretrain protocol | Data integration pending explicit public CSV approval; protocol/aggregate safe |
-| C1 | Korpus informal 600+ / 200+ keluarga | C0 | RUNNING | A2 | 20.25 | 1 | research/v4c/data | >=200/kelas, pola kontras, provenance, no leakage | pending |
+| C1 | Korpus informal 600+ / 200+ keluarga | C0 | DONE | A2 | 20.25 | 1 | research/v4c/data | >=200/kelas, pola kontras, provenance, no leakage | fdb4c6b synthetic corpus 647, 239 families and independent audit |
 | C2 | Runner E0/E1 dan OOF | C0 | DONE | A1 | 20.25 | 1 | research/v4c/src | Source/tests only until G-C0; no human_val | 2c6a539 baseline and runner PASS |
 | C3 | Selektor E3 OOF | C0 | RUNNING | A3 | 20.25 | 1 | research/v4c/src | HTTP FE<=E0; recall lalu F1; tie deterministic | d09cbe1 (14 tests pass, actual OOF pending) |
 | C4 | Evaluator, slot annotation & SHAP | C0 | DONE | A5 | 20.25 | 1 | research/v4c/evaluate_locked.py; eval source/tests | 60/20 locked, aggregate only, sole human_val scorer | f40791d synthetic unit and HTTP parity PASS |
 | C5 | Audit independen | C0 | REVIEW | A6 | 20.25 | 1 | research/v4c/audit | Audit protokol, SHA, split dan nanti clean clone | d03f989 initial data/protocol PASS; corpus pending |
 | G-C0 | Bekukan protokol dan laporkan A–C + V4F | C0,C5,V4F | DONE | Koordinator | — | 0 | DECISIONS; HANDOFF | Commit hash protokol sebelum fit; PR & tabel terkirim | 2dddd0c protocol pinned, PR #8 and report delivered; raw integration separate |
 | E0 | V4 asli + parser fix | G-C0,C4 | DONE | A1/A5 | 20.36 | 1 | research/v4c/results | Benchmark semua set, satu human_val eval | A1 2c6a539; A5 1a1fff4, 44/60 F1 .723563 FE2/42 |
-| E1 | E0 + human_dev + korpus | E0,C1,C2 | WAITING | A1/A5 | — | 0 | research/v4c/results | grouped OOF/refit; satu human_val eval | pending |
+| E1 | E0 + human_dev + korpus | E0,C1,C2 | REVIEW | A1/A5 | — | 0 | research/v4c/results | grouped OOF/refit; satu human_val eval | prefit plan awaiting independent A6; private train only |
 | E2 | E1 + fitur informal | E1,V4F | WAITING | A4/A5 | — | 0 | research/v4c/results | fitur umum, kontra dan test; satu human_val eval | source-only runtime 54e859d; 4 tests PASS; E1/fit pending |
 | E3 | Ambang OOF kandidat terbaik | E1,E2,C3 | WAITING | A3/A5 | — | 0 | research/v4c/results | pilih berdasarkan OOF; satu human_val eval | pending |
 | G-C1 | Freeze atau hentikan | E0,E1,E2,E3,C5 | WAITING | Koordinator | — | 0 | docs/ai/MODEL_CARD_V4C.md; RESULTS; CLAIMS | Gates persis prompt; <=3 Jan 2027; no fifth experiment | pending |

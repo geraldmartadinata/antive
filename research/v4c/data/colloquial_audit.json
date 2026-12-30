@@ -1,0 +1,110 @@
+{
+  "cross_family_near_ge_0_8": 0,
+  "csv_bytes": 86790,
+  "csv_sha256": "e317539405374e62242ff8e8cac0d028a43550bd7c67a74899b9d802234b8569",
+  "direct_human_dev_families": 59,
+  "draft_families": 240,
+  "draft_rows": 649,
+  "exact_train_duplicates_v4_norm": 0,
+  "fit_new_rows": 707,
+  "historical_overlap_exact_or_near_ge_0_8": 0,
+  "historical_sources": {
+    "research/intent-examples.csv": {
+      "n": 750,
+      "sha256": "8cd2f7a48d880f0eb24d8d30a6eb1c1765887804965e5a86430037c845837a03"
+    },
+    "research/v5/data/intent_corpus.csv": {
+      "n": 1650,
+      "sha256": "dd23e638b6809d978b5cfb85a00129f8fd1bc29ce54024a8da05f806c894e878"
+    },
+    "research/v5/slots/dev_slots.csv": {
+      "n": 162,
+      "sha256": "473132dafdca23daf9e2c92057f7b8347882199a4e6d41cfdba1858f81a5a78d"
+    },
+    "research/v5/wip/archive/replay/experiments/u3/blind3/intent.jsonl": {
+      "n": 120,
+      "sha256": "c3e6992d8e32898cd258166bff6d8ff4d37f3145a2b699fb970475a6b841f4c5"
+    },
+    "research/v5/wip/archive/v4/tests/legacy_regression.csv": {
+      "n": 156,
+      "sha256": "1f39354c606a6c1a13075a4d6d91ac357d14200544939c73243a57ec6ecddc81"
+    },
+    "research/v5/wip/archive/v4/training/development.csv": {
+      "n": 466,
+      "sha256": "3878e07b8118ebab69ded214bf361f8afa9bcc9cd333e11af8d44975a2b2e0d7"
+    },
+    "research/v5/wip/archive/v4/training/fit.csv": {
+      "n": 4089,
+      "sha256": "4bb6b006edffe3438d9aa69301d69fdc8af752b368c9987caaab48d0e580823b"
+    },
+    "research/v5/wip/archive/v4/training/v3_dev.csv": {
+      "n": 406,
+      "sha256": "d11c70d94483d20631c1f6e8b353bcb314cb49412bd890ac0e0edad724c00398"
+    },
+    "research/v5/wip/archive/v4/training/v3_train.csv": {
+      "n": 3891,
+      "sha256": "28e00a827fff91c0f4be85485848beb654d13e3bc491883817ce1329b2340472"
+    }
+  },
+  "human_dev_sha256": "5edac08e83d4fb96f165e3d20c5139ee61d1f73d35b35bae09e8f13379af04ee",
+  "human_val_sha256": "74a2305b4c113720d4ce7ca0148b7f226257735baaf7fa6aeff47ee2808fe045",
+  "limitation": "Sumber simulasi tunggal dan desain AI; overlap Jaccard hanyalah pemeriksaan heuristik, bukan bukti independensi semantik.",
+  "max_masked_jaccard_cross_new": 0.625,
+  "max_masked_jaccard_historical": 0.5555555555555556,
+  "max_masked_jaccard_val": 0.4166666666666667,
+  "n_ai": 647,
+  "n_ai_by_label": {
+    "clarify": 215,
+    "expense": 216,
+    "purchase": 216
+  },
+  "n_ai_by_phenomenon": {
+    "ambigu": 5,
+    "biasa": 10,
+    "campuran": 1,
+    "cicilan": 9,
+    "code_switch": 30,
+    "di luar topik": 4,
+    "for_others": 60,
+    "gagal/batal": 4,
+    "implied": 60,
+    "menyesal": 6,
+    "metode bayar": 6,
+    "mixed": 30,
+    "money_slang": 45,
+    "negasi/waktu": 4,
+    "nonbuy": 120,
+    "orang lain": 5,
+    "own_money": 45,
+    "paylater belum dibayar": 3,
+    "pindah uang/masuk": 3,
+    "promo/FOMO": 10,
+    "sebagian/biaya": 4,
+    "slang": 60,
+    "slang/salah ketik": 7,
+    "status": 60,
+    "tanpa kata kerja": 6,
+    "tanya anggaran": 6,
+    "tanya informasi": 4,
+    "tersirat": 8,
+    "untuk orang lain": 2,
+    "wishlist": 30
+  },
+  "n_ai_by_source": {
+    "ai_from_human_dev": 107,
+    "ai_scenario": 540
+  },
+  "n_ai_families": 239,
+  "n_combined_new_families": 240,
+  "n_human_dev": 60,
+  "owner_human_data_note": "120 kalimat uji yang ditulis manusia; data pengembangan, bukan holdout. Hanya human_dev untuk belajar; human_val digunakan untuk exclusion mekanis ini tanpa mencetak teks dan untuk satu penilaian per eksperimen oleh A5.",
+  "privacy_field_matches": 0,
+  "quarantined_families_by_reason": {
+    "training_exact_norm": 1
+  },
+  "source_draft_hashes": {
+    "derived": "238670f7b7f74dd52ffa50814d8581abfad0ec11d75ff0b72b9a84c8d3502184",
+    "scenario": "334887aa56c228f7f68afe3cdcd1af9081383786c3c4e7291febd913035f4c98"
+  },
+  "val_overlap_exact_or_near_ge_0_8": 0
+}

@@ -41,3 +41,5 @@ A4 E2 feature checkpoint 510076e; exact source-only runtime 54e859d, 14 contextu
 A1 E0 no-fit reproduction pass (2c6a539), clean exact protocol and PR, 4/4 tests, manifest exact model/background and thresholds. A5 human_val eval pending, no fit or raw publication.
 
 A5 E0 one-shot done 1a1fff4: human_val n60, 44 correct, F1 .723563, expense recall 9/18=.50, FE2/42, SHAP60/60 exact, p95 predictor 56.12ms shared-host. Four open sets FE0, 886/886 SHAP. No raw/per-row in repo; one-run receipt preserved. E1 still corpus and QA/permission pending; do not rerun E0 val.
+
+A2 synthetic-only corpus fdb4c6b, 647 AI rows/239 families, 216P216E215C, sha e3175394; zero verbatim human sentences or original substring>=12, zero PII pattern hits; A6 independent count/legacy/lineage audit PASS. No source or split CSV nor A2 branch parent merged. A1 prefit plan pending; no fit until A6 verifies exact fold isolation.
