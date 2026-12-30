@@ -33,7 +33,7 @@ Status: WAITING/READY/RUNNING/REVIEW/DONE/BLOCKED. Setiap tugas satu pemilik, se
 | C2 | Runner E0/E1 dan OOF | C0 | DONE | A1 | 20.25 | 1 | research/v4c/src | Source/tests only until G-C0; no human_val | 2c6a539 baseline and runner PASS |
 | C3 | Selektor E3 OOF | C0 | RUNNING | A3 | 20.25 | 1 | research/v4c/src | HTTP FE<=E0; recall lalu F1; tie deterministic | d09cbe1 (14 tests pass, actual OOF pending) |
 | C4 | Evaluator, slot annotation & SHAP | C0 | DONE | A5 | 20.25 | 1 | research/v4c/evaluate_locked.py; eval source/tests | 60/20 locked, aggregate only, sole human_val scorer | f40791d synthetic unit and HTTP parity PASS |
-| C5 | Audit independen | C0 | DONE | A6 | 20.25 | 1 | research/v4c/audit | Audit protokol, SHA, split dan nanti clean clone | 49d41309 final audit; integrated restore-only verification pending |
+| C5 | Audit independen | C0 | DONE | A6 | 20.25 | 1 | research/v4c/audit | Audit protokol, SHA, split dan nanti clean clone | 8b3adffa final restore 13 ZIP/39 members, 8/8 SHA, 20 matrices PASS |
 | G-C0 | Bekukan protokol dan laporkan A–C + V4F | C0,C5,V4F | DONE | Koordinator | — | 0 | DECISIONS; HANDOFF | Commit hash protokol sebelum fit; PR & tabel terkirim | 2dddd0c protocol pinned, PR #8 and report delivered; raw integration separate |
 | E0 | V4 asli + parser fix | G-C0,C4 | DONE | A1/A5 | 20.36 | 1 | research/v4c/results | Benchmark semua set, satu human_val eval | A1 no-fit, A5 aggregate/OOF, A6 audit323/323 |
 | E1 | E0 + human_dev + korpus | E0,C1,C2 | DONE | A1/A5 | 20.43 | 1 | research/v4c/results | grouped OOF/refit; satu human_val eval | 9139adc + 75316ad, FE/recall gates FAIL |

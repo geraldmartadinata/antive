@@ -247,3 +247,4 @@ E2 safe artifacts d6794e5: 6 ZIPs/restore exact, E2 full4,644,412 bytes, model d
 
 
 E3 final evidence f697e172, A5 7ae5ba5, A6 49d41309; all candidate gates failed, no release. Final restore-only audit pending.
+A6 final restore-only review 8b3adffa: 13 safe archives/39 members, 8/8 aggregate hash, 20 matrices reproduced, no protected val rows or execution. Semua tugas selesai sesuai protokol. V4c ditolak, tidak meminta final locked test dan tidak ada eksperimen kelima.

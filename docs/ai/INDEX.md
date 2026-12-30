@@ -15,3 +15,4 @@
 - [Protokol](V4C_PROTOCOL.md) · [Model card V4c](MODEL_CARD_V4C.md) · [Data](../../research/v4c/data/DATA_CARD_V4C.md) · [Agregat semua eksperimen](../../research/v4c/results/evaluation_summary.json) · [Audit akhir](../../research/v4c/audit/E3_FINAL_REVIEW.md)
 - [Rekonstruksi runtime](../../research/v4c/EVALUATION.md), [arsip E1](../../research/v4c/results/E1/safe_artifacts/README.md), [arsip E2](../../research/v4c/results/E2/safe_artifacts/README.md), [E3 selection/artefak](../../research/v4c/results/E3/README.md).
 - [PR #8 V4-fixes](https://github.com/geraldmartadinata/antive/pull/8) owner merge only. [Patch parser terpisah](../../research/v4c/parser_fixes/README.md) bukan bagian eksperimen.
+- [Final restore/reaggregation audit](../../research/v4c/audit/FINAL_RESTORE_REVIEW.md): 13 ZIP, 39 exact members, 8/8 aggregate hashes, 20 confusion matrices terverifikasi; tidak ada rerun human_val.

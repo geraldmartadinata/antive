@@ -197,3 +197,5 @@ Recall expense semua 9/18=50%; target minimal 11/18. FE E1/E2/E3 3/42 > E0 2/42.
 | V4c E3 | human_val n60 | .754656 | Ditolak |
 
 Set n120 V5 dan subset n60 V4c berbeda label dan komposisi; **jangan bandingkan sebagai satu uji head-to-head**. Tidak ada versi V4c yang memenuhi seluruh acceptance. Tidak ada kandidat rilis dibekukan, tidak ada eksperimen kelima, dan 60 kalimat uji baru untuk Claude tidak diminta atau dievaluasi. V4 tetap model produksi; PR #8 pemilik yang akan merge. [Patch parser tambahan](../../research/v4c/parser_fixes/README.md) berdiri terpisah dari PR dan eksperimen: 886 HTTP paired, nol perubahan label/harga, tujuh nama item diperbaiki, 115 Python lulus satu skip opsional, 22 Node. Ketiga contoh saldo/waktu/kata ganti diuji; kasus saldo tidak menghasilkan harga draf. Tidak mengubah protokol atau hasil eksperimen.
+
+**Verifikasi akhir:** [audit restore](../../research/v4c/audit/FINAL_RESTORE_REVIEW.md) mencocokkan 13 arsip aman (39 file), 8/8 hash agregat dan 20 confusion matrix dari clone sparse bersih, tanpa penilaian ulang human_val. Semua kandidat tetap ditolak.
