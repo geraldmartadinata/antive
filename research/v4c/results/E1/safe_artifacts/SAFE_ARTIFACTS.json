@@ -1,0 +1,200 @@
+{
+  "schema": 1,
+  "experiment": "E1",
+  "archive_format": "deterministic deflate ZIP; exact JSON bytes; fixed timestamp and permissions",
+  "archives": [
+    {
+      "artifact": "fold-1",
+      "zip_name": "fold-1-safe.zip",
+      "zip_bytes": 1339518,
+      "zip_sha256": "c1f0225ab6feaa1578a0d7d7c1d81c6837bf6b2e6de7bd7dce116af85ad177ad",
+      "members": {
+        "model_v4c.json": {
+          "bytes": 3389825,
+          "sha256": "62824c1e4b0cc7a8c5fba543df144e8d94578d966bfca37eb6129da147ffaa93"
+        },
+        "background_v4c.json": {
+          "bytes": 1038307,
+          "sha256": "0da46cbb478d34405dc6d4e495978fd72e489e808eea88f06ac7f22d8d6a8c49"
+        },
+        "manifest.json": {
+          "bytes": 1983,
+          "sha256": "2e19ecc49b512e6395215d0b157e173267f4c7e6316a9d2e8eae55710b806dce"
+        }
+      },
+      "vocabulary_feature_count": 35491,
+      "pattern_matches": {
+        "email": 0,
+        "phone_indonesia": 0,
+        "long_identifier": 0,
+        "known_token": 0,
+        "private_key": 0
+      },
+      "withheld_members": [
+        "predictions.csv"
+      ]
+    },
+    {
+      "artifact": "fold-2",
+      "zip_name": "fold-2-safe.zip",
+      "zip_bytes": 1339739,
+      "zip_sha256": "285a039a5809d68d43b8855acc83620137321ba28fb57e408082a282605f4da7",
+      "members": {
+        "model_v4c.json": {
+          "bytes": 3387767,
+          "sha256": "aa8a6e0e81dda9eea69debfa3a9de832ceb9bbb65909b81efb928a70db92a427"
+        },
+        "background_v4c.json": {
+          "bytes": 1038169,
+          "sha256": "ee990950f1ec427684de5a895753b92adefd6762750c9661e4938627df6d0ba2"
+        },
+        "manifest.json": {
+          "bytes": 1983,
+          "sha256": "495da289da02aa5dc4f18bd5f8c995176c65ecc5d91d1d161ebc8a5cf0db7476"
+        }
+      },
+      "vocabulary_feature_count": 35490,
+      "pattern_matches": {
+        "email": 0,
+        "phone_indonesia": 0,
+        "long_identifier": 0,
+        "known_token": 0,
+        "private_key": 0
+      },
+      "withheld_members": [
+        "predictions.csv"
+      ]
+    },
+    {
+      "artifact": "fold-3",
+      "zip_name": "fold-3-safe.zip",
+      "zip_bytes": 1337816,
+      "zip_sha256": "61d56e6bf62b514dded1b309ef1dc18dbdbcae6ec7bb099eb8afef0d51aa9820",
+      "members": {
+        "model_v4c.json": {
+          "bytes": 3379181,
+          "sha256": "1f2029de94f15280a24e3a9d6e27feca30df17e228b68ce38f90900a1cbb738d"
+        },
+        "background_v4c.json": {
+          "bytes": 1033803,
+          "sha256": "5d9eea061b08dd8afd03374268f28ffce83c130e00da439c16b10e23595dcc7d"
+        },
+        "manifest.json": {
+          "bytes": 1984,
+          "sha256": "e9df7dc344e0d4435d786804208f971bb0b644dd4d4d29c34fad3388d7691545"
+        }
+      },
+      "vocabulary_feature_count": 35353,
+      "pattern_matches": {
+        "email": 0,
+        "phone_indonesia": 0,
+        "long_identifier": 0,
+        "known_token": 0,
+        "private_key": 0
+      },
+      "withheld_members": [
+        "predictions.csv"
+      ]
+    },
+    {
+      "artifact": "fold-4",
+      "zip_name": "fold-4-safe.zip",
+      "zip_bytes": 1340061,
+      "zip_sha256": "6f597155bbc6e7863b125a0523172c1e184f614dd182dd7f47df4b22d78fab73",
+      "members": {
+        "model_v4c.json": {
+          "bytes": 3386526,
+          "sha256": "076342829623dc1dbed405a52fa69c9195f89f568852d6e881f50e159cd60798"
+        },
+        "background_v4c.json": {
+          "bytes": 1036502,
+          "sha256": "19964a1a2cc9329c4cc8ddb97a2777a3ed4f0ee67e021e4974e12906b510416c"
+        },
+        "manifest.json": {
+          "bytes": 1983,
+          "sha256": "d64e36ae911feffd10e2aa5ef6658ab8904971efc1f139bf4ba7e7a5d96bd330"
+        }
+      },
+      "vocabulary_feature_count": 35460,
+      "pattern_matches": {
+        "email": 0,
+        "phone_indonesia": 0,
+        "long_identifier": 0,
+        "known_token": 0,
+        "private_key": 0
+      },
+      "withheld_members": [
+        "predictions.csv"
+      ]
+    },
+    {
+      "artifact": "fold-5",
+      "zip_name": "fold-5-safe.zip",
+      "zip_bytes": 1342983,
+      "zip_sha256": "4162dca061d17e367538c79d6d809fa8ac1e84c871e34e301d342a4095d78535",
+      "members": {
+        "model_v4c.json": {
+          "bytes": 3392802,
+          "sha256": "8b8e21371584353cb69ce04a7b152c73e582f3d80f09027a912a36b5801745f8"
+        },
+        "background_v4c.json": {
+          "bytes": 1038587,
+          "sha256": "1ad47240c0f6b39eb41c8677fc8179629f8b9c320e878459959d537ae1305259"
+        },
+        "manifest.json": {
+          "bytes": 1983,
+          "sha256": "098b495660a8c4eac37cdcf10ef3761aeac1ed706ce705be35ae8f212d8bee7a"
+        }
+      },
+      "vocabulary_feature_count": 35511,
+      "pattern_matches": {
+        "email": 0,
+        "phone_indonesia": 0,
+        "long_identifier": 0,
+        "known_token": 0,
+        "private_key": 0
+      },
+      "withheld_members": [
+        "predictions.csv"
+      ]
+    },
+    {
+      "artifact": "final",
+      "zip_name": "final-safe.zip",
+      "zip_bytes": 1400127,
+      "zip_sha256": "e025cda2716eaf846ac05705895d33d31de5ce562010b277bc2bc4d6fa6a465d",
+      "members": {
+        "model_v4c.json": {
+          "bytes": 3518561,
+          "sha256": "330ec584ebdd6b5e6844c0be2e3f94cf0527424c9d7c483df609f966e4dba349"
+        },
+        "background_v4c.json": {
+          "bytes": 1078636,
+          "sha256": "9bdaf0f7afd6ba1252f63621f7c3171c1f1d5247eda6824ce71c62131193b09f"
+        },
+        "manifest.json": {
+          "bytes": 1781,
+          "sha256": "d653c5c75fb0018a6e1154db41168b9a49265796ea70f0a863b8780a6d293067"
+        }
+      },
+      "vocabulary_feature_count": 36870,
+      "pattern_matches": {
+        "email": 0,
+        "phone_indonesia": 0,
+        "long_identifier": 0,
+        "known_token": 0,
+        "private_key": 0
+      },
+      "withheld_members": []
+    }
+  ],
+  "privacy": "Model vocabularies inspected programmatically for recognized email, Indonesian phone, long identifier, known token and private key patterns; no matches. No prediction rows or raw texts included. Original fold manifest retains private predictions.csv digest for reproducibility; this member is deliberately withheld. This is a pattern scan, not proof of every possible secret.",
+  "training_checkpoint": "Full private checkpoint separately encrypted; safe archives restore only model/background/manifest.",
+  "independent_audit": {
+    "checks_passed": 126,
+    "checks_total": 126,
+    "vocabulary_keys_scanned": 214175,
+    "recognized_pattern_matches": 0,
+    "scope": "A6 independently verified model/background/manifest identities, shapes, runtime, thresholds and numeric finiteness; no prediction rows or human_val read."
+  }
+}
