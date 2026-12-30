@@ -131,3 +131,5 @@ A1 B0/B1/B2/L1, A2 L2/L3 + 10 ablations and learning curves, A3 fold-local calib
 - A4 reviewed 50 distinct synthetic errors from complete 1500 OOF; 45 gold supported /5 ambiguous noted without relabel. 283 finals; origins raw102 threshold78 V4 gate75 U2 3 U3 6 extractor19. No locked; additional final 4 regression failure analysis pending. Source c903b8e515c0118c0c63fbb77e4ef8bedff040af.
 
 - Fallback wrapper exact A3 source c7a314afe03e102abbf91d9da313de7c2b63bc30 with --selection-file verifying committed bytes/ancestry and rejecting writes to original L1 subtree. A1 independent review no model math change, py_compile exit0. L2 one fallback authorized at selection commit33f70392; proceed clean integrated checkout.
+
+- A6 independent exact 886 ID/gold/family rows, 20 paired deltas, FE Wilson/IDs, p95 nearest-rank & bootstrap, perturbation/size/checks. L1 operational 7.239ms p95, 3,509,912 bytes, 660/660 SHAP exact but old dev2/311 and new dev2/100 FE vs V4 zero: rejected. No locked/freeze. D06 next ranked fallback active. Source b992d8f855ff53992e923f28a3da73eca4e92975.
