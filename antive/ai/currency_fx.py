@@ -100,6 +100,20 @@ def _dong_is_particle(text, token, numbers):
     return True
 
 
+def foreign_amount_start(text):
+    """Earliest adjacent FX-token/number boundary; no amount or FX is inferred."""
+    numbers=list(_NUMBER.finditer(text))
+    starts=[]
+    for token in _TOKENS.finditer(text):
+        if _dong_is_particle(text,token,numbers):
+            continue
+        for n in numbers:
+            if ((n.end() <= token.start() and not text[n.end():token.start()].strip())
+                or (token.end() <= n.start() and not text[token.end():n.start()].strip())):
+                starts.append(min(n.start(),token.start()))
+    return min(starts) if starts else None
+
+
 def inspect_fx(text, *, today=None):
     """Return none / clarify (must not reinterpret numbers as IDR) / ok draft with span."""
     if not isinstance(text,str): return _out('none')

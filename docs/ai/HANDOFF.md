@@ -22,3 +22,5 @@ Antrean `docs/ai/QUEUE.md` dibuat, gelombang pertama siap. Agent memakai brief d
 - Next: narrow FX dong correction, ambiguous foreign-price item recovery, explicit year/multiplier tenor and interjection regression.
 
 A4 step 1: tests before fix 5 failures / 2 methods; after fix 2/2 + historical FX 4/4. HTTP price 138/143 after dong, wrong remains 2/162. Six rows recovered; no VND/ambiguous bare dong auto-conversion. See research/v5/slots/step_dong.json. Next unsafe FX item-only recovery.
+
+A4 step 2: ambiguous FX item-only recovery; 7 additional item fields (HTTP 151/156), all price/intent holds retained. USD with stale reference still no estimate. New FX tests 4/4, old bilingual 6/6. Step delta research/v5/slots/step_fx_item.json. Next tenor.

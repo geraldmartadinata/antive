@@ -367,6 +367,19 @@ def _item(raw,s,d):
         d.add("item",item)
 
 
+def item_before_foreign_amount(text, end):
+    """Only an explicit personal-purchase noun phrase, not a financial value."""
+    if end is None:
+        return ""
+    pre=text[:end].lower()
+    if not re.match(r"^(?:(?:aku|saya|gue|gw|gua)\s+)?(?:mau|ingin|pengen|pengin|berencana|rencana)\s+(?:beli|membeli|pesan|ambil)\s+",pre):
+        return ""
+    d=_Draft()
+    d.spans.append((end,len(text)))
+    _item(text,text.lower(),d)
+    return d.val("item") or ""
+
+
 def _route(raw,s,d):
     intent="clarify"
     if not s or len(s)>500:
