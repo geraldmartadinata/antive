@@ -48,3 +48,5 @@
 - [Replacement interruption log](../../research/v5/ocr_cord_confirmation/replacement/INTERRUPTIONS.md): 00.08 WIB group01 baseline interrupted (61/125 complete, 62 started), 0/24 remote checkpoints. Restart hanya incomplete uncommitted group01 sesuai amendment; no score, no scientific change. App-path cancelled.
 
 - [Replacement group baseline01](../../research/v5/ocr_cord_confirmation/replacement/groups/baseline/group-01.jsonl) — 1/24 complete, 125 units, SHA256 `f753071a7d9c93b98a551fc07ec11217ff177334abeed7be3d6218b0b7e2b89a`; mechanics only, no scores.
+
+- [Replacement group baseline02](../../research/v5/ocr_cord_confirmation/replacement/groups/baseline/group-02.jsonl) — 2/24 complete, 125 units, SHA256 `98a786ba7d3963719c213a2737e056e15b4a8e2f8786ec1edc04a7453b12864e`; mechanics only, no scores.
