@@ -63,3 +63,5 @@ L1 final safety regression FAILED (open historical dev false expense2/311 and ne
 L2 fallback selection 33f70392, source46939e7, crossfit1/5 n300 complete. Same approved Gate1 corpus/protocol; continue final_fit --selection-file research/v5/configs/final_selection_fallback_L2.json --selection-commit 33f70392b4e6d927b8332378149922916bda0f03 --system L2 --C .5 --output research/v5/results/final_raw/L2 --fold 2 (original G1 flags above). No locked set or freeze.
 
 L2 fallback crossfit 2/5 complete n300 from source46939e7 and selection33f70392. Same Gate1, no locked/freeze; next --fold 3 with same command.
+
+L2 fallback crossfit 3/5 complete n300 from source46939e7 and selection33f70392. Same Gate1, no locked/freeze; next --fold 4 with same command.
