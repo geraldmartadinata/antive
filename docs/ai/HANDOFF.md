@@ -49,3 +49,5 @@ A6 d4035e3: final protocol 2 exact edits; PR c359c315 clean suite 109 pass+1 ski
 A1 prefit aggregate cf0e263: 4,796 fit rows; legacy 4,089 fixed, 707 new/240 families across holds 140/141/143/140/143; plan SHA 4764a69, selection SHA e6d4bbb. A6 independent fold QA underway. No fit, no row IDs or human CSV.
 
 A6 17e6630 OOF prefit 19/19 PASS: independent reconstruction exact plan/pins, all 240 new families single fold, legacy fixed, no human_val in training checkout. Coordinator approved E1 private fit at 20:43 WIB. Per-fold aggregate/hash public; model/row-level data encrypted owner-private until disclosure clearance. A5 E0 OOF on same 707 new held rows; no re-run of validation.
+
+A1 E1 fold1 4d422ce: fit4656/held140, 36 iterations, 11.269s, portable parity140/140 (max 5.55e-16), model/background 4,428,132 bytes; private encrypted recovery, public SHA only. Fold2 underway.
