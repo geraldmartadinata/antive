@@ -116,3 +116,7 @@
   - `verify_source.py` — `5d3e8ab3542e18ff7111ffb1b147ddee74a063fa57ae3fa2f85c025d3d650007`
 - 12 fictional tests (6 original +6 replacement) pass, independent A6 6/6 including interrupted/surviving-complete/fatal/missing-start/prefix handling and transform/eligibility identity mismatch and incomplete score refusal; offline namespace preflight PASS. Source files AST and private path/credential/image-embedding patterns checked. No new receipt data, journal, score, or model inference.
 - Amendment SHA256 `22ea4e2e31015b9e0692e626f1c10306de6165607708092f35cdd879cdc7a747` unchanged. Before inference require remote exact source verification and explicit runtime authorization. Publisher ACK only on remote-verified complete groups with exact ordered125 keys/seven fields; groups committed0/24 at this source freeze. No status totals until 24/24 remote groups and complete pair integrity; no main/app/config/PR/deploy. App-path permanently cancelled.
+
+## Replacement confirmation — interruption 00.08 WIB
+
+- [Interruption log](../../research/v5/ocr_cord_confirmation/replacement/INTERRUPTIONS.md): cloud executor diganti saat baseline group01. Last verified 61/125 complete, 62 started, recovery timeout45s, workspace kosong; no complete group survives, remote0/24. Progress saja, bukan skor; no partial score read. Amendment mengizinkan hanya group01 belum committed restart dari awal setelah exact runtime/source/data/authorization recovery; satu worker. Source/gates tidak berubah, app-path tetap cancelled. Tidak ada app/main/config/PR/deploy.
