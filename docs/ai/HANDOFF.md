@@ -1,5 +1,4 @@
-# A1 handoff — independent ablation verified, V5 technical model card complete
+# A1 handoff — L1 candidate rejected, fallback review pending
 
-- All raw A1 and M0 archive checkpoints saved. Independent ablation audit at research/v5/wip/ABLATION_AUDIT_A1.md (exact 1152 scalar matches plus confusion cells).
-- Draft research/v5/wip/MODEL_CARD_V5_DRAFT.md contains final D06 L1 C2, raw and calibrated final artifact hashes, exact train/refit and calibration commands, temperature .976617700350258, thresholds purchase .55 expense .85, separate OOF and HTTP evidence, limitations. A1 rehashed A3 model/reference/export and independently validated 29,828 vocabulary entries, scale parity and background hash binding.
-- A1 work complete; root integrates draft into model card after G2 and owner-locked test status. No frozen manifest claim, locked data, main, or deployment.
+- Pre-freeze actual HTTP regression failed L1: recovered466 FE 2/311 vs V4 0; dev150 FE 2/100 vs V4 0. Updated research/v5/wip/MODEL_CARD_V5_DRAFT.md with exact positive and negative evidence, latency, SHAP and explicit no-release.
+- D06 single fallback L2-C0.5 coordinator commit 33f70392b4e6d927b8332378149922916bda0f03. A3 owns fitting, A1 reviews wrapper and drafts separate L2 technical card after exact outputs. No fit, locked set, main or deployment by A1.

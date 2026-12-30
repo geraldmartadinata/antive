@@ -1,6 +1,18 @@
 # MODEL_CARD_V5 — technical draft (development only)
 
-Status: L1-C2 selected by D06; calibrated development candidate exported and independently hash/scale checked. NOT a release, production, or locked-evaluation claim. Coordinator owns final freeze and release gates.
+**Status: L1-C2 REJECTED at pre-freeze regression gate; no release, deployment or locked test.** D06 selected L1 for development, but actual final fit did not preserve V4 false-expense safety. Coordinator authorized the single predeclared L2-C0.5 fallback in commit 33f70392b4e6d927b8332378149922916bda0f03. This card is historical evidence for rejected L1 only, not the fallback card.
+
+## Pre-freeze actual HTTP regression (FAILED)
+Source A5 research/v5/shap/final_l1/open_regression_summary.json, report source commit adbffe83804c469572e79936e823778aaaddd30b; baseline 65cabdb553c9c162741453dcf3ae2f29c1e6fa25. Candidate model dba5e842..., temp manifest 0d7723dee203580f5b3e32c87525f231cb6f33b23e958ff2dbd798376d328ab1. Matched FX replay Dec18 snapshot with Dec26 today; not current FX. Values are actual full HTTP results; previous pooled nested development selection was a different experiment.
+
+| Open set | V4 macro F1 | L1 macro F1 | V4 false expense | L1 false expense |
+|---|---:|---:|---:|---:|
+| old150 | .841037 | .781181 | 0/100 | 0/100 |
+| recovered466 | .881675 | .831265 | 0/311 | 2/311 |
+| U3 120 | .975102 | .966768 | 0/80 | 0/80 |
+| new dev150 | .746394 | .824337 | 0/100 | 2/100 |
+
+Exit 1; four new false-expense IDs are dev-012-clarify, student-student6-clarify, C071-1 and C071-4. All error traces stayed expense through raw/threshold/guard/HTTP rather than being corrected; pascabeli reason, no FX involvement. No tuning, no extra guard patch, no locked inspection. Do not hide safety failures behind macro F1 gain on dev. A5 full open regression report compressed SHA 635513e03cc23be4c12db2abe82de43ba912c0253bff9f02e36253e00155e361. Actual V5 SHAP additive parity 886/886 on regression; operational synthetic audit 660/660 HTTP SHAP checks (max 1.776e-15), size pass 3,509,912 B, warm predictor p95 7.239076ms (95% bootstrap interval 6.308925–8.843933ms, n250), local ASGI HTTP p95 21.730269ms (n250), EPYC 7763 shared host, not hosted deployment latency. Operational pass does not override regression fail. Full results in research/v5/shap/final_l1/candidate_audit.json.
 
 ## Intended use
 Classify a text input into purchase, expense or clarify so downstream confirmation/extraction rules can form a draft. Neither the intent classification nor SHAP is a probability of impulsivity, regret or financial wellbeing. A user-confirmed draft is required; avoid automatic transactions. Clarify abstention is intentional; the highest cost error is an expense draft from a nonexpense input.
