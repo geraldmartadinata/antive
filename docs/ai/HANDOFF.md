@@ -45,3 +45,5 @@ A5 E0 one-shot done 1a1fff4: human_val n60, 44 correct, F1 .723563, expense reca
 A2 synthetic-only corpus fdb4c6b, 647 AI rows/239 families, 216P216E215C, sha e3175394; zero verbatim human sentences or original substring>=12, zero PII pattern hits; A6 independent count/legacy/lineage audit PASS. No source or split CSV nor A2 branch parent merged. A1 prefit plan pending; no fit until A6 verifies exact fold isolation.
 
 A6 d4035e3: final protocol 2 exact edits; PR c359c315 clean suite 109 pass+1 skip, Node22, independent 1,772 paired HTTP requests exact aggregates; corpus16/16 independent mechanical checks, 7.56M historical comparisons, val exclusion A2 aggregate. A1 private plan 4764a69 (707 new, 240 families) awaits fold audit. No raw CSVs. E1 private fit only after QA.
+
+A1 prefit aggregate cf0e263: 4,796 fit rows; legacy 4,089 fixed, 707 new/240 families across holds 140/141/143/140/143; plan SHA 4764a69, selection SHA e6d4bbb. A6 independent fold QA underway. No fit, no row IDs or human CSV.

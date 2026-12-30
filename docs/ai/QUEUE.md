@@ -36,7 +36,7 @@ Status: WAITING/READY/RUNNING/REVIEW/DONE/BLOCKED. Setiap tugas satu pemilik, se
 | C5 | Audit independen | C0 | REVIEW | A6 | 20.25 | 1 | research/v4c/audit | Audit protokol, SHA, split dan nanti clean clone | d4035e3 protocol/PR/corpus PASS, fold plan review |
 | G-C0 | Bekukan protokol dan laporkan A–C + V4F | C0,C5,V4F | DONE | Koordinator | — | 0 | DECISIONS; HANDOFF | Commit hash protokol sebelum fit; PR & tabel terkirim | 2dddd0c protocol pinned, PR #8 and report delivered; raw integration separate |
 | E0 | V4 asli + parser fix | G-C0,C4 | DONE | A1/A5 | 20.36 | 1 | research/v4c/results | Benchmark semua set, satu human_val eval | A1 2c6a539; A5 1a1fff4, 44/60 F1 .723563 FE2/42 |
-| E1 | E0 + human_dev + korpus | E0,C1,C2 | REVIEW | A1/A5 | — | 0 | research/v4c/results | grouped OOF/refit; satu human_val eval | prefit plan awaiting independent A6; private train only |
+| E1 | E0 + human_dev + korpus | E0,C1,C2 | REVIEW | A1/A5 | — | 0 | research/v4c/results | grouped OOF/refit; satu human_val eval | cf0e263 prefit plan hash; independent A6 review |
 | E2 | E1 + fitur informal | E1,V4F | WAITING | A4/A5 | — | 0 | research/v4c/results | fitur umum, kontra dan test; satu human_val eval | source-only runtime 54e859d; 4 tests PASS; E1/fit pending |
 | E3 | Ambang OOF kandidat terbaik | E1,E2,C3 | WAITING | A3/A5 | — | 0 | research/v4c/results | pilih berdasarkan OOF; satu human_val eval | pending |
 | G-C1 | Freeze atau hentikan | E0,E1,E2,E3,C5 | WAITING | Koordinator | — | 0 | docs/ai/MODEL_CARD_V4C.md; RESULTS; CLAIMS | Gates persis prompt; <=3 Jan 2027; no fifth experiment | pending |
