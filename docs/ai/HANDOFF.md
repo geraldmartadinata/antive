@@ -65,3 +65,6 @@ A6 E2 checkpoint: artifact privacy126/126 PASS (215971 vocab,zero recognized PII
 
 
 A6 E3 final audit: grid441/441 stats/rank exact, feasible441, selected E1 .60/.50, OOF FE6/473 F1 .849017; direct parity receipts707/707 matched. Strict model+bg structural/byte inverse/ZIP privacy14/14 PASS, fit reused, 36870 vocab unchanged. E3 dev604/604 aggregate checks PASS but numeric release FAIL human46/60 F1 .754656 (delta+.031093 CI includes0), FE3/42 vs2, expense9/18 unchanged, new150 FE1>0. All E1/E2/E3 rejected; STOP, no V4c release freeze, no Claude final locked, no fifth experiment. Evidence research/v4c/audit/E3_FINAL_REVIEW.{json,md}, audit_e3_grid.py. Await restore-only safe archive audit and final documentation integration; never rerun val.
+
+
+A6 final public evidence restore PASS: detached sparse A1 d6794e56 (12 ZIP/36 members E1/E2), A3 f697e172 (E3 ZIP/3 members+grid), A5 7ae5ba5b (8 aggregate hashes exact). All 20 matrices E0–E3 reaggregated, all candidate gates rejected; direct parity707. Clean checkout no raw human/per-row, exact CRC/hash/member restore. Evidence research/v4c/audit/FINAL_RESTORE_REVIEW.{json,md}; no refit/re-eval. STOP: no V4c candidate freeze, no new Claude lock, no fifth experiment. Wait owner if initiating new study. Main decisions controlled by owner.

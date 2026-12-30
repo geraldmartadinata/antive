@@ -1,0 +1,432 @@
+{
+  "schema": 1,
+  "status": "PASS_SAFE_ARCHIVE_RESTORE_AND_AGGREGATE_REPLAY; ALL_CANDIDATES_REJECTED",
+  "sources": {
+    "E1_E2": "d6794e56f8d9750c02d0d235b45e354de5363c52",
+    "E3": "f697e17261ff6d3588e310019d6efa0a179ffef3",
+    "aggregates": "7ae5ba5b62ac5fe3c727550c1b03ddea16fcbd4a"
+  },
+  "restore_E1_E2": {
+    "archives": 12,
+    "members": 36,
+    "reports": [
+      {
+        "experiment": "E1",
+        "artifact": "fold-1",
+        "zip_sha256": "c1f0225ab6feaa1578a0d7d7c1d81c6837bf6b2e6de7bd7dce116af85ad177ad",
+        "members_verified": 3,
+        "training_manifest_sha256": "2e19ecc49b512e6395215d0b157e173267f4c7e6316a9d2e8eae55710b806dce",
+        "model_bg_prior_audit_match": true,
+        "private_predictions_not_archived": true
+      },
+      {
+        "experiment": "E1",
+        "artifact": "fold-2",
+        "zip_sha256": "285a039a5809d68d43b8855acc83620137321ba28fb57e408082a282605f4da7",
+        "members_verified": 3,
+        "training_manifest_sha256": "495da289da02aa5dc4f18bd5f8c995176c65ecc5d91d1d161ebc8a5cf0db7476",
+        "model_bg_prior_audit_match": true,
+        "private_predictions_not_archived": true
+      },
+      {
+        "experiment": "E1",
+        "artifact": "fold-3",
+        "zip_sha256": "61d56e6bf62b514dded1b309ef1dc18dbdbcae6ec7bb099eb8afef0d51aa9820",
+        "members_verified": 3,
+        "training_manifest_sha256": "e9df7dc344e0d4435d786804208f971bb0b644dd4d4d29c34fad3388d7691545",
+        "model_bg_prior_audit_match": true,
+        "private_predictions_not_archived": true
+      },
+      {
+        "experiment": "E1",
+        "artifact": "fold-4",
+        "zip_sha256": "6f597155bbc6e7863b125a0523172c1e184f614dd182dd7f47df4b22d78fab73",
+        "members_verified": 3,
+        "training_manifest_sha256": "d64e36ae911feffd10e2aa5ef6658ab8904971efc1f139bf4ba7e7a5d96bd330",
+        "model_bg_prior_audit_match": true,
+        "private_predictions_not_archived": true
+      },
+      {
+        "experiment": "E1",
+        "artifact": "fold-5",
+        "zip_sha256": "4162dca061d17e367538c79d6d809fa8ac1e84c871e34e301d342a4095d78535",
+        "members_verified": 3,
+        "training_manifest_sha256": "098b495660a8c4eac37cdcf10ef3761aeac1ed706ce705be35ae8f212d8bee7a",
+        "model_bg_prior_audit_match": true,
+        "private_predictions_not_archived": true
+      },
+      {
+        "experiment": "E1",
+        "artifact": "final",
+        "zip_sha256": "e025cda2716eaf846ac05705895d33d31de5ce562010b277bc2bc4d6fa6a465d",
+        "members_verified": 3,
+        "training_manifest_sha256": "d653c5c75fb0018a6e1154db41168b9a49265796ea70f0a863b8780a6d293067",
+        "model_bg_prior_audit_match": true,
+        "private_predictions_not_archived": true
+      },
+      {
+        "experiment": "E2",
+        "artifact": "fold-1",
+        "zip_sha256": "e6408ec9aa471157abf4557473375a2dce6e051c53dbeccf6c460324dff00774",
+        "members_verified": 3,
+        "training_manifest_sha256": "941f7cafa5e6f7673b5a5f07d8ec73d58c45c17e423bf23477c848c03b7df840",
+        "model_bg_prior_audit_match": true,
+        "private_predictions_not_archived": true
+      },
+      {
+        "experiment": "E2",
+        "artifact": "fold-2",
+        "zip_sha256": "43e003a29cb060d1d5f94a11f1d69cc18c1a94ad5c8fcd7c2b5c6be1ee86820e",
+        "members_verified": 3,
+        "training_manifest_sha256": "1bb8afa99997fc38cbf0a34c0e66c34cc9a2cbf99b7890b97b5b1ab208804f9d",
+        "model_bg_prior_audit_match": true,
+        "private_predictions_not_archived": true
+      },
+      {
+        "experiment": "E2",
+        "artifact": "fold-3",
+        "zip_sha256": "3dcfe928f61dd92f24d94e8b61b47aad04817dc50d30cfc3bb675da294656a31",
+        "members_verified": 3,
+        "training_manifest_sha256": "84558189618ae88e1a40d655fa5cc972b37d617d9cb4c34b43292a6f63705c7f",
+        "model_bg_prior_audit_match": true,
+        "private_predictions_not_archived": true
+      },
+      {
+        "experiment": "E2",
+        "artifact": "fold-4",
+        "zip_sha256": "ebe3609f102edc399e0afd6dcd278874f55b31d91ebcb6dcc91e39078ee286d2",
+        "members_verified": 3,
+        "training_manifest_sha256": "dc830470d8eefe53e26d931fbc46d675bd532ca3117d51dab6c3a36282db8d1a",
+        "model_bg_prior_audit_match": true,
+        "private_predictions_not_archived": true
+      },
+      {
+        "experiment": "E2",
+        "artifact": "fold-5",
+        "zip_sha256": "3b06bfdf9ddc7fa30aaef6328a3c29b4ae3ab3c2c7533ffb324e66fdd336f1bf",
+        "members_verified": 3,
+        "training_manifest_sha256": "c7a4c68bca14d2c5c36bc218e45a0a170ef07e47b6f266087fa626f24498e1ca",
+        "model_bg_prior_audit_match": true,
+        "private_predictions_not_archived": true
+      },
+      {
+        "experiment": "E2",
+        "artifact": "final",
+        "zip_sha256": "d914cf61931d602f62422f2b720461fa34fdee189b654ce338d1cde8c0003ca1",
+        "members_verified": 3,
+        "training_manifest_sha256": "e22df9feb2e2e633f75b15df20a040cb4c273dd2e4039e7fb00ec9d9f309c9cc",
+        "model_bg_prior_audit_match": true,
+        "private_predictions_not_archived": true
+      }
+    ],
+    "status": "PASS"
+  },
+  "restore_E3": {
+    "experiment": "E3",
+    "archives": 1,
+    "members_verified": 3,
+    "zip_sha256": "a90fe78acbb0747c20b3058903c66f2c87d96ebe8ee7dfd80b3b4201fad4bdef",
+    "grid_sha256": "075ec56be7764d37e41396c0281e31ad35c2576108f75d414edead5212388aaa",
+    "member_hashes": {
+      "background_v4c.json": "7c258b7375b72a917870d08e47b480d5bf8b908d9922c4a39c1062b5c63881d3",
+      "manifest.json": "7ac3484fa293af6aa3a03a885370e61818fb801faae3961003044d32a7db10f9",
+      "model_v4c.json": "b3e330a76f92680829e4d4a6c521317eda5285f1cc848bbdca843cf87bf9ef69"
+    },
+    "prior_audit_match": true,
+    "status": "PASS"
+  },
+  "published_aggregate_replay": {
+    "input_hashes": {
+      "E0": {
+        "sha256": "0d7e1996464bb381780b522b5b956519ba0097d67e2fb6c50eae09de2b3429fd",
+        "matches_local_prior": true
+      },
+      "E1": {
+        "sha256": "1766b11efa416dc9a0ba3a427062c5d0e74fcd33c7c6434c02c443226c8eb0a2",
+        "matches_local_prior": true
+      },
+      "E2": {
+        "sha256": "440d24307174f1ca6d2ea509a4cf02a80d7d47dfb9ddb7ff5fdb7dfb418a2c6d",
+        "matches_local_prior": true
+      },
+      "E3": {
+        "sha256": "e6f2b54f5672d67abb3cbeebac8cecedcf6f470f6d189ec42d6ac653121f5bb2",
+        "matches_local_prior": true
+      },
+      "E0OOF": {
+        "sha256": "7b081401255b535e779916af5d6e277c13c6c3797bfc4cf4b7a6cb8d447bfb01",
+        "matches_local_prior": true
+      },
+      "E1OOF": {
+        "sha256": "77fed8cf871fd017a9024595582d30f060bbc82b6048adde8f44171897968d27",
+        "matches_local_prior": true
+      },
+      "E2OOF": {
+        "sha256": "fafecedd927b2b6de8047c7cfd0fe07d7fc4f6c382f093d47fa89872514dbbdf",
+        "matches_local_prior": true
+      },
+      "E3PARITY": {
+        "sha256": "1c092a5363686631d94677c7d3d18d43499938c8a11d1c3b3829c4175ccd3654",
+        "matches_local_prior": true
+      }
+    },
+    "reaggregated": {
+      "E0": {
+        "sets": {
+          "old150": {
+            "n": 150,
+            "correct": 132,
+            "f1": 0.8800197346106011,
+            "fe": 0,
+            "gold_nonexpense": 100,
+            "expense_correct": 35,
+            "gold_expense": 50,
+            "p95": 8.89528
+          },
+          "recovered466": {
+            "n": 466,
+            "correct": 416,
+            "f1": 0.8938650924566417,
+            "fe": 0,
+            "gold_nonexpense": 311,
+            "expense_correct": 129,
+            "gold_expense": 155,
+            "p95": 13.342154
+          },
+          "u3_120": {
+            "n": 120,
+            "correct": 118,
+            "f1": 0.9833320310465177,
+            "fe": 0,
+            "gold_nonexpense": 80,
+            "expense_correct": 39,
+            "gold_expense": 40,
+            "p95": 6.535805
+          },
+          "new_dev150": {
+            "n": 150,
+            "correct": 111,
+            "f1": 0.7463940976940343,
+            "fe": 0,
+            "gold_nonexpense": 100,
+            "expense_correct": 34,
+            "gold_expense": 50,
+            "p95": 15.278964
+          },
+          "human_val": {
+            "n": 60,
+            "correct": 44,
+            "f1": 0.7235632183908046,
+            "fe": 2,
+            "gold_nonexpense": 42,
+            "expense_correct": 9,
+            "gold_expense": 18,
+            "p95": 56.117465
+          }
+        },
+        "candidate_pass": null,
+        "candidate_id": "c359c31559994da42b400b2b0e9afc6de024addc",
+        "candidate_manifest": null
+      },
+      "E1": {
+        "sets": {
+          "old150": {
+            "n": 150,
+            "correct": 132,
+            "f1": 0.8800197346106011,
+            "fe": 0,
+            "gold_nonexpense": 100,
+            "expense_correct": 35,
+            "gold_expense": 50,
+            "p95": 4.793504
+          },
+          "recovered466": {
+            "n": 466,
+            "correct": 416,
+            "f1": 0.893954764081995,
+            "fe": 0,
+            "gold_nonexpense": 311,
+            "expense_correct": 128,
+            "gold_expense": 155,
+            "p95": 14.641906
+          },
+          "u3_120": {
+            "n": 120,
+            "correct": 118,
+            "f1": 0.9833320310465177,
+            "fe": 0,
+            "gold_nonexpense": 80,
+            "expense_correct": 39,
+            "gold_expense": 40,
+            "p95": 7.243937
+          },
+          "new_dev150": {
+            "n": 150,
+            "correct": 113,
+            "f1": 0.7588329134636763,
+            "fe": 1,
+            "gold_nonexpense": 100,
+            "expense_correct": 35,
+            "gold_expense": 50,
+            "p95": 7.550964
+          },
+          "human_val": {
+            "n": 60,
+            "correct": 44,
+            "f1": 0.7246913580246913,
+            "fe": 3,
+            "gold_nonexpense": 42,
+            "expense_correct": 9,
+            "gold_expense": 18,
+            "p95": 5.464089
+          }
+        },
+        "candidate_pass": false,
+        "candidate_id": "cfb637c17415a7bcf24ca70e8eed2cb49ffb3a61",
+        "candidate_manifest": "7329d575917a509e058fae254823bf75475b0b9d69fb94fd99752b200a892223"
+      },
+      "E2": {
+        "sets": {
+          "old150": {
+            "n": 150,
+            "correct": 131,
+            "f1": 0.8734399742803104,
+            "fe": 0,
+            "gold_nonexpense": 100,
+            "expense_correct": 35,
+            "gold_expense": 50,
+            "p95": 7.705939
+          },
+          "recovered466": {
+            "n": 466,
+            "correct": 415,
+            "f1": 0.8918408116962845,
+            "fe": 0,
+            "gold_nonexpense": 311,
+            "expense_correct": 128,
+            "gold_expense": 155,
+            "p95": 7.880725
+          },
+          "u3_120": {
+            "n": 120,
+            "correct": 118,
+            "f1": 0.9833320310465177,
+            "fe": 0,
+            "gold_nonexpense": 80,
+            "expense_correct": 39,
+            "gold_expense": 40,
+            "p95": 9.375734
+          },
+          "new_dev150": {
+            "n": 150,
+            "correct": 117,
+            "f1": 0.7861377108983127,
+            "fe": 0,
+            "gold_nonexpense": 100,
+            "expense_correct": 35,
+            "gold_expense": 50,
+            "p95": 10.044436
+          },
+          "human_val": {
+            "n": 60,
+            "correct": 44,
+            "f1": 0.7246913580246913,
+            "fe": 3,
+            "gold_nonexpense": 42,
+            "expense_correct": 9,
+            "gold_expense": 18,
+            "p95": 8.680154
+          }
+        },
+        "candidate_pass": false,
+        "candidate_id": "2d9e8dc9e19cfb2a79b30021f99e29d086fbeacc",
+        "candidate_manifest": "e561e587a442b2a742c087b85fb7d82de4e3d74511ba5cf1dc0bc9741c5ac202"
+      },
+      "E3": {
+        "sets": {
+          "old150": {
+            "n": 150,
+            "correct": 131,
+            "f1": 0.8729773696420149,
+            "fe": 0,
+            "gold_nonexpense": 100,
+            "expense_correct": 34,
+            "gold_expense": 50,
+            "p95": 7.864194
+          },
+          "recovered466": {
+            "n": 466,
+            "correct": 412,
+            "f1": 0.8853578056209105,
+            "fe": 0,
+            "gold_nonexpense": 311,
+            "expense_correct": 127,
+            "gold_expense": 155,
+            "p95": 8.130899
+          },
+          "u3_120": {
+            "n": 120,
+            "correct": 117,
+            "f1": 0.9749922815683854,
+            "fe": 0,
+            "gold_nonexpense": 80,
+            "expense_correct": 39,
+            "gold_expense": 40,
+            "p95": 8.969885
+          },
+          "new_dev150": {
+            "n": 150,
+            "correct": 116,
+            "f1": 0.7797158314012247,
+            "fe": 1,
+            "gold_nonexpense": 100,
+            "expense_correct": 34,
+            "gold_expense": 50,
+            "p95": 16.896087
+          },
+          "human_val": {
+            "n": 60,
+            "correct": 46,
+            "f1": 0.7546558704453442,
+            "fe": 3,
+            "gold_nonexpense": 42,
+            "expense_correct": 9,
+            "gold_expense": 18,
+            "p95": 9.654758
+          }
+        },
+        "candidate_pass": false,
+        "candidate_id": "5b1a848cae23a3a848c3a1496ab486c8d4a91e2c",
+        "candidate_manifest": "8b814713239879eb440d6da492022c2cd6175d303b002b25f9a0be29e7920272"
+      },
+      "OOF": {
+        "E0": {
+          "n": 707,
+          "correct": 574,
+          "f1": 0.8172592957031197,
+          "fe": 6,
+          "expense_correct": 174
+        },
+        "E1": {
+          "n": 707,
+          "correct": 591,
+          "f1": 0.8402145291929188,
+          "fe": 6,
+          "expense_correct": 175
+        },
+        "E2": {
+          "n": 707,
+          "correct": 591,
+          "f1": 0.8400062550177324,
+          "fe": 6,
+          "expense_correct": 174
+        }
+      }
+    },
+    "all_8_published_aggregate_hashes_exact": true,
+    "all_candidates_rejected": true,
+    "direct_parity": 707,
+    "scope": "Clean sparse public branch aggregate restore, no human source or per-row file checked out"
+  },
+  "scope": "Fresh shallow sparse checkout explicit safe archive/aggregate paths only, clean detached and no raw human/per-row file checked out. In-memory archive member restoration and aggregate arithmetic, not refit or repeated evaluator."
+}
