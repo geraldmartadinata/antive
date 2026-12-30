@@ -125,3 +125,5 @@ A1 B0/B1/B2/L1, A2 L2/L3 + 10 ablations and learning curves, A3 fold-local calib
 - L1 failed existing open regression gate (negative persisted; no freeze). One predeclared fallback L2 C=.5, exact independent D06 rank, record separate final_selection_fallback_L2.json. A3 same train-only OOF calibration, no tuning on old regression/locked; preserve L1. A5 evaluate identical regression/engineering before deciding G2. No further fallback if L2 fails.
 
 - M2 ablation/curve complete: all75 remote +5 L1 reused; A1 816 and A6 272 interval independent checks; direct links in RESULTS. Final L1 operational p95 7.239ms, size3,509,912, SHAP660/660 but regression safety FAIL. Preserve actual negative report, one D06 fallback L2 before freeze. M5 still pending no locked.
+
+- A1 independently verified 29,828 feature vocab, coefficients/intercept exact raw/T, background unchanged; actual L1 rejected by open regression. Draft not final L2 card. Source 456dc498562c730ba5374075c9cd0539e61013c5.
