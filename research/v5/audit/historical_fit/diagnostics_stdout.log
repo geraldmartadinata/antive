@@ -1,0 +1,13 @@
+T3 char_word raw {'n': 150, 'correct': 83, 'macro_f1': 0.5488556052648641, 'recall': {'clarify': 0.32, 'expense': 0.6, 'purchase': 0.74}, 'false_expense': 17, 'nonexpense_n': 100, 'confusion': [[16, 15, 19], [20, 30, 0], [11, 2, 37]]} threshold+gate 0.5830674809345852
+T3 all_five raw {'n': 150, 'correct': 138, 'macro_f1': 0.9193634270843759, 'recall': {'clarify': 0.88, 'expense': 0.88, 'purchase': 1.0}, 'false_expense': 3, 'nonexpense_n': 100, 'confusion': [[44, 3, 3], [6, 44, 0], [0, 0, 50]]} threshold+gate 0.8878696335592887
+T3 handcrafted_only raw {'n': 150, 'correct': 137, 'macro_f1': 0.9126647494846573, 'recall': {'clarify': 0.88, 'expense': 0.86, 'purchase': 1.0}, 'false_expense': 3, 'nonexpense_n': 100, 'confusion': [[44, 3, 3], [7, 43, 0], [0, 0, 50]]} threshold+gate 0.875693686621139
+T4 row_random 1 raw F1 0.9933326665999934 scenario overlap 89
+T4 row_random 2 raw F1 1.0 scenario overlap 91
+T4 row_random 3 raw F1 1.0 scenario overlap 97
+T4 row_random 4 raw F1 0.9933326665999934 scenario overlap 90
+T4 row_random 5 raw F1 0.9733986732006534 scenario overlap 90
+T4 recorded_scenario_group 1 raw F1 0.8728019317816053 scenario overlap 0
+T4 recorded_scenario_group 2 raw F1 0.913694628487678 scenario overlap 0
+T4 recorded_scenario_group 3 raw F1 0.9133738530432396 scenario overlap 0
+T4 recorded_scenario_group 4 raw F1 0.8605839928580744 scenario overlap 0
+T4 recorded_scenario_group 5 raw F1 0.9469143604198221 scenario overlap 0

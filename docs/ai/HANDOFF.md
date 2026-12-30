@@ -32,3 +32,5 @@ A4 step 4: item-only social/financing prefixes; 5 failing subcases before, 2/2 m
 A4 historical diagnostic after G1: protocol in research/v5/audit/historical_fit/PROTOCOL.md before fit. Separate /tmp output. No production model overwrite. Next run exact archive and T3/T4 against exposed public 750; store hashes and metrics, not a new candidate.
 
 A4 archived V4 exact script replay completed exit0, fit+dev+grid+predictions byte identical, 466/466 runtime parity. Model hash differs due numerical last bits; coefficient max 1.2734e-13, probability max 1.1746e-13, all metrics/config identical. See research/v5/audit/historical_fit/original_fit_reproduction.json. Diagnostics script fixed before T3/T4 fit, next run.
+
+A4 historical T3/T4 DONE, evidence under research/v5/audit/historical_fit. Raw old500/150: char+word .548856, all5 .919363, handcrafted .912665. Old750 char+word row random OOF .992008 (727/750 scenario overlaps), recorded-group OOF .901358 (0 scenario overlap). Every fold and prediction preserved. Reproducer README. Historical regression only; reviewer exact config unknown. Next independent candidate slice audit once candidate available; no main changes.
