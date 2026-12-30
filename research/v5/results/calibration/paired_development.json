@@ -1,0 +1,1484 @@
+{
+  "schema": 1,
+  "fold_plan_sha256": "5357b97d6dbfa350b9b0181e335b1cbd24894126ebaa8c6aa5e78f36d958294f",
+  "sources": {
+    "B0": [
+      {
+        "fold": 1,
+        "outer_sha256": "2608bdd1abba17f9fa4f46c9d1d27eb50f792ed7b21ef7c4c7cd7f96883b4010",
+        "complete_sha256": "b9f8e82e157172334415fa3b7074bf940a13ca0fc1ffe61dfe9cbde4c460c1f4"
+      },
+      {
+        "fold": 2,
+        "outer_sha256": "f8cc0b64b4bfa90f8fd47cc4e838eafcd0d7234ba676f54554e8fa1aae242be4",
+        "complete_sha256": "447b13a59eb91ca1a64c4267c57984a57a329862ef0e42852b3541d86834fb6e"
+      },
+      {
+        "fold": 3,
+        "outer_sha256": "8965336f745159fd7c0c0f7bc05918a13d892ccec37926c51c218bc164fea74a",
+        "complete_sha256": "8b21e5afec3712fd50567f3ecd2a36bb18b454d6bd957ab9c4b98ec64dfcd211"
+      },
+      {
+        "fold": 4,
+        "outer_sha256": "38af88576be4efd216247b0e0e9046cd2fd27ebaa860d5de9be802a815e97d50",
+        "complete_sha256": "db625422a7276907a35f8b934212912cc8824e36e2856d65b773b795d12681eb"
+      },
+      {
+        "fold": 5,
+        "outer_sha256": "70d2e7edf208383e8d15c4af756c3bdf986bce5a082797df402bed8f090ea2c1",
+        "complete_sha256": "a1cf4f4504f89601c01f3fa4ee4c3ffa5cd0aab75114d7a4e06c0f47d67d616d"
+      }
+    ],
+    "B1": [
+      {
+        "fold": 1,
+        "outer_sha256": "e47669ba4d9b927a711a9314297c421c30eb67a2a37e2010d94eb4f5bbfa88ce",
+        "complete_sha256": "2b95c308019e0b80a8f5db3c7d7233894246893623766e9ba948c02b97493593"
+      },
+      {
+        "fold": 2,
+        "outer_sha256": "efe0cec032e93bd41706477e47661147ac03c0bb289ea6e27e29379f9a44894d",
+        "complete_sha256": "b362c98993d5813e342efa4f068bbcde77378352beb6282c0e2b4074f276483a"
+      },
+      {
+        "fold": 3,
+        "outer_sha256": "010a8b53aa7debfff52d16a4bd37d3899ebdb207292dc6ce40e8cec5f4892bfe",
+        "complete_sha256": "197832bef746d74b927d6e9a7dc8d0b45b7a539ad8286564d84337d22dd39f8c"
+      },
+      {
+        "fold": 4,
+        "outer_sha256": "309f32a9ab744fe05858540b16fcd613ddb553a11a6f808e8890d17f89c9988f",
+        "complete_sha256": "f8b56c786b2ee413b45e55d824c4d23d9939ef1d9f14cf53e777ac13923a29a4"
+      },
+      {
+        "fold": 5,
+        "outer_sha256": "22a2ab6c0ed8a9813811e18b42b90ee2c8d56ff9fe956e10451cf2ddf22e4200",
+        "complete_sha256": "c71dc054e4a309f5af5a41b9ae519f786924cc6828f9dc53213977fda775c260"
+      }
+    ],
+    "B2": [
+      {
+        "fold": 1,
+        "n": 300,
+        "families": 60,
+        "temperature": 0.26003171369687533,
+        "thresholds": {
+          "purchase": 0.75,
+          "expense": 0.95
+        },
+        "raw_macro_f1": 0.8133805076858893,
+        "threshold_macro_f1": 0.792600792378257,
+        "raw_false_expense": 14,
+        "threshold_false_expense": 0,
+        "gold_non_expense": 200,
+        "nll_before": 0.5864887254129075,
+        "nll_after": 0.42670565501005425,
+        "calibration_sha256": "35ed6c50e1dc0f5a6d864b371e4eafde564dcdce36d2cc6ccd85f9b4e03dde80",
+        "export_sha256": "15cf5794a3ee6b78950e4bb185e429bd78beea16956ce3f78be2b5360b99a583",
+        "raw_outer_sha256": "799bb54167fb81f91315a8ee3b9c0e950b963cddfac2123d1ce403c025d50f4e",
+        "raw_complete_sha256": "4dacc7de9e8993630f0af548904e8dc233943dc0257a7889f208c53dd968e5ac"
+      },
+      {
+        "fold": 2,
+        "n": 300,
+        "families": 60,
+        "temperature": 0.5263654473574448,
+        "thresholds": {
+          "purchase": 0.7,
+          "expense": 0.9
+        },
+        "raw_macro_f1": 0.9012222486206806,
+        "threshold_macro_f1": 0.9019007508797207,
+        "raw_false_expense": 12,
+        "threshold_false_expense": 1,
+        "gold_non_expense": 200,
+        "nll_before": 0.3418992356237822,
+        "nll_after": 0.23948171481052802,
+        "calibration_sha256": "6b8797f0f2c470855b95e88e03594efc3a15056f35b8cabbcd3f2fb1c6cf688e",
+        "export_sha256": "aeaf1bf355ce329a208cbaa04b1ff4504abe5721e079b86abb1f5e1da53a9d86",
+        "raw_outer_sha256": "af2f9270eb807887f3248d43d1e527f080736bc8286bdd63e99e94bbd2dbf000",
+        "raw_complete_sha256": "31b7a331606bfdda6211817f0cd504d049d45dc5ff12917e7d8002ab531b6edc"
+      },
+      {
+        "fold": 3,
+        "n": 300,
+        "families": 60,
+        "temperature": 0.2700212345949836,
+        "thresholds": {
+          "purchase": 0.6,
+          "expense": 0.85
+        },
+        "raw_macro_f1": 0.8490463752402544,
+        "threshold_macro_f1": 0.8309439874657266,
+        "raw_false_expense": 12,
+        "threshold_false_expense": 3,
+        "gold_non_expense": 200,
+        "nll_before": 0.5753066498714805,
+        "nll_after": 0.36572936883786783,
+        "calibration_sha256": "a1d3802f698ede9084d3b99573c5125c1b5bc56bd72ec899474f236ec03101bd",
+        "export_sha256": "bbb55313d929f97eaa837138e43a67e8c8681b1743baf25c1e3b2bf3be51657c",
+        "raw_outer_sha256": "8f57b2a6138aaab7db5d465406b09871dd03766a3630ee96dbe1f8f70eba521d",
+        "raw_complete_sha256": "cc7c03a3d60be59713fe51ce14ad83dfc7a793f0373311624dc40859f54980da"
+      },
+      {
+        "fold": 4,
+        "n": 300,
+        "families": 60,
+        "temperature": 0.6356146421491632,
+        "thresholds": {
+          "purchase": 0.75,
+          "expense": 0.9
+        },
+        "raw_macro_f1": 0.8978292277282592,
+        "threshold_macro_f1": 0.8792123782169128,
+        "raw_false_expense": 16,
+        "threshold_false_expense": 3,
+        "gold_non_expense": 200,
+        "nll_before": 0.34194209813099674,
+        "nll_after": 0.3061838707947833,
+        "calibration_sha256": "c50f4d34834b66e3ec056c61094dbef66da65526b92d74c8fe9c6ce3bf7090d6",
+        "export_sha256": "e9bb081b53f18cc6751d8c6ec84d2dbfe1a8f7253b6f50a6e9aef1945d6253a9",
+        "raw_outer_sha256": "7f620516e152d69aa710edea08c84558583dc5ea5ef0071b13186ce74a881f2b",
+        "raw_complete_sha256": "0c2eab21473d4bd0769827aa04eb7a9999e52a371e9812143f32f790bd854272"
+      },
+      {
+        "fold": 5,
+        "n": 300,
+        "families": 60,
+        "temperature": 0.3801030512139061,
+        "thresholds": {
+          "purchase": 0.65,
+          "expense": 0.95
+        },
+        "raw_macro_f1": 0.9070401621442933,
+        "threshold_macro_f1": 0.8364996782391501,
+        "raw_false_expense": 4,
+        "threshold_false_expense": 0,
+        "gold_non_expense": 200,
+        "nll_before": 0.4566602663994903,
+        "nll_after": 0.2842572450562716,
+        "calibration_sha256": "747a91518d003bdb11a6541882202af1c6505dd4a42c22fcfb53e84adc51d518",
+        "export_sha256": "c0b1d87731c49b34d40a28cb1b0323e373dc888f885c00e83fc174d4d43ec3ed",
+        "raw_outer_sha256": "5d475d2ab3de80c4a5bf6d91aaaae768c97c613c8993cca3fb9a168275efc599",
+        "raw_complete_sha256": "97db9a5e8505c72874dc711aae09c53bbe4313b11f38b423a44fb0aaa5623108"
+      }
+    ],
+    "L1": [
+      {
+        "fold": 1,
+        "n": 300,
+        "families": 60,
+        "temperature": 0.8907086869370451,
+        "thresholds": {
+          "purchase": 0.6,
+          "expense": 0.85
+        },
+        "raw_macro_f1": 0.8805678380420648,
+        "threshold_macro_f1": 0.8755710516618022,
+        "raw_false_expense": 4,
+        "threshold_false_expense": 0,
+        "gold_non_expense": 200,
+        "nll_before": 0.3424583651661639,
+        "nll_after": 0.35510218582871533,
+        "calibration_sha256": "f2d92c784c32a0de2a9c2997a36339c860223876129e83ce7775c4b725815305",
+        "export_sha256": "3745bdb7900665a81a24a1c440066b8da0d15f1b59d18f6affd4225b78f71506",
+        "raw_outer_sha256": "f39f6d4999f57ffee825d93221203a1dc0d3faee1a9caad4ae1f164d58d9dcf4",
+        "raw_complete_sha256": "51ce0453e9272fa161fe5a957f3b9eb32a8ba8109c902dda857ff82923632344"
+      },
+      {
+        "fold": 2,
+        "n": 300,
+        "families": 60,
+        "temperature": 1.1025376789393349,
+        "thresholds": {
+          "purchase": 0.65,
+          "expense": 0.95
+        },
+        "raw_macro_f1": 0.9665906362545017,
+        "threshold_macro_f1": 0.8892879007897082,
+        "raw_false_expense": 3,
+        "threshold_false_expense": 0,
+        "gold_non_expense": 200,
+        "nll_before": 0.13527143736555206,
+        "nll_after": 0.14595712445839168,
+        "calibration_sha256": "3f81c1e851966fe5c3b5727f8a3aaaa945422ab40853ced9b1430fffe8b0e95a",
+        "export_sha256": "0b1c90a92a691840beb6235c3a73989ef9672396f937f185e64e87a4c4fb1342",
+        "raw_outer_sha256": "d9bc25740a4f1a41dcc7e544e3453334363e633bf09298c6ec446ee177359922",
+        "raw_complete_sha256": "a4ca535fa5012f865db42d1b75e52313097027933ffae3a62d72848235f6d117"
+      },
+      {
+        "fold": 3,
+        "n": 300,
+        "families": 60,
+        "temperature": 0.7211293945950692,
+        "thresholds": {
+          "purchase": 0.65,
+          "expense": 0.95
+        },
+        "raw_macro_f1": 0.902906495931706,
+        "threshold_macro_f1": 0.8572280821744825,
+        "raw_false_expense": 9,
+        "threshold_false_expense": 0,
+        "gold_non_expense": 200,
+        "nll_before": 0.28412379290749823,
+        "nll_after": 0.27549515620446174,
+        "calibration_sha256": "3f907788762649390b97e063e9eba20088458b180148cb5ca07bba56afa4ac2c",
+        "export_sha256": "f89754f0bd7ad58d74c411bcda781767cd21ee0120bfa9838dccd90855be62ca",
+        "raw_outer_sha256": "1c2d55e52a5a7e185e036b7d8623959d7786693e411a7428863abe7dc91c4f18",
+        "raw_complete_sha256": "50971eccc77123b4aa59de79982a20d95b1e4e8a23b6b7e134d0b8f41fde6fef"
+      },
+      {
+        "fold": 4,
+        "n": 300,
+        "families": 60,
+        "temperature": 0.8286858732960268,
+        "thresholds": {
+          "purchase": 0.55,
+          "expense": 0.8
+        },
+        "raw_macro_f1": 0.8937828348747888,
+        "threshold_macro_f1": 0.8918581922721261,
+        "raw_false_expense": 9,
+        "threshold_false_expense": 3,
+        "gold_non_expense": 200,
+        "nll_before": 0.2838240755738194,
+        "nll_after": 0.2883972478004883,
+        "calibration_sha256": "3516204cbde8890d807c38f8148a7b226f09d4cc8769be9b6dda612d10b91a7e",
+        "export_sha256": "6bdf23af0c9cf6352dc5878644c9c63cc6e0b8feb33c82604ac5c169584cd88d",
+        "raw_outer_sha256": "f23df33bc23c802929904435a5023a25a1e9735361ee8bbfe2c672a90c0294e7",
+        "raw_complete_sha256": "9848b9ee8d2a375bbfde6c301d7da68e565a42d8e48dae9630249f662828ed99"
+      },
+      {
+        "fold": 5,
+        "n": 300,
+        "families": 60,
+        "temperature": 0.9574584937971964,
+        "thresholds": {
+          "purchase": 0.5,
+          "expense": 0.85
+        },
+        "raw_macro_f1": 0.9012041803995157,
+        "threshold_macro_f1": 0.8787366805560309,
+        "raw_false_expense": 2,
+        "threshold_false_expense": 0,
+        "gold_non_expense": 200,
+        "nll_before": 0.2474110318992172,
+        "nll_after": 0.246160516958609,
+        "calibration_sha256": "e97bcee284b042e990d5f94fde2fd158965490c141d542e496224b7b1db23f31",
+        "export_sha256": "7d39fe300d8d9a1689c094f7f78da7c4a25ee9e2b7f068848ef22d1b1a52e06e",
+        "raw_outer_sha256": "d99da1e5604aff0f10dbfe456c76a03f237a83a3b123b2714067ba117ff7ea42",
+        "raw_complete_sha256": "5ca5152cd84e88e5b1eee97a8dbce1f0d2a11661601fdc144b2a240667a34cae"
+      }
+    ],
+    "L2": [
+      {
+        "fold": 1,
+        "n": 300,
+        "families": 60,
+        "temperature": 0.7601765709528561,
+        "thresholds": {
+          "purchase": 0.65,
+          "expense": 0.85
+        },
+        "raw_macro_f1": 0.8668227290916367,
+        "threshold_macro_f1": 0.8568221497412889,
+        "raw_false_expense": 7,
+        "threshold_false_expense": 0,
+        "gold_non_expense": 200,
+        "nll_before": 0.3684875191896609,
+        "nll_after": 0.38452688450420147,
+        "calibration_sha256": "0544da4ee4d92e3a8e0b73648633a655da43758ee31ff873e0de0283b5523d4a",
+        "export_sha256": "7fa6e176e28cc4a7f25b13f6bbd9c99296297f34bde3e8fd999b955a3d8d2098",
+        "raw_outer_sha256": "54f97c226db7bd63391488445304f97c61d4efb65bdd6165dfbc1714aacb3fcf",
+        "raw_complete_sha256": "ac593732b5f0c7e7c8552409f39051719f339ff4949434c4ec805a9a495d7371"
+      },
+      {
+        "fold": 2,
+        "n": 300,
+        "families": 60,
+        "temperature": 0.7581874255334184,
+        "thresholds": {
+          "purchase": 0.6,
+          "expense": 0.9
+        },
+        "raw_macro_f1": 0.9169142404436522,
+        "threshold_macro_f1": 0.8827092172883976,
+        "raw_false_expense": 3,
+        "threshold_false_expense": 0,
+        "gold_non_expense": 200,
+        "nll_before": 0.22483345306684582,
+        "nll_after": 0.18830780293247032,
+        "calibration_sha256": "25a40877c0560016e59de37d5ab59713b3a1bfeea34d4e2d74b5a78999410b16",
+        "export_sha256": "fc7c777025383bb7ae9ad5022904a2ef277aa7f0a24d264dfa42d5b90d7dcd2c",
+        "raw_outer_sha256": "4121d09a6d951c7ec5a76ddbc58e4674727ccf5aea27cb07a04ce01c3225631e",
+        "raw_complete_sha256": "e22f33f54700d54efb35ca7eb40ca59f7484528da68eeef3bd2e0fb3717a4ffb"
+      },
+      {
+        "fold": 3,
+        "n": 300,
+        "families": 60,
+        "temperature": 0.7603548928757613,
+        "thresholds": {
+          "purchase": 0.7,
+          "expense": 0.85
+        },
+        "raw_macro_f1": 0.8931401296675946,
+        "threshold_macro_f1": 0.8662516506319563,
+        "raw_false_expense": 9,
+        "threshold_false_expense": 2,
+        "gold_non_expense": 200,
+        "nll_before": 0.30197153882785327,
+        "nll_after": 0.2958816892120364,
+        "calibration_sha256": "45c64d38798bf49e15e7222e15f62dc4930303db6a505601fc1f564fb4d81d28",
+        "export_sha256": "19b0e48b7ce4493ec2ad301328884cf1bfb8e425920c0940f775b9d09319788d",
+        "raw_outer_sha256": "b3baf823b33adb4b4b9fadf3776722c239460ab908d4c70e323f831750926e4d",
+        "raw_complete_sha256": "63ade733a433ed194df340f9cf558a10fff588f14fe1f9c1a86217159eae6811"
+      },
+      {
+        "fold": 4,
+        "n": 300,
+        "families": 60,
+        "temperature": 0.5185617560503366,
+        "thresholds": {
+          "purchase": 0.55,
+          "expense": 0.85
+        },
+        "raw_macro_f1": 0.8673173679836821,
+        "threshold_macro_f1": 0.8598076138105251,
+        "raw_false_expense": 8,
+        "threshold_false_expense": 3,
+        "gold_non_expense": 200,
+        "nll_before": 0.38461843068110024,
+        "nll_after": 0.3684647490427713,
+        "calibration_sha256": "54ed5e80c950425e1942b8d1ede8e645db9f92a3a77af2c09b4d2056115209c8",
+        "export_sha256": "1e36f27a938254349b67fbebf8f3242fc961a90e2d57a71121050a27eb4bbc66",
+        "raw_outer_sha256": "ef2bc0c471e89c8437416e84e74250508fa46d13e4ad9946129f587b73f1a400",
+        "raw_complete_sha256": "68529a6b29391437266e17e5caed7f4ba0b920ce6640f72aa4f1d9a0ea32448e"
+      },
+      {
+        "fold": 5,
+        "n": 300,
+        "families": 60,
+        "temperature": 0.7863991795055921,
+        "thresholds": {
+          "purchase": 0.5,
+          "expense": 0.85
+        },
+        "raw_macro_f1": 0.891437235271467,
+        "threshold_macro_f1": 0.8498867281250702,
+        "raw_false_expense": 2,
+        "threshold_false_expense": 0,
+        "gold_non_expense": 200,
+        "nll_before": 0.2924714514334855,
+        "nll_after": 0.2758276692613678,
+        "calibration_sha256": "0c80be63ed33cd73d52bc176d6ad044cf3a1b7d4abe2ef7347b47ee4053675e9",
+        "export_sha256": "bc7b5f6df5899513c012eb027b0ddeda4ccf9d11c989cfc566b57aa1ddb36f33",
+        "raw_outer_sha256": "06e27cbe2f4cc3e113c30363c0d16c90a82a7124490f615cb7e46b77abf20401",
+        "raw_complete_sha256": "0489ed28093472591b7b144e028fddaa6ce255be02e6b560bb86547a8e42e07a"
+      }
+    ],
+    "L3": [
+      {
+        "fold": 1,
+        "n": 300,
+        "families": 60,
+        "temperature": 0.36325473011129633,
+        "thresholds": {
+          "purchase": 0.7,
+          "expense": 0.85
+        },
+        "raw_macro_f1": 0.8667547018807523,
+        "threshold_macro_f1": 0.8753438641736514,
+        "raw_false_expense": 6,
+        "threshold_false_expense": 0,
+        "gold_non_expense": 200,
+        "nll_before": 0.44195767624044163,
+        "nll_after": 0.3554898386608409,
+        "calibration_sha256": "54a0898d8cf90b9feb3fc1b5c38b3be2e4ac3872eb2d94a3f1f302b8405127d9",
+        "export_sha256": "3b15a43f9804cde741678d7af3999ab2f40819be2cfda22b1a69f43d9ef495ed",
+        "raw_outer_sha256": "d30cb41ed156dd566dda0d983150db43f58e12535f8658474784a8695529cb79",
+        "raw_complete_sha256": "9305d6f97b122d8ad4138c004d5198638d1b7e90274a32c5b7b2a0b9116a1740"
+      },
+      {
+        "fold": 2,
+        "n": 300,
+        "families": 60,
+        "temperature": 0.42408966579065416,
+        "thresholds": {
+          "purchase": 0.65,
+          "expense": 0.95
+        },
+        "raw_macro_f1": 0.9597357494602868,
+        "threshold_macro_f1": 0.9081384015594542,
+        "raw_false_expense": 3,
+        "threshold_false_expense": 0,
+        "gold_non_expense": 200,
+        "nll_before": 0.32974533881362855,
+        "nll_after": 0.14198413479384792,
+        "calibration_sha256": "5e4446d31c816dfe58696847aa48ab9818ed9e3947f42a500eb3d7cdff7a5dff",
+        "export_sha256": "5c53ae285bb7be004900702fe07df00894d970881f5c6666deeba4b6039be143",
+        "raw_outer_sha256": "e8c7401a1def1fe8411dae4fd5ce6d0ef5385541cc332e9704debabec4d4b9d7",
+        "raw_complete_sha256": "ab71fd693a90540e9757acd458c7003b9d7649bb8116bac334bed8c871990608"
+      },
+      {
+        "fold": 3,
+        "n": 300,
+        "families": 60,
+        "temperature": 0.415596621450246,
+        "thresholds": {
+          "purchase": 0.5,
+          "expense": 0.75
+        },
+        "raw_macro_f1": 0.9064961772559165,
+        "threshold_macro_f1": 0.8906845237722928,
+        "raw_false_expense": 7,
+        "threshold_false_expense": 6,
+        "gold_non_expense": 200,
+        "nll_before": 0.3824802981436553,
+        "nll_after": 0.27446792073150306,
+        "calibration_sha256": "fbf2843030a12b4d443f43fd84e2f7db80f3f34825296fe25b1823507f63e97c",
+        "export_sha256": "22b9a3c583f805f4142183232b5d814e90dc764b66b3b1ce36a8e7b81fbf4407",
+        "raw_outer_sha256": "6aabf1638b2f93ed64fa3b11be3a65a0b441b86fd109189aee01b75797095971",
+        "raw_complete_sha256": "068c1af4c14c8db4de14790b1b8aa0400eea1f5f28723ad5d294e8f46d647d52"
+      },
+      {
+        "fold": 4,
+        "n": 300,
+        "families": 60,
+        "temperature": 0.38622001035490405,
+        "thresholds": {
+          "purchase": 0.6,
+          "expense": 0.85
+        },
+        "raw_macro_f1": 0.9070487145801959,
+        "threshold_macro_f1": 0.8952652133999285,
+        "raw_false_expense": 8,
+        "threshold_false_expense": 3,
+        "gold_non_expense": 200,
+        "nll_before": 0.4167968480953069,
+        "nll_after": 0.2757442729525192,
+        "calibration_sha256": "48aee5cffc7722538bd82cf621c7f80cce1a69f5e74de35e780a0f99e9672f15",
+        "export_sha256": "dad190ffd724e1fddf647133436a21824797d9298cc652371218001a24e1f3ba",
+        "raw_outer_sha256": "c837f876d244fd22caebec987ccd49dd050560a3108b907094ee7caa0c6252b4",
+        "raw_complete_sha256": "5b7c6d8a3c6c476a81404716f391503cdd9d113c52adc4e56cfce40559e0cd08"
+      },
+      {
+        "fold": 5,
+        "n": 300,
+        "families": 60,
+        "temperature": 0.43061684583743365,
+        "thresholds": {
+          "purchase": 0.55,
+          "expense": 0.9
+        },
+        "raw_macro_f1": 0.9076287538169315,
+        "threshold_macro_f1": 0.8618723420485535,
+        "raw_false_expense": 2,
+        "threshold_false_expense": 0,
+        "gold_non_expense": 200,
+        "nll_before": 0.382289912627328,
+        "nll_after": 0.2446244685138186,
+        "calibration_sha256": "c0bf9c9b431f11d72bc5d4eff3ab4bb2928820591e1709ca58773bca86a4b65d",
+        "export_sha256": "32be4c598acaabfd2face9ac50060ee79efc3b1168d43edf63383bde34decbd9",
+        "raw_outer_sha256": "fc6910dccd70153702a4edaa129695c1e27f6d825f5b2be0fcc454b63d8937ac",
+        "raw_complete_sha256": "00bef5ac283387c1f2c4393a4d6a1fdf2e633816cfb6fceffe305dfc8a05664f"
+      }
+    ]
+  },
+  "baseline_development": {
+    "B0_rules_only": {
+      "n": 1500,
+      "n_total": 1500,
+      "n_bypassed": 0,
+      "correct": 686,
+      "accuracy": 0.4573333333333333,
+      "accuracy_ci95_wilson": [
+        0.43226357420668854,
+        0.4826210705481003
+      ],
+      "macro_f1": 0.3657048160818887,
+      "macro_f1_ci95": [
+        0.3363207049502922,
+        0.3928994805187737
+      ],
+      "false_expense": 722,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.722,
+      "false_expense_ci95_wilson": [
+        0.6934229755065661,
+        0.7488779437258474
+      ],
+      "confusion": [
+        [
+          212,
+          284,
+          4
+        ],
+        [
+          25,
+          472,
+          3
+        ],
+        [
+          60,
+          438,
+          2
+        ]
+      ],
+      "per_class": {
+        "purchase": {
+          "n_gold": 500,
+          "n_predicted": 297,
+          "precision": {
+            "value": 0.7138047138047138,
+            "ci95": [
+              0.6153716216216216,
+              0.8041237113402062
+            ]
+          },
+          "recall": {
+            "value": 0.424,
+            "ci95": [
+              0.3741905615292712,
+              0.47317182055749124
+            ]
+          },
+          "f1": {
+            "value": 0.5319949811794228,
+            "ci95": [
+              0.4763157894736842,
+              0.5822506501132455
+            ]
+          }
+        },
+        "expense": {
+          "n_gold": 500,
+          "n_predicted": 1194,
+          "precision": {
+            "value": 0.3953098827470687,
+            "ci95": [
+              0.33638894297814825,
+              0.45567947834436484
+            ]
+          },
+          "recall": {
+            "value": 0.944,
+            "ci95": [
+              0.9043478260869565,
+              0.9785731622746185
+            ]
+          },
+          "f1": {
+            "value": 0.5572609208972845,
+            "ci95": [
+              0.4941172819220798,
+              0.617046395462469
+            ]
+          }
+        },
+        "clarify": {
+          "n_gold": 500,
+          "n_predicted": 9,
+          "precision": {
+            "value": 0.2222222222222222,
+            "ci95": [
+              0.0,
+              0.6666666666666666
+            ]
+          },
+          "recall": {
+            "value": 0.004,
+            "ci95": [
+              0.0,
+              0.013186813186813187
+            ]
+          },
+          "f1": {
+            "value": 0.007858546168958742,
+            "ci95": [
+              0.0,
+              0.025533275869890647
+            ]
+          }
+        }
+      },
+      "mean_cost": 4.948,
+      "coverage": 0.994,
+      "selective_risk": 0.5412474849094567,
+      "mean_cost_ci95": [
+        4.478,
+        5.408049999999999
+      ],
+      "coverage_ci95": [
+        0.988,
+        0.9986666666666667
+      ],
+      "selective_risk_ci95": [
+        0.4933065595716198,
+        0.5897277741314204
+      ],
+      "bootstrap": {
+        "replicates": 5000,
+        "seed": 1216,
+        "unit": "family_id"
+      }
+    },
+    "B1_raw": {
+      "n": 1500,
+      "n_total": 1500,
+      "n_bypassed": 0,
+      "correct": 1234,
+      "accuracy": 0.8226666666666667,
+      "accuracy_ci95_wilson": [
+        0.8025205426468376,
+        0.8411643313950719
+      ],
+      "macro_f1": 0.8267890002758437,
+      "macro_f1_ci95": [
+        0.7987195417602501,
+        0.8522908228746147
+      ],
+      "false_expense": 9,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.009,
+      "false_expense_ci95_wilson": [
+        0.004742060667477063,
+        0.01701581616533807
+      ],
+      "confusion": [
+        [
+          359,
+          2,
+          139
+        ],
+        [
+          3,
+          402,
+          95
+        ],
+        [
+          20,
+          7,
+          473
+        ]
+      ],
+      "per_class": {
+        "purchase": {
+          "n_gold": 500,
+          "n_predicted": 382,
+          "precision": {
+            "value": 0.9397905759162304,
+            "ci95": [
+              0.9034833505971241,
+              0.9709550514967398
+            ]
+          },
+          "recall": {
+            "value": 0.718,
+            "ci95": [
+              0.6634615384615384,
+              0.7704578877005348
+            ]
+          },
+          "f1": {
+            "value": 0.8140589569160998,
+            "ci95": [
+              0.7744450151229813,
+              0.8504469501001335
+            ]
+          }
+        },
+        "expense": {
+          "n_gold": 500,
+          "n_predicted": 411,
+          "precision": {
+            "value": 0.9781021897810219,
+            "ci95": [
+              0.9587378640776699,
+              0.9929086357947434
+            ]
+          },
+          "recall": {
+            "value": 0.804,
+            "ci95": [
+              0.7561904761904762,
+              0.8489815171351559
+            ]
+          },
+          "f1": {
+            "value": 0.8825466520307355,
+            "ci95": [
+              0.8505494505494505,
+              0.910042690970412
+            ]
+          }
+        },
+        "clarify": {
+          "n_gold": 500,
+          "n_predicted": 707,
+          "precision": {
+            "value": 0.669024045261669,
+            "ci95": [
+              0.6029168721959928,
+              0.7287705956907478
+            ]
+          },
+          "recall": {
+            "value": 0.946,
+            "ci95": [
+              0.9186041366536324,
+              0.9714285714285714
+            ]
+          },
+          "f1": {
+            "value": 0.7837613918806959,
+            "ci95": [
+              0.7349168827855959,
+              0.8248595746768377
+            ]
+          }
+        }
+      },
+      "mean_cost": 0.24866666666666667,
+      "coverage": 0.5286666666666666,
+      "selective_risk": 0.0403530895334174,
+      "mean_cost_ci95": [
+        0.19733333333333333,
+        0.306
+      ],
+      "coverage_ci95": [
+        0.4826666666666667,
+        0.5746666666666667
+      ],
+      "selective_risk_ci95": [
+        0.02249963017751479,
+        0.06017925736235595
+      ],
+      "bootstrap": {
+        "replicates": 5000,
+        "seed": 1216,
+        "unit": "family_id"
+      }
+    },
+    "B1_threshold": {
+      "n": 1500,
+      "n_total": 1500,
+      "n_bypassed": 0,
+      "correct": 1209,
+      "accuracy": 0.806,
+      "accuracy_ci95_wilson": [
+        0.7852175444425968,
+        0.8252191439566523
+      ],
+      "macro_f1": 0.8103422086639539,
+      "macro_f1_ci95": [
+        0.7802326628028267,
+        0.8376376828220432
+      ],
+      "false_expense": 5,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.005,
+      "false_expense_ci95_wilson": [
+        0.0021375355273244596,
+        0.011650955373375113
+      ],
+      "confusion": [
+        [
+          335,
+          2,
+          163
+        ],
+        [
+          2,
+          391,
+          107
+        ],
+        [
+          14,
+          3,
+          483
+        ]
+      ],
+      "per_class": {
+        "purchase": {
+          "n_gold": 500,
+          "n_predicted": 351,
+          "precision": {
+            "value": 0.9544159544159544,
+            "ci95": [
+              0.9217361927144536,
+              0.9820425520640135
+            ]
+          },
+          "recall": {
+            "value": 0.67,
+            "ci95": [
+              0.6113124611237819,
+              0.7272727272727273
+            ]
+          },
+          "f1": {
+            "value": 0.7873090481786134,
+            "ci95": [
+              0.74226742612504,
+              0.8282056718847893
+            ]
+          }
+        },
+        "expense": {
+          "n_gold": 500,
+          "n_predicted": 396,
+          "precision": {
+            "value": 0.9873737373737373,
+            "ci95": [
+              0.9726016956231206,
+              0.9976415094339622
+            ]
+          },
+          "recall": {
+            "value": 0.782,
+            "ci95": [
+              0.7295421122994652,
+              0.8311120218579235
+            ]
+          },
+          "f1": {
+            "value": 0.8727678571428571,
+            "ci95": [
+              0.8378643749489671,
+              0.9030186424961278
+            ]
+          }
+        },
+        "clarify": {
+          "n_gold": 500,
+          "n_predicted": 753,
+          "precision": {
+            "value": 0.6414342629482072,
+            "ci95": [
+              0.5741196004783726,
+              0.7025599795465001
+            ]
+          },
+          "recall": {
+            "value": 0.966,
+            "ci95": [
+              0.9440838709677419,
+              0.984906674781903
+            ]
+          },
+          "f1": {
+            "value": 0.770949720670391,
+            "ci95": [
+              0.71926490350517,
+              0.8145763799743261
+            ]
+          }
+        }
+      },
+      "mean_cost": 0.236,
+      "coverage": 0.498,
+      "selective_risk": 0.028112449799196786,
+      "mean_cost_ci95": [
+        0.194,
+        0.284
+      ],
+      "coverage_ci95": [
+        0.4513333333333333,
+        0.544
+      ],
+      "selective_risk_ci95": [
+        0.013477088948787063,
+        0.04491756115769444
+      ],
+      "bootstrap": {
+        "replicates": 5000,
+        "seed": 1216,
+        "unit": "family_id"
+      }
+    },
+    "B1_v4_guard": {
+      "n": 1500,
+      "n_total": 1500,
+      "n_bypassed": 0,
+      "correct": 1163,
+      "accuracy": 0.7753333333333333,
+      "accuracy_ci95_wilson": [
+        0.7535242104237908,
+        0.7957358163929625
+      ],
+      "macro_f1": 0.7809425931693138,
+      "macro_f1_ci95": [
+        0.7500638999563125,
+        0.8096416144178888
+      ],
+      "false_expense": 4,
+      "gold_non_expense": 1000,
+      "false_expense_rate": 0.004,
+      "false_expense_ci95_wilson": [
+        0.0015565881404084308,
+        0.010239556277262253
+      ],
+      "confusion": [
+        [
+          329,
+          1,
+          170
+        ],
+        [
+          2,
+          351,
+          147
+        ],
+        [
+          14,
+          3,
+          483
+        ]
+      ],
+      "per_class": {
+        "purchase": {
+          "n_gold": 500,
+          "n_predicted": 345,
+          "precision": {
+            "value": 0.9536231884057971,
+            "ci95": [
+              0.9205867744448772,
+              0.9818771821915082
+            ]
+          },
+          "recall": {
+            "value": 0.658,
+            "ci95": [
+              0.5979376073883161,
+              0.7168539325842697
+            ]
+          },
+          "f1": {
+            "value": 0.778698224852071,
+            "ci95": [
+              0.7323156447044837,
+              0.8206279341180429
+            ]
+          }
+        },
+        "expense": {
+          "n_gold": 500,
+          "n_predicted": 355,
+          "precision": {
+            "value": 0.9887323943661972,
+            "ci95": [
+              0.9731343283582089,
+              1.0
+            ]
+          },
+          "recall": {
+            "value": 0.702,
+            "ci95": [
+              0.6491492190096377,
+              0.7528089887640449
+            ]
+          },
+          "f1": {
+            "value": 0.8210526315789474,
+            "ci95": [
+              0.7829454932741968,
+              0.8555317089073405
+            ]
+          }
+        },
+        "clarify": {
+          "n_gold": 500,
+          "n_predicted": 800,
+          "precision": {
+            "value": 0.60375,
+            "ci95": [
+              0.5376242053214033,
+              0.6655329759022253
+            ]
+          },
+          "recall": {
+            "value": 0.966,
+            "ci95": [
+              0.9440838709677419,
+              0.984906674781903
+            ]
+          },
+          "f1": {
+            "value": 0.7430769230769231,
+            "ci95": [
+              0.6894308943089431,
+              0.78900508460762
+            ]
+          }
+        }
+      },
+      "mean_cost": 0.26066666666666666,
+      "coverage": 0.4666666666666667,
+      "selective_risk": 0.02857142857142857,
+      "mean_cost_ci95": [
+        0.21866666666666668,
+        0.30733333333333335
+      ],
+      "coverage_ci95": [
+        0.422,
+        0.51
+      ],
+      "selective_risk_ci95": [
+        0.013422568739435281,
+        0.046070933823863375
+      ],
+      "bootstrap": {
+        "replicates": 5000,
+        "seed": 1216,
+        "unit": "family_id"
+      }
+    }
+  },
+  "comparisons": {
+    "L1_minus_B0": {
+      "raw": {
+        "n": 1500,
+        "macro_f1": {
+          "delta_v5_minus_v4": 0.5432062101424635,
+          "ci95": [
+            0.5128301293520273,
+            0.5743278830529847
+          ]
+        },
+        "accuracy": {
+          "delta_v5_minus_v4": 0.4513333333333333,
+          "ci95": [
+            0.4033333333333333,
+            0.498
+          ]
+        },
+        "purchase_recall": {
+          "delta_v5_minus_v4": 0.47000000000000003,
+          "ci95": [
+            0.41834862385321103,
+            0.5229427424639579
+          ]
+        },
+        "expense_recall": {
+          "delta_v5_minus_v4": -0.0040000000000000036,
+          "ci95": [
+            -0.042553191489361764,
+            0.03721044231646145
+          ]
+        },
+        "clarify_recall": {
+          "delta_v5_minus_v4": 0.888,
+          "ci95": [
+            0.8520833333333333,
+            0.92
+          ]
+        },
+        "bootstrap": {
+          "replicates": 5000,
+          "seed": 1216,
+          "unit": "family_id"
+        }
+      }
+    },
+    "B2_minus_B0": {
+      "raw": {
+        "n": 1500,
+        "macro_f1": {
+          "delta_v5_minus_v4": 0.5081281732771206,
+          "ci95": [
+            0.4750346159431834,
+            0.5409394171583183
+          ]
+        },
+        "accuracy": {
+          "delta_v5_minus_v4": 0.418,
+          "ci95": [
+            0.37133333333333335,
+            0.4633333333333334
+          ]
+        },
+        "purchase_recall": {
+          "delta_v5_minus_v4": 0.48400000000000004,
+          "ci95": [
+            0.4297872340425532,
+            0.5383019639934533
+          ]
+        },
+        "expense_recall": {
+          "delta_v5_minus_v4": 0.0,
+          "ci95": [
+            -0.04230769230769227,
+            0.04516129032258065
+          ]
+        },
+        "clarify_recall": {
+          "delta_v5_minus_v4": 0.77,
+          "ci95": [
+            0.7145828276699029,
+            0.8232569428764958
+          ]
+        },
+        "bootstrap": {
+          "replicates": 5000,
+          "seed": 1216,
+          "unit": "family_id"
+        }
+      }
+    },
+    "L1_minus_B1": {
+      "raw": {
+        "n": 1500,
+        "macro_f1": {
+          "delta_v5_minus_v4": 0.08212202594850859,
+          "ci95": [
+            0.05773642645181362,
+            0.10806057361034405
+          ]
+        },
+        "accuracy": {
+          "delta_v5_minus_v4": 0.08599999999999997,
+          "ci95": [
+            0.06066666666666665,
+            0.11333333333333329
+          ]
+        },
+        "purchase_recall": {
+          "delta_v5_minus_v4": 0.17600000000000005,
+          "ci95": [
+            0.1309079685746353,
+            0.22528735632183905
+          ]
+        },
+        "expense_recall": {
+          "delta_v5_minus_v4": 0.1359999999999999,
+          "ci95": [
+            0.09629395218002816,
+            0.18058409019730665
+          ]
+        },
+        "clarify_recall": {
+          "delta_v5_minus_v4": -0.05399999999999994,
+          "ci95": [
+            -0.08453608247422673,
+            -0.025806451612903288
+          ]
+        },
+        "bootstrap": {
+          "replicates": 5000,
+          "seed": 1216,
+          "unit": "family_id"
+        }
+      },
+      "threshold": {
+        "n": 1500,
+        "macro_f1": {
+          "delta_v5_minus_v4": 0.06854040384886995,
+          "ci95": [
+            0.04521296923592131,
+            0.09270853836540789
+          ]
+        },
+        "accuracy": {
+          "delta_v5_minus_v4": 0.06999999999999995,
+          "ci95": [
+            0.04533333333333334,
+            0.09533333333333338
+          ]
+        },
+        "purchase_recall": {
+          "delta_v5_minus_v4": 0.17399999999999993,
+          "ci95": [
+            0.125,
+            0.22448979591836737
+          ]
+        },
+        "expense_recall": {
+          "delta_v5_minus_v4": 0.051999999999999935,
+          "ci95": [
+            0.011318109680832304,
+            0.09484536082474226
+          ]
+        },
+        "clarify_recall": {
+          "delta_v5_minus_v4": -0.016000000000000014,
+          "ci95": [
+            -0.04081632653061229,
+            0.006595238095238046
+          ]
+        },
+        "bootstrap": {
+          "replicates": 5000,
+          "seed": 1216,
+          "unit": "family_id"
+        }
+      }
+    },
+    "L1_minus_B2": {
+      "raw": {
+        "n": 1500,
+        "macro_f1": {
+          "delta_v5_minus_v4": 0.035078036865343054,
+          "ci95": [
+            0.01088182520543771,
+            0.059684135681885464
+          ]
+        },
+        "accuracy": {
+          "delta_v5_minus_v4": 0.033333333333333326,
+          "ci95": [
+            0.009333333333333305,
+            0.05800000000000005
+          ]
+        },
+        "purchase_recall": {
+          "delta_v5_minus_v4": -0.014000000000000012,
+          "ci95": [
+            -0.05294417767106846,
+            0.02777953586497889
+          ]
+        },
+        "expense_recall": {
+          "delta_v5_minus_v4": -0.0040000000000000036,
+          "ci95": [
+            -0.028846153846153855,
+            0.019999999999999907
+          ]
+        },
+        "clarify_recall": {
+          "delta_v5_minus_v4": 0.118,
+          "ci95": [
+            0.06727232502011261,
+            0.1701003807545862
+          ]
+        },
+        "bootstrap": {
+          "replicates": 5000,
+          "seed": 1216,
+          "unit": "family_id"
+        }
+      },
+      "threshold": {
+        "n": 1500,
+        "macro_f1": {
+          "delta_v5_minus_v4": 0.030313666446735055,
+          "ci95": [
+            0.006698399670370489,
+            0.054516086569106316
+          ]
+        },
+        "accuracy": {
+          "delta_v5_minus_v4": 0.031333333333333324,
+          "ci95": [
+            0.00666666666666671,
+            0.05666666666666664
+          ]
+        },
+        "purchase_recall": {
+          "delta_v5_minus_v4": 0.016000000000000014,
+          "ci95": [
+            -0.03010752688172036,
+            0.06451780913978497
+          ]
+        },
+        "expense_recall": {
+          "delta_v5_minus_v4": 0.06599999999999995,
+          "ci95": [
+            0.01606964285714291,
+            0.1184524698602368
+          ]
+        },
+        "clarify_recall": {
+          "delta_v5_minus_v4": 0.01200000000000001,
+          "ci95": [
+            -0.016093695576454157,
+            0.039176268445522605
+          ]
+        },
+        "bootstrap": {
+          "replicates": 5000,
+          "seed": 1216,
+          "unit": "family_id"
+        }
+      }
+    },
+    "L2_minus_L1": {
+      "raw": {
+        "n": 1500,
+        "macro_f1": {
+          "delta_v5_minus_v4": -0.02173175812374295,
+          "ci95": [
+            -0.03435724895307628,
+            -0.009627364522748918
+          ]
+        },
+        "accuracy": {
+          "delta_v5_minus_v4": -0.02199999999999991,
+          "ci95": [
+            -0.03466666666666662,
+            -0.009999999999999898
+          ]
+        },
+        "purchase_recall": {
+          "delta_v5_minus_v4": -0.040000000000000036,
+          "ci95": [
+            -0.06837962962962961,
+            -0.012962962962962954
+          ]
+        },
+        "expense_recall": {
+          "delta_v5_minus_v4": -0.0119999999999999,
+          "ci95": [
+            -0.024242424242424176,
+            -0.0021276595744681437
+          ]
+        },
+        "clarify_recall": {
+          "delta_v5_minus_v4": -0.014000000000000012,
+          "ci95": [
+            -0.034782608695652195,
+            0.00666853932584271
+          ]
+        },
+        "bootstrap": {
+          "replicates": 5000,
+          "seed": 1216,
+          "unit": "family_id"
+        }
+      },
+      "threshold": {
+        "n": 1500,
+        "macro_f1": {
+          "delta_v5_minus_v4": -0.0155539597940475,
+          "ci95": [
+            -0.02739641425777983,
+            -0.0039225148710780805
+          ]
+        },
+        "accuracy": {
+          "delta_v5_minus_v4": -0.016000000000000014,
+          "ci95": [
+            -0.028000000000000025,
+            -0.0040000000000000036
+          ]
+        },
+        "purchase_recall": {
+          "delta_v5_minus_v4": -0.02400000000000002,
+          "ci95": [
+            -0.04684684684684681,
+            -0.0019043126684635686
+          ]
+        },
+        "expense_recall": {
+          "delta_v5_minus_v4": -0.008000000000000007,
+          "ci95": [
+            -0.033333333333333326,
+            0.016330738480959416
+          ]
+        },
+        "clarify_recall": {
+          "delta_v5_minus_v4": -0.015999999999999903,
+          "ci95": [
+            -0.030909090909090886,
+            -0.004210526315789553
+          ]
+        },
+        "bootstrap": {
+          "replicates": 5000,
+          "seed": 1216,
+          "unit": "family_id"
+        }
+      }
+    },
+    "L3_minus_L1": {
+      "raw": {
+        "n": 1500,
+        "macro_f1": {
+          "delta_v5_minus_v4": 0.0005554585141404056,
+          "ci95": [
+            -0.009168807533125883,
+            0.009949859850824748
+          ]
+        },
+        "accuracy": {
+          "delta_v5_minus_v4": 0.0006666666666667043,
+          "ci95": [
+            -0.009333333333333305,
+            0.010000000000000009
+          ]
+        },
+        "purchase_recall": {
+          "delta_v5_minus_v4": 0.0040000000000000036,
+          "ci95": [
+            -0.013728887594641878,
+            0.021360957004160942
+          ]
+        },
+        "expense_recall": {
+          "delta_v5_minus_v4": 0.006000000000000005,
+          "ci95": [
+            -0.004705882352941118,
+            0.01836793338024864
+          ]
+        },
+        "clarify_recall": {
+          "delta_v5_minus_v4": -0.008000000000000007,
+          "ci95": [
+            -0.028302304224411413,
+            0.010869565217391245
+          ]
+        },
+        "bootstrap": {
+          "replicates": 5000,
+          "seed": 1216,
+          "unit": "family_id"
+        }
+      },
+      "threshold": {
+        "n": 1500,
+        "macro_f1": {
+          "delta_v5_minus_v4": 0.00797209390350595,
+          "ci95": [
+            -0.004161391858945815,
+            0.020731129521292458
+          ]
+        },
+        "accuracy": {
+          "delta_v5_minus_v4": 0.008666666666666711,
+          "ci95": [
+            -0.0040000000000000036,
+            0.02199999999999991
+          ]
+        },
+        "purchase_recall": {
+          "delta_v5_minus_v4": 0.026000000000000023,
+          "ci95": [
+            0.0056590548404161535,
+            0.049523809523809526
+          ]
+        },
+        "expense_recall": {
+          "delta_v5_minus_v4": 0.018000000000000016,
+          "ci95": [
+            -0.0023824041811846604,
+            0.04181923890063417
+          ]
+        },
+        "clarify_recall": {
+          "delta_v5_minus_v4": -0.017999999999999905,
+          "ci95": [
+            -0.039252336448598046,
+            0.0020408163265306367
+          ]
+        },
+        "bootstrap": {
+          "replicates": 5000,
+          "seed": 1216,
+          "unit": "family_id"
+        }
+      }
+    }
+  },
+  "script_sha256": "40aac2cb2c3ee19487f5640c3b29d352977207fee99ba10ed09ff9c09f844926",
+  "note": "Same 1500 development rows / 300 held-out families, paired 5000 family draws. B0 raw label is rules only; B1 raw/threshold/guard explicit. Candidate stages are pre-guard. Not pooled HTTP, not locked, no architecture selected."
+}
