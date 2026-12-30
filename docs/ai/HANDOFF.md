@@ -133,3 +133,11 @@ negative B2/L3 false-expense and historical V4 SHAP label mismatch.
   replay and actual HTTP V4 vs V5, per-set FE no increase and SHAP gate,
   detailed stage traces and paired CI, no locked input or fit. See
   research/v5/shap/REGRESSION_PROTOCOL.md; awaits A3 final export.
+
+- A5 actual L1 C2 final development candidate open regression **FAIL**
+  (exit1), exact V4 0 FE in each of four sets, V5 0/100 old150,
+  2/311 recovered466, 0/80 U3, 2/100 new_dev150. All four errors raw
+  expense surviving threshold and guards. Candidate 886/886 SHAP additive
+  and final-label exact. Evidence research/v5/shap/final_l1/open_regression*
+  with compressed exact report and summary; no locked/freeze. Retain
+  negative result, don't tune gate. Benchmark separate.
