@@ -99,3 +99,7 @@ A4 L2 final independent actual HTTP replay confirms same failure mechanisms as L
 
 ### A4 checkpoint 30 Dec 2026 — V4 fixes / E2 source
 V4-fixes PR #8 open/unmerged, final head c359c31559994da42b400b2b0e9afc6de024addc. Four open sets pass 886 HTTP & 13 better/0 worse, SHAP886, Python109+1 skip, Node22; Vercel automated final check rate limited, no retry. E2 source runtime 54e859d00b50c17bf3c1fb4080e44d210374e05e, branch-local auto deployment disabled, feature-only contract 14 new cues, exact legacy gate/event. Mirror proof under research/v4c/e2/, A1/A5 use pinned runtime, candidate loader required; no fit, no human_val. Source-only test harness parity 113+1 skip, Node22. Frozen V5 & main untouched.
+
+
+### A4 30 Dec 2026 — isolated post-experiment parser patch
+Owner-requested saldo/price separation, list item before time, benefactive recipient handling: patch/test/results in research/v4c/parser_fixes/. Exact base c359c315, patch SHA 6df9452a91065f38491fd6399c624be5ad8ef5034ee438ff1cf219a5af796e66. 6 targeted tests, full Python115+1 skip, Node22, four open sets886 paired no label/price/FE regressions, seven item changes audited improvements. Frozen source pins, PR #8, E0–E3, E2 runtime, main unchanged. No human_val, fit, or deployment. Review separately after experiments; do not apply to evaluation.

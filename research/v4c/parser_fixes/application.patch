@@ -1,0 +1,298 @@
+diff --git a/antive/ai/drafts.py b/antive/ai/drafts.py
+index eea26c0..354d08b 100644
+--- a/antive/ai/drafts.py
++++ b/antive/ai/drafts.py
+@@ -100,6 +100,12 @@ def analyze(text: str, today: date, *, parse_fn=None, explain_fn=None) -> dict:
+         if fx["quote"] and draft["price"] != fx["quote"]["idr"]:
+             metadata["fx_quote"] = None
+         # Without V4, clear wording such as "tadi udah beli" still gets the already-paid notice.
++        if extract.balance_without_offer(text):
++            return {**draft, **metadata, "intent": "clarify", "item": "", "price": None,
++                    "payment_method": None, "installment": None, "fx_quote": None, "model": None, "shap": None,
++                    "question": "Saldo bukan harga barang. Barang apa dan berapa harganya?",
++                    "reason": "saldo_bukan_harga", "intent_source": "manual", "field_source": "rules",
++                    "requires_confirmation": True, "transaction_written": False}
+         paid = already_paid(text)
+         return {**draft, **metadata, "intent": "expense" if paid else "clarify", "model": None, "shap": None,
+                 "question": None if paid else "Konfirmasi dulu: ini rencana pembelian atau sudah dibayar?",
+@@ -110,7 +116,7 @@ def analyze(text: str, today: date, *, parse_fn=None, explain_fn=None) -> dict:
+     label = parsed["intent"]
+     reason = parsed["intent_reason"]
+     uncertain = reason in {"transaksi_perlu_konfirmasi", "lebih_dari_satu_kejadian",
+-                           "pascabeli_perlu_konfirmasi", "waktu_atau_status"}
++                           "pascabeli_perlu_konfirmasi", "waktu_atau_status", "saldo_bukan_harga"}
+     item = slots.get("item") or ("" if extract.item_prefix_has_no_fallback(text) else draft["item"])
+     price = slots.get("price_idr") or None
+     terms = draft["installment"]
+@@ -122,6 +128,8 @@ def analyze(text: str, today: date, *, parse_fn=None, explain_fn=None) -> dict:
+     if label == "clarify":
+         question = ("Pastikan siapa yang membayar dan apakah uangnya sudah keluar."
+                     if uncertain else "Ini baru rencana atau sudah kamu bayar?")
++        if reason == "saldo_bukan_harga":
++            question = "Saldo bukan harga barang. Barang apa dan berapa harganya?"
+         if reason == "pilihan_barang":
+             question = "Pilih satu barang dan satu harga untuk dihitung dulu."
+     return {
+diff --git a/antive/ai/explain/contrast.py b/antive/ai/explain/contrast.py
+index 5f9cf1d..44444b4 100644
+--- a/antive/ai/explain/contrast.py
++++ b/antive/ai/explain/contrast.py
+@@ -88,6 +88,7 @@ NOTES = {
+     "waktu_atau_status": "Waktu atau penyelesaian transaksi belum jelas.",
+     "pascabeli": "Ada isyarat pembelian yang sudah terjadi.",
+     "model_rencana": "Bacaan model adalah rencana pembelian.",
++    "saldo_bukan_harga": "Saldo tersisa bukan harga barang atau bukti pembelian.",
+     "pascabeli_perlu_konfirmasi": "Status pembelian yang diduga sudah terjadi perlu dikonfirmasi.",
+     "pilihan_barang": "Pilih satu barang dan harga sebelum melanjutkan.",
+ }
+diff --git a/antive/ai/extract.py b/antive/ai/extract.py
+index 5918851..57d4d57 100644
+--- a/antive/ai/extract.py
++++ b/antive/ai/extract.py
+@@ -203,7 +203,45 @@ def _rate(s,d):
+         d.add("interest_pct",0)
+ 
+ 
++# A remaining balance is context, not an item's price. Restrict to directly
++# adjacent phrases; a later, separately stated offer keeps its own amount.
++_REMAINING_BALANCE = re.compile(
++    r"\b(?:(?:uang|duit|saldo|dana|budget|tabungan)(?:ku|nya)?\s+"
++    r"(?:(?:saya|aku|gua|gue|gw|sy|kami|kita)\s+)?"
++    r"(?:(?:sekarang|hari ini|masih)\s+)?(?:tinggal|tersisa|sisa|masih ada)"
++    r"|(?:sisa|tersisa)\s+(?:uang|duit|saldo|dana|budget|tabungan)(?:ku|nya)?"
++    r"(?:\s+(?:saya|aku|gua|gue|gw|sy|kami|kita))?)"
++    r"\s*(?:(?:cuma|hanya|sekitar|sebesar|sejumlah)\s+)?[:=]?\s*$",
++    re.I,
++)
++
++
++def _remaining_balance_prefix(pre):
++    return bool(_REMAINING_BALANCE.search(pre))
++
++
++def _has_remaining_balance(s):
++    return any(_remaining_balance_prefix(s[:m.start()]) for m in _MONEY.finditer(s))
++
++
++def _balance_without_offer(s,d):
++    # A named item and a purchase/consideration cue are required before
++    # reusing a separate amount as a proposed purchase alongside a balance.
++    return _has_remaining_balance(s) and not (d.val("item") and
++            re.search(rf"\b(?:{_MODAL}|{_ACTION}|daftar beli|daftar belanja|wishlist|keranjang)\b",s))
++
++
++def balance_without_offer(text):
++    """Conservative manual fallback; don't infer an item from remaining funds."""
++    if not _has_remaining_balance(text.lower()):
++        return False
++    _, s, d=_draft_fields(text)
++    return _balance_without_offer(s,d)
++
++
+ def context_label(pre):
++    if _remaining_balance_prefix(pre):
++        return "skip"
+     if re.search(r"\b(?:total biaya awal|biaya awal total)\s*[:=]?\s*(?:(?:sekitar|kisaran|kira[- ]kira|antara|kurang lebih|maksimal)\s+)?$", pre):
+         return "skip"  # Combined upfront is not a fee or item price.
+ 
+@@ -268,6 +306,8 @@ def _prices(s,d):
+             continue
+         d.spans.append(m.span())
+         if label=="skip":
++            if _remaining_balance_prefix(pre):
++                d.note("saldo_bukan_harga")
+             continue
+         if re.match(r"\s*(?:an\b|[-–]\s*(?:rp|[0-9])|sampai\b|s/d\b|atau\s+(?:rp|[0-9]))",post) or re.search(r"(?:\d+\s*[-–/]\s*|minus\s*|-\s*|sekitar\s*|kira[ -]?kira\s*|kurang lebih\s*|kisaran\s*|hampir\s*|maksimal\s*|antara\s*)$",pre):
+             d.block(label or "price_idr","nominal_tidak_pasti")
+@@ -356,27 +396,60 @@ def _item_lead_prefix(s):
+         s,re.I)
+ 
+ 
++_LIST_AFTER_AMOUNT = re.compile(
++    r"^\s*[,;]?\s*(?:(?:masuk(?:in|kan)?(?:\s+ke)?|ada\s+di|taruh(?:in)?(?:\s+di)?|di)\s+)?"
++    r"(?:daftar\s+(?:beli|belanja)|wishlist|keranjang(?:\s+belanja)?)\b", re.I
++)
++_RECIPIENT = re.compile(r"(?:gua|gue|gw|aku|saya|kami|kita|sy)\b(?:\s+|$)", re.I)
++_BENEFACTIVE = re.compile(r"\b(?:beliin|belikan|pesanin|pesenin)\b", re.I)
++
++
++def _list_amount(s, price=None):
++    # A list/status phrase after the price refers back to the preceding noun,
++    # not the time phrase after 'daftar beli'. Require one matching amount.
++    matches=[m for m in _MONEY.finditer(s) if _LIST_AFTER_AMOUNT.search(s[m.end():]) and
++             (m["cur"] or m["unit"] or len(m["num"])>=4) and
++             (price is None or _money(m["num"],m["unit"],m["cur"])==price)]
++    return matches[0] if len(matches)==1 else None
++
++
++def _benefactive_recipient(s):
++    return any(_RECIPIENT.match(s[m.end():].lstrip()) for m in _BENEFACTIVE.finditer(s))
++
++
+ def item_prefix_has_no_fallback(text):
+-    return bool(_item_lead_prefix(text))
++    return bool(_item_lead_prefix(text) or _list_amount(text) or _benefactive_recipient(text)
++                or re.search(r"\bdaftar (?:beli|belanja)\b",text,re.I))
+ 
+ 
+ def _item(raw,s,d):
+     # Label only a short noun phrase; don't put the rest of the utterance in a title.
+-    lead=re.search(r"\b(?:mau beli|mau membeli|mau bayar|membeli|beli(?:in)?|mau ambil|pesan(?:in)?|checkout|check out|mau kredit|mau nyicil|mau cicil|mau ganti|ambil|beliin|nyicil|cicil|kredit|co|tebus|upgrade|ganti|naksir|ngincer)\s+",s)
++    lead=re.search(r"\b(?:mau beli|mau membeli|mau bayar|membeli|beli(?:in)?|belikan|mau ambil|pesan(?:in)?|pesenin|checkout|check out|mau kredit|mau nyicil|mau cicil|mau ganti|ambil|beliin|nyicil|cicil|kredit|co|tebus|upgrade|ganti|naksir|ngincer)\s+",s)
+     if not lead:
+         lead=re.search(r"\b(?:pengen|ingin|mau)\s+",s)
+     if not lead and d.val("price_idr") is not None:
+         lead=_item_lead_prefix(s)
+-    start=lead.end() if lead else 0
+-    end=min([a for a,b in d.spans if a>=start]+[len(s)])
+-    stop=re.search(rf"\b(?:{_CASH}|{_INST}|{_DP}|{_FEE}|{_RECUR}|harga(?:nya)?|seharga|sebesar|senilai|dengan|sama|buat|untuk|bayar(?:nya)?|tadi|kemarin|kemaren|nanti|besok|karena|sekarang|bunga|hari ini|di toko|yang|lewat|pakai|pake|di marketplace|saat|dan|agan|paket|waktu|lagi|cashback|ongkir|kira[ -]kira|promo|sebaiknya|kalau|kalo|sekitar|tinggal|total|jadi|pas|eh|tp|tapi|sebelum)\b|[;,:?!/+]",s[start:end])
++    listed=_list_amount(s,d.val("price_idr")) if d.val("price_idr") is not None else None
++    prefix_offer=listed is not None and (not lead or lead.start()>=listed.start())
++    if prefix_offer:
++        start,end=0,listed.start()
++    else:
++        start=lead.end() if lead else 0
++        # In a benefactive construction, an immediate first-person pronoun
++        # identifies the recipient, not the noun being bought.
++        if lead and _BENEFACTIVE.search(lead.group()):
++            recipient=_RECIPIENT.match(s[start:])
++            if recipient:
++                start+=recipient.end()
++        end=min([a for a,b in d.spans if a>=start]+[len(s)])
++    stop=re.search(rf"\b(?:{_CASH}|{_INST}|{_DP}|{_FEE}|{_RECUR}|harga(?:nya)?|seharga|sebesar|senilai|dengan|sama|buat|untuk|bayar(?:nya)?|tadi|kemarin|kemaren|nanti|besok|minggu depan|pekan depan|bulan depan|karena|sekarang|bunga|hari ini|di toko|yang|lewat|pakai|pake|di marketplace|saat|dan|agan|paket|waktu|lagi|cashback|ongkir|kira[ -]kira|promo|sebaiknya|kalau|kalo|sekitar|tinggal|total|jadi|pas|eh|tp|tapi|sebelum)\b|[;,:?!/+]",s[start:end])
+     if stop:
+         end=start+stop.start()
+-    if not lead and not (d.val("price_idr") and d.val("method")):
++    if not (lead or prefix_offer) and not (d.val("price_idr") and d.val("method")):
+         return
+     item=raw[start:end].strip(" .-,")
+     item=re.sub(r"^(?:sebuah|satu|[0-9]{1,2}\s*(?:unit|buah|pcs|pasang)?)\s+","",item,flags=re.I)
+-    if re.search(r"\b(?:saya|aku|dia|gw|gue|gaji|rekening|kartu|saldo(?! (?:game|gim|digital|e-money|tol))|dp|rp|transfer|duit|rencana|cuma|mau|beli|nanti|tahun|bulan|per|tabungan|gimana|apakah|cek)\b|@|\d{5,}|[^\w .'’()\-]",item,re.I):
++    if re.search(r"\b(?:saya|aku|dia|gw|gue|gua|gaji|rekening|kartu|saldo(?! (?:game|gim|digital|e-money|tol))|dp|rp|transfer|duit|rencana|cuma|mau|beli|nanti|tahun|bulan|per|tabungan|gimana|apakah|cek)\b|@|\d{5,}|[^\w .'’()\-]",item,re.I):
+         return
+     if len(item)<=52 and re.search(r"[a-zA-Z]",item):
+         d.add("item",item)
+@@ -403,6 +476,8 @@ def _route(raw,s,d):
+     if not out.get("model_ready"):
+         return "clarify",True,"model_tidak_tersedia"
+     label=out["intent"]
++    if _balance_without_offer(s,d):
++        return "clarify",True,"saldo_bukan_harga"
+     hard_hold = bool(re.search(
+         r"\b(?:refund|dikembalikan|dikembaliin|dibalikin|batal|dibatalkan|gagal|pending|diproses|tidak jadi|gak jadi|ga jadi|nggak jadi|bukan saya|bukan aku|tak mau|nggak mau|ga mau|gak mau|tidak mau|tidak ingin|cuma tanya harga|jual|dijual|gajian masuk|bukti transfer|otp|kata sandi|no rekening)\b|"
+         r"\b(?:teman|temen|tetangga|kakak|bapak|ibu|adik|ayah|istri|suami|dia|mereka|mama|papa|pacar|anak)(?:ku|nya)?\s+(?:(?:aku|saya|gw|gue|sudah|udah|baru|tadi|mau|yang|kemarin|sebelah|rumah|depan|toko|sana|habis|abis|barusan|ingin|lagi|mau|aja|saja|sedang)\s+){0,5}(?:beli|bayar|mau beli|nyicil|checkout)\b|"
+@@ -494,6 +569,8 @@ def parse(text: str) -> dict:
+             question="Jangan masukkan PIN, OTP, atau nomor rekening. Tulis barang, harga, dan metode bayar saja."
+         elif not s:
+             question="Tulis satu pembelian (maksimal 500 karakter), harga barang dan cara membayarnya."
++        elif reason=="saldo_bukan_harga":
++            question="Saldo bukan harga barang. Barang apa dan berapa harganya?"
+         elif reason=="transaksi_perlu_konfirmasi":
+             question="Ini rencana belanjamu sendiri atau transaksi lain? Belum ada yang dicatat."
+         elif ask:
+diff --git a/tests/test_v4c_parser_fixes.py b/tests/test_v4c_parser_fixes.py
+new file mode 100644
+index 0000000..1d1cf1b
+--- /dev/null
++++ b/tests/test_v4c_parser_fixes.py
+@@ -0,0 +1,100 @@
++"""Post-experiment application-only checks, not E0–E3 or human validation."""
++import unittest
++from unittest.mock import patch
++from fastapi.testclient import TestClient
++from app import app
++from antive.ai.extract import fields_only
++
++
++class ParserRegressionTests(unittest.TestCase):
++    def setUp(self):
++        self.client=self.enterContext(TestClient(app))
++
++    def draft(self,text):
++        response=self.client.post("/api/parse",json={"text":text,"today":"2026-12-26"})
++        self.assertEqual(response.status_code,200)
++        body=response.json()
++        draft=body["draft"]
++        self.assertEqual(body["intent"],draft["intent"])
++        self.assertTrue(draft["requires_confirmation"])
++        self.assertFalse(draft["transaction_written"])
++        if draft["model"]=="V4":
++            self.assertIsNotNone(draft["shap"])
++            self.assertEqual(draft["shap"]["decision"]["final_intent"],draft["intent"])
++            self.assertLessEqual(draft["shap"]["contrast"]["additive_error"],1e-10)
++        return draft
++
++    def test_balance_is_not_an_offer_or_item_price(self):
++        for text in ("uang gua tinggal 210 ribu, bantuin gua buat planning dong",
++                     "saldo gue tersisa Rp185.000, tolong atur budget",
++                     "sisa duit saya 80rb, cukup sampai akhir minggu?",
++                     "tabungan saya tinggal 500rb"):
++            with self.subTest(text=text):
++                d=self.draft(text)
++                self.assertEqual((d["intent"],d["item"],d["price"]),("clarify","",None))
++                self.assertEqual(d["reason"],"saldo_bukan_harga")
++                self.assertIsNone(fields_only(text)["price_idr"]["value"])
++
++    def test_separate_purchase_keeps_its_own_price(self):
++        cases={
++            "saldo gue tinggal 210rb, mau beli tas 120rb":("Tas",120000),
++            "uang gua tinggal 210rb, mau beli kopi 20rb":("Kopi",20000),
++            "sisa uang 100rb, mau beli buku 40rb":("Buku",40000),
++            "saldo tinggal 100rb, mau beli kemeja":("Kemeja",None),
++            "mau beli tas 120rb":("Tas",120000),
++        }
++        for text,expected in cases.items():
++            with self.subTest(text=text):
++                d=self.draft(text)
++                self.assertEqual(d["intent"],"purchase")
++                self.assertEqual((d["item"],d["price"]),expected)
++
++    def test_list_construction_identifies_preceding_item_not_schedule(self):
++        for text,item,price in (
++            ("baterai 74rb masuk daftar beli minggu depan","Baterai",74000),
++            ("kopi 20rb daftar beli minggu depan","Kopi",20000),
++            ("rak buku Rp130.000 masuk wishlist","Rak buku",130000),
++            ("mau beli gitar 250rb masuk daftar beli besok","Gitar",250000),
++            ("mau beli kalender minggu depan 74rb","Kalender",74000),
++        ):
++            with self.subTest(text=text):
++                d=self.draft(text)
++                self.assertEqual((d["item"],d["price"]),(item,price))
++                self.assertNotEqual(d["intent"],"expense")
++        empty=self.draft("daftar beli minggu depan 74rb")
++        self.assertEqual(empty["item"],"")
++
++    def test_benefactive_recipient_not_part_of_item(self):
++        for text,item,price in (
++            ("beliin gua kopi 20rb dong","Kopi",20000),
++            ("beliin gue kopi 20rb dong","Kopi",20000),
++            ("beliin aku teh 15rb dong","Teh",15000),
++            ("belikan saya charger 70rb","Charger",70000),
++            ("beliin kopi 20rb","Kopi",20000),
++            ("beliin gua 20rb dong","",20000),
++        ):
++            with self.subTest(text=text):
++                d=self.draft(text)
++                self.assertEqual((d["item"],d["price"]),(item,price))
++                self.assertNotEqual(d["intent"],"expense")
++        # Recipient removal must not create a noun before the purchase verb.
++        d=self.draft("mau beli kopi 20rb buat gua")
++        self.assertEqual((d["item"],d["price"]),("Kopi",20000))
++
++    def test_balance_fallback_when_model_missing(self):
++        with patch("antive.ai.web.model",side_effect=FileNotFoundError):
++            d=self.draft("uang gua tinggal 210 ribu, bantuin gua buat planning dong")
++        self.assertEqual((d["intent"],d["item"],d["price"],d["model"],d["shap"]),
++                         ("clarify","",None,None,None))
++
++    def test_standalone_shap_decision_has_balance_reason(self):
++        r=self.client.post("/api/ai/intent-shap",json={"text":"saldo saya tersisa 300rb, bantu atur pengeluaran"})
++        self.assertEqual(r.status_code,200)
++        body=r.json()
++        self.assertEqual(body["intent"],"clarify")
++        self.assertEqual(body["shap"]["decision"]["final_intent"],"clarify")
++        self.assertEqual(body["reason"],"saldo_bukan_harga")
++
++
++if __name__=="__main__":
++    unittest.main()

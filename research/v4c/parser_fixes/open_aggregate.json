@@ -1,0 +1,133 @@
+{
+  "base_commit": "c359c31559994da42b400b2b0e9afc6de024addc",
+  "fixture_source_commit": "6f01b7cc611e564c0064b6a7cf629c8bd0623781",
+  "source_hashes": {
+    "old150": "8cd2f7a48d880f0eb24d8d30a6eb1c1765887804965e5a86430037c845837a03",
+    "recovered466": "3878e07b8118ebab69ded214bf361f8afa9bcc9cd333e11af8d44975a2b2e0d7",
+    "u3_120": "c3e6992d8e32898cd258166bff6d8ff4d37f3145a2b699fb970475a6b841f4c5",
+    "new_dev150": "dd23e638b6809d978b5cfb85a00129f8fd1bc29ce54024a8da05f806c894e878"
+  },
+  "sets": {
+    "old150": {
+      "before": {
+        "n": 150,
+        "correct": 132,
+        "accuracy": 0.88,
+        "macro_f1": 0.8800197346106011,
+        "false_expense": 0,
+        "nonexpense": 100,
+        "shap_scored": 150
+      },
+      "after": {
+        "n": 150,
+        "correct": 132,
+        "accuracy": 0.88,
+        "macro_f1": 0.8800197346106011,
+        "false_expense": 0,
+        "nonexpense": 100,
+        "shap_scored": 150
+      },
+      "counts": {
+        "label_changed": 0,
+        "better": 0,
+        "worse": 0,
+        "item_changed": 6,
+        "price_changed": 0
+      },
+      "changed_reasons": {
+        "model_rencana": 6
+      },
+      "no_false_expense_increase": true
+    },
+    "recovered466": {
+      "before": {
+        "n": 466,
+        "correct": 416,
+        "accuracy": 0.8927038626609443,
+        "macro_f1": 0.8938650924566417,
+        "false_expense": 0,
+        "nonexpense": 311,
+        "shap_scored": 466
+      },
+      "after": {
+        "n": 466,
+        "correct": 416,
+        "accuracy": 0.8927038626609443,
+        "macro_f1": 0.8938650924566417,
+        "false_expense": 0,
+        "nonexpense": 311,
+        "shap_scored": 466
+      },
+      "counts": {
+        "label_changed": 0,
+        "better": 0,
+        "worse": 0,
+        "item_changed": 1,
+        "price_changed": 0
+      },
+      "changed_reasons": {
+        "pascabeli": 1
+      },
+      "no_false_expense_increase": true
+    },
+    "u3_120": {
+      "before": {
+        "n": 120,
+        "correct": 118,
+        "accuracy": 0.9833333333333333,
+        "macro_f1": 0.9833320310465177,
+        "false_expense": 0,
+        "nonexpense": 80,
+        "shap_scored": 120
+      },
+      "after": {
+        "n": 120,
+        "correct": 118,
+        "accuracy": 0.9833333333333333,
+        "macro_f1": 0.9833320310465177,
+        "false_expense": 0,
+        "nonexpense": 80,
+        "shap_scored": 120
+      },
+      "counts": {
+        "label_changed": 0,
+        "better": 0,
+        "worse": 0,
+        "item_changed": 0,
+        "price_changed": 0
+      },
+      "changed_reasons": {},
+      "no_false_expense_increase": true
+    },
+    "new_dev150": {
+      "before": {
+        "n": 150,
+        "correct": 111,
+        "accuracy": 0.74,
+        "macro_f1": 0.7463940976940343,
+        "false_expense": 0,
+        "nonexpense": 100,
+        "shap_scored": 150
+      },
+      "after": {
+        "n": 150,
+        "correct": 111,
+        "accuracy": 0.74,
+        "macro_f1": 0.7463940976940343,
+        "false_expense": 0,
+        "nonexpense": 100,
+        "shap_scored": 150
+      },
+      "counts": {
+        "label_changed": 0,
+        "better": 0,
+        "worse": 0,
+        "item_changed": 0,
+        "price_changed": 0
+      },
+      "changed_reasons": {},
+      "no_false_expense_increase": true
+    }
+  },
+  "scope": "open development and historical sets only; no human_val, no locked set, no model fitting. Slot changes only counts because annotation incomplete."
+}
