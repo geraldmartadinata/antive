@@ -19,3 +19,9 @@ Antrean `docs/ai/QUEUE.md` dibuat, gelombang pertama siap. Agent memakai brief d
 ## A6 · M0 audit independen (branch ml-v5-a6)
 
 Reproduksi 150 fixture publik dan enumerasi Regret Lab ada di `research/v5/audit/README.md`, dua skrip, dua JSON replay, dan `PRODUCTION_SMOKE.json`. Raw V4 138/150 macro-F1 .919663, guard U3 langsung 132/150 .8800197, HTTP 126/150 .841037; semua draf stateless. T5/T7/T9/T10 cocok; T3 SHAP 92.3292% tiga blok handcrafted, training T3/T4 menunggu Gerbang 1. Tidak ada training dan set terkunci tidak dibaca. Lanjutkan review 100 baris A2 dan evaluator A3 dari clone bersih ketika keduanya siap; kemudian M4 OCR setelah koordinasi.
+
+## A6 · M4.2 OCR ongoing
+
+Synthetic generator/fixture design, coordinate-only deskew and unit regressions are now in the OCR-owned paths. The two demo JPGs are newly generated, no original image data used; README updated. RapidOCR installed in isolated `/tmp` dependency target (do not commit packages). Real full OCR benchmark is pending: use `python -m research.v5.ocr.generate --output <dir>` then `python -m research.v5.ocr.evaluate --fixtures <dir> --checkpoint <jsonl> --output <json>`; checkpoint supports resume. Before/after use identical recognized boxes. No production edits or training. Acceptance only after real OCR ≥32/40 and ≤2 wrong fill on each ±5°; original 40/40.
+
+A6 clean-clone evaluator review recorded in `research/v5/audit/EVALUATOR_REVIEW.md`; 8/8 tests + historical 150 exact HTTP metrics, two hardening recommendations to A3. M4.3 formula independently checked.
