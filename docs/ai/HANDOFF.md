@@ -117,3 +117,5 @@ A1 B0/B1/B2/L1, A2 L2/L3 + 10 ablations and learning curves, A3 fold-local calib
 - A6 independent remote full HTTP/paired QA and one-command replay progress from 2c856a5a500c1ef3c08cc4e2f081460ab7365a73. 75/75 ablation archives subsequently independently restored exact; A1 reaggregate all 17 rows/816 scalar/CI cells exact, A6 rechecked 272 intervals exact. Final strict replay after aggregate files and final candidate evidence integration.
 
 - A1 rehashed 95 raw ZIPs, 17 systems 816 scalar/CI exact and 7-layer336 cells; A6 272 intervals and all75 remote restores separately verified. Source 4b50ffc063c89f76e2773e50d137e22f5e7022a2.
+
+- A2 full paired results JSON+figures, 75 variant folds +5 L1 refs, all150 remote ZIP/manifest exact blob checks, A1 independent aggregate exact, A6 independent 272 CI checks. Raw ablation only, not release selector; no grid reduction. Source b7f6f2225caa55a13c897b93a3ed1b43484531a1.
