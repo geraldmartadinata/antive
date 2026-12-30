@@ -1,16 +1,66 @@
-# Data card Antive V5 — WIP (sebelum pelatihan)
+# Data card — Antive V5 intent corpus
 
-Status TERVERIFIKASI: panduan label berasal dari keputusan pemilik M1. Tidak ada pelatihan V5 maupun akses ke set terkunci pada checkpoint ini.
+Status **TERVERIFIKASI** untuk data V5 dan audit mekanis di bawah. Ini adalah **korpus sintetis baru**, bukan rekonstruksi V4 atau data pengujian independen. Belum ada fit/model V5. Audit label independen A6 dan penguncian protokol G1 masih wajib sebelum fit.
 
-## Sumber dan keputusan
+## Asal, penulis, dan label
 
-Korpus baru akan dibuat sepenuhnya fiktif (teks sintetis oleh agent A2, author_type `synthetic_ai`, source `a2_synthetic_v1`). Tidak memakai pengguna nyata, percakapan, laporan pribadi, resep lama model V4, atau contoh set terkunci. Korpus dibuat berdasarkan LABEL_GUIDE; seluruh parafrasa satu keluarga mendapat family_id yang sama. Artefak sumber berisi skenario dan teks mentah, bukan prompt pihak luar. 
-Status asal-usul V4: **TIDAK DIKETAHUI** hingga audit A1 selesai; dokumen ini bukan rekonstruksi data V4 dan tidak mengklaim reproduksi training V4.
+- `a2_synthetic_v1`; author_type `synthetic_ai` (agent A2 dalam sesi Dot pada 30 Desember 2026). Identitas nama/versi model runtime yang tepat **TIDAK DIKETAHUI**. Bukan tulisan peserta atau pesan pengguna nyata. Tidak mengambil teks/profil dari laporan, chat, web, struk, atau korpus lama, dan tidak melihat atau mencoba merekonstruksi set terkunci Claude.
+- **Prompt/brief penciptaan baru:** “Buat keluarga skenario belanja fiktif dalam bahasa Indonesia dengan status pembayaran jelas atau sengaja ambigu sesuai LABEL_GUIDE. Variasikan cara tutur, barang/jasa, konteks promo/FOMO, cicilan, negasi, slang/typo, tanpa kata kerja, pembayaran gagal, pihak ketiga dan topik lain; satu keluarga adalah satu kejadian dan tiga ungkapan yang berbeda secara leksikal, bukan turunan yang hanya mengganti nama barang/harga. Untuk label expense uang pengguna sudah keluar; purchase adalah niat pertimbangan membeli tanpa pembayaran; clarify untuk sisanya. Tambahkan subalasan klarifikasi. Jangan mengambil contoh historis dan jangan meniru set terkunci.” Ini adalah brief authorship ringkas **TERVERIFIKASI** dari implementasi, bukan kutipan prompt internal model.
+- A2 menulis 371 definisi keluarga skenario berisi 3 ungkapan authored tiap keluarga. Penyaringan 41 keluarga (alasan per ID dalam `family_selection.json`) menyisakan 330. Sebagian ditolak karena status gagal/niat sebelumnya bercampur, patungan belum dibayar, templat harga-saja mirip, atau untuk balance.
+- Per keluarga: 3 ungkapan authored + 2 augmentasi deterministik dari dua ungkapan pertama. Augmentasi mengganti hingga dua ejaan/kosakata populer yang maknanya sama dan menambah penanda percakapan netral dari daftar bersama semua kelas; nama barang tidak diganti. Tidak mengubah waktu, kepemilikan pembayaran, atau kejadian. **990 authored, 660 augmented**; varian tambahan tidak dianggap observasi independen. A6 akan mengaudit 100 label dengan teks dan ID tanpa gold.
+- Siapa melabeli: A2 sesuai panduan label yang ditetapkan pemilik proyek. Gold ditetapkan dari skenario, bukan hasil model, threshold, atau aturan aktual V4. Peninjau kedua belum menyelesaikan review; status `PENDING_INDEPENDENT_A6`. Panduan label: [LABEL_GUIDE.md](LABEL_GUIDE.md).
+- Semua kolom: `id,text,label,sub_reason,family_id,source,author_type,slice,split`. Label kode `purchase,expense,clarify`; hanya clarify punya sub_reason. Nama produk/jasa fiktif generik; tidak ada identitas/alamat/nomor telepon aktual. Teks dibuat khusus untuk repo ini; tidak ada data pihak ketiga. Tidak ada lisensi pihak ketiga yang diterapkan; kebijakan lisensi distribusi mengikuti repo/pemilik (status izin lisensi eksplisit **TIDAK DIKETAHUI**, izin publikasi korpus sintetis proyek diberikan).
+- Sumber asal-usul historis V4 terpisah, lihat [MODEL_CARD_V4.md](MODEL_CARD_V4.md) dan [TRAINING_HISTORY.md](TRAINING_HISTORY.md). Koordinator melaporkan A1 menemukan fit historis 4.089 (clarify 1378, expense 1356, purchase 1355) dan dev466 (156/155/155), 487/177 grup literal, unik normalized dan nol overlap; verifikasi sumber dan hash dirujuk ke A1. Prompt asli/identitas LLM historis tidak diketahui menurut hasil audit. **Tidak satupun baris tersebut dipakai dalam korpus baru ini.**
 
-- Referensi primer metode split: [scikit-learn StratifiedGroupKFold](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.StratifiedGroupKFold.html), [grouped cross-validation](https://scikit-learn.org/stable/modules/cross_validation.html#cross-validation-iterators-for-grouped-data). Satu kelompok tidak boleh melintasi lipatan; proporsi kelas didekatkan. Split acak per kalimat tidak dipakai.
-- Data yang dibuat pengguna/relawan tidak akan dipublikasikan tanpa otorisasi. Tidak ada lisensi pihak ketiga yang diterapkan pada teks sintetis baru; status lisensi distribusi mengikuti kebijakan repo/pemilik (belum dipastikan).
-- Rencana: 300+ keluarga peristiwa/templat berbeda, 1.500+ kalimat, split berbasis keluarga, audit duplicate dan token Jaccard ≥0,8 setelah menyamarkan angka dan barang, audit label 100 baris secara independen oleh A6.
-- Batasan: satu keluarga parafrasa bukan lima bukti independen; tubuh data sintetis mencerminkan bias penulis. Evaluasi per keluarga mengurangi, tidak menghilangkan, bias tersebut. Tidak bisa mengklaim akurasi populasi atau validasi perilaku nyata.
+## Kuantitas dan splits
 
-## Langkah berikut
-Commit data dan generator/checker; audit label A6 dan hash protokol sebelum pelatihan.
+| Set | purchase | expense | clarify | Total baris | Keluarga |
+|---|---:|---:|---:|---:|---:|
+| train | 500 | 500 | 500 | 1500 | 300 |
+| dev (terbuka, bukan holdout final) | 50 | 50 | 50 | 150 | 30 |
+| Total | 550 | 550 | 550 | 1650 | 330 |
+
+Family_id merepresentasikan skenario/templat khusus; seluruh 5 varian tetap bersama. Skenario berbeda dapat memiliki kategori produk yang sama dan label berbeda; ini disengaja agar barang tidak menentukan label. Keluarga ditata deterministik dengan FNV seeded `20261230` per kelas; 10 keluarga awal per kelas dialokasikan dev, 100 train. Nested StratifiedGroupKFold wajib memakai family_id, jangan per baris. Inner/outer tuning hanya data train kecuali protokol menentukan operasi dev terbuka; set dev di sini tidak independen dari proses authorship.
+
+### Slice (seluruh 1650)
+
+| Slice | N |
+|---|---:|
+| ambigu | 40 |
+| biaya_jasa | 50 |
+| di_luar_topik | 80 |
+| negasi | 150 |
+| paylater/cicilan | 150 |
+| pembayaran | 200 |
+| pembayaran_gagal | 60 |
+| perencanaan | 255 |
+| pihak_ketiga | 145 |
+| promo/FOMO | 150 |
+| slang/typo | 150 |
+| tanpa_kata_kerja | 115 |
+| tanya_informasi | 45 |
+| transaksi_campuran | 60 |
+
+Subreason clarify: ambigu 275; di_luar_topik 95; tanya_informasi 110; transaksi_campuran 70. Kategori “ambigu” juga dipakai untuk kondisi transaksi pribadi tidak dapat dinyatakan final (orang lain, gagal/refund, belum bayar) meski penyebabnya diketahui. Tidak mengklaim validasi subreason secara independen sampai review.
+
+## Audit kebocoran & reproduksi
+
+- 0 exact duplicates; juga 0 duplikat setelah NFKC, lowercase, whitespace. 0 family_id lintas split.
+- Semua pasangan data (1.360.425) dibandingkan dengan token Jaccard setelah menyamarkan nama item yang dinyatakan di definisi keluarga, digit dan unit uang/angka, serta kata jumlah umum. Skor dihitung atas himpunan token tanpa tanda baca. 94 pasangan ≥0,8 seluruhnya berada dalam keluarga yang sama dan ditandai reviewed/grouped. **0 lintas family, 0 lintas split**. Waktu authorship sebelum finalisasi, satu cross-family (E041-3/E043-1, Jaccard 5/6 = .8333) adalah templat catatan pendek yang hampir sama setelah masking. E043-1 ditulis ulang dengan konteks debit toko buku dan jumlah tetap 75rb; audit ulang menghasilkan 0 pasangan lintas keluarga. File laporan penuh `near_duplicate_pairs.csv`; `family_manifest.csv` memetakan setiap keluarga ke item yang disamarkan dan baris sumber. Pemetaan item eksplisit; tidak mengklaim deteksi sinonim universal.
+- Audit sintaks menolak ID duplikat, kolom/label/subreason tak sesuai, teks >500, format nomor panjang dan alamat email. Ini pemeriksaan sederhana, bukan de-identification statistik; semua data diciptakan baru sebagai fiksi.
+- Seluruh artefak dibuat ulang menggunakan stdlib Python (dijalankan CPython 3.12.16 in-memory); tidak memerlukan layanan eksternal. Dari root repo: `python -m research.v5.src.data_build --check` memeriksa byte-for-byte terhadap `corpus_manifest.json`; tanpa --check menulis ulang 5 output. Generator sendiri tidak melatih model. Hash SHA-256 corpus UTF-8: `f9616b6d856625d022266464aeda0ec2d26b2ee0d7ba9f81d5d7821059c54069`.
+
+| Artefak | SHA-256 |
+|---|---|
+| family_manifest.csv | `0c1f291bbf1e39876cc5fd908c65e18d1be3b422b6f32dd6584783b99378bd45` |
+| intent_corpus.csv | `f9616b6d856625d022266464aeda0ec2d26b2ee0d7ba9f81d5d7821059c54069` |
+| label_review_sample.csv | `a189e9cae2a0d2a49f076fc844373c25d92c1aca79b1b0147be91173a86b3cc9` |
+| near_duplicate_pairs.csv | `57c35b1916821200d265faf289ce2aea5d17e54eb9202878bfec923aca47595e` |
+
+Hash sumber ada di `corpus_manifest.json`. Seed sampling 100 baris untuk pemeriksa: urut SHA-256 “20261230|label-review|id”, pilih 100 pertama. `label_review_sample.csv` hanya id,text tanpa gold. A6 memberi label sendiri menurut guide, kemudian cocokkan dengan `intent_corpus.csv`. Catat perbedaan dan perbaiki sebelum G1. Jika ada perbaikan label/teks, regenerasi byte, audit dan hash baru; jangan melonggarkan tes.
+
+## Keputusan metode dan batasan
+
+Sumber primer: [scikit-learn StratifiedGroupKFold](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.StratifiedGroupKFold.html) dan [grouped cross-validation](https://scikit-learn.org/stable/modules/cross_validation.html#cross-validation-iterators-for-grouped-data). Satu grup berada dalam satu lipatan agar paraphrase tidak mendapat test leakage; stratifikasi menekan perbedaan komposisi kelas. Random row split ditolak karena skor mudah terinflasi. Ukuran efektif unit evaluasi 300 train/30 dev keluarga, bukan 1650 orang.
+- Satu author sintetis, gaya berulang, kata pembayaran eksplisit pada banyak baris expense, variasi typo buatan, pembagian kelas seimbang tidak sama dengan populasi dunia nyata. Jaccard token hanya heuristik, tidak membuktikan semua kemiripan semantik terdeteksi. Family-specific semantic scenario dan masking mencegah pola identik yang diuji, bukan jaminan bebas semua bias.
+- Teks dev juga authored oleh A2 dan tersedia publik; hanya untuk development/regresi. Tidak menjamin generalisasi pengguna. Set uji terkunci terpisah disimpan Claude, belum diakses; hasil evaluasinya kelak bergantung pada satu penulis yang turut mengembangkan aplikasi. Tidak ada klaim penurunan belanja impulsif atau ketepatan risiko individu.

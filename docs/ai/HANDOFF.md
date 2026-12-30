@@ -20,3 +20,6 @@ Antrean `docs/ai/QUEUE.md` dibuat, gelombang pertama siap. Agent memakai brief d
 Label guide M1 dan data card WIP tersimpan. Riset grouped CV sudah dilakukan. Langkah berikut: susun keluarga dan corpus, pemisahan grup, audit exact/near duplicate, kemudian review independen A6. Tidak ada fit atau set terkunci.
 
 A2 family source WIP: 371 total proposed authored family rows (3 phrasing variants each), will select balanced >100 families/class and construct typo/style variants, audit Jaccard and exact duplicates. Files synthetic; no V4 original material or locked data. Do not train.
+
+## A2 M1.1 corpus candidate (review pending)
+Sumber 371 keluarga, select 330; 1,650 baris, train 1,500/300 grup (500 per kelas), dev 150/30 (50 per kelas). Exact dan normalized duplicate 0; Jaccard mask 94 pasangan ≥0,8 semua satu family; 0 lintas family/split. Repro `python -m research.v5.src.data_build --check`. Corpus SHA-256 f9616b6d856625d022266464aeda0ec2d26b2ee0d7ba9f81d5d7821059c54069. A6 review `research/v5/data/label_review_sample.csv` (100 teks tanpa gold), compare ke `intent_corpus.csv`. Belum training atau akses set terkunci; G1 masih tertahan review independen dan protokol. A1 provenance terpisah. Lihat DATA_CARD.
