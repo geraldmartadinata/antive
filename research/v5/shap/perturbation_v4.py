@@ -151,7 +151,7 @@ def evaluate():
 
 def write_csv(path,rows):
     with path.open("w",newline="",encoding="utf-8") as stream:
-        writer=csv.DictWriter(stream,fieldnames=rows[0].keys());writer.writeheader();writer.writerows(rows)
+        writer=csv.DictWriter(stream,fieldnames=rows[0].keys(),lineterminator="\n");writer.writeheader();writer.writerows(rows)
 
 
 if __name__=="__main__":

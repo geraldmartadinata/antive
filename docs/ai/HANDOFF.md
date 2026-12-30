@@ -46,3 +46,13 @@ labels unchanged 50/50; negation 35/50 raw vs 50/50 draft changed,
 time 45/50 changed; no model fit. Reproduce:
 `python -m research.v5.shap.perturbation_v4 --output-dir /tmp/v4-shap`.
 Candidate V5 perturbation still WAITING on G1/M2.
+
+A5 structural V5 evaluation runtime pre-G1: `research/v5/src/runtime.py`
+and `tests/test_v5_runtime.py`. Read contract `research/v5/shap/RUNTIME.md`.
+Temporary candidate model/reference/runtime hashes tied to manifest; actual
+HTTP draft path with real V4+U1/U2/U3 guards, exact V5 tie precedence
+clarify>purchase>expense and exact candidate SHAP; FX/English bypass no
+fabricated inference. Candidate fixture only, no learned weights or frozen
+manifest. 10/10 runtime, 5/5 SHAP tests pass. Full suite 111 prior to extra
+tie test: 110 pass/1 existing skip. V4 restoration tested before/after.
+V4 perturbation CSV writer now LF for byte-identical clean-clone rerun.

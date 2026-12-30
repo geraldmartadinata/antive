@@ -119,9 +119,9 @@ def _step(stage, before, after, rule):
                 rule=rule, note=NOTES[rule])
 
 
-def _decision(t, classes, out, draft):
+def _decision(t, classes, out, draft, *, tie_order=None):
     """Check raw model, threshold and V4 against the separately executed policy."""
-    top = max(classes, key=lambda key: classes[key]["softmax"])
+    top = max(classes if tie_order is None else tie_order, key=lambda key: classes[key]["softmax"])
     thresholds = e.model()["thresholds"]
     threshold = e.core.base.decide([r["softmax"] for r in classes.values()], thresholds)
     prior = e.core.gate(threshold, e.core.event(t))
