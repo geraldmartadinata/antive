@@ -50,3 +50,6 @@ A1 prefit aggregate cf0e263: 4,796 fit rows; legacy 4,089 fixed, 707 new/240 fam
 
 
 A6 private E1 plan QA PASS19/19: independent SGKF seed1216 byte-identical full plan4764a69, selection e6d4bbb and fit SHA95d8727, 4796 total,707 new/240 families, held140/141/143/140/143, all labels/families intact,4089 legacy fold0, no val/combined file in trainer checkout. Runtime/recipe/protocol/source pins verified. Evidence research/v4c/audit/OOF_PLAN_REVIEW.{json,md}, audit_oof_plan.py (aggregate-only). Await coordinator fit authorization and A5 HTTP checks. No raw plan/data pushed.
+
+
+A6 E0 aggregate audit PASS323/323, 4 exact hash pins incl aggregate and receipt; four open PR matrices exact, human_val44/60 F1 .723563 FE2/42 expense9/18 (development). Annotated slots only, SHAP946/946. E0 p95 val56.117ms baseline not candidate gate; candidate still <50ms each set. Clean detached integration ad5d1f5=ls-remote at verification, protocol/E0 hash exact, no raw CSV tree at that commit, main unchanged. Integration later advanced; own safe audit tree used, no human source carried. Evidence research/v4c/audit/E0_REVIEW.{json,md}. No human_val re-eval/cache access; candidate requires A5 paired + acceptance, A6 audit. Await E1 fold evidence.

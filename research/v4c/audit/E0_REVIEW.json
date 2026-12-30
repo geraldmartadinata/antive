@@ -1,0 +1,221 @@
+{
+  "schema": 1,
+  "status": "PASS_E0_AGGREGATE_INDEPENDENT_QA",
+  "source_commit": "1a1fff46bdb9bae7b371588e0849cefc97774113",
+  "evaluator_commit": "f40791d4fab3b001d9f87f3a74ba663b1b5562f9",
+  "protocol_sha256": "42975a1329a0190bcad4f7f071547e06fcd2c6e0af8b93b80f6cae15a5005b12",
+  "v4fix_sha": "c359c31559994da42b400b2b0e9afc6de024addc",
+  "hashes": {
+    "research/v4c/evaluate_locked.py": {
+      "bytes": 33835,
+      "sha256": "5a5a124aef9a40200dda001fca96f83007d7331f12d8c4f56ad19aa9eb722afe",
+      "match": true
+    },
+    "research/v4c/evaluate_development.py": {
+      "bytes": 10655,
+      "sha256": "3cf239a179f0e0c7b6152f336ca947a93985fa99a87bf3ae307f58ce17f4a88e",
+      "match": true
+    },
+    "docs/ai/V4C_PROTOCOL.md": {
+      "bytes": 12901,
+      "sha256": "42975a1329a0190bcad4f7f071547e06fcd2c6e0af8b93b80f6cae15a5005b12",
+      "match": true
+    },
+    "research/v4c/results/E0/aggregate.json": {
+      "bytes": 41303,
+      "sha256": "0d7e1996464bb381780b522b5b956519ba0097d67e2fb6c50eae09de2b3429fd",
+      "match": true
+    }
+  },
+  "arithmetic": {
+    "checks": 323,
+    "fail": [],
+    "point": {
+      "old150": {
+        "n": 150,
+        "correct": 132,
+        "macro_f1": 0.8800197346106011,
+        "fe": 0,
+        "nonexpense": 100,
+        "recall": {
+          "purchase": 0.94,
+          "expense": 0.7,
+          "clarify": 1
+        },
+        "shap": 150,
+        "p95": 8.89528
+      },
+      "recovered466": {
+        "n": 466,
+        "correct": 416,
+        "macro_f1": 0.8938650924566417,
+        "fe": 0,
+        "nonexpense": 311,
+        "recall": {
+          "purchase": 0.9290322580645162,
+          "expense": 0.832258064516129,
+          "clarify": 0.9166666666666666
+        },
+        "shap": 466,
+        "p95": 13.342154
+      },
+      "u3_120": {
+        "n": 120,
+        "correct": 118,
+        "macro_f1": 0.9833320310465177,
+        "fe": 0,
+        "nonexpense": 80,
+        "recall": {
+          "purchase": 1,
+          "expense": 0.975,
+          "clarify": 0.975
+        },
+        "shap": 120,
+        "p95": 6.535805
+      },
+      "new_dev150": {
+        "n": 150,
+        "correct": 111,
+        "macro_f1": 0.7463940976940342,
+        "fe": 0,
+        "nonexpense": 100,
+        "recall": {
+          "purchase": 0.6,
+          "expense": 0.68,
+          "clarify": 0.94
+        },
+        "shap": 150,
+        "p95": 15.278964
+      },
+      "human_val": {
+        "n": 60,
+        "correct": 44,
+        "macro_f1": 0.7235632183908046,
+        "fe": 2,
+        "nonexpense": 42,
+        "recall": {
+          "purchase": 0.7368421052631579,
+          "expense": 0.5,
+          "clarify": 0.9130434782608695
+        },
+        "shap": 60,
+        "p95": 56.117465
+      }
+    },
+    "total": 946,
+    "forbidden": []
+  },
+  "receipt": {
+    "started_and_complete_metadata_equal": true,
+    "aggregate_sha256": "0d7e1996464bb381780b522b5b956519ba0097d67e2fb6c50eae09de2b3429fd",
+    "private_cache_sha256_reported": "d8d65b5eb6fae97909ad276e95fd7b0ee029de92b8763a1671e695698c99a046",
+    "private_cache_read": false
+  },
+  "human_slots": {
+    "item": {
+      "n_annotated": 0,
+      "n_unannotated": 60,
+      "correct": 0,
+      "missing": 0,
+      "wrong_fill": 0,
+      "accuracy": null,
+      "accuracy_ci95_wilson": null,
+      "wrong_fill_ci95_wilson": null
+    },
+    "price": {
+      "n_annotated": 36,
+      "n_unannotated": 24,
+      "correct": 31,
+      "missing": 5,
+      "wrong_fill": 0,
+      "accuracy": 0.8611111111111112,
+      "accuracy_ci95_wilson": [
+        0.713404696106438,
+        0.9391818499086717
+      ],
+      "wrong_fill_ci95_wilson": [
+        0,
+        0.09641862859446367
+      ]
+    },
+    "payment_method": {
+      "n_annotated": 3,
+      "n_unannotated": 57,
+      "correct": 3,
+      "missing": 0,
+      "wrong_fill": 0,
+      "accuracy": 1,
+      "accuracy_ci95_wilson": [
+        0.4385029682449546,
+        1
+      ],
+      "wrong_fill_ci95_wilson": [
+        5.551115123125783e-17,
+        0.5614970317550454
+      ]
+    },
+    "months": {
+      "n_annotated": 3,
+      "n_unannotated": 57,
+      "correct": 2,
+      "missing": 1,
+      "wrong_fill": 0,
+      "accuracy": 0.6666666666666666,
+      "accuracy_ci95_wilson": [
+        0.2076596008020477,
+        0.9385080552796037
+      ],
+      "wrong_fill_ci95_wilson": [
+        5.551115123125783e-17,
+        0.5614970317550454
+      ]
+    }
+  },
+  "candidate_required": {
+    "human_val": {
+      "false_expense_max": 2,
+      "nonexpense_n": 42,
+      "expense_recall_min_count": 11,
+      "expense_total": 18,
+      "purchase_recall_min_count": 14,
+      "purchase_total": 19,
+      "clarify_recall_min_count": 20,
+      "clarify_total": 23,
+      "macro_f1_strictly_gt": 0.7235632183908046
+    },
+    "legacy": {
+      "old150": {
+        "false_expense_max": 0,
+        "macro_f1_min": 0.8600197346106011
+      },
+      "recovered466": {
+        "false_expense_max": 0,
+        "macro_f1_min": 0.8738650924566417
+      },
+      "u3_120": {
+        "false_expense_max": 0,
+        "macro_f1_min": 0.9633320310465177
+      },
+      "new_dev150": {
+        "false_expense_max": 0,
+        "macro_f1_min": 0.7263940976940342
+      }
+    },
+    "operational_each_set": {
+      "artifact_bytes_lt": 10000000,
+      "predictor_p95_ms_lt": 50,
+      "shap_additive_final_match_rate": 1
+    }
+  },
+  "scope": "Aggregate-only. Does not recompute bootstrap intervals without rows, inspect private caches or human_val, rerun E0, or verify process-level uniqueness outside same receipt directory. E0 baseline p95 56.117465 is not candidate gate.",
+  "integration_verified": {
+    "head": "ad5d1f5684912301b05ab46ff62273cc304cd831",
+    "ls_remote": "ad5d1f5684912301b05ab46ff62273cc304cd831",
+    "main": "65cabdb553c9c162741453dcf3ae2f29c1e6fa25",
+    "protocol_sha256": "42975a1329a0190bcad4f7f071547e06fcd2c6e0af8b93b80f6cae15a5005b12",
+    "aggregate_sha256": "0d7e1996464bb381780b522b5b956519ba0097d67e2fb6c50eae09de2b3429fd",
+    "forbidden_raw_csv_count": 0,
+    "clean": true,
+    "exit": 0
+  }
+}
