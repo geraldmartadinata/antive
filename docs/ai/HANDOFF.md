@@ -149,3 +149,5 @@ A1 B0/B1/B2/L1, A2 L2/L3 + 10 ablations and learning curves, A3 fold-local calib
 - Owner authorized 120 human-authored sentences as new development data. Exact source SHA c7b9eff2f8dfc284d8c2ee7cee70e979fb3af6efc45385bfd9597310dcbb5b0c; split SHA in audit. The former V5 evaluation set is consumed, never rerun.
 - V4C_PROTOCOL.md SHA db263dc01022b4bb58821bd204998c101c4f9280171b2247d1fa85183b185631. No training yet; group-split new-only OOF, fixed V4 original, future synthetic corpus and fold plan before fitting.
 - `python -B research/v4c/data/import_human.py research/v4c/data/kalimat-manusia-120.csv /tmp/v4c-import-replay --repo .` verifies byte/hash/labels, privacy and dedup metadata, without printing val. Next A2: build 600+ AI informal corpus using human_dev only. Only A5 may evaluate human_val.
+
+- Pre-fit protocol final revision: PR #8 exact head c359c31559994da42b400b2b0e9afc6de024addc; hypo wording corrected to human-authored development data. No method/gate change. Final SHA 42975a1329a0190bcad4f7f071547e06fcd2c6e0af8b93b80f6cae15a5005b12. Corpus pending, no model fit.

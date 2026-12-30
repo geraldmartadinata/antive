@@ -7,7 +7,7 @@ Tanggal: 30 Desember 2026. Batas berhenti: 3 Januari 2027 (WIB). V5 ditutup seba
 | ID | Perubahan tetap | Hipotesis yang dapat gagal |
 |---|---|---|
 | E0 | Bobot/ambang V4 asli dengan perbaikan parser dan panel SHAP di PR `v4-fixes`; tanpa fit | Patokan keselamatan/recall pada aplikasi, bukan skor raw |
-| E1 | E0 + 60 `human_dev` + korpus baru bahasa sehari-hari | Data lapangan pengembangan dan variasi informal meningkatkan recall expense, tanpa menambah salah catat |
+| E1 | E0 + 60 `human_dev` + korpus baru bahasa sehari-hari | Data pengembangan yang ditulis manusia dan variasi informal meningkatkan recall expense, tanpa menambah salah catat |
 | E2 | E1 + pola bahasa sehari-hari umum di `signals.py`, dengan tes contoh kontra | Fitur umum memberi keuntungan di luar perubahan data |
 | E3 | Satu model E1 atau E2 terpilih dari OOF, bobot/fit identik; ubah ambang saja (T=1) | Aturan keputusan bisa menaikkan recall expense dalam batas salah catat |
 
@@ -25,7 +25,7 @@ Elkan (2001), [The Foundations of Cost-Sensitive Learning](https://ijcai.org/pro
 
 ## Resep model dan checkpoint
 
-V4 asli: bobot SHA `e8271d20c0f372944a4e50b33a3eea2444093e221257714a356b322007858032`, latar SHAP SHA `91fe00408f3dde689926de62dda0a59745e3a97db6439a718af96130995ce9b3`, commit production `65cabdb553c9c162741453dcf3ae2f29c1e6fa25`. E0 menyalin artefak identik dengan production (threshold expense .55, purchase .70). Commit kepala PR `v4-fixes` dan checksum sumber/jalur runtime dicatat sebelum E0, menjadi basis aplikasi yang sama untuk E1–E3; jangan mengganti diam-diam jika PR maju. Jangan membawa bobot V5.
+V4 asli: bobot SHA `e8271d20c0f372944a4e50b33a3eea2444093e221257714a356b322007858032`, latar SHAP SHA `91fe00408f3dde689926de62dda0a59745e3a97db6439a718af96130995ce9b3`, commit production `65cabdb553c9c162741453dcf3ae2f29c1e6fa25`. E0 menyalin artefak identik dengan production (threshold expense .55, purchase .70). Commit kepala PR `v4-fixes` #8 adalah `c359c31559994da42b400b2b0e9afc6de024addc`, dipin sebelum E0 dan menjadi basis aplikasi yang sama untuk E1–E3. Catat checksum sumber/jalur runtime sebelum E0; jangan mengganti diam-diam jika PR maju. Jangan membawa bobot V5.
 
 E1/E2 menggunakan resep skrip historis `research/v5/wip/archive/v4/training/train.py` (SHA `bb92263cf1b99a60ec828461bb6284e8eea85d04c08d334f81372a6b953f9dbf`): lima blok DictVectorizer, min DF 2, TF sublinear dan norma L2 tiap blok; skala [.70,.95,1.30,1.05,1.15], multinomial logistic regression L2 C=2, LBFGS, max_iter=500, tol=1e-5, seed1216. Bobot sampel 3 hanya source ID_* asli, lainnya termasuk manusia dan AI baru 1. Freeze E1/E2 ambang .55/.70, softmax T=1. Fitur E1 persis V4, fitur E2 umum, diuji dengan kontra, catat perubahan dan hash sebelum validasi. Tidak menjalankan grid V4 lagi. Ekspor JSON portable koefisien dengan skala diserap seperti V4, latar SHAP dari fit aktual, periksa parity vs sklearn dan kontribusi linear eksak. Catat versi dependency, jumlah iterasi, hash, ukuran, seed, log, fold, perintah lanjut.
 
