@@ -5,9 +5,13 @@ from functools import lru_cache
 from io import BytesIO
 from math import atan2, cos, degrees, hypot, isfinite, sin
 from statistics import median
+import os
 import re
 from threading import Lock
 from unicodedata import normalize
+
+# Configure ONNX Runtime before the lazy RapidOCR dependency is imported.
+os.environ.setdefault("ORT_DISABLE_TELEMETRY", "1")
 
 ENGINE = "antive_engine"
 MAX_BYTES = 4 * 1024 * 1024
@@ -45,11 +49,11 @@ _MONEY = re.compile(
 )
 _TOTAL = (
     (3, re.compile(
-        r"^(?:total\s+(?:pembayaran|dibayar|tagihan|amount|payable|payment)|jumlah (?:bayar|dibayar)|"
-        r"grand total|amount (?:due|payable|paid)|net (?:total|paid)|total akhir)\b", re.I,
+        r"^(?:total\s+(?:pembayaran|bayar|dibayar|tagihan|amount|payable|payment)|jumlah (?:bayar|pembayaran|dibayar)|"
+        r"grand\s*total|amount (?:due|payable|paid)|net (?:total|paid)|total akhir)\b", re.I,
     )),
     (2, re.compile(r"^(?:total (?:pesanan|belanja)|order total|gross total)\b", re.I)),
-    (1, re.compile(r"^total(?=\s*[:|]|\s+(?:rp|idr|rm|\d)|\s*$)", re.I)),
+    (1, re.compile(r"^total(?=\s*[:|.]|\s+(?:rp|idr|rm|\d)|\s*$)", re.I)),
 )
 _QUANTITY = re.compile(r"(?<!\w)[x×]\s*\d+\s*$", re.I)
 _FREE_ROW = re.compile(r"\s+\d{1,3}(?:\s+0(?:[.,]00)?){1,2}$")
@@ -150,24 +154,91 @@ def _rupiah(text: str) -> int | None:
     return amount if amount <= 10**12 else None
 
 
-def _total(rows: list[str]) -> tuple[int | None, str | None]:
+_PAYMENT_FIELD = re.compile(r"\b(?:cash|tunai|change|kembalian)\b", re.I)
+# Recover a total in a merged row only after an isolated, plausible
+# quantity cell. Unknown words or monetary fields are not neutral evidence.
+_NEUTRAL_TOTAL_PREFIX = re.compile(r"[1-9]\d{0,2}")
+
+
+def _neutral_total_prefix(cells: list[Line]) -> bool:
+    return (len(cells) == 1
+            and _NEUTRAL_TOTAL_PREFIX.fullmatch(_text(cells)) is not None)
+
+
+def _total_candidate(row: str, following: str, foreign: bool) -> tuple[int, int | None] | None:
+    for priority, pattern in _TOTAL:
+        label = pattern.match(row)
+        if not label:
+            continue
+        tail = row[label.end():].strip(" :|")
+        # A standalone trailing label dot is a delimiter, not a decimal
+        # amount. A dot immediately followed by digits stays ambiguous.
+        dotted_label = re.match(r"^\.+(?=\s|$)", tail) is not None
+        tail = re.sub(r"^\.+(?=\s|$)", "", tail).strip(" :|")
+        if (not tail or tail.lower() in {"rp", "rp.", "idr"}) and _MONEY.fullmatch(following):
+            tail = f"{tail} {following}".strip()
+        # A merged row may contain a distinct cash/change field after the
+        # payable amount. Only an already complete amount before that label
+        # qualifies; TOTAL CASH without a payable amount remains unfilled.
+        payment = _PAYMENT_FIELD.search(tail)
+        if payment:
+            before = tail[:payment.start()].strip(" :|")
+            if _MONEY.fullmatch(before):
+                tail = before
+        amount = None
+        # After a dotted label, a short bare number could be punctuation,
+        # a count, or a broken decimal. Require explicit currency or an
+        # unambiguous amount form in this context, not a global price floor.
+        if dotted_label and re.fullmatch(r"\d{1,3}", tail):
+            return priority, None
+        if _MONEY.fullmatch(tail) and (not foreign or _IDR.search(tail)):
+            amount = _rupiah(tail)
+        return priority, amount
+    return None
+
+
+def _total(rows: list[str], groups: list[list[Line]] | None = None) -> tuple[int | None, str | None]:
     totals: list[tuple[int, int | None]] = []
     foreign = any(_FOREIGN.search(row) for row in rows)
     for index, row in enumerate(rows):
-        for priority, pattern in _TOTAL:
-            label = pattern.match(row)
-            if not label:
+        following = rows[index + 1].strip() if index + 1 < len(rows) else ""
+        candidate = _total_candidate(row, following, foreign)
+        if groups is not None:
+            # Separate payable-label cells in one geometry row are competing
+            # totals, not permission to take the rightmost amount. Only
+            # reconcile them when every independent field gives the same
+            # complete amount; otherwise require the user's confirmation.
+            group = groups[index]
+            labels = [column for column, cell in enumerate(group)
+                      if any(pattern.match(_text([cell])) for _, pattern in _TOTAL)]
+            if len(labels) > 1:
+                if labels[0] and not _neutral_total_prefix(group[:labels[0]]):
+                    return None, "ambiguous_total"
+                fields = [_total_candidate(_text(group[start:end]), "", foreign)
+                          for start, end in zip(labels, labels[1:] + [len(group)])]
+                values = {field[1] for field in fields if field is not None}
+                if len(values) != 1 or None in values or any(field is None for field in fields):
+                    return None, "ambiguous_total"
+                totals.extend(field for field in fields if field is not None)
                 continue
-            tail = row[label.end():].strip(" :|")
-            if (not tail or tail.lower() in {"rp", "idr"}) and index + 1 < len(rows):
-                following = rows[index + 1].strip()
-                if _MONEY.fullmatch(following):
-                    tail = f"{tail} {following}".strip()
-            amount = None
-            if _MONEY.fullmatch(tail) and (not foreign or _IDR.search(tail)):
-                amount = _rupiah(tail)
-            totals.append((priority, amount))
-            break
+        if candidate is not None:
+            totals.append(candidate)
+        if groups is None or (candidate is not None and candidate[1] is not None):
+            continue
+        # The row builder can merge an unrelated cell to the left of a
+        # distinct total label. Inspect separate label cells and their own
+        # right-hand amount; do not search arbitrary free-text substrings or
+        # borrow an amount from another row.
+        group = groups[index]
+        for column in range(1, len(group)):
+            cell = _text([group[column]])
+            if not any(pattern.match(cell) for _, pattern in _TOTAL):
+                continue
+            if not _neutral_total_prefix(group[:column]):
+                continue
+            anchored = _total_candidate(_text(group[column:]), "", foreign)
+            if anchored is not None and anchored[1] is not None:
+                totals.append(anchored)
     if totals:
         priority = max(rank for rank, _ in totals)
         amounts = {value for rank, value in totals if rank == priority and value is not None}
@@ -265,7 +336,7 @@ def _item(rows: list[str], groups: list[list[Line]]) -> str:
 def parse_receipt(lines: list[Line]) -> dict:
     groups = _rows(lines)
     rows = [_text(group) for group in groups]
-    price, reason = _total(rows)
+    price, reason = _total(rows, groups)
     item = _item(rows, groups)
     return {
         "engine": ENGINE,
