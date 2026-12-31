@@ -12,6 +12,7 @@ from unicodedata import normalize
 ENGINE = "antive_engine"
 MAX_BYTES = 4 * 1024 * 1024
 MAX_PIXELS = 20_000_000
+MAX_SIDE_RATIO = 12  # Long receipts fit. The OCR library enlarges a thinner strip until it fills the memory.
 IMAGE_TYPES = {"image/jpeg", "image/png", "image/webp"}
 
 _PRODUCT = re.compile(
@@ -292,15 +293,17 @@ def read_receipt(data: bytes) -> dict:
 
     if not data or len(data) > MAX_BYTES:
         raise UnreadableImage("Ukuran unggahan maksimal 4 MB.")
-    try:
-        with Image.open(BytesIO(data), formats=("JPEG", "PNG", "WEBP")) as source:
-            if source.width * source.height > MAX_PIXELS:
-                raise UnreadableImage("Resolusi gambar melebihi 20 megapiksel.")
-            image = ImageOps.exif_transpose(source).convert("RGB")
-            image.thumbnail((2400, 2400))
-    except (UnidentifiedImageError, Image.DecompressionBombError, OSError) as exc:
-        raise UnreadableImage("Gambar tidak bisa dibuka. Gunakan JPG, PNG, atau WebP.") from exc
-    with _lock:
+    with _lock:  # Also around the decode: several full-size photos at once could use up the memory.
+        try:
+            with Image.open(BytesIO(data), formats=("JPEG", "PNG", "WEBP")) as source:
+                if source.width * source.height > MAX_PIXELS:
+                    raise UnreadableImage("Resolusi gambar melebihi 20 megapiksel.")
+                if max(source.size) > MAX_SIDE_RATIO * min(source.size):
+                    raise UnreadableImage("Gambar terlalu panjang atau terlalu tipis. Potong bagian barang dan totalnya dulu.")
+                image = ImageOps.exif_transpose(source).convert("RGB")
+                image.thumbnail((2400, 2400))
+        except (UnidentifiedImageError, Image.DecompressionBombError, OSError) as exc:
+            raise UnreadableImage("Gambar tidak bisa dibuka. Gunakan JPG, PNG, atau WebP.") from exc
         result = _reader()(np.ascontiguousarray(np.asarray(image)[:, :, ::-1]))
     lines = _receipt_lines(result, deskew=False)
     report = parse_receipt(_receipt_lines(result))

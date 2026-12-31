@@ -572,7 +572,7 @@
     if (!parent || parent.closest(SKIP)) return;
     if (written.get(node) === node.data) return;
     const core = node.data.trim();
-    const rule = CONTEXT[core] && CONTEXT[core].find(([selector]) => parent.closest(selector));
+    const rule = Object.prototype.hasOwnProperty.call(CONTEXT, core) && CONTEXT[core].find(([selector]) => parent.closest(selector));
     const next = rule ? node.data.replace(core, rule[1]) : convert(node.data);
     if (next !== node.data) node.data = next;
     written.set(node, node.data);

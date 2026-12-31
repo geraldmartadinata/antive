@@ -123,7 +123,7 @@
         ${ready.length ? `<section class="card stack col-12 still-home" aria-labelledby="still-home-title">
           <p class="eyebrow" style="margin:0">${t("Jeda selesai", "Pause over")}</p>
           <h2 class="serif" id="still-home-title" style="font-size:24px;line-height:30px;margin:0">${ready.length === 1
-            ? t(`Masih mau ${ready[0].item}?`, `Still want ${ready[0].item}?`)
+            ? t(`Masih mau ${escape(ready[0].item)}?`, `Still want ${escape(ready[0].item)}?`)
             : t(`${ready.length} keinginan selesai dijeda. Masih mau?`, `${ready.length} wants finished their pause. Still want them?`)}</h2>
           <p class="muted" style="margin:0">${t("Banyak keinginan mereda setelah ditunggu. Putuskan dengan tenang.", "Many wants fade after a wait. Decide calmly.")}</p>
           <a class="btn primary" href="${escape(resultLink(ready[0].id))}" style="align-self:flex-start">${t("Putuskan sekarang", "Decide now")} ${icon("chevron_right")}</a>

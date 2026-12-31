@@ -15,12 +15,15 @@ from datetime import date, timedelta
 import os
 import re
 from typing import Literal
+from urllib.parse import urlsplit
 from uuid import UUID
 
 from fastapi import FastAPI, HTTPException
 from fastapi.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field, model_validator
+from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from antive.impulse import ReasonError, check_reason, clean_reflection
 from antive.budget import (
@@ -35,6 +38,8 @@ from .receipts import router as receipt_router
 from .store import Store, budget_from_dict, budget_to_dict, new_id
 
 MAX_HORIZON_DAYS = 366
+MAX_BODY_BYTES = 64 * 1024  # Every request here is a short form. Photos have their own route and limit.
+SAFE_METHODS = {"GET", "HEAD", "OPTIONS"}
 
 
 # ---------- request bodies ----------
@@ -44,7 +49,7 @@ class TextIn(BaseModel):
 
 
 class DatedTextIn(TextIn):
-    today: date
+    today: date = Field(ge=date(2000, 1, 1), le=date(2100, 1, 1))
 
 
 class InstallmentIn(BaseModel):
@@ -189,6 +194,13 @@ def evaluate(budget, purchase: dict) -> dict:
     )
 
 
+def require_near_first_due(body: "PurchaseIn", today: date) -> None:
+    """The projection walks every payday up to the last payment, so a far-off date would hold the server."""
+    first_due = body.installment.first_due if body.installment else None
+    if first_due is not None and (first_due - today).days > MAX_HORIZON_DAYS:
+        raise HTTPException(422, "Tanggal cicilan pertama paling jauh satu tahun dari hari ini.")
+
+
 def signals_for(purchase: dict, comparison: dict) -> PurchaseSignals:
     options = {option["kind"]: option for option in comparison["options"]}
     cash = options["cash_now"]
@@ -243,6 +255,55 @@ def find_check(profile: dict, check_id: str) -> dict:
 
 # ---------- application ----------
 
+class BodyLimit:
+    """Refuses a large body while it arrives. Otherwise the whole of it is held in memory before any check."""
+
+    def __init__(self, app, limit: int = MAX_BODY_BYTES):
+        self.app, self.limit = app, limit
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http" or scope["path"].startswith("/api/ocr/"):
+            return await self.app(scope, receive, send)
+        length = dict(scope["headers"]).get(b"content-length", b"0")
+        if length.isdigit() and int(length) > self.limit:
+            return await JSONResponse({"detail": "Permintaan terlalu besar."}, status_code=413)(scope, receive, send)
+        seen = 0
+
+        async def counted():
+            nonlocal seen
+            message = await receive()
+            seen += len(message.get("body", b""))
+            if seen > self.limit:
+                raise HTTPException(413, "Permintaan terlalu besar.")
+            return message
+
+        return await self.app(scope, counted, send)
+
+
+def cors_origins() -> list[str]:
+    return [origin.strip() for origin in os.getenv(
+        "ANTIVE_CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(",") if origin.strip()]
+
+
+def protect_local_ledger(app: FastAPI) -> FastAPI:
+    """For the servers that can write to the ledger. It has no login, so only this computer's own pages may use it."""
+    trusted = set(cors_origins())
+
+    @app.middleware("http")
+    async def own_pages_only(request, call_next):
+        if request.method not in SAFE_METHODS:
+            origin, site = request.headers.get("origin"), request.headers.get("sec-fetch-site")
+            if origin is None:
+                allowed = site in {None, "same-origin", "none"}
+            else:
+                allowed = origin in trusted or urlsplit(origin).netloc == request.headers.get("host")
+            if not allowed:
+                return JSONResponse({"detail": "Permintaan dari situs lain ditolak."}, status_code=403)
+        return await call_next(request)
+
+    app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "testserver"])
+    return app
+
 def create_app(db_path: str | None = None, rag_settings: RagSettings | None | Literal["env"] = "env") -> FastAPI:
     store = Store(db_path or os.getenv("ANTIVE_DB", "data/antive.sqlite3"))
     settings = RagSettings.from_environment() if rag_settings == "env" else rag_settings
@@ -251,12 +312,24 @@ def create_app(db_path: str | None = None, rag_settings: RagSettings | None | Li
                   description="Pre-purchase budget checks with cited reflection prompts.")
     app.add_middleware(
         CORSMiddleware,
-        allow_origins=[origin.strip() for origin in os.getenv(
-            "ANTIVE_CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(",") if origin.strip()],
+        allow_origins=cors_origins(),
         allow_methods=["*"], allow_headers=["*"],
     )
     app.state.store = store
     app.include_router(receipt_router)
+
+    @app.middleware("http")
+    async def browser_protections(request, call_next):
+        """No other site may frame Antive, and pasted markup cannot redirect its links or forms."""
+        response = await call_next(request)
+        response.headers.setdefault("Content-Security-Policy",
+                                    "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'")
+        response.headers.setdefault("X-Frame-Options", "DENY")
+        response.headers.setdefault("X-Content-Type-Options", "nosniff")
+        response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+        return response
+
+    app.add_middleware(BodyLimit)
 
     def load(profile_id: str) -> dict:
         profile = store.get(profile_id)
@@ -313,6 +386,8 @@ def create_app(db_path: str | None = None, rag_settings: RagSettings | None | Li
             if body.income is not None:
                 if body.income.next_on <= budget.today:
                     raise HTTPException(422, "The next income date must be after today")
+                if (body.income.next_on - budget.today).days > MAX_HORIZON_DAYS:
+                    raise HTTPException(422, "The next income date must be within one year")
                 budget.income = Income(body.income.name, body.income.amount, body.income.next_on, body.income.every)
             if body.obligations is not None:
                 if any(row.due <= budget.today for row in body.obligations):
@@ -370,6 +445,7 @@ def create_app(db_path: str | None = None, rag_settings: RagSettings | None | Li
     @app.post("/profiles/{profile_id}/checks/evaluate")
     def evaluate_purchase(profile_id: str, body: PurchaseIn):
         budget = budget_from_dict(load(profile_id)["budget"])
+        require_near_first_due(body, budget.today)
         return check_view(budget, body.model_dump(mode="json"))
 
     @app.post("/profiles/{profile_id}/checks", status_code=201)
@@ -377,6 +453,7 @@ def create_app(db_path: str | None = None, rag_settings: RagSettings | None | Li
         purchase = body.model_dump(mode="json", exclude={"request_id"})
         with editing(profile_id) as profile:
             budget = budget_from_dict(profile["budget"])
+            require_near_first_due(body, budget.today)
             if body.request_id is not None:
                 request_id = str(body.request_id)
                 for existing in profile["checks"]:

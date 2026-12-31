@@ -6,7 +6,7 @@ from fastapi import HTTPException
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
-from backend.app import create_app
+from backend.app import create_app, protect_local_ledger
 from .web import router
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -23,6 +23,9 @@ if SCREENS.resolve() != SCREENS:
 
 app = create_app(db_path=DATABASE, rag_settings=None)
 app.include_router(router)
+
+# This server is for this computer only; phones and tunnels use the read-only app:app.
+protect_local_ledger(app)
 
 
 @app.get("/api/ocr/samples/{number}", include_in_schema=False)

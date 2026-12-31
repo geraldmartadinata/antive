@@ -168,7 +168,7 @@
       settings.appLock = true; saveSettings();
       closeSheet(); toast("Kunci aplikasi aktif.");
     } else {
-      if (!await lock.verify(pinEntry)) { pinEntry = ""; drawDots(); pinHint.textContent = "PIN salah. Coba lagi."; return; }
+      if (!await lock.verify(pinEntry)) { pinEntry = ""; drawDots(); pinHint.textContent = lock.problem(); return; }
       lock.clear(); settings.appLock = false; saveSettings();
       closeSheet(); toast("Kunci aplikasi dimatikan.");
     }

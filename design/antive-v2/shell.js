@@ -120,13 +120,31 @@
   const lock = {
     has: () => Boolean(read("localStorage", lockKey)?.hash),
     async set(pin) {
-      const salt = Math.random().toString(36).slice(2) + Date.now().toString(36);
+      const salt = [...crypto.getRandomValues(new Uint8Array(16))].map((byte) => byte.toString(16).padStart(2, "0")).join("");
       write("localStorage", lockKey, { salt, hash: await hashPin(pin, salt) });
       write("sessionStorage", unlockedKey, true);
     },
     async verify(pin) {
       const saved = read("localStorage", lockKey);
-      return Boolean(saved) && await hashPin(pin, saved.salt) === saved.hash;
+      if (!saved || lock.waitSeconds()) return false;
+      if (await hashPin(pin, saved.salt) === saved.hash) {
+        write("localStorage", lockKey, { salt: saved.salt, hash: saved.hash });
+        return true;
+      }
+      // Four digits are quick to guess, so every fifth wrong PIN in a row costs a wait: 30 s, 1 min, 2 min, up to 1 hour.
+      const wrong = (saved.wrong || 0) + 1;
+      const until = wrong % 5 ? 0 : Date.now() + Math.min(3600, 30 * 2 ** (wrong / 5 - 1)) * 1000;
+      write("localStorage", lockKey, { ...saved, wrong, until });
+      return false;
+    },
+    waitSeconds: () => Math.max(0, Math.ceil(((read("localStorage", lockKey)?.until || 0) - Date.now()) / 1000)),
+    // What to say after a PIN that did not work.
+    problem() {
+      const wait = lock.waitSeconds();
+      if (!wait) return "PIN salah. Coba lagi.";
+      const minutes = Math.ceil(wait / 60);
+      if (settings.language === "en") return `Too many wrong PINs. Try again in ${wait < 60 ? wait + " seconds" : minutes + (minutes === 1 ? " minute" : " minutes")}.`;
+      return `Terlalu banyak PIN salah. Coba lagi dalam ${wait < 60 ? wait + " detik" : minutes + " menit"}.`;
     },
     clear() { try { localStorage.removeItem(lockKey); } catch { /* storage blocked */ } },
   };
@@ -147,6 +165,7 @@
 
   function showLock() {
     if (document.querySelector(".lockscreen")) return;
+    closeSheet(); // an open sheet would stay reachable by keyboard behind the lock
     const app = document.querySelector(".app");
     app?.setAttribute("inert", "");
     const screen = document.createElement("div");
@@ -164,13 +183,14 @@
     const tryPin = async () => {
       if (await lock.verify(entry)) {
         write("sessionStorage", unlockedKey, true);
+        write("sessionStorage", hiddenKey, null);
         screen.remove();
         app?.removeAttribute("inert");
         document.removeEventListener("keydown", keys);
         return;
       }
       entry = ""; dots();
-      status.textContent = "PIN salah. Coba lagi.";
+      status.textContent = lock.problem();
       screen.classList.remove("shake"); void screen.offsetWidth; screen.classList.add("shake");
     };
     const digit = (value) => { if (entry.length < 4) { entry += value; dots(); status.textContent = ""; if (entry.length === 4) tryPin(); } };
@@ -180,12 +200,21 @@
     forgot.type = "button";
     forgot.className = "btn ghost";
     forgot.textContent = "Lupa PIN?";
-    forgot.onclick = () => {
+    forgot.onclick = async () => {
       if (!forgot.dataset.armed) {
         forgot.dataset.armed = "true";
         forgot.textContent = "Ketuk lagi untuk menghapus kunci dan keluar";
-        status.textContent = settings.language === "en" ? "This signs out of the profile on this device. Your journal is not deleted." : "Profil di perangkat ini akan dilepas. Jurnal tidak dihapus.";
+        const en = settings.language === "en";
+        status.textContent = cloudLinked()
+          ? en ? "You will be signed out here. Your data stays in your account." : "Kamu akan keluar dari akun di perangkat ini. Datamu tetap tersimpan di akun."
+          : en ? "This signs out of the profile on this device. Your journal is not deleted." : "Profil di perangkat ini akan dilepas. Jurnal tidak dihapus.";
         return;
+      }
+      if (cloudLinked()) {
+        // The PIN guards a signed-in account, so getting past it needs a new sign-in.
+        forgot.disabled = true;
+        try { await window.AntiveCloud.signOut(); }
+        catch (error) { forgot.disabled = false; status.textContent = window.AntiveCloud.message(error); return; }
       }
       lock.clear(); settings.appLock = false; saveSettings();
       try { localStorage.removeItem(storageKey); } catch { /* storage blocked */ }
@@ -200,17 +229,19 @@
     document.body.append(screen);
     screen.querySelector(".keypad button")?.focus();
   }
-  let hiddenAt = 0;
+  // Kept beside the unlocked mark, because a browser may unload a hidden tab and open it again later.
+  const hiddenKey = "antive-v2-hidden-at";
+  const awayTooLong = () => { const since = read("sessionStorage", hiddenKey); return Boolean(since) && Date.now() - since > 5 * 60 * 1000; };
   document.addEventListener("visibilitychange", () => {
-    if (document.hidden) { hiddenAt = Date.now(); return; }
-    if (settings.appLock && lock.has() && hiddenAt && Date.now() - hiddenAt > 5 * 60 * 1000) {
+    if (document.hidden) { write("sessionStorage", hiddenKey, Date.now()); return; }
+    if (settings.appLock && lock.has() && awayTooLong()) {
       try { sessionStorage.removeItem(unlockedKey); } catch { /* storage blocked */ }
       showLock();
     }
   });
 
   window.addEventListener("storage", event => {
-    if (event.storageArea === localStorage && event.key === storageKey && event.newValue === null && state.profile && runtimeInfo.profile_mode === "browser_demo") {
+    if (event.storageArea === localStorage && event.key === storageKey && event.newValue === null && state.profile) {
       sessionStorage.removeItem(draftKey); sessionStorage.removeItem(unlockedKey);
       location.replace("onboarding.html");
     }
@@ -847,7 +878,7 @@
     header();
     tabbar();
     rail();
-    if (settings.appLock && lock.has() && !read("sessionStorage", unlockedKey)) showLock();
+    if (settings.appLock && lock.has() && (!read("sessionStorage", unlockedKey) || awayTooLong())) showLock();
     setTimeout(checkReminders, 1500);
   }
 
@@ -874,6 +905,6 @@
   }).catch(() => {});
   // Installable app shell (works on localhost and HTTPS).
   if ("serviceWorker" in navigator && window.isSecureContext) {
-    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js?v=24", { updateViaCache: "none" }).catch(() => {}));
+    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js?v=25", { updateViaCache: "none" }).catch(() => {}));
   }
 })();

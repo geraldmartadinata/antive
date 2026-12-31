@@ -115,8 +115,8 @@
     const input = document.getElementById("remove-word"), confirm = document.getElementById("remove-confirm");
     document.getElementById("remove-title").textContent = t("Hapus akun?", "Delete your account?");
     document.getElementById("remove-text").textContent = t(
-      "Nama panggilan, anggaran, keputusan, dan pengeluaranmu dihapus dari akun, browser ini, dan perangkat lain. Di Keinginan Bareng, jumlah yang sudah kamu catat tetap ada tanpa namamu. Ini tidak bisa dibatalkan.",
-      "Your nickname, budgets, decisions and expenses are deleted from the account, this browser and your other devices. In Shared wishes, amounts you logged stay without your name. This cannot be undone.");
+      "Nama panggilan, anggaran, keputusan, dan pengeluaranmu dihapus dari akun dan browser ini. Perangkat lain yang sudah masuk bisa masih menyimpan salinannya, jadi keluar dulu di sana. Di Keinginan Bareng, jumlah yang sudah kamu catat tetap ada tanpa namamu. Ini tidak bisa dibatalkan.",
+      "Your nickname, budgets, decisions and expenses are deleted from the account and this browser. Other devices where you signed in may keep a copy, so log out there first. In Shared wishes, amounts you logged stay without your name. This cannot be undone.");
     document.getElementById("remove-label").textContent = t(`Ketik ${word} untuk melanjutkan`, `Type ${word} to continue`);
     confirm.textContent = t("Hapus akun selamanya", "Delete account forever");
     document.getElementById("remove-cancel").textContent = t("Batal", "Cancel");
