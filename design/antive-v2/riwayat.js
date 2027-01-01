@@ -31,13 +31,13 @@
     page.removeAttribute("aria-busy");
     page.innerHTML = `
       <section class="card decision-hero ink stack">
-        <span class="stamp round" style="right:18px;bottom:20px;color:#f7c9b6;border-color:#f7c9b6;box-shadow:inset 0 0 0 3px var(--primary),inset 0 0 0 4px #f7c9b6" aria-hidden="true">TER<br>TAHAN</span>
-        <p class="eyebrow" style="margin:0">Tidak jadi dibelanjakan</p>
+        <span class="stamp round" style="right:18px;bottom:20px;color:#f7c9b6" aria-hidden="true">${english ? "Held<br>back" : "Ter-<br>tahan"}</span>
+        <h2 class="eyebrow">Tidak jadi dibelanjakan</h2>
         <strong class="h-display amount">${rupiah(profile.summary.money_kept)}</strong>
-        <p class="muted" style="margin:0;padding-right:4.5rem">${english
+        <p class="muted" style="margin:0;padding-right:5rem">${english
           ? `From ${profile.summary.skipped} ${profile.summary.skipped === 1 ? "want" : "wants"} you let go${profile.summary.let_go ? `, ${profile.summary.let_go} of them after a pause` : ""}.`
           : `Dari ${profile.summary.skipped} keinginan yang kamu lepas${profile.summary.let_go ? `, ${profile.summary.let_go} di antaranya setelah dijeda` : ""}.`}</p>
-        <p class="small" style="margin:0;padding-right:4.5rem;opacity:.85">${english
+        <p class="small" style="margin:0;padding-right:5rem">${english
           ? `${checks.length} logged · ${checks.filter(c => c.decision?.action === "wait").length} paused · ${profile.summary.bought} bought${profile.summary.bought_after_wait ? ` (${profile.summary.bought_after_wait} after a pause)` : ""}`
           : `${checks.length} dicatat · ${checks.filter(c => c.decision?.action === "wait").length} dijeda · ${profile.summary.bought} dibeli${profile.summary.bought_after_wait ? ` (${profile.summary.bought_after_wait} setelah dijeda)` : ""}`}</p>
       </section>
@@ -51,14 +51,14 @@
                 const undecided = english ? "Undecided" : "Belum pilih";
                 const accessible = key === "open" ? ` aria-label="${undecided}, ${count} ${english ? (count === 1 ? "plan" : "plans") : "rencana"}"` : "";
                 return `<button class="chip" type="button" data-filter="${key}" aria-pressed="${filter === key}"${accessible}>
-                  <span>${key === "open" ? undecided : label}</span> <span class="mono history-filter-count">${count}</span>
+                  <span>${key === "open" ? undecided : label}</span> <span class="history-filter-count">${count}</span>
                 </button>`;
               }).join("")}
             </div>
           </div>
           ${shown.length ? `<ul class="list card flush">${shown.map((check) => `
             <li><a class="row" href="${escape(resultLink(check.id))}">
-              <span class="grow"><strong class="title">${escape(check.item)}</strong>
+              <span class="grow"><strong class="title" data-no-i18n>${escape(check.item)}</strong>
                 <span class="sub">${day(check.decision?.on || check.created_on)}</span>
                 ${check.decision?.action === "wait" ? `<span class="sub">Jeda sampai ${day(check.decision.until)}</span>` : ""}</span>
               <span class="row-values"><strong class="amount">${check.price === null ? "Belum ada harga" : rupiah(check.price)}</strong>
@@ -71,7 +71,7 @@
           <div class="history-heading"><h2 class="h-section" id="expense-title">Pengeluaran tercatat</h2></div>
           <div class="section-head history-actions">${expenseAction}</div>
           ${expenses.length ? `<ul class="list card flush">${expenses.map((expense) => `
-            <li class="row"><span class="leading">${icon("receipt")}</span><span class="grow"><strong class="title">${escape(expense.item)}</strong>
+            <li class="row"><span class="leading">${icon("receipt")}</span><span class="grow"><strong class="title" data-no-i18n>${escape(expense.item)}</strong>
               <span class="sub">${day(expense.on)} · ${expense.bucket === "flexible" ? "Keinginan" : "Kebutuhan pokok"}</span></span>
               <strong class="amount">${rupiah(expense.amount)}</strong></li>`).join("")}</ul>`
             : '<p class="well small">Belum ada pengeluaran.</p>'}

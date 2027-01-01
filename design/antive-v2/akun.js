@@ -88,7 +88,7 @@
       <button class="btn secondary block" type="button" id="sync">${t("Simpan sekarang", "Save now")}</button>
 `);
     const row = (id, symbol, label, sub, danger = "") => `<li><button class="row" id="${id}" type="button" style="width:100%;border-left:0;border-right:0;border-bottom:0;background:none;text-align:left;cursor:pointer;font:inherit;color:inherit">
-      <span class="leading"${danger && ' style="background:var(--rose-wash);color:var(--rose)"'}>${icon(symbol)}</span><span class="grow"><span class="title" style="display:block${danger && ";color:var(--rose)"}">${label}</span><span class="sub">${sub}</span></span></button></li>`;
+      <span class="leading"${danger && ' style="color:var(--rose)"'}>${icon(symbol)}</span><span class="grow"><span class="title" style="display:block${danger && ";color:var(--rose)"}">${label}</span><span class="sub">${sub}</span></span></button></li>`;
     page.insertAdjacentHTML("beforeend", `<section class="stack col-6" aria-labelledby="manage"><h2 class="h-section" id="manage">${t("Kelola akun", "Manage account")}</h2>
       <ul class="list card flush">
         ${row("switch-account", "switch_account", t("Ganti akun", "Change account"), t("Keluar, lalu pilih akun Google lain", "Sign out, then pick another Google account"))}
@@ -115,8 +115,8 @@
     const input = document.getElementById("remove-word"), confirm = document.getElementById("remove-confirm");
     document.getElementById("remove-title").textContent = t("Hapus akun?", "Delete your account?");
     document.getElementById("remove-text").textContent = t(
-      "Nama panggilan, anggaran, keputusan, dan pengeluaranmu dihapus dari akun, browser ini, dan perangkat lain. Di Keinginan Bareng, jumlah yang sudah kamu catat tetap ada tanpa namamu. Ini tidak bisa dibatalkan.",
-      "Your nickname, budgets, decisions and expenses are deleted from the account, this browser and your other devices. In Shared wishes, amounts you logged stay without your name. This cannot be undone.");
+      "Nama panggilan, anggaran, keputusan, dan pengeluaranmu dihapus dari akun dan browser ini. Perangkat lain yang sudah masuk bisa masih menyimpan salinannya, jadi keluar dulu di sana. Di Keinginan Bareng, jumlah yang sudah kamu catat tetap ada tanpa namamu. Ini tidak bisa dibatalkan.",
+      "Your nickname, budgets, decisions and expenses are deleted from the account and this browser. Other devices where you signed in may keep a copy, so log out there first. In Shared wishes, amounts you logged stay without your name. This cannot be undone.");
     document.getElementById("remove-label").textContent = t(`Ketik ${word} untuk melanjutkan`, `Type ${word} to continue`);
     confirm.textContent = t("Hapus akun selamanya", "Delete account forever");
     document.getElementById("remove-cancel").textContent = t("Batal", "Cancel");
@@ -168,7 +168,8 @@
     const refused = query.get("error");
     try {
       if (!(await cloud.config()).enabled) {
-        card(`${title(t("Akun belum tersedia", "Accounts are not available yet"))}<p class="muted" style="margin:0">${t("Datamu tersimpan di browser ini.", "Your data is saved in this browser.")}</p>`);
+        card(`${title(t("Akun belum tersedia", "Accounts are not available yet"))}<p class="muted" style="margin:0">${t("Datamu tersimpan di browser ini.", "Your data is saved in this browser.")}</p>
+          <a class="btn secondary block" href="pengaturan-aplikasi.html#h-data">${t("Unduh atau hapus data", "Download or delete data")}</a>`);
         return;
       }
       const active = await cloud.session();

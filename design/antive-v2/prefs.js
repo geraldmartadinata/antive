@@ -15,7 +15,7 @@
     root.dataset.theme = dark ? "dark" : "light";
     root.style.colorScheme = dark ? "dark" : "light";
     let meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = dark ? "#171d24" : "#f4ede4";
+    if (meta) meta.content = dark ? "#161b21" : "#f4ede4";
   }
   applyTheme(prefs);
   if (media) media.addEventListener("change", () => applyTheme());
@@ -55,6 +55,7 @@
 "Browser tidak bisa menyimpan profil. Izinkan penyimpanan situs lalu coba lagi.": "Your browser could not save this profile. Allow site storage and try again.",
 "Mode profil tidak tersedia. Coba lagi.": "Profile mode is unavailable. Try again.",
 "Antive": "Antive",
+"Langsung ke isi": "Skip to content",
 "Beranda": "Home",
 "Cek": "Check",
 "Ditunda": "Paused",
@@ -389,7 +390,7 @@
 "Menghapus data": "Deleting data",
 "Izinkan notifikasi di Pengaturan aplikasi. Pengingat dicek setiap kali Antive dibuka. Notifikasi browser hanya bisa di localhost atau HTTPS; di alamat lain, pengingat tetap tampil di Beranda.": "Allow notifications in App settings. Reminders are checked each time Antive opens. Browser notifications only work on localhost or HTTPS; at other addresses, reminders still show on Home.",
 "Pikir dua kali": "Think twice",
-"sebelum bayar.": "before you pay.",
+"sebelum bayar": "before you pay",
 "sebelum bayar / tarik napas": "before you pay / take a breath",
 "PIKIR": "THINK",
 "DULU": "FIRST",
@@ -431,7 +432,7 @@
 "Bisa. Setelah memilih beli, tunda, atau batal, ketuk \"Urungkan\" dalam 6 detik. Setelah itu keputusan tersimpan.": "Yes. After choosing buy, wait or cancel, tap \"Undo\" within 6 seconds. After that the decision is saved.",
 "Apa yang terjadi kalau aku memilih \"Tunda dulu\"?": "What happens if I choose \"Wait first\"?",
 "Rencana masuk ke tab Ditunda sampai tanggal yang kamu pilih. Saat waktunya habis, Antive mengingatkan dan menghitung ulang dengan anggaran terbaru, karena saldo dan tagihanmu mungkin sudah berubah.": "The plan goes to the Paused tab until the date you chose. When the time is up, Antive reminds you and recalculates with your latest budget, because your balance and bills may have changed.",
-"Dari mana angka \"Aman dibelanjakan\"?": "Where does the \"Safe to spend\" number come from?",
+"Dari mana angka \"Ruang belanja saat ini\"?": "Where does the \"Current spending room\" number come from?",
 "Antive mengambil angka yang lebih kecil dari dua hal: sisa batas belanja periode ini, dan saldo setelah tagihan serta setoran yang jatuh tempo sebelum pemasukan berikutnya. Dengan begitu, tagihan tetap terbayar walaupun kamu belanja sampai batasnya. Ketuk \"Kenapa segini?\" di Beranda untuk melihat kedua angkanya.": "Antive takes the smaller of two numbers: what's left of this period's spending limit, and your balance after the bills and deposits due before your next income. That way your bills still get paid even if you spend up to the limit. Tap \"Why this amount?\" on Home to see both numbers.",
 "Kenapa ada pertanyaan refleksi?": "Why is there a reflection question?",
 "Pertanyaan itu mengajak berhenti sejenak sebelum membayar, misalnya memikirkan pengeluaran lain yang tergeser. Setiap pertanyaan punya sumber; daftarnya ada di halaman Sumber referensi. Pertanyaan bisa dimatikan di Pengaturan aplikasi.": "The question invites you to pause before paying, for example to think about other spending it would push out. Every question has a source, listed on the References page. You can turn the questions off in App settings.",
@@ -530,6 +531,8 @@
     if (text.startsWith("· ")) return "· " + translate(text.slice(2));
     if (text.endsWith(" ·")) return translate(text.slice(0, -2)) + " ·";
     if (Object.prototype.hasOwnProperty.call(EXACT, text)) return EXACT[text];
+    const straight = text.replace(/[“”]/g, '"'); // the list below keeps straight quotes in its keys
+    if (straight !== text && Object.prototype.hasOwnProperty.call(EXACT, straight)) return EXACT[straight].replace(/"([^"]*)"/g, "“$1”");
     const values = [];
     const key = text.replace(TOKEN, (match) => { values.push(match.replace(/\b(Mei|Agu|Agt|Okt|Des)\b/, (m) => idMonths[m])); return "{" + (values.length - 1) + "}"; });
     if (values.length && Object.prototype.hasOwnProperty.call(TEMPLATES, key)) return fill(TEMPLATES[key], values);
@@ -572,7 +575,7 @@
     if (!parent || parent.closest(SKIP)) return;
     if (written.get(node) === node.data) return;
     const core = node.data.trim();
-    const rule = CONTEXT[core] && CONTEXT[core].find(([selector]) => parent.closest(selector));
+    const rule = Object.prototype.hasOwnProperty.call(CONTEXT, core) && CONTEXT[core].find(([selector]) => parent.closest(selector));
     const next = rule ? node.data.replace(core, rule[1]) : convert(node.data);
     if (next !== node.data) node.data = next;
     written.set(node, node.data);

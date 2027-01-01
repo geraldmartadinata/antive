@@ -115,42 +115,40 @@
       const usedPct = budget.flex_limit ? Math.min(100, Math.round(budget.flex_spent / budget.flex_limit * 100)) : 0;
       const daysLeft = daysBetween(budget.today, budget.next_income.on);
       page.innerHTML = `
-        <section>
-          <p class="eyebrow">${day(budget.today)}</p>
-          ${named ? `<h1 class="serif" style="font-size:30px;line-height:36px;margin:.375rem 0 0">Halo, ${escape(profile.name)}.</h1>` : ""}
-        </section>
+        <section><p class="muted" style="margin:0" data-no-i18n>${named ? `${t("Halo", "Hi")}, ${escape(profile.name)} · ` : ""}${day(budget.today)}</p></section>
 
         ${ready.length ? `<section class="card stack col-12 still-home" aria-labelledby="still-home-title">
           <p class="eyebrow" style="margin:0">${t("Jeda selesai", "Pause over")}</p>
           <h2 class="serif" id="still-home-title" style="font-size:24px;line-height:30px;margin:0">${ready.length === 1
-            ? t(`Masih mau ${ready[0].item}?`, `Still want ${ready[0].item}?`)
+            ? t(`Masih mau ${escape(ready[0].item)}?`, `Still want ${escape(ready[0].item)}?`)
             : t(`${ready.length} keinginan selesai dijeda. Masih mau?`, `${ready.length} wants finished their pause. Still want them?`)}</h2>
           <p class="muted" style="margin:0">${t("Banyak keinginan mereda setelah ditunggu. Putuskan dengan tenang.", "Many wants fade after a wait. Decide calmly.")}</p>
           <a class="btn primary" href="${escape(resultLink(ready[0].id))}" style="align-self:flex-start">${t("Putuskan sekarang", "Decide now")} ${icon("chevron_right")}</a>
         </section>` : ""}
 
         <section class="card decision-hero stack col-7 stretch" aria-labelledby="kept-label">
-          <span class="stamp" style="right:18px;top:18px" aria-hidden="true">${t("TERTAHAN", "HELD BACK")}</span>
-          <p class="eyebrow hstack" id="kept-label" style="gap:.5rem;margin:0"><span style="width:7px;height:7px;background:var(--stamp);transform:rotate(45deg)"></span>${t("Tidak jadi dibelanjakan", "Not spent")}</p>
+          <span class="stamp" style="right:18px;top:18px" aria-hidden="true">${t("Tertahan", "Held back")}</span>
+          <h2 class="eyebrow" id="kept-label">${t("Tidak jadi dibelanjakan", "Not spent")}</h2>
           <div class="h-display amount">${rupiah(summary.money_kept)}</div>
-          <p class="muted" style="margin:0">${t(`${summary.skipped} keinginan dilepas`, `${summary.skipped} ${summary.skipped === 1 ? "want" : "wants"} let go`)}${summary.let_go ? t(` · ${summary.let_go} setelah dijeda`, ` · ${summary.let_go} after a pause`) : ""} · ${t(`${waiting.length} sedang dijeda`, `${waiting.length} paused`)}</p>
-          <div class="impulse-stats">
-            <div><strong>${summary.checks}</strong><span class="small muted">${t("dicatat", "logged")}</span></div>
-            <div><strong>${waiting.length}</strong><span class="small muted">${t("dijeda", "paused")}</span></div>
-            <div><strong>${summary.skipped}</strong><span class="small muted">${t("dilepas", "let go")}</span></div>
-            <div><strong>${summary.bought}</strong><span class="small muted">${t("dibeli", "bought")}</span></div>
-          </div>
-          <p class="hint" style="margin:0">${summary.checks
+          <dl class="impulse-stats">
+            <div><dt>${t("dicatat", "logged")}</dt><dd>${summary.checks}</dd></div>
+            <div><dt>${t("dijeda", "paused")}</dt><dd>${waiting.length}</dd></div>
+            <div><dt>${t("dilepas", "let go")}</dt><dd>${summary.skipped}</dd></div>
+            <div><dt>${t("dibeli", "bought")}</dt><dd>${summary.bought}</dd></div>
+          </dl>
+          <p class="hint" style="margin:0;color:var(--text)">${summary.let_go
+            ? t(`${summary.let_go} dari ${summary.skipped} dilepas setelah dijeda.`, `${summary.let_go} of ${summary.skipped} let go after a pause.`)
+            : summary.checks
             ? t("Setiap keinginan yang dicatat diberi jeda dulu sebelum diputuskan.", "Every want you log gets a pause before you decide.")
             : t("Catat keinginan pertamamu. Antive memberi jeda supaya kamu bisa memutuskan dengan tenang.", "Log your first want. Antive adds a pause so you can decide calmly.")}</p>
         </section>
 
         <section class="card col-5 stretch peach-card">
           <span class="blush" aria-hidden="true"></span>
-          <span class="stamp round" style="right:16px;bottom:16px" aria-hidden="true">PIKIR<br>DULU</span>
-          <p class="eyebrow" style="color:#6b4a3c">${t("Sebelum checkout", "Before checkout")}</p>
+          <span class="stamp round" style="right:16px;bottom:16px" aria-hidden="true">${t("Pikir<br>dulu", "Think<br>first")}</span>
+          <p class="eyebrow">${t("Sebelum checkout", "Before checkout")}</p>
           <h2 class="serif" style="font-size:24px;line-height:30px;margin:.375rem 0 .25rem">${t("Lagi pengen beli sesuatu?", "Feel like buying something?")}</h2>
-          <p style="margin:0 0 1rem;color:#4f3e36;max-width:16rem">${t("Catat dulu, beri jeda, lalu putuskan dengan tenang.", "Log it first, give it a pause, then decide calmly.")}</p>
+          <p style="margin:0 0 1rem;max-width:16rem">${t("Catat dulu, beri jeda, lalu putuskan dengan tenang.", "Log it first, give it a pause, then decide calmly.")}</p>
           <a class="btn primary" href="cek.html" style="min-height:52px">${icon("add_circle")} ${t("Catat keinginan", "Log a want")}</a>
         </section>
 
@@ -181,12 +179,12 @@
             <div class="between"><h2 class="h-section" id="wait-title">${t("Sedang dijeda", "On pause")}</h2><a href="ditunda.html">${t("Lihat daftar", "See list")}</a></div>
             ${waiting.length ? `<ul class="plain-list">${waiting.slice().sort((x, y) => x.decision.until.localeCompare(y.decision.until)).slice(0, 3).map((check) => `
               <li class="between"><a href="${escape(resultLink(check.id))}" data-no-i18n>${escape(check.item)}</a>
-                <span class="row-values"><span class="amount">${check.price === null ? "—" : rupiah(check.price)}</span><span class="badge ${check.decision.until <= budget.today ? "amber" : ""}">${check.decision.until <= budget.today ? t("siap diputuskan", "ready") : whenLabel(budget.today, check.decision.until)}</span></span></li>`).join("")}</ul>`
+                <span class="row-values"><span class="amount">${check.price === null ? t("Harga belum diisi", "No price yet") : rupiah(check.price)}</span><span class="badge ${check.decision.until <= budget.today ? "amber" : ""}">${check.decision.until <= budget.today ? t("siap diputuskan", "ready") : whenLabel(budget.today, check.decision.until)}</span></span></li>`).join("")}</ul>`
               : `<p class="hint">${t("Keinginan yang kamu tunda muncul di sini sampai jedanya selesai.", "Wants you pause appear here until their pause ends.")}</p>`}
           </section>
           <section class="card stack" aria-labelledby="room-label">
-          <p class="eyebrow hstack" id="room-label" style="gap:.5rem;margin:0"><span style="width:7px;height:7px;background:var(--stamp);transform:rotate(45deg)"></span>${t("Ruang belanja saat ini", "Current spending room")}</p>
-          <div class="amount" style="font-size:28px;font-weight:700">${rupiah(budget.room)}</div>
+          <h2 class="h-section" id="room-label">${t("Ruang belanja saat ini", "Current spending room")}</h2>
+          <div class="amount" style="font-size:28px;line-height:36px">${rupiah(budget.room)}</div>
           <p class="muted" style="margin:0">sampai ${escape(budget.next_income.name.toLowerCase())} masuk <b style="color:var(--text)">${day(budget.next_income.on)}</b>${daysLeft > 0 ? " · " + daysLeft + " hari lagi" : ""}</p>
           <div class="gauge">
             <div class="between small"><span style="font-weight:600">Batas belanja periode ini</span><span class="muted amount">${rupiah(budget.flex_limit)}</span></div>

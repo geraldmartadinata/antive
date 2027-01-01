@@ -62,16 +62,16 @@
         if (motion.matches || document.hidden || target.contains(document.activeElement)) continue;
         const delay = compact ? 0 : lead + Math.min(order++, 4) * stagger;
         const frames = compact ? [{translate:"0 6px"}, {translate:"0 0"}]
-          : [{opacity:0, translate:"0 24px"}, {opacity:1, translate:"0 0"}];
-        const effect = target.animate(frames, {duration:compact ? 160 : 520, delay,
-          fill:compact ? "none" : "backwards", easing:"cubic-bezier(.22,.66,.21,1)"});
+          : [{opacity:0, translate:"0 10px"}, {opacity:1, translate:"0 0"}];
+        const effect = target.animate(frames, {duration:compact ? 160 : 320, delay,
+          fill:compact ? "none" : "backwards", easing:"cubic-bezier(.23,1,.32,1)"});
         active.set(target, effect);
         effect.onfinish = effect.oncancel = () => active.delete(target);
       }
     };
     const io = new IntersectionObserver(entries => {
       if (stagedEntry()) {
-        play(entries.filter(entry => entry.isIntersecting).map(entry => entry.target), 76, 12);
+        play(entries.filter(entry => entry.isIntersecting).map(entry => entry.target), 50, 0);
         return;
       }
       for (const {target, isIntersecting} of entries) {
@@ -201,7 +201,7 @@
         ? new Intl.Segmenter(document.documentElement.lang, {granularity:"grapheme"}) : null;
       const split = text => segmenter ? Array.from(segmenter.segment(text), cell => cell.segment) : Array.from(text);
       const choices = purchaseCarousel
-        ? purchaseExamples.map(pair => split(pair[language] + "..."))
+        ? purchaseExamples.map(pair => split(pair[language] + "…"))
         : guidePrompts.map(split);
       const seen = new Set(), recent = [];
       let characters = split(field.placeholder), index = 0, guideIndex = guideStart, recorded = false, cycle = 0;
@@ -211,9 +211,9 @@
         characters = choices[index];
         recorded = false;
       };
-      let frame = 0, started = 0, suspended = false;
+      let frame = 0, started = 0, suspended = false, shown = false;
       const eligible = () => !motion.matches && document.visibilityState === "visible" &&
-        !suspended && document.activeElement !== field && field.value === "" && !field.closest("[hidden], [inert]");
+        !shown && !suspended && document.activeElement !== field && field.value === "" && !field.closest("[hidden], [inert]");
 
       const reset = () => {
         if (frame) cancelAnimationFrame(frame);
@@ -225,6 +225,8 @@
       };
 
       const step = now => {
+        // One example, then the plain placeholder: text that keeps moving would need a pause button.
+        if (now - started >= loopMs) shown = true;
         if (!eligible()) { reset(); return; }
         const elapsed = carousel ? Math.max(0, now - started) % loopMs : (now - started + loopMs) % loopMs;
         if (carousel) {

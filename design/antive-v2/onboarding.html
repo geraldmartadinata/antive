@@ -5,19 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f4ede4">
 <link rel="preload" as="image" href="antive-wordmark.webp">
-<script src="prefs.js"></script>
+<script src="prefs.js?v=16"></script>
 <title>Selamat datang · Antive</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet"></noscript>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" rel="stylesheet"></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400..500,0..1,0&icon_names=account_balance_wallet,add,add_circle,arrow_back,backspace,bedtime,bolt,calendar_month,calendar_today,calendar_view_week,check,check_circle,chevron_right,close,cloud,cloud_done,dark_mode,delete,delete_forever,download,edit,edit_note,error,expand_more,format_size,group,group_add,help,history,home,hourglass_empty,hourglass_top,image,info,insights,lock,login,logout,menu_book,notifications,notifications_active,payments,person,person_add,person_off,person_remove,policy,receipt,receipt_long,savings,schedule,sentiment_calm,sentiment_dissatisfied,sentiment_neutral,sentiment_very_satisfied,settings,share,shield_person,spa,switch_account,timer,translate,tune,undo,visibility_off&display=block" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400..500,0..1,0&icon_names=account_balance_wallet,add,add_circle,arrow_back,backspace,bedtime,bolt,calendar_month,calendar_today,calendar_view_week,check,check_circle,chevron_right,close,cloud,cloud_done,dark_mode,delete,delete_forever,download,edit,edit_note,error,expand_more,format_size,group,group_add,help,history,home,hourglass_empty,hourglass_top,image,info,insights,lock,login,logout,menu_book,notifications,notifications_active,payments,person,person_add,person_off,person_remove,policy,receipt,receipt_long,savings,schedule,sentiment_calm,sentiment_dissatisfied,sentiment_neutral,sentiment_very_satisfied,settings,share,shield_person,spa,switch_account,timer,translate,tune,undo,visibility_off&display=block" rel="stylesheet"></noscript>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Antive">
-<link rel="stylesheet" href="antive.css?v=25">
+<link rel="stylesheet" href="antive.css?v=26">
 <link rel="stylesheet" href="motion.css?v=19">
-<script src="motion.js?v=20"></script>
+<script src="motion.js?v=21"></script>
 <style>
   .intro { min-height: 100dvh; display: flex; flex-direction: column; padding: calc(2.5rem + env(safe-area-inset-top, 0px)) var(--page-x) calc(1.5rem + env(safe-area-inset-bottom, 0px)); gap: 2rem; }
   .intro .grow { flex: 1; display: flex; flex-direction: column; gap: 1.5rem; }
@@ -26,7 +26,9 @@
   :root[data-theme="dark"] .profile-radio:checked + .choice { background-color:#1f2a34; }
   .profile-radio:focus-visible + .choice { outline:2px solid var(--primary); outline-offset:3px; }
   .profile-radio:disabled + .choice { cursor:wait; }
-  #setup .choice { cursor:pointer; font: 600 15px/20px var(--sans, inherit); letter-spacing:0; text-transform:none; color:var(--text); }
+  #setup .choice { font: 600 15px/20px var(--font); }
+  #setup .hint:has(> .icon) { display: grid; grid-template-columns: auto 1fr; gap: .5rem; }
+  #setup .hint > .icon { font-size: 18px; }
   [hidden] { display: none !important; }
   .intro { padding-top: calc(1.75rem + env(safe-area-inset-top, 0px)); gap: 1.25rem; }
   .intro .grow { gap: 1rem; }
@@ -37,8 +39,9 @@
   .poem .tide { position: absolute; left: 0; right: 0; top: 66%; height: 1px; background: rgba(52, 73, 92, .55); }
   .promises { list-style: none; margin: .25rem 0 0; padding: 1rem 0 0; display: flex; flex-direction: column; gap: .625rem; border-top: 1px dashed var(--hairline-strong); }
   .promises li { display: flex; gap: .875rem; align-items: baseline; font-size: 14px; line-height: 20px; color: var(--text-muted); }
-  .promises b { font: 500 11px/1 var(--mono); color: var(--stamp); letter-spacing: .06em; }
-  .promises strong { color: var(--text); font-weight: 600; margin-right: .25rem; }
+  .promises b { font: 500 12px/20px var(--mono); color: var(--stamp-ink); }
+  :root[data-theme="dark"] .promises b { color: var(--stamp); }
+  .promises strong { display: block; color: var(--text); }
   @media (min-width: 600px) { .app { max-width: none; } .intro { max-width: 520px; margin: 0 auto; } }
 </style>
 </head>
@@ -61,10 +64,10 @@
         <span class="note" style="left:calc(50% - 150px);top:150px">putuskan</span>
         <figcaption class="note" style="left:0;right:0;top:186px;text-align:center">sebelum bayar / tarik napas</figcaption>
       </figure>
-      <h1 id="intro-title" tabindex="-1" class="serif" style="font-size:36px;line-height:42px;margin:0;text-align:center">Pikir dua kali<br>sebelum bayar.</h1>
+      <h1 id="intro-title" tabindex="-1" class="serif" style="font-size:36px;line-height:42px;margin:0;text-align:center">Pikir dua kali<br>sebelum bayar</h1>
       <p class="muted" style="margin:0;font-size:15px;line-height:24px;text-align:center">Lagi pengen beli sesuatu? Catat dulu di Antive. Setiap keinginan diberi jeda dan beberapa pertanyaan singkat, supaya kamu memutuskan dengan tenang, bukan karena dorongan sesaat.</p>
       <ol class="promises" id="promises">
-        <li><b>01</b><span><strong>Catat keinginanmu</strong> seperti chat, misalnya "sepatu flash sale 275rb"</span></li>
+        <li><b>01</b><span><strong>Catat keinginanmu</strong> seperti chat, misalnya “sepatu flash sale 275rb”</span></li>
         <li><b>02</b><span><strong>Jawab refleksi singkat</strong> dorongan, rencana, dan perasaanmu</span></li>
         <li><b>03</b><span><strong>Beri jeda, lalu putuskan</strong> masih mau? beli, atau lepaskan</span></li>
       </ol>
@@ -83,8 +86,8 @@
 
 </div>
 <script src="local-budget.js?v=2"></script>
-<script src="cloud.js?v=2"></script>
-<script src="shell.js?v=27"></script>
-<script src="onboarding.js?v=18"></script>
+<script src="cloud.js?v=3"></script>
+<script src="shell.js?v=28"></script>
+<script src="onboarding.js?v=19"></script>
 </body>
 </html>

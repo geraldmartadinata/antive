@@ -181,6 +181,9 @@
 
   // Runs without awaiting anything, so no page can write halfway through.
   function apply({ profiles, checks, expenses }) {
+    // Rows of the former sample profiles are never shown, so they are not copied into this browser.
+    const current = (row) => TEMPLATES.includes(row.template);
+    profiles = profiles.filter(current); checks = checks.filter(current); expenses = expenses.filter(current);
     const wanted = new Map();
     for (const row of checks) wanted.set(checkKey(row), row.document);
     for (const row of expenses) wanted.set(expenseKey(row), { id: row.id, on: row.spent_on, item: row.item, amount: row.amount,
@@ -266,7 +269,8 @@
   }
 
   function clearLocal() {
-    for (const key of [...localRecords(), ...localBudgets(), ...keys(DIRTY)]) localStorage.removeItem(key);
+    // By prefix, so rows an older version stored under the former sample profiles go too.
+    for (const key of [...keys("antive-journal-v1:"), ...keys("antive-v2-expense:"), ...keys("antive-v2-budget:"), ...keys(DIRTY)]) localStorage.removeItem(key);
     localStorage.removeItem(LIVE);
     for (const key of Object.keys(sessionStorage)) if (key.startsWith("antive-v2-")) sessionStorage.removeItem(key);
   }
@@ -319,11 +323,11 @@
     const result = await sync();
     if (!force && dirtyKeys().length) throw new CloudError("unsaved");
     return exclusive(async () => {
-      const { auth } = await connect();
+      // Signing out must clear this browser even when the server cannot be reached.
+      try { await (await connect()).auth.signOut({ scope: "local" }); } catch { /* the local copy still goes */ }
       clearTimeout(timer);
       clearLocal();
       localStorage.removeItem(LINK);
-      await auth.signOut({ scope: "local" }).catch(() => {});
       localStorage.removeItem(SESSION);
       return result;
     });

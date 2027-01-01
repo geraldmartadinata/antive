@@ -16,6 +16,8 @@
   const problems = {
     invite_invalid: ["Tautan undangan ini sudah tidak berlaku. Minta tautan baru.", "This invite link no longer works. Ask for a new one."],
     wish_full: ["Keinginan ini sudah penuh (maksimal 10 orang).", "This wish is full (10 people at most)."],
+    name_taken: ["Nama itu sudah dipakai anggota lain. Pakai nama yang berbeda.", "Another member already uses that name. Choose a different one."],
+    too_many_entries: ["Catatanmu di keinginan ini sudah terlalu banyak. Hapus yang tidak perlu dulu.", "You have too many entries in this wish. Delete some first."],
     too_many_wishes: ["Kamu sudah ikut 20 keinginan bareng. Selesaikan atau keluar dari salah satunya dulu.", "You are already in 20 shared wishes. Leave or finish one first."],
     "row-level security": ["Keinginan ini sudah ditutup atau kamu bukan anggotanya lagi.", "This wish is closed, or you are no longer a member."],
   };
@@ -166,14 +168,14 @@
     if (key === shown) return;
     const saved = total(entries), left = wish.target - saved, open = wish.status === "saving";
     const owner = members.find((member) => member.user_id === me)?.role === "owner";
-    const nameOf = (user) => user === me ? t("Kamu", "You") : members.find((member) => member.user_id === user)?.display_name || t("Mantan anggota", "Former member");
+    const nameOf = (user) => members.find((member) => member.user_id === user)?.display_name || t("Mantan anggota", "Former member");
     const past = total(entries.filter((entry) => !members.some((member) => member.user_id === entry.user_id)));
     const member = (row) => `<li class="row"><span class="avatar person-initial" aria-hidden="true">${escape([...row.display_name][0].toUpperCase())}</span>
       <span class="grow"><strong class="title" style="overflow-wrap:anywhere">${escape(row.display_name)}${row.user_id === me ? ` <span class="muted">(${t("kamu", "you")})</span>` : ""}</strong>
         ${row.role === "owner" ? `<span class="sub" style="display:block">${t("Pembuat", "Owner")}</span>` : ""}</span>
       <strong class="amount">${rupiah(total(entries.filter((entry) => entry.user_id === row.user_id)))}</strong>
       ${owner && row.user_id !== me ? `<button class="icon-btn" type="button" data-remove="${row.user_id}" aria-label="${t("Keluarkan", "Remove")} ${escape(row.display_name)}">${icon("person_remove")}</button>` : ""}</li>`;
-    const entry = (row) => `<li class="row"><span class="leading">${icon("savings")}</span><span class="grow"><strong class="title" style="overflow-wrap:anywhere">${escape(nameOf(row.user_id))}</strong>
+    const entry = (row) => `<li class="row"><span class="leading">${icon("savings")}</span><span class="grow"><strong class="title" style="overflow-wrap:anywhere">${escape(nameOf(row.user_id))}${row.user_id === me ? ` <span class="muted">(${t("kamu", "you")})</span>` : ""}</strong>
         <span class="sub" style="display:block;overflow-wrap:anywhere">${when(row.created_at)}${row.note ? " · " + escape(row.note) : ""}</span></span>
       <strong class="amount">+${rupiah(row.amount)}</strong>
       ${open && row.user_id === me ? `<button class="icon-btn" type="button" data-undo="${row.id}" aria-label="${t("Hapus catatan", "Delete entry")} ${rupiah(row.amount)}">${icon("close")}</button>` : ""}</li>`;
@@ -233,8 +235,12 @@
     page.querySelectorAll("[data-undo]").forEach((node) => { node.onclick = () => form({ title: t("Hapus catatan ini?", "Delete this entry?"), danger: true, action: t("Hapus", "Delete"),
       save: async () => { await cloud.query((db) => db.from("shared_wish_entries").delete().eq("id", node.dataset.undo)); await redraw(); } }); });
     page.querySelectorAll("[data-remove]").forEach((node) => { node.onclick = () => form({ title: t(`Keluarkan ${escape(nameOf(node.dataset.remove))}?`, `Remove ${escape(nameOf(node.dataset.remove))}?`), danger: true, action: t("Keluarkan", "Remove"),
-      text: t("Mereka tidak bisa melihat keinginan ini lagi. Jumlah yang sudah dicatat tetap ada. Buat tautan baru kalau mereka tidak boleh bergabung lagi.", "They can no longer see this wish. Amounts they logged stay. Make a new link if they should not rejoin."),
-      save: async () => { await leaveUser(node.dataset.remove); await redraw(); } }); });
+      text: t("Mereka tidak bisa melihat keinginan ini lagi, dan tautan undangan yang sekarang berhenti berlaku. Jumlah yang sudah dicatat tetap ada.", "They can no longer see this wish, and the current invite link stops working. Amounts they logged stay."),
+      save: async () => {
+        // Replace the link first: with the old one, the removed person could simply join again.
+        await cloud.query((db) => db.rpc("shared_wish_invite", { wish: id, renew: true }));
+        await leaveUser(node.dataset.remove); await redraw();
+      } }); });
   }
 
   async function invite(id, name, renew = false) {
@@ -283,7 +289,8 @@
     if (!quiet) waiting(t("Memuat…", "Loading…"));
     try {
       if (!(await cloud.config()).enabled) {
-        show(card(`${heading(t("Belum tersedia", "Not available yet"))}<p class="muted" style="margin:0">${t("Keinginan Bareng butuh penyimpanan online yang belum aktif di sini.", "Shared wishes need online storage, which is not switched on here.")}</p>`));
+        show(card(`${heading(t("Belum tersedia", "Not available yet"))}<p class="muted" style="margin:0">${t("Keinginan Bareng butuh penyimpanan online yang belum aktif di sini.", "Shared wishes need online storage, which is not switched on here.")}</p>
+          <a class="btn secondary block" href="cek.html">${t("Catat keinginan sendiri", "Log your own want")}</a>`));
         return;
       }
       const active = await cloud.session();

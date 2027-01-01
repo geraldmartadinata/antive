@@ -830,7 +830,7 @@
       const url = new URL(guide.source.url);
       if (url.protocol !== "https:") throw new Error("Sumber belum tersedia.");
       const english = englishUI && englishReference.get(guide.source.id);
-      const title = english ? english[0] : guide.source.title;
+      const title = (english ? english[0] : guide.source.title).replaceAll(" \u2014 ", ", ");
       const locator = englishUI ? english?.[1] : guide.sources?.[0]?.locator;
       const text = englishUI
         ? englishReflections.get(guide.text?.replace(/\s+/g, " ").trim()) || "This reflection isn't available in English yet. The budget comparison still works."

@@ -12,4 +12,7 @@ Write-Host "  Di laptop ini : http://localhost:8000" -ForegroundColor Cyan
 if ($ip) { Write-Host "  Di ponsel     : http://${ip}:8000  (Wi-Fi yang sama)" -ForegroundColor Cyan }
 Write-Host "  Berhenti      : Ctrl+C"
 Write-Host ""
-python -m uvicorn antive.ai.local:app --host 0.0.0.0 --port 8000
+Write-Host "  Pakai hanya di Wi-Fi yang kamu percaya: koneksi ini tidak dienkripsi." -ForegroundColor Yellow
+Write-Host ""
+# app:app stores nothing on this laptop. Budgets stay in each phone's browser.
+python -m uvicorn app:app --host 0.0.0.0 --port 8000

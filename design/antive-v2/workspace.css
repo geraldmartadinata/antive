@@ -2,7 +2,7 @@
 body[data-workspace] .workspace-back {
   order:-1; display:inline-flex; align-items:center; gap:.375rem;
   min-height:44px; min-width:44px; padding:0 .75rem; border-radius:8px;
-  font-weight:650; color:var(--primary); white-space:nowrap;
+  font-weight:600; color:var(--primary); white-space:nowrap;
 }
 body[data-workspace] .workspace-back:hover { background:var(--primary-soft); }
 @media(min-width:1024px) {

@@ -27,6 +27,9 @@
   hint.textContent = guestNote;
   cloud.config().then(({ enabled }) => {
     google.disabled = !enabled;
+    // The main button is the one that works.
+    google.classList.toggle("primary", enabled); google.classList.toggle("secondary", !enabled);
+    guest.classList.toggle("primary", !enabled); guest.classList.toggle("secondary", enabled);
     if (!enabled) hint.textContent = t("Login Google belum aktif. ", "Google sign-in is not switched on yet. ") + guestNote;
   }).catch((error) => { hint.textContent = cloud.message(error); google.disabled = false; });
   google.onclick = async () => {
@@ -64,9 +67,9 @@
       ${money("limit", t("Batas belanja keinginan (Rp)", "Limit for wants (Rp)"), t("Paling banyak untuk jajan, hiburan, dan barang yang tidak wajib sampai pemasukan berikutnya.", "The most you want to spend on snacks, fun and non-essentials until your next payday."))}
       <p class="well small" role="alert" id="setup-error" hidden style="margin:0"></p>
       <button class="btn primary block" type="submit" id="finish">${t("Simpan dan mulai", "Save and start")}</button>
-      <p class="hint" style="margin:0">${icon("lock")} ${linked
+      <p class="hint" style="margin:0">${icon("lock")}<span>${linked
         ? t("Disimpan di akunmu. Pengelola database Antive bisa melihatnya. ", "Saved in your account. The people who manage Antive's database can see it. ")
-        : t("Disimpan di browser ini saja. ", "Saved in this browser only. ")}${t("Jangan isi nomor rekening, kartu, atau kata sandi.", "Never enter account numbers, card numbers or passwords.")}</p>`;
+        : t("Disimpan di browser ini saja. ", "Saved in this browser only. ")}${t("Jangan isi nomor rekening, kartu, atau kata sandi.", "Never enter account numbers, card numbers or passwords.")}</span></p>`;
     const limitPayday = () => {
       const weekly = $("every-weekly").checked;
       $("payday").max = weekly ? shift(7) : nextMonth();

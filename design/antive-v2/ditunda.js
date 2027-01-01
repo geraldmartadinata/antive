@@ -21,15 +21,15 @@
         return `<span class="small muted">${tt(`Sinyal impulsif saat ditunda: ${level}`, `Impulse signal when paused: ${level}`)}</span>`;
       };
       const card = (check, isReady) => `<li class="card stack ${isReady ? "ready-card" : ""}" style="padding:1rem 1.125rem;gap:.75rem">
-            <div class="between" style="align-items:flex-start"><h2 class="h-section" style="font-family:var(--font);font-weight:600;font-size:16px">${escape(check.item)}</h2>
+            <div class="between" style="align-items:flex-start"><h2 class="h-section" style="font-family:var(--font);font-weight:600;font-size:16px" data-no-i18n>${escape(check.item)}</h2>
               <span class="amount">${check.price === null ? "Harga belum diisi" : rupiah(check.price)}</span></div>
             <div class="between">
               ${isReady ? `<span class="badge amber">${icon("notifications_active")} ${tt("Masih mau?", "Still want it?")}</span>`
                         : `<span class="badge">${icon("hourglass_top")} ${day(check.decision.until)} · ${whenLabel(profile.budget.today, check.decision.until)}</span>`}
-              <a class="btn ${isReady ? "primary" : "secondary"}" style="min-height:40px" href="${escape(resultLink(check.id))}">${isReady ? tt("Putuskan", "Decide") : tt("Lihat", "View")}</a>
+              <a class="btn ${isReady ? "primary" : "secondary"}" href="${escape(resultLink(check.id))}">${isReady ? tt("Putuskan", "Decide") : tt("Lihat", "View")}</a>
             </div>
             ${signs(check)}
-            ${shared ? `<button class="btn ghost" type="button" style="min-height:40px;align-self:flex-start;padding-inline:0" data-share="${escape(check.id)}">${icon("group_add")} ${tt("Nabung bareng", "Save together")}</button>` : ""}
+            ${shared ? `<button class="btn ghost" type="button" style="align-self:flex-start;padding-inline:0" data-share="${escape(check.id)}">${icon("group_add")} ${tt("Nabung bareng", "Save together")}</button>` : ""}
           </li>`;
       const local = Antive.runtime?.().capabilities?.local_journal === true;
       const en = Antive.locale === "en-US";

@@ -42,7 +42,7 @@ From the repository root on Windows:
 
 It prints two addresses: `http://localhost:8000` for the laptop and `http://<laptop-ip>:8000` for phones on the same Wi-Fi. Allow Python through the firewall on private networks if Windows asks.
 
-Over plain Wi-Fi (http), the app works fully as a website. Browsers only allow **installing to the home screen** and **system notifications** on `localhost` or HTTPS. To get those on a phone, put the app behind HTTPS, for example a tunnel such as `cloudflared tunnel --url http://localhost:8000`, or host it. On the laptop itself, both work at `http://localhost:8000`.
+Over plain Wi-Fi (http), the app works fully as a website. Browsers only allow **installing to the home screen** and **system notifications** on `localhost` or HTTPS. To get those on a phone, put the app behind HTTPS, for example a tunnel such as `cloudflared tunnel --url http://localhost:8000` while `run-phone.ps1` runs, or host it. Both the script and the tunnel use `app:app`, which stores nothing on the laptop; `antive.ai.local:app` only answers on this computer. On the laptop itself, both work at `http://localhost:8000`.
 
 The app is installable (`manifest.webmanifest`, icons in `icons/`). `sw.js` caches only the app shell, network first, so updates appear at once and the screens still open offline. API calls are never cached.
 
@@ -52,9 +52,13 @@ The visual layer lives in `antive.css` (tokens at the top, "Studio layer" and re
 
 - **Colour:** soft clay 3D renders. Warm cream paper, peach `#f0c3ad`, blush `#ecd5d6` and dusty blue `#aac6dc`, with slate `#2b3a48` for text and `#34495c` for buttons so text passes WCAG AA.
 - **Texture:** a risograph café menu. Paper grain on every surface, airbrushed shapes in hero cards (`.decision-hero`), round seals ("Pikir dulu", "Tertahan").
-- **Details:** minimal paper poems. A small red seal (`#c4614a`), hairline leader lines with typewriter labels, generous empty space (onboarding).
+- **Details:** minimal paper poems. A small red seal (`#c4614a`, or `--stamp-ink` when it carries or is text), hairline leader lines with typewriter labels, generous empty space (onboarding).
 
-Type: Newsreader for headings, Manrope for interface text and amounts, JetBrains Mono for small labels. The wordmark image stays the logo.
+Type: Newsreader for headings, Manrope for interface text and amounts, JetBrains Mono for small labels. Weights are 400, 500 and 600. Labels are in sentence case and no text is smaller than 12 px. The wordmark image stays the logo.
+
+The seal is the accent, so everything around it stays quiet: one glass surface per screen (the tab bar, plus the action island on Hasil), no box inside a card unless it can be pressed, and a coloured edge only for a real warning.
+
+**Icons** come from Material Symbols, limited to the names in `icon_names=` in each page's `<head>`: about 25 KB instead of 4 MB. When you use a new icon, add its name to that list in every page, in alphabetical order. `tests/test_icon_font.py` checks this.
 
 ## Screen sizes
 
@@ -77,11 +81,11 @@ There is no layout switch: resize the window or use the browser's device mode to
 | Filter chips with counts, empty state with **Tampilkan semua** | Riwayat | Scannable history |
 | Save enabled only after a change, guard on leaving, warnings for odd values | Pengaturan keuangan | Error prevention |
 
-**Navigation** uses a clear-glass style: the phone tab bar floats as a frosted capsule, and a glass lens glides to the hovered or focused item with a light spring (`glassLens` in `shell.js`). The desktop sidebar uses the same lens. Motion is reduced when the system asks for it.
+**Navigation** uses a clear-glass style: the phone tab bar floats as a frosted capsule, and a highlight glides to the hovered or focused item (`glassLens` in `shell.js`). The desktop sidebar uses the same lens. Motion is reduced when the system asks for it.
 
 **Reminders** use browser notifications: plans whose pause has ended, bills due tomorrow, a new pay period, and a Monday summary. They are checked whenever Antive opens and each is sent once (`antive-v2-notified`); background push would need a push server. Without permission, Beranda still shows plans that are ready.
 
-**App lock** asks for a 4-digit PIN on open and after 5 minutes in the background. Only a salted SHA-256 hash is stored (FNV fallback on plain http). It keeps casual eyes out on a shared device; it is not encryption. "Lupa PIN?" removes the lock and signs this device out of the profile.
+**App lock** asks for a 4-digit PIN on open and after 5 minutes in the background. Only a salted SHA-256 hash is stored (FNV fallback on plain http). It keeps casual eyes out on a shared device; it is not encryption. After every fifth wrong PIN in a row there is a wait, from 30 seconds up to an hour. "Lupa PIN?" removes the lock; when an account is linked it also signs out, so the data needs a new Google sign-in. Without an account the budget stays in the browser and can be opened again.
 
 **Content pages:** `bantuan.html` (FAQ), `sumber.html` (the references in `antive/ai/rag/evidence.json`), `privasi.html` (what is stored where).
 

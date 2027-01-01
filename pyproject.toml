@@ -6,5 +6,5 @@ dependencies = [
     "fastapi>=0.115,<1",
     "rapidocr==3.10.1",
     "onnxruntime>=1.23,<2",
-    "pillow>=12,<13",
+    "pillow>=13,<14",
 ]

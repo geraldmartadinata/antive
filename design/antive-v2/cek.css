@@ -24,7 +24,7 @@ body.check-workspace main#check-main {
 .check-progress li { display:inline-flex; align-items:center; gap:.4rem; font-size:.8125rem; font-weight:600; }
 .check-progress li span:first-child {
   border:1px solid var(--hairline-strong); border-radius:50%;
-  width:1.375rem; height:1.375rem; display:grid; place-items:center; font-weight:700; font-size:.7rem;
+  width:1.375rem; height:1.375rem; display:grid; place-items:center; font-weight:600; font-size:.75rem;
 }
 .check-progress [aria-current="step"] { color:var(--text); }
 .check-progress [aria-current="step"] span:first-child { background:var(--primary); border-color:var(--primary); color:var(--on-primary,#fff); }
@@ -32,12 +32,12 @@ body.check-workspace main#check-main {
 #check-main .check-progress { padding-block:0 .875rem; border-color:var(--hairline-strong); }
 .check-step { display:grid; min-inline-size:0; gap:clamp(1rem,2.8vw,1.625rem); }
 .check-intro { display:grid; gap:.5rem; }
-.check-intro h2 { margin:0; font:560 clamp(1.875rem,5vw,3rem)/1.08 var(--serif); letter-spacing:-.033em; }
+.check-intro h2 { margin:0; font:500 clamp(1.75rem,4vw,2.5rem)/1.12 var(--serif); letter-spacing:-.01em; }
 .check-intro h2 label { color:inherit; font:inherit; text-transform:none; letter-spacing:inherit; }
 .check-intro .hint { max-inline-size:53ch; font-size:.9375rem; line-height:1.5; }
 .check-intro p,.check-examples p,.check-plan p,.check-error p,.check-actions p,#model-note p { margin:0; }
 .check-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.75rem 1rem; }
-.check-workspace .field :is(label,.label) {font:650 .875rem/1.25 var(--font); letter-spacing:0; text-transform:none; color:var(--text);}
+.check-workspace .field :is(label,.label) {font:600 .875rem/1.25 var(--font); letter-spacing:0; text-transform:none; color:var(--text);}
 .check-workspace main#check-main :where(.field .input,#text) {
   min-inline-size:0; min-block-size:44px; background-image:none; border-color:var(--check-outline);
 }
@@ -54,7 +54,7 @@ body.check-workspace main#check-main {
 .check-fee label .hint { margin-inline-start:.25rem; }
 .check-fx { display:grid; gap:.375rem; overflow-wrap:anywhere; }
 .check-fx p { margin:0; }
-.check-fx #fx-summary { font-weight:650; }
+.check-fx #fx-summary { font-weight:600; }
 .check-fx .hstack { flex-wrap:wrap; }
 .check-fx .btn { min-block-size:44px; }
 .check-examples { display:grid; gap:.5rem; }
@@ -76,7 +76,7 @@ body.check-workspace main#check-main {
 .check-method button:hover { background:color-mix(in srgb,var(--primary-soft) 36%,transparent); }
 .check-method button[aria-pressed="true"] { border-color:var(--primary); background:transparent; }
 .check-method button:focus-visible { outline:2px solid var(--primary); outline-offset:2px; }
-.check-method-name { font-weight:750; }
+.check-method-name { font-weight:600; }
 .check-method small { color:var(--text-muted); font-size:.75rem; }
 .check-workspace .check-method .check-method-indicator {
   grid-area:1 / 1 / 2 / 2; inset:0; border-radius:var(--r-sm);
@@ -105,10 +105,10 @@ body.check-workspace main#check-main {
   min-inline-size:0; margin:0; padding:.875rem 0 0;
   display:grid; gap:.75rem;
 }
-.check-plan legend { font-weight:700; padding-inline:0 .75rem; }
+.check-plan legend { font-weight:600; padding-inline:0 .75rem; }
 .check-extras { border-top:1px solid var(--hairline-strong); }
 .check-detail + .check-detail { border-top:1px solid var(--hairline); }
-.check-detail summary { min-height:44px; font-weight:650; cursor:pointer; display:flex; align-items:center; gap:.5rem; list-style:none; }
+.check-detail summary { min-height:44px; font-weight:600; cursor:pointer; display:flex; align-items:center; gap:.5rem; list-style:none; }
 .check-detail summary::-webkit-details-marker { display:none; }
 .check-detail summary::before { content:""; border-right:1.5px solid; border-bottom:1.5px solid; width:.45rem; height:.45rem; transform:rotate(-45deg); }
 .check-detail[open] summary::before { transform:rotate(45deg); }
@@ -134,7 +134,7 @@ body.check-workspace main#check-main {
 .socratic-close:hover { background:var(--well); color:var(--text); }
 .socratic-field { min-inline-size:0; margin:0; padding:0; border:0; }
 .socratic-field legend {
-  padding:0; margin:0 0 .375rem; font:700 1.125rem/1.3 var(--font); overflow-wrap:anywhere;
+  padding:0; margin:0 0 .375rem; font:600 1.125rem/1.3 var(--font); overflow-wrap:anywhere;
 }
 .socratic-field legend:focus { outline:none; }
 .socratic-instruction { margin:0 0 .625rem; }
@@ -154,8 +154,7 @@ body.check-workspace main#check-main {
 #model-note { padding:.4rem .875rem .875rem; color:var(--text-muted); font-size:.8125rem; }
 #model-note li { padding-bottom:.25rem; }
 .check-notice {
-  background:var(--well); border-inline-start:3px solid var(--hairline-strong);
-  padding:.65rem .875rem; margin:0; border-radius:0 6px 6px 0; font-size:.8125rem;
+  background:var(--well); padding:.75rem .875rem; margin:0; border-radius:var(--r-sm); font-size:.8125rem;
   overflow-wrap:anywhere;
 }
 .paid-notice { display:grid; gap:.5rem; justify-items:start; }

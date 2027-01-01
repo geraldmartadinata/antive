@@ -13,7 +13,7 @@
 .antive-ocr .ocr-action,.antive-ocr .ocr-demo,.antive-ocr .ocr-preview-toggle,.antive-ocr .ocr-close{
  appearance:none;color:inherit;background:transparent;border:1px solid var(--ocr-line);border-radius:10px;padding:.5rem .85rem
 }
-.antive-ocr .ocr-action{border-color:var(--ocr-edge);font-weight:650}
+.antive-ocr .ocr-action{border-color:var(--ocr-edge);font-weight:600}
 .antive-ocr .ocr-trigger{
  display:grid;grid-template-columns:44px minmax(0,1fr);gap:.7rem;align-items:center;
  width:100%;text-align:start;padding:.55rem .7rem;background:var(--ocr-surface)
@@ -41,7 +41,7 @@
  background:none;color:inherit;border-radius:21px;overscroll-behavior:contain
 }
 .antive-ocr .ocr-dialog[open]{animation:ocr-in .2s ease-out both}
-.antive-ocr .ocr-dialog[open].ocr-exiting{animation:ocr-out .17s ease-in both}
+.antive-ocr .ocr-dialog[open].ocr-exiting{animation:ocr-out .17s ease-out both}
 .antive-ocr .ocr-dialog::backdrop{background:#111820b8;animation:ocr-overlay-in .2s ease both}
 .antive-ocr .ocr-dialog.ocr-exiting::backdrop{animation:ocr-overlay-out .17s ease both}
 .antive-ocr .ocr-dialog.ocr-sample-dialog{width:fit-content;max-width:calc(100vw - 1.5rem)}
@@ -60,7 +60,7 @@
  box-shadow:0 16px 36px #11182042
 }
 .antive-ocr .ocr-titlebar{display:flex;align-items:center;justify-content:space-between;gap:.75rem}
-.antive-ocr .ocr-titlebar h3{font-size:1.12rem;font-weight:720;line-height:1.25}
+.antive-ocr .ocr-titlebar h3{font-size:1.12rem;font-weight:600;line-height:1.25}
 .antive-ocr .ocr-close{padding:0;border-radius:50%;font-size:1.3rem;line-height:1;white-space:nowrap}
 .antive-ocr h3,.antive-ocr p{margin:0}
 .antive-ocr .ocr-lede,.antive-ocr .ocr-meta,.antive-ocr .ocr-status{font-size:.9rem;line-height:1.48}
@@ -101,7 +101,7 @@
  position:absolute;inset:0;z-index:1;border-radius:inherit;
  display:grid;place-content:center;justify-items:center;gap:.65rem;
  padding:2.5rem 1rem 1rem;background:rgb(0 0 0 / .14);pointer-events:none;
- font-size:.9rem;font-weight:650;text-align:center
+ font-size:.9rem;font-weight:600;text-align:center
 }
 @media (min-width:1024px){
  .antive-ocr .ocr-controls > .ocr-action{width:100%}

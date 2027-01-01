@@ -105,7 +105,7 @@ def _decision(text: str, prior: str) -> tuple[str, str]:
     planned = match(PREF+r" (?:aku |kami |kita |coba |langsung |banget |ikut |berencana |buat |untuk |pakai |memakai |ambil |pikir |nanti |mulai |bisa |jadi |beneran ){0,3}"+PLAN_ACTION+
                     r"|(?:kalau|layak|bagusnya|sebaiknya|mending|aman|worth it|simulasi|coba hitung) (?:tidak |aku |kami |kita |untuk |buat |dulu |sekarang |ambil |biaya ){0,4}"+PLAN_ACTION+
                     r"|mau dicicil|(?:haruskah|baiknya) (?:aku |kami |kita )?(?:beli|pesan|ambil|checkout)|"
-                    r"(?:cek|hitung|itung|simulasi) (?:dari |dampak |biaya |rencana |kalau |aku |rencana )*(?:cicilan|angsuran|kredit|kpr|pembelian)")
+                    r"(?:cek|hitung|itung|simulasi) (?:dari |dampak |biaya |rencana |kalau |aku )*(?:cicilan|angsuran|kredit|kpr|pembelian)")
     if planned and not match(r"aku sudah (?:bayar|transfer|keluar|beli)|sudah (?:aku )?(?:bayar|beli|transfer|keluar|lunas)|terlanjur|jatuh tempo|punya utang|sudah dicicil|rencana orang|mau jual|berandai|menjual|cerita|gimana cara|bagaimana cara|belum tentu|belum jadi|belum (?:aku )?(?:bayar|checkout)|(?:pembayaran|tagihan) (?:masih |sudah )?(?:diproses|pending)|mau bayar berapa|mesti bayar|statusnya|sudah masuk|sudah diterima") and not f["out"]:
         return "purchase", "explicit_plan"
     return prior, "pass"

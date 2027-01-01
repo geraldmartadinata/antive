@@ -90,7 +90,7 @@ html.text-large body.ledger-result .result-island { zoom: 1; }
   min-block-size: 7rem;
   padding: 1rem;
   color: var(--text);
-  font-weight: 650;
+  font-weight: 600;
 }
 /* The mobile tabs stay nearest the bottom edge; lift only this screen's decision controls. */
 @media (width < 1024px) {

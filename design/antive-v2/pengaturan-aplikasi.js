@@ -26,7 +26,7 @@
         ${toggle("notifyWeekly", "insights", "Ringkasan mingguan", "Setiap Senin: uang yang tertahan")}
         <div class="setting" id="permission-row"><span class="leading">${icon("notifications")}</span>
           <span class="grow"><span class="title">Izin notifikasi</span><span class="sub" id="permission-text"></span></span>
-          <button class="btn secondary" type="button" id="permission-action" style="min-height:40px"></button></div>
+          <button class="btn secondary" type="button" id="permission-action"></button></div>
       </div>
       <p class="hint" style="margin:.5rem .25rem 0">Pengingat dicek setiap kali Antive dibuka dan dikirim sekali saja.</p>
     </section>
@@ -34,8 +34,8 @@
     <section class="col-6" aria-labelledby="h-check">
       <div class="section-head"><h2 class="h-section" id="h-check">Cek belanja</h2></div>
       <div class="card flush">
-        ${segment("defaultWait", "timer", "Lama tunda bawaan", 'Pilihan yang disorot saat kamu memilih Tunda dulu. "Pemasukan" berarti sampai pemasukan berikutnya.', [["1", "1 hari"], ["3", "3 hari"], ["payday", "Pemasukan"]])}
-        ${toggle("showIncomeDays", "calendar_today", "Harga dalam hari pemasukan", 'Contoh: "Setara 17 hari pemasukan"')}
+        ${segment("defaultWait", "timer", "Lama tunda bawaan", 'Pilihan yang disorot saat kamu memilih Tunda dulu. “Pemasukan” berarti sampai pemasukan berikutnya.', [["1", "1 hari"], ["3", "3 hari"], ["payday", "Pemasukan"]])}
+        ${toggle("showIncomeDays", "calendar_today", "Harga dalam hari pemasukan", 'Contoh: “Setara 17 hari pemasukan”')}
       </div>
     </section>
 
@@ -168,7 +168,7 @@
       settings.appLock = true; saveSettings();
       closeSheet(); toast("Kunci aplikasi aktif.");
     } else {
-      if (!await lock.verify(pinEntry)) { pinEntry = ""; drawDots(); pinHint.textContent = "PIN salah. Coba lagi."; return; }
+      if (!await lock.verify(pinEntry)) { pinEntry = ""; drawDots(); pinHint.textContent = lock.problem(); return; }
       lock.clear(); settings.appLock = false; saveSettings();
       closeSheet(); toast("Kunci aplikasi dimatikan.");
     }

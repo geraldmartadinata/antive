@@ -10,7 +10,7 @@ Selama dua variabel di langkah 4 belum diisi, fitur ini mati dan situs berjalan 
 
 1. Masuk ke [supabase.com](https://supabase.com/dashboard), pilih **New project**, lalu pilih region Singapore.
 2. Simpan kata sandi database di tempat aman. Aplikasi tidak memakainya. Jangan taruh di GitHub atau di chat.
-3. Buka **SQL Editor → New query**, tempel seluruh isi [`supabase/migrations/20261225000000_antive_cloud.sql`](../supabase/migrations/20261225000000_antive_cloud.sql), lalu **Run**. Setelah itu lakukan hal yang sama untuk [`20261225010000_antive_shared_wishes.sql`](../supabase/migrations/20261225010000_antive_shared_wishes.sql), lalu [`20261225020000_antive_own_budget.sql`](../supabase/migrations/20261225020000_antive_own_budget.sql). Jalankan masing-masing sekali, sesuai urutan. Kalau dua file pertama sudah pernah dijalankan, cukup jalankan yang ketiga.
+3. Buka **SQL Editor → New query**, tempel seluruh isi [`supabase/migrations/20261225000000_antive_cloud.sql`](../supabase/migrations/20261225000000_antive_cloud.sql), lalu **Run**. Setelah itu lakukan hal yang sama untuk [`20261225010000_antive_shared_wishes.sql`](../supabase/migrations/20261225010000_antive_shared_wishes.sql), lalu [`20261225020000_antive_own_budget.sql`](../supabase/migrations/20261225020000_antive_own_budget.sql) dan [`20261231000000_antive_limits.sql`](../supabase/migrations/20261231000000_antive_limits.sql). Jalankan masing-masing sekali, sesuai urutan. Kalau dua file pertama sudah pernah dijalankan, cukup jalankan yang ketiga.
 4. Buka **Table Editor**. Harus ada enam tabel: `budget_profiles`, `purchase_checks`, `expenses`, `shared_wishes`, `shared_wish_members`, dan `shared_wish_entries`, semuanya dengan RLS aktif.
 
 ### 2. Buat login Google
